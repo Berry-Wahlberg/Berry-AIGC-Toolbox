@@ -5,6 +5,38 @@ All notable changes to the Omera project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2026-12-13
+
+A documentation-only patch release. No application code, schema, configuration
+field, identity or update-trust input changes, so an installed 0.7.0 library and
+its settings open unchanged.
+
+### Fixed
+
+- Correct the registered IPC command count to 171 in `CLAUDE.md` and
+  `docs/API_CONTRACTS.md`. The generated inventory had reported 171 since the
+  motion-score commands landed in 0.7.0 while both documents still said 167 and
+  169.
+- Record the published v0.7.0 release in `docs/SIGNED_UPDATES.md`, including the
+  tag commit, the green release run, the asset inventory and the unsigned
+  `app.tar.gz` bundle byproduct. The preparation section previously still said no
+  tag, release or asset had been created, and `docs/RELEASING.md` still named
+  v0.6.0 as the latest published release.
+- Reconcile the roadmap and validation log with three consecutive signed stable
+  releases (v0.5.2, v0.6.0, v0.7.0) rather than two, so the installed-update
+  matrix in #256 is described against published versions. Milestone wording no
+  longer calls v0.7.0 a release candidate.
+
+### Compatibility
+
+- Database schema stays at v19; no migration runs on this version.
+- Application identity, signing trust and the Windows runtime floor are
+  unchanged. Pre-1.0 legacy discovery/import and separately confirmed legacy
+  cleanup remain supported.
+- The installed-upgrade matrix (#256), the motion-score real-media measurements
+  and the measured storage-evolution work remain open; this release records
+  documentation corrections and adds no validation evidence.
+
 ## [0.7.0] - 2026-12-08
 
 ### Added
