@@ -150,12 +150,17 @@
           <li><strong>External Links:</strong> Clicking external links (e.g. GitHub documentation, feedback issue tracker) opens your system's default web browser.</li>
         </ul>
         <p>Under no circumstances does Omera transmit your images, prompts, album contents, or metadata across the network.</p>
+        <p><strong>Local capture endpoint.</strong> Omera 0.9.0 and later can run an optional HTTP listener bound to <code>127.0.0.1</code> only, so that the companion Omera Capture browser extension can save an image you right-click into your local library. This listener is disabled by default and only starts when you enable it in <strong>Settings &rarr; Capture</strong>. It is never bound to a LAN interface, never reachable from another machine, and there is no cloud relay. Requests are authenticated with a per-install pairing token stored in your operating system credential store and revocable at any time; the token is not written to the configuration file or to any backup. Saved images, the source page URL and the page title are written to your local library and to nothing else.</p>
+        <p><strong>Browser extension.</strong> The Omera Capture extension for Chrome and Edge reads the image you right-click and the URL and title of the page you are on, and sends them to that local listener. It transmits nothing to the extension developer or to any third party, and it is distributed separately from the desktop installer.</p>
       </section>
 
       <section>
         <h2>4. macOS App Sandbox & Permissions</h2>
         <p>
           Omera strictly adheres to Apple's App Sandbox guidelines. The app only accesses files and directories that you explicitly select using system file dialogs or drag-and-drop operations. The app does not request or possess unrestricted access to your file system.
+        </p>
+        <p>
+          The sandbox entitlements Omera requests are: <code>files.user-selected.read-write</code> (to read and write the folders you pick), <code>network.client</code> (for the outbound requests listed in section 3), and &mdash; from version 0.9.0, only when you enable local capture &mdash; <code>network.server</code>, which lets the app accept a loopback connection on <code>127.0.0.1</code> from the Omera Capture extension. <code>network.server</code> does not open any port to your local network or to the internet.
         </p>
       </section>
 
