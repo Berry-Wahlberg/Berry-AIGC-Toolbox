@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [dev, main, "epic/**"]
+    branches: [main, "epic/**"]
   pull_request:
-    branches: [dev, main, "epic/**"]
+    branches: [main, "epic/**"]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}

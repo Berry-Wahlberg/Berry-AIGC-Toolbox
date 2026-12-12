@@ -6,7 +6,7 @@ The target product is Omera, identifier `com.berryuiki.omera`, canonical reposit
 
 Before publishing, follow [OMERA_MIGRATION.md](OMERA_MIGRATION.md). Verify migration to `omera.db`, `omera_*` settings and the Omera credential service; platform installer replacement; signed OS/architecture-specific updates; and the subsequent Omera update. Test upgrades that skip intermediate releases. Keep legacy data until validated migration and explicit cleanup confirmation. Never reset application/schema versions or publish an unverified rename build.
 
-Implementation branches start from and target `dev`; approved release integration reaches `main`. Signing key provisioning and actual installer upgrade tests are release gates. [v0.7.0](https://github.com/BerryUIKI/Omera/releases/tag/v0.7.0) is the latest published release (2026-12-08) with signed Windows, macOS and Linux assets, following v0.6.0 and v0.5.2. The installed-update matrix remains pending under [#256](https://github.com/BerryUIKI/Omera/issues/256); release preparation and published signed artifacts do not by themselves establish native acceptance. Record candidate package/signing results separately and retain the required approving review on `main`. A changed macOS Bundle ID requires checking provisioning and App Store distribution as a new identity.
+The repository is trunk-based: branches start from and target `main`, and a release is a tag on `main`. Signing key provisioning and actual installer upgrade tests are release gates. [v0.7.0](https://github.com/BerryUIKI/Omera/releases/tag/v0.7.0) is the latest published release (2026-12-08) with signed Windows, macOS and Linux assets, following v0.6.0 and v0.5.2. The installed-update matrix remains pending under [#256](https://github.com/BerryUIKI/Omera/issues/256); release preparation and published signed artifacts do not by themselves establish native acceptance. Record candidate package/signing results separately and retain the required approving review on `main`. A changed macOS Bundle ID requires checking provisioning and App Store distribution as a new identity.
 
 This guide describes the release process, versioning conventions, and build artifact management for **Omera**.
 
@@ -37,9 +37,10 @@ Run `node scripts/generate-release-notes.mjs --check` before integration; CI and
 release preflight require a complete localized entry for the current version.
 
 Run the required frontend and Rust checks on the candidate. Merge the preparation
-PR into `dev` using a merge commit, then open the release PR from `dev` to `main`.
-Preserve the small commits and satisfy branch protection, including the approving
-review required on `main`. Tag the merged `main` commit only after integration.
+PR into `main` using a merge commit — the repository is trunk-based, so `main` is
+both the integration branch and the release branch. Preserve the small commits and
+satisfy branch protection, including the approving review required on `main`. Tag
+the merged `main` commit only after integration.
 
 ---
 
@@ -95,10 +96,10 @@ git checkout main
 git pull origin main
 
 # 2. Tag the release commit
-git tag v0.6.0
+git tag v0.7.2
 
 # 3. Push the tag to GitHub
-git push origin v0.6.0
+git push origin v0.7.2
 ```
 
 The workflow checks synchronized versions and requires the tag to be integrated

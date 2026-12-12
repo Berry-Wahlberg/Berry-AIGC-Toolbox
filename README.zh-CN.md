@@ -254,7 +254,7 @@ pnpm tauri build
 
 我们热烈欢迎各类 Issue 反馈、功能建议、新元数据解析器适配以及多语言翻译！
 
-1. Fork 本仓库并从 `dev` 分支创建您的特性分支（请勿直接向 `main` 提交）。
+1. Fork 本仓库并从 `main` 分支创建您的特性分支，然后向 `main` 提交拉取请求（请勿直接向 `main` 提交）。
 2. 请阅读 [贡献指南](CONTRIBUTING.md) 与 [代码规范指引](AGENTS.md)。
 3. 在提交 Pull Request 前请确保以下验证指令全部通过：
 

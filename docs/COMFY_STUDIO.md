@@ -1,6 +1,6 @@
 # ComfyUI studio implementation contract
 
-Owner scope: 2026-11-03. Three bounded packages target `dev`: workflow graph,
+Owner scope: 2026-11-03. Three bounded packages targeted the former `dev` integration branch: workflow graph,
 live queue, and prompt comparison. Preserve individual commits and existing
 generation submission behavior. Do not bump/release until integration is qualified.
 

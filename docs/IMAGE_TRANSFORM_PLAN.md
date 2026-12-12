@@ -1,6 +1,6 @@
 # Image transformation plan (issue #118)
 
-Status: **T0, T1, T2, T3, and T4 completed and validated on `dev`**. All Phase 6 packages under issue [#118](https://github.com/BerryUIKI/Omera/issues/118) are delivered and tested. Target: transition to Phase 5 stabilization and 1.0 readiness in [DELIVERY_ROADMAP.md](DELIVERY_ROADMAP.md). This plan translates the workflow suggested in [#118](https://github.com/BerryUIKI/Omera/issues/118) into Omera's library import, batch action and export surfaces. It does not add ComfyUI nodes or require ComfyUI at runtime.
+Status: **T0, T1, T2, T3, and T4 completed and validated on the integration branch**. All Phase 6 packages under issue [#118](https://github.com/BerryUIKI/Omera/issues/118) are delivered and tested. Target: transition to Phase 5 stabilization and 1.0 readiness in [DELIVERY_ROADMAP.md](DELIVERY_ROADMAP.md). This plan translates the workflow suggested in [#118](https://github.com/BerryUIKI/Omera/issues/118) into Omera's library import, batch action and export surfaces. It does not add ComfyUI nodes or require ComfyUI at runtime.
 
 ## User outcomes and rollout order
 
@@ -30,7 +30,7 @@ This is a separate post-stabilization workstream, not part of the Berry-to-Omera
 
 `ExportOptions` already exposes `original`/`webp`/`jpeg`/`png`, quality, maximum edge, privacy, sidecars, filename template, directory/ZIP, and showcase export. `ExportModal.vue` exposes the main controls, and `execute_batch_export` processes images in chunks of 16. Preserve these capabilities and their IPC compatibility.
 
-Code review of the current `dev` baseline found the following preconditions for phase 1:
+Code review of the integration baseline found the following preconditions for phase 1:
 
 - `process_single_image` passes quality to the JPEG encoder, but the WebP branch calls `write_to(WebP)` without using `options.quality`. Do not present the current WebP slider as lossy quality control.
 - `original` plus resize or privacy processing falls through to PNG encoding while the filename keeps the source extension. Output bytes, declared format and extension must agree. If the source codec cannot support the requested processing, reject it or require an explicit output format.
@@ -89,18 +89,18 @@ The source selector must be a validated backend-managed selection, not an arbitr
 
 | Package | Primary owner | Deliverable and acceptance gate | Status |
 | --- | --- | --- | --- |
-| [T0: export contract/correctness](https://github.com/BerryUIKI/Omera/issues/158) | Lead for filesystem/privacy contract; engineer for bounded implementation | Codec/extension agreement, effective quality, pure-Rust AVIF/WebP, non-overwrite output, truthful metadata policy, correct ZIP/sidecar errors; regression fixtures | **Completed on `dev`** |
-| T1: export experience | General UI engineer | Preview, instant size estimate and savings badge, collision selection, localized progress/results; manual directory/ZIP | **Completed on `dev`** |
-| [T2: managed import transform](https://github.com/BerryUIKI/Omera/issues/159) | Lead for catalog/filesystem contract; engineer for UI after approval | Verified staging, unchanged source by default, indexing of final image, resolution and transform presets (`ImportTransformModal.vue`) | **Completed on `dev`** |
-| [T3: existing-library batch](https://github.com/BerryUIKI/Omera/issues/160) | Lead for asset identity, journal, archive/Trash and schema decision; engineer for UI after approval | Staged verification, keep/archive/trash disposition, read-only linked folder protection, relation/curation preservation, gallery BatchActionBar & `BatchTransformModal.vue` | **Completed on `dev`** |
-| T4: advanced controls | General engineer after T0–T3 | Bounded target-size search and optional scaling/alignment with measured runtime/quality tradeoffs | **Completed on `dev`** |
+| [T0: export contract/correctness](https://github.com/BerryUIKI/Omera/issues/158) | Lead for filesystem/privacy contract; engineer for bounded implementation | Codec/extension agreement, effective quality, pure-Rust AVIF/WebP, non-overwrite output, truthful metadata policy, correct ZIP/sidecar errors; regression fixtures | **Completed** |
+| T1: export experience | General UI engineer | Preview, instant size estimate and savings badge, collision selection, localized progress/results; manual directory/ZIP | **Completed** |
+| [T2: managed import transform](https://github.com/BerryUIKI/Omera/issues/159) | Lead for catalog/filesystem contract; engineer for UI after approval | Verified staging, unchanged source by default, indexing of final image, resolution and transform presets (`ImportTransformModal.vue`) | **Completed** |
+| [T3: existing-library batch](https://github.com/BerryUIKI/Omera/issues/160) | Lead for asset identity, journal, archive/Trash and schema decision; engineer for UI after approval | Staged verification, keep/archive/trash disposition, read-only linked folder protection, relation/curation preservation, gallery BatchActionBar & `BatchTransformModal.vue` | **Completed** |
+| T4: advanced controls | General engineer after T0–T3 | Bounded target-size search and optional scaling/alignment with measured runtime/quality tradeoffs | **Completed** |
 
-Use separate PRs targeting `dev`, with one bounded package per PR. Phase gates: identity/migration stability and safe file-operation contracts first; T0/T1 before T2; T2 before T3; T4 last. Required tests include codec signatures/extensions, alpha and orientation, metadata/sidecars, duplicate names in directory and ZIP, read-only/unavailable source, low disk space, cancellation at each publish stage, crash/restart and large batches under a measured memory limit. Test source preservation and actual restore from archive/Trash; a successful mock-only UI test does not qualify destructive behavior.
+Use separate PRs targeting the trunk, with one bounded package per PR. Phase gates: identity/migration stability and safe file-operation contracts first; T0/T1 before T2; T2 before T3; T4 last. Required tests include codec signatures/extensions, alpha and orientation, metadata/sidecars, duplicate names in directory and ZIP, read-only/unavailable source, low disk space, cancellation at each publish stage, crash/restart and large batches under a measured memory limit. Test source preservation and actual restore from archive/Trash; a successful mock-only UI test does not qualify destructive behavior.
 
 ## Handoff prompt
 
 ```text
-Work from the current approved dev commit in BerryUIKI/Omera and target dev with
+Work from the current approved main commit in BerryUIKI/Omera and target the trunk with
 a small PR. Read docs/IMAGE_TRANSFORM_PLAN.md, docs/DELIVERY_ROADMAP.md,
 docs/API_CONTRACTS.md and docs/IPC_REFERENCE.md. Take only the explicitly
 assigned T0/T1/T2/T3/T4 package. Revalidate the baseline defects and do not

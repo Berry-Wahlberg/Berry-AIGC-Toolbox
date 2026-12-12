@@ -8,7 +8,7 @@ Updated: 2026-09-23. Named people can be assigned by the product owner; role lab
 
 ## Ready to dispatch from dev
 
-Baseline at preparation: `4f57246`. Start from current approved `dev`, record the exact SHA, and read draft PR #138 before touching overlapping files. Each assignment gets a separate PR targeting `dev`.
+Baseline at preparation: `4f57246`. Start from the current approved trunk, record the exact SHA, and read draft PR #138 before touching overlapping files. Each assignment gets a separate PR targeting `dev`.
 
 | Suggested role | First assignment | Prompt | Scope boundary |
 | --- | --- | --- | --- |

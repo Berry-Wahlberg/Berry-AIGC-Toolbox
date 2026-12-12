@@ -256,7 +256,7 @@ Output: `src-tauri/target/release/bundle/`
 
 We welcome bug reports, feature requests, new metadata parsers, and translation contributions!
 
-1. Fork the repo and branch from `dev` (not `main`).
+1. Fork the repo and branch from `main`, then open your pull request against `main`.
 2. Read the [Contributing Guide](CONTRIBUTING.md) and [Agent Guidelines](AGENTS.md).
 3. Ensure all checks pass before opening a PR:
 

@@ -2,39 +2,48 @@
 
 ## Overview
 
-The repository workflow is structured around two primary long-lived branches: `main` (production release branch) and `dev` (active development integration branch). The branch workflow is:
+The repository is **trunk-based**. `main` is the single long-lived development
+and release branch: every feature, fix, chore and documentation PR targets
+`main`, and releases are tagged from `main`.
 
-> **All pull requests target `dev` first. `dev` is merged into `main` only
-> as a unified release PR. `main` carries official tagged releases only.**
+> **All pull requests target `main`. Releases are tags on `main`. There is no
+> `dev` integration branch.**
 
 ## Branch Structure
 
-### `main` — Official Release Branch (default, protected)
+### `main` — Trunk (default, protected)
 
-- 🔒 **Protected branch** — direct pushes are **FORBIDDEN**
-- **Accepts release PRs from `dev` only** (no feature branches target `main`)
-- Linear history enforced (rebase / squash, no merge commits)
+- 🔒 **Protected branch** — direct pushes are **FORBIDDEN**; every change lands
+  through a pull request
+- Accepts feature, fix, chore and documentation PRs from short-lived branches
 - Force pushes and deletions are blocked
 - Conversation resolution required
-- Every merge into `main` is a formal release (tagged `vX.Y.Z`)
+- Requires one approving review. The maintainer account may merge with
+  `--admin` for its own release and maintenance PRs; that bypass is a deliberate
+  owner decision, not a route for contributors
+- Tags `vX.Y.Z` mark releases; a tag push dispatches the signed release workflow
 
-### `dev` — Development Integration Branch
-
-- All feature / fix / chore / docs branches target `dev`
-- Acts as the staging area; code lands here first and is integration-tested
-- When `dev` reaches a release-ready state, a single release PR merges `dev` → `main`
-
-### Feature / Fix / Chore / Docs Branches
+### Short-Lived Branches
 
 - **Naming**: `feature/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`
   - Example: `feature/metadata-parser`
   - Example: `fix/stacking-ux-performance`
   - Example: `docs/branch-policy-update`
 - **Workflow**:
-  1. Create from `dev`: `git checkout dev && git pull && git checkout -b feature/your-feature`
+  1. Create from `main`: `git checkout main && git pull && git checkout -b feature/your-feature`
   2. Make commits with clear messages
-  3. Push and open a PR **targeting `dev`** (NOT `main`)
-  4. After approval and merge to `dev`, the feature branch can be deleted
+  3. Push and open a PR **targeting `main`**
+  4. After merge, the branch is deleted
+
+Branches are expected to be short-lived: land the change, then delete the
+branch. Long-running integration branches re-create the `dev` bottleneck this
+policy removed.
+
+### `dev` — Removed
+
+`dev` was the integration branch until v0.7.1. It is archived as the tag
+`archive/dev-final` and deleted. Historical documents and receipts that mention
+`dev` describe that period; they are not instructions for current work.
 
 ### `old/main` — Legacy Archive (read-only)
 
@@ -43,13 +52,12 @@ The repository workflow is structured around two primary long-lived branches: `m
 
 ## Release Process
 
-1. Feature development happens in `feature/*` / `fix/*` branches
-2. PRs merge into `dev` for integration testing
-3. When `dev` is release-ready, increment the version number across the project
-4. Open the release PR: `dev` → `main`
-5. Merge the release PR into `main`
-6. Tag the release commit on `main` (`vX.Y.Z`) and push the tag to trigger GitHub Actions release publishing
-7. `main` always reflects the latest official release
+1. Development happens in short-lived branches whose PRs target `main`
+2. Increment the version number across the project on a `chore/release-<version>` branch
+3. Merge that preparation PR into `main`
+4. Tag the merged `main` commit (`vX.Y.Z`) and push the tag to trigger GitHub
+   Actions release publishing
+5. `main` always reflects the latest official release
 
 ## Branch Protection Rules
 
@@ -58,36 +66,40 @@ The repository workflow is structured around two primary long-lived branches: `m
 ✅ **Enabled Rules**:
 - Require pull request reviews before merging
 - Dismiss stale reviews when new commits are pushed
-- Require linear history
 - Require conversation resolution before merging
 - Block force pushes
 - Block deletions
 
 ❌ **Direct pushes to `main` are BLOCKED**
-❌ **Feature branches must NOT target `main`** — only `dev` → `main` release PRs
+
+Linear history is **not** required: release preparation and maintenance merges
+use merge commits so each signed publication keeps its small, attributable
+commits.
 
 ## Workflow Example
 
 ```bash
-# Start a feature branch from dev
-git checkout dev
-git pull origin dev
+# Start a feature branch from main
+git checkout main
+git pull origin main
 git checkout -b feature/my-feature
 
 # Make changes and commit
 git add .
 git commit -m "feat: add new feature"
 
-# Push and create PR targeting dev
+# Push and create a PR targeting main
 git push -u origin feature/my-feature
-gh pr create --base dev --title "feat: my feature"
+gh pr create --base main --title "feat: my feature"
 
-# After merge to dev, sync local dev
-git checkout dev
-git pull origin dev
+# After merge, sync local main and delete the branch
+git checkout main
+git pull origin main
+git branch -d feature/my-feature
 
-# When dev is release-ready, open the release PR to main
-gh pr create --base main --head dev --title "Release v0.2.0"
+# Release: bump on a chore branch, merge, then tag the merged main commit
+git tag -a v0.8.0 -m "Omera v0.8.0"
+git push origin v0.8.0
 ```
 
 ## Questions?
@@ -96,5 +108,5 @@ If you have questions about this policy, please open an issue or reach out to th
 
 ---
 
-**Last Updated**: 2026-09-16
-**Policy Version**: 3.1
+**Last Updated**: 2026-12-13
+**Policy Version**: 4.0

@@ -1,10 +1,10 @@
 # Engineer handoff prompts
 
-For the complete Berry AI Studio → Omera rename, use [OMERA_RENAME_EXECUTION.md](OMERA_RENAME_EXECUTION.md). Dispatch R1 user-visible branding first; its later packages have explicit lead-owned migration and release gates. The older baseline notes below were written before PR #138 merged; always fetch current `dev` and record its exact commit before assigning work.
+For the complete Berry AI Studio → Omera rename, use [OMERA_RENAME_EXECUTION.md](OMERA_RENAME_EXECUTION.md). Dispatch R1 user-visible branding first; its later packages have explicit lead-owned migration and release gates. The older baseline notes below were written before PR #138 merged; always fetch current `main` and record its exact commit before assigning work.
 
 Use one prompt per assignment. Replace `BASELINE_COMMIT` with the maintainer-provided implementation commit before dispatch. Do not substitute the documentation-only PR commit. Read [ENGINEERING_HANDOFF.md](ENGINEERING_HANDOFF.md) for task cards and [DELIVERY_ROADMAP.md](DELIVERY_ROADMAP.md) for dependencies.
 
-Use [TASK_ASSIGNMENT_BOARD.md](TASK_ASSIGNMENT_BOARD.md) to choose a ready assignment and its baseline. `4f57246` is the current `dev` starting point for independent tasks; `5fabdd8` is an unmerged review snapshot, not automatically approved for integration. If `dev` has advanced, record its new exact SHA and check overlap before dispatch. Validation evidence is in [VALIDATION_STATUS.md](VALIDATION_STATUS.md).
+Use [TASK_ASSIGNMENT_BOARD.md](TASK_ASSIGNMENT_BOARD.md) to choose a ready assignment and its baseline. `4f57246` was the `dev` starting point recorded for independent tasks before the trunk-based switch; `5fabdd8` is an unmerged review snapshot, not automatically approved for integration. If `main` has advanced, record its new exact SHA and check overlap before dispatch. Validation evidence is in [VALIDATION_STATUS.md](VALIDATION_STATUS.md).
 
 These prompts assign implementation to ordinary engineers while the lead owns architecture, persistence, migration, update trust and release qualification. They do not authorize publishing releases, merging to main, rewriting migrations, deleting legacy data, or adding undocumented backend APIs.
 
@@ -16,8 +16,8 @@ Include this wrapper with each task prompt if the engineer does not already have
 Work in BerryUIKI/Omera. Your approved implementation baseline is BASELINE_COMMIT.
 Read AGENTS.md, docs/ENGINEERING_HANDOFF.md, docs/API_CONTRACTS.md,
 docs/IPC_REFERENCE.md, and your phase in docs/DELIVERY_ROADMAP.md first.
-Use a codex/<issue>-<description> branch based on the approved dev integration;
-target dev with your PR. If the baseline is not available in that integration,
+Use a feature/<issue>-<description> branch based on the approved main trunk;
+target main with your PR. If the baseline is not available on the trunk,
 report the dependency rather than inventing a base or discarding local changes.
 
 Implement only the assigned task. Preserve legacy compatibility and unrelated
@@ -33,7 +33,7 @@ interface documentation, run applicable checks, and record manual QA where
 required. Do not claim an unrun check passed. Do not merge, publish, or close an
 issue just because a draft implementation exists.
 
-Deliver: PR URL targeting dev; issue and exact baseline/commit; concise behavior
+Deliver: PR URL targeting main; issue and exact baseline/commit; concise behavior
 change; touched interfaces; automated/manual evidence; risks and remaining
 dependencies. If blocked, provide the failing command or missing contract and
 the smallest decision needed from the lead. Avoid broad refactors outside scope.
@@ -44,7 +44,7 @@ the smallest decision needed from the lead. Avoid broad refactors outside scope.
 ```text
 Implement task E1 in docs/ENGINEERING_HANDOFF.md, starting with issue #119, then
 address #103 in a separate PR. Read AGENTS.md and docs/API_CONTRACTS.md.
-Use the approved BASELINE_COMMIT and target dev.
+Use the approved BASELINE_COMMIT and target main.
 
 Verify get_prompt_stats uses { isNegative, limit }; inspect every caller and the
 registered command. Fix PromptStatsModal close behavior. Audit the existing
@@ -61,7 +61,7 @@ that would fail with the actual old behavior. Report remaining dialogs separatel
 ```text
 Implement E2 / #104 from docs/ENGINEERING_HANDOFF.md. Read AGENTS.md,
 docs/API_CONTRACTS.md and the current gallery-navigation helper. Use
-BASELINE_COMMIT and target dev.
+BASELINE_COMMIT and target main.
 
 Preserve anchor file plus offset across contexts, page loading and view modes.
 Handle missing anchors without infinite paging. Fix library/folder-empty,
@@ -76,7 +76,7 @@ anchors and rapid context changes. State which manual cases actually ran.
 
 ```text
 Implement E3 from docs/ENGINEERING_HANDOFF.md, one issue per PR: #129, #126,
-then #125. Read AGENTS.md and docs/PERFORMANCE.md. Use BASELINE_COMMIT; target dev.
+then #125. Read AGENTS.md and docs/PERFORMANCE.md. Use BASELINE_COMMIT; target main.
 
 Keep the action dock inside the gallery with sidebars open and support a single
 selected item. Reduce expanded-stack badge repetition with keyboard-accessible
@@ -92,7 +92,7 @@ Coordinate App.vue ownership with E2/E4. Do not touch schema or safe file servic
 
 ```text
 Implement E4 / #111 and #115 as separate bounded PRs. Read AGENTS.md,
-docs/ENGINEERING_HANDOFF.md and docs/API_CONTRACTS.md. Use BASELINE_COMMIT; target dev.
+docs/ENGINEERING_HANDOFF.md and docs/API_CONTRACTS.md. Use BASELINE_COMMIT; target main.
 
 Finish retry/failure presentation in Grid and Table without decoding originals.
 Test dedupe, cancel/clear generations, changed source revisions and rapid scrolling.
@@ -109,7 +109,7 @@ timings as helper timings, not browser FPS. Coordinate shared files with E2/E3.
 
 ```text
 Implement E5 / #114 and #116 from docs/ENGINEERING_HANDOFF.md in separate PRs.
-Read AGENTS.md and docs/API_CONTRACTS.md. Use BASELINE_COMMIT; target dev.
+Read AGENTS.md and docs/API_CONTRACTS.md. Use BASELINE_COMMIT; target main.
 
 Finish mutation-aware/coalesced refresh scheduling using actual event payloads.
 Record startup and mutation IPC counts before/after. Fence stale in-flight detail
@@ -127,7 +127,7 @@ flags/ratings updates. Explain which redundant calls were removed and why.
 ```text
 Implement the frontend part of E6 / #105 and #109; verify #117 consumers without
 changing ranking/storage algorithms. Read AGENTS.md and docs/API_CONTRACTS.md.
-Use BASELINE_COMMIT and target dev.
+Use BASELINE_COMMIT and target main.
 
 Honor indexed/failed/remaining counts, preserve failure visibility, and separate
 cancel from success. Do not continuously reset the failed set. Consume hydrated
@@ -141,7 +141,7 @@ case; do not patch it by guessing counts in the UI.
 
 ```text
 Implement E7 / #110 and #113 from docs/ENGINEERING_HANDOFF.md. Read AGENTS.md and
-docs/API_CONTRACTS.md. Use BASELINE_COMMIT; target dev.
+docs/API_CONTRACTS.md. Use BASELINE_COMMIT; target main.
 
 Keep MySQL/PostgreSQL unavailable as runtime choices; a connectivity test is not
 working storage routing. Verify SQLite mode does not start collaboration polling.
@@ -155,7 +155,7 @@ Do not implement a new remote backend or change config persistence semantics.
 ```text
 Implement E8 in docs/ENGINEERING_HANDOFF.md, beginning with #120; keep #130 and
 #131 in separate PRs. Read AGENTS.md and docs/API_CONTRACTS.md. Use BASELINE_COMMIT;
-target dev.
+target main.
 
 Trace each BatchActionBar emit to its actual listener and command. Preserve every
 selected ID on album drag/drop. For external managed-vault drops, consume only an
@@ -173,7 +173,7 @@ the dependency instead of silently weakening collision safety.
 ```text
 Implement E9 from docs/ENGINEERING_HANDOFF.md. Start with #123, then #132 and #127
 in separate PRs. Read AGENTS.md and docs/API_CONTRACTS.md. Use BASELINE_COMMIT;
-target dev.
+target main.
 
 Fix light-theme contrast and native/select option readability. Connect the title
 version badge to the existing update modal and add the Omera repository link.
@@ -190,7 +190,7 @@ hidden-item selection/count behavior. Report the #128 dependency explicitly.
 
 ```text
 Implement E10 / #121 and #122 from docs/ENGINEERING_HANDOFF.md, one parser family
-per PR. Read AGENTS.md and existing parser tests. Use BASELINE_COMMIT; target dev.
+per PR. Read AGENTS.md and existing parser tests. Use BASELINE_COMMIT; target main.
 
 Add sanitized real fixtures for Flux CLIPTextEncodeFlux/Easy-Use linked prompt
 graphs and WebUI/Liblib Lora N footer fields. Keep traversal bounded with cycles,
@@ -203,7 +203,7 @@ and show the exact before/after extracted metadata for representative fixtures.
 
 ```text
 Implement E11 / #108 from docs/ENGINEERING_HANDOFF.md. Read AGENTS.md,
-docs/API_CONTRACTS.md and docs/IPC_REFERENCE.md. Use BASELINE_COMMIT; target dev.
+docs/API_CONTRACTS.md and docs/IPC_REFERENCE.md. Use BASELINE_COMMIT; target main.
 
 Extend tests against production helpers/components and actual command DTOs.
 Check command inventory drift with the provided generator, then add DTO fixtures
@@ -220,7 +220,7 @@ separate tested Node logic from native GUI/installer validation not performed.
 
 ```text
 Prepare E12 / #133 from docs/ENGINEERING_HANDOFF.md. Read AGENTS.md,
-docs/RELEASING.md and docs/DELIVERY_ROADMAP.md. Use BASELINE_COMMIT; target dev.
+docs/RELEASING.md and docs/DELIVERY_ROADMAP.md. Use BASELINE_COMMIT; target main.
 
 First propose the authoritative version source, generated files, validation,
 failure/rollback behavior and developer command. After lead approval, implement

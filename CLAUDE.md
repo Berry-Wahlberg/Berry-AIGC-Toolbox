@@ -130,19 +130,24 @@ filesystem and image work stays out of the WebView thread.
 
 Read [BRANCH_POLICY.md](BRANCH_POLICY.md) before branching.
 
-- **`main`** is the default, protected branch — official releases only, direct
-  pushes forbidden, PR-only, and accepts release PRs **from `dev` only**.
-- **`dev`** is the integration branch — **all** feature/fix/chore/docs PRs
-  target `dev`.
-- Branch off `dev`, named `feature/<name>`, `fix/<name>`, `chore/<name>`, or
+- The repository is **trunk-based**. **`main`** is the trunk: the default,
+  protected branch that carries current development and releases. Direct pushes
+  are forbidden; every change lands through a PR, and a tag on `main` publishes
+  a release.
+- **`dev` no longer exists.** It was archived as the tag `archive/dev-final`.
+  Historical documents and receipts that mention it are records, not
+  instructions.
+- Branch off `main`, named `feature/<name>`, `fix/<name>`, `chore/<name>`, or
   `docs/<name>`. Use conventional commits (`feat:`, `fix:`, `chore:`, `docs:`).
+  Keep branches short-lived and delete them after merge.
 
-**Practical implication for Claude:** never branch from or commit to `main`;
-start from `dev` and point PRs at `dev`. The local checkout may be sitting on
-`main` (the default), so check `git status`/`git branch` before editing.
+**Practical implication for Claude:** start every change from an up-to-date
+`main` and point the PR at `main`. Never commit directly to `main`; check
+`git status`/`git branch` before editing. Release PRs from the maintainer
+account may need `gh pr merge --admin` to satisfy the required review.
 
 ```bash
-git checkout dev && git pull origin dev && git checkout -b feature/your-feature
+git checkout main && git pull origin main && git checkout -b feature/your-feature
 ```
 
 Release mechanics (version bump, preflight, signing, tagging) are documented in
