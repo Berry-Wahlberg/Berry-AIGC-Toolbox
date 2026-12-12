@@ -58,7 +58,7 @@ The October review task sequence and acceptance ledger is
 [STABILIZATION_EXECUTION.md](STABILIZATION_EXECUTION.md). All of its rows except
 [#256](https://github.com/BerryUIKI/Omera/issues/256) are closed, as are the six
 GUI refinement packages in [GUI_REFINEMENT.md](GUI_REFINEMENT.md). September
-baseline and assignment snapshots are historical; use current approved `dev` for
+baseline and assignment snapshots are historical; use current approved `main` for
 fixes.
 
 All pre-1.0 releases retain legacy detection and supported import. Keep cleanup optional. Resolve verified migration problems before removing compatibility paths. Decide the 1.0 import policy explicitly and document it; never use version 1.0 as permission to erase legacy data. Remote collaboration remains a separate product decision after stabilization.
@@ -85,7 +85,7 @@ storage-evolution work is still pending in [STORAGE_EVOLUTION.md](STORAGE_EVOLUT
 
 ## Phase 6 — Library image transformation (completed; issue #118 design)
 
-Follow [IMAGE_TRANSFORM_PLAN.md](IMAGE_TRANSFORM_PLAN.md). All planned packages under issue [#118](https://github.com/BerryUIKI/Omera/issues/118) have been implemented, tested, and validated on `dev`:
+Follow [IMAGE_TRANSFORM_PLAN.md](IMAGE_TRANSFORM_PLAN.md). All planned packages under issue [#118](https://github.com/BerryUIKI/Omera/issues/118) have been implemented, tested, and validated on the integration branch:
 - **T0 (Export correctness & pure-Rust AVIF/WebP encoders)**: Completed.
 - **T1 (Export preview, instant size estimate & savings indicator)**: Completed.
 - **T2 (Managed vault import transcode & dimension presets)**: Completed.

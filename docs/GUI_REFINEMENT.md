@@ -1,7 +1,7 @@
 # GUI refinement execution
 
 Owner authorization: 2026-11-01. Implement all six proposed GUI improvements in
-small PRs targeting `dev`, preserving atomic commits. The sidebar retains its
+small PRs targeting the integration branch, preserving atomic commits. The sidebar retains its
 content, colors, navigation, keyboard and drag/drop behavior. Release timing is
 delegated to Codex; do not republish existing release assets.
 

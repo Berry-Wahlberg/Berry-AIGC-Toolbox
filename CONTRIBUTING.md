@@ -6,10 +6,12 @@ Thank you for your interest in contributing to **Omera**! We welcome bug reports
 
 ## Branching Model
 
-- **`main`**: Production release branch. Contains tagged releases (`v0.1.1`, etc.).
-- **`dev`**: Active development branch. All feature branches and bug fix PRs should target `dev`.
-- **`feature/*`**: Feature branches branched from `dev`.
-- **`fix/*`**: Bug fix branches branched from `dev`.
+The repository is trunk-based and uses `main` as its only long-lived branch.
+
+- **`main`**: The trunk. It carries current development and tagged releases (`v0.7.1`, etc.). Direct pushes are blocked; every change lands through a pull request.
+- **`feature/*`**: Feature branches branched from `main` and merged back into `main`.
+- **`fix/*`**: Bug fix branches branched from `main`.
+- **`dev`**: No longer exists. It was archived as the tag `archive/dev-final`; older documents that mention it describe the previous two-branch workflow.
 
 ---
 
@@ -42,8 +44,8 @@ The form definitions live in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE).
 git clone https://github.com/<your-username>/Omera.git
 cd Omera
 
-# 2. Checkout dev branch
-git checkout dev
+# 2. Checkout the main branch
+git checkout main
 
 # 3. Install frontend dependencies
 pnpm install
@@ -108,7 +110,7 @@ We welcome new languages and translation improvements.
 
 ## Pull Request Checklist
 
-- The pull request targets `dev`.
+- The pull request targets `main`.
 - Relevant tests pass locally.
 - User-visible behavior is documented and localized.
 - Performance-sensitive gallery or scanner changes include before/after measurements.

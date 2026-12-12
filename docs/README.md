@@ -11,6 +11,7 @@ overview.
 - [Roadmap](ROADMAP.md) — delivered milestones, current work and future plans
 - [Performance](PERFORMANCE.md) — gallery, thumbnail and scanning performance model
 - [Ingestion and stacking](INGESTION_AND_STACKING.md) — folder modes, AIGC pipeline and stacks
+- [Trunk-based workflow](TRUNK_BASED_WORKFLOW.md) — how the `main`-only branch model replaced `dev`
 
 ## Interfaces and contracts
 

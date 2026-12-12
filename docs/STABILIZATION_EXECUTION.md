@@ -1,6 +1,6 @@
 # Remaining review fixes
 
-Updated: 2026-11-07. Integration target: `dev`; `main` remains release-only.
+Updated: 2026-11-07; branch target corrected 2026-12-13. Integration target is now `main`, the trunk; `dev` was archived as the tag `archive/dev-final`.
 
 This ledger covers the October 2026 review reports. Rows 0–15 are closed with
 merged regression coverage. Row 16 (#256) is the only item still open: its

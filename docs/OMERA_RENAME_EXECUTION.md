@@ -25,7 +25,7 @@ Preserve `BerryUIKI` attribution, copyright and license history. Preserve genera
 
 ## Work packages, ownership and order
 
-Use separate, reviewable PRs targeting `dev`. One package may need several PRs when it touches different platforms. The owner may give code Agents a package explicitly; a package label does not authorize them to activate a later package early.
+Use separate, reviewable PRs targeting the trunk (`main`). One package may need several PRs when it touches different platforms. The owner may give code Agents a package explicitly; a package label does not authorize them to activate a later package early.
 
 | Package | Owner | Starts when | Exit |
 | --- | --- | --- | --- |

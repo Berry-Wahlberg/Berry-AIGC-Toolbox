@@ -14,8 +14,8 @@ This file defines repository-local instructions for coding agents and automated 
 
 ## Working Branch
 
-- Use `dev` as the integration branch. Feature and fix branches start from and target `dev`.
-- `main` is release-only. Do not commit or open feature pull requests directly against `main`.
+- The repository is trunk-based. `main` is the trunk: feature, fix, chore and docs branches start from and target `main`.
+- `dev` no longer exists; it was archived as the tag `archive/dev-final`. Treat historical mentions of it as records, not instructions.
 - Preserve unrelated local changes. Never rewrite history or run destructive Git commands without explicit approval.
 - Please commit frequently; large commits are prohibited.
 - Commit after each small, coherent step and its relevant checks. Keep each commit limited to one logical change; include the tests needed to validate that change.

@@ -3,7 +3,7 @@ name: Signed installer artifact checks
 on:
   workflow_dispatch:
   pull_request:
-    branches: [dev]
+    branches: [main]
     paths:
       - .github/workflows/signed-update-qualification.yml
 
