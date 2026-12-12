@@ -54,9 +54,10 @@ Require renewed confirmation if the source changed after migration. Use OS trash
 Items 1–4 are complete: the services exist (`src-tauri/src/legacy_migration.rs`
 provides status, preview, staged execution, receipts, cleanup preview/confirm
 and defer), the runtime identity is activated, and the required suites run in
-CI. Item 5's fault matrix and item 6's real-installer next-update path remain
-release acceptance work, and the installed-update matrix stays open in
-[#256](https://github.com/BerryUIKI/Omera/issues/256).
+CI. Item 5's fault matrix remains a native crash-fault exercise. Item 6's
+real-installer next-update path was satisfied by the installed-upgrade
+acceptance recorded in [SIGNED_UPDATES.md](SIGNED_UPDATES.md), which closed
+[#256](https://github.com/BerryUIKI/Omera/issues/256) on 2026-12-13.
 
 1. Update documentation and track migration/release/storage tasks in GitHub issues.
 2. Implement and test migration/cleanup services before switching the runtime identity.
