@@ -243,10 +243,12 @@ Output: `src-tauri/target/release/bundle/`
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera roadmap status at v0.7.0: fourteen milestones complete, video awaiting real-media validation, the ComfyUI studio milestone in progress, and milestones 18–19 planned" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera roadmap status at v0.7.1: milestones 1–17 complete or in progress, and milestones 21–23 carrying the 1.0 release" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
-**Milestone 15 (video)** is complete, and **Milestone 17 (ComfyUI studio)** still needs remote output transfer and reconnect history replay. Milestone 20 (image compression) is delivered; Milestones 18–19 cover the LAN web companion and color analytics.
+**1.0 is the next package.** Its scope is frozen in [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md): importing an existing **Eagle `.library`**, one Inbox for unfiled references, Smart Folders, folder-level tags, clipboard and drag ingest, a loopback capture endpoint with a Chrome/Edge extension, and sending a reference straight to ComfyUI. It ships as 0.8.0 → 0.9.0 → 1.0.0.
+
+Milestone 15 (video) and Milestone 17 (ComfyUI studio) are otherwise complete; Milestone 17's remaining pipeline depth is post-1.0. Milestones 18–19 (LAN web companion, color analytics) move behind 1.0, with **color analytics first** — Eagle palettes are already captured on import, so that work is cheapest to do right after the release.
 
 📖 See [docs/ROADMAP.md](docs/ROADMAP.md) for the full checklist.
 

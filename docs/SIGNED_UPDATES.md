@@ -1,7 +1,8 @@
 # Signed update delivery
 
 Updated: 2026-12-13. Follow-up for #256; the repository is trunk-based and
-integration targets `main`.
+integration targets `main`. This contract precedes release integration. It does
+not authorize publishing a release.
 
 ## Installed-upgrade acceptance — recorded 2026-12-13
 
@@ -32,6 +33,40 @@ This closes #256's remaining acceptance criterion — "Publish matching
 `.minisig` assets and verify complete updates on supported platforms". The
 earlier sections keep their original wording because they recorded the state
 before this receipt.
+
+## 1.0 release-train contract — planned, 2026-12-13
+
+The 1.0 release train is 0.8.0 (W15) → 0.9.0 (W22) → 1.0.0 (W28). See
+[OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md) §4. Three
+constraints in this document change as a result, and they apply before any tag
+on this train is cut.
+
+- **No prerelease flags.** The in-app updater reads
+  `https://api.github.com/repos/BerryUIKI/Omera/releases/latest`
+  (`src-tauri/src/update_metadata.rs`), and that endpoint excludes prereleases.
+  Publishing 0.8.0 or 0.9.0 as a GitHub prerelease would make installed
+  clients skip them and would leave the 0.7.1 → 0.8.0 → 0.9.0 → 1.0.0
+  acceptance path untestable. "Alpha" and "beta" belong in release notes, not
+  in the prerelease flag.
+- **Extension assets are published outside the installer signing path.**
+  `scripts/update-signing.mjs` signs only paths matching
+  `/\.(exe|msi|dmg|AppImage|deb|rpm)$/`, and
+  `scripts/release-update-assets.mjs` asserts exactly the three platform
+  installers plus their `.minisig` siblings. `omera-capture.zip`,
+  `omera-capture-<version>.zip` and their SHA-256 files must therefore be
+  uploaded by a step in the `Publish release` job, and must not be passed to
+  `release-update-assets.mjs upload|qualify|verify`.
+- **The macOS listener changes an entitlement.** From 0.9.0 the DMG build
+  requests `com.apple.security.network.server` in
+  `src-tauri/Entitlements.plist`, behind a `Settings → Capture` toggle that
+  defaults to off, so the loopback endpoint can bind under the App Sandbox.
+  Record the entitlement diff and the privacy-policy update in the 0.9.0
+  receipt before publication.
+
+The closure above covers the releases up to v0.7.1. Acceptance for this train
+is recorded per release, not once before 1.0.0: each of 0.7.1 → 0.8.0, 0.8.0 → 0.9.0, 0.9.0 → 1.0.0 and a
+skipped-version transition needs a line on Windows x64, macOS aarch64 and
+Linux x64 before the next tag in the train.
 
 ## v0.7.0 published release receipt — recorded 2026-12-13
 

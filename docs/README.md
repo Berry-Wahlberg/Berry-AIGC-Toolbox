@@ -9,6 +9,8 @@ overview.
 - [Project README](../README.md) — features, screenshots, downloads and build steps
 - [Architecture](ARCHITECTURE.md) — system layers, crate responsibilities and frontend design
 - [Roadmap](ROADMAP.md) — delivered milestones, current work and future plans
+- [1.0 scope and release plan](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) — the frozen 1.0 scope, Eagle import format and release train
+- [1.0 milestone impact](OMERA_1.0_MILESTONE_IMPACT.md) — how Milestones 21–23 and the 0.8.0 → 0.9.0 → 1.0.0 train change the roadmap
 - [Performance](PERFORMANCE.md) — gallery, thumbnail and scanning performance model
 - [Ingestion and stacking](INGESTION_AND_STACKING.md) — folder modes, AIGC pipeline and stacks
 - [Trunk-based workflow](TRUNK_BASED_WORKFLOW.md) — how the `main`-only branch model replaced `dev`

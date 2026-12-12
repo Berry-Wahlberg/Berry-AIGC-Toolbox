@@ -241,10 +241,12 @@ pnpm tauri build
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera v0.5.0 ロードマップ状況：13 マイルストーン完了、動画とモデルエコシステムは一部完了、マイルストーン 17–19 は計画中" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera v0.7.1 ロードマップ状況：マイルストーン 1–17 は完了または進行中、マイルストーン 21–23 が 1.0 を担います" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
-**Milestone 15（動画）** は完了し、**Milestone 16（Flux.1 / SD3.5 + Civitai）** も完了しています。Milestone 20（画像圧縮）は提供済みで、Milestone 17–19 は ComfyUI リアルタイムワークフロー、LAN Web コンパニオン、カラー分析を対象とします。
+**次に提供するのは 1.0 です。** スコープは [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) で凍結されています：既存の **Eagle `.library`** のインポート、未分類の参考資料をまとめる単一の Inbox、スマートフォルダ、フォルダ単位のタグ、クリップボードとドラッグによる取り込み、ループバック取り込みエンドポイントと Chrome/Edge 拡張、そして参考画像を ComfyUI へ直接送る機能です。リリースは 0.8.0 → 0.9.0 → 1.0.0 の順で行います。
+
+Milestone 15（動画）と Milestone 17（ComfyUI スタジオ）の残りは完了しています。Milestone 17 の残るパイプライン拡張は 1.0 の後です。Milestone 18–19（LAN Web コンパニオン、カラー分析）は 1.0 の後ろに移動し、**カラー分析を先**に行います。インポート時に Eagle のパレットを併せて記録しているため、1.0 直後が最も低コストです。
 
 📖 詳細は [docs/ROADMAP.md](docs/ROADMAP.md) をご覧ください。
 
