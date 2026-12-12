@@ -43,6 +43,15 @@ Omera organizes local assets through three distinct folder operating modes while
   - Configurable retention: `immediate`, `1 hour`, `24 hours (default)`, `3 days`, `7 days`, or `never (copy-only)`.
   - Safety Guarantee: Cleanup moves files to the OS Recycle Bin / Trash rather than permanently deleting them.
 
+### 1.4 Mode D: Eagle Library Import (`eagle-import`, planned for 1.0)
+
+- **Behavior**: One-time, read-only migration from an existing Eagle `.library` folder into the managed vault. This is an ingress path, not a folder mode: after import, the destination is an ordinary managed vault, and the source `.library` is never added as a linked folder and never written to.
+- **Source format**: Eagle 4 on-disk layout — a library-level `metadata.json` holding a nested `folders` tree, `tags.json`, `saved-filters.json`, and one `images/<ITEMID>.info/` directory per item containing `metadata.json`, the original file and `_thumbnail.png`.
+- **Field mapping**: `folders[].children` → folder tree; item `folders[]` → primary folder (additional memberships become folder tags); `tags[]` → tags; `star` (0–5) → `rating` (1–10, `×2`); `annotation` → `notes`; `url` → `source_url`; `palettes` → item metadata, unindexed until Milestone 19.
+- **Unfiled items** (no `folders[]`) land in **Inbox**, the same triage queue used by web capture, ComfyUI completion ingestion and dropped files. In the sampled real libraries this is the majority case, not an edge case.
+- **Unsupported and reported, never silently skipped**: trashed items (`isDeleted`), password-protected folders, and containers Omera cannot index.
+- **Safety Guarantee**: preview before write, idempotent re-runs keyed on the Eagle item id, resumable or rolled back on interruption, and a byte-identical source library afterwards.
+
 ---
 
 ## 2. Ingestion Pipeline Mechanics & Safety

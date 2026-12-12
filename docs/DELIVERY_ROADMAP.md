@@ -93,3 +93,13 @@ Follow [IMAGE_TRANSFORM_PLAN.md](IMAGE_TRANSFORM_PLAN.md). All planned packages 
 - **T4 (Advanced controls: target-size search, percentage scaling, pixel-multiple alignment & reusable presets)**: Completed.
 
 Exit criteria verified: unit test suites across all crates (`omera-domain`, `omera-scan`, `omera-storage`, `omera-metadata`, `omera-clip`, `omera-tagger`), frontend stack and build tests passing with 0 warnings/failures.
+
+## Phase 7 — 1.0 scope and release train (planned)
+
+Scope is frozen in [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md); milestone and documentation impact is in [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md). Phase 5 stabilization is complete except the installed-update acceptance gate, and that gate now moves forward into Phase 7 as a **per-release** check rather than a single pre-1.0 event.
+
+- **M21 — Library continuity** ships as **0.8.0**: Eagle `.library` import, Inbox for unfiled items, Smart Folders, folder-level tags, clipboard and drag ingest, schema v20 (`folders.parent_id`, `folders.inherit_tags`, `folder_tags`, `smart_folders`, `files.notes`, `files.source_url`, `files.content_hash`).
+- **M22 — Reference capture** ships as **0.9.0**: loopback `/v1/capture` endpoint with a credential-store pairing token, Chrome/Edge MV3 extension as a separate release asset, schema v21, the macOS `network.server` entitlement behind a default-off toggle, and the reference-to-ComfyUI handoff.
+- **M23 — 1.0 qualification** ships as **1.0.0** with no new features: seven locales, installer size within `scripts/installer-budget.mjs`, the installed-update matrix recorded against 0.8.0, 0.9.0 and 1.0.0, the M15 motion-score measurement, a security review and release notes.
+- **Channel rule**: 0.8.0 and 0.9.0 are normal releases, never GitHub prereleases. The in-app updater reads `releases/latest`, which excludes prereleases, so a prerelease flag would break the very upgrade path this train exists to produce.
+- **Deferred**: Milestones 18 and 19 move behind 1.0, with color analytics first because Eagle palettes are captured during import. Milestone 17's remaining pipeline depth stays post-1.0.

@@ -3,9 +3,29 @@
 > **Historical record.** This file is a chronological log of validation
 > snapshots; later sections supersede earlier ones. The latest release evidence
 > is in [CHANGELOG.md](../CHANGELOG.md) and the GitHub release notes. Reconciled
-> against `dev` on 2026-10-29.
+> against `dev` on 2026-10-29; the repository is now trunk-based on `main`, and
+> `dev` references below are historical.
 
 Recorded: 2026-09-23. No release readiness is implied.
+
+## Outstanding evidence for 1.0 (2026-12-13)
+
+Two items are carried forward from earlier milestones into 1.0 qualification and
+have no recorded evidence yet. They are listed here so they cannot be lost
+between this historical log and the release itself:
+
+- **M15 motion-score real-media measurement.** The feature ships and is
+  documented, but the real-media validation described in
+  [MOTION_SCORE_DESIGN.md](MOTION_SCORE_DESIGN.md) has not been recorded.
+  Budget 0.5 engineer-week inside 1.0 hardening.
+- **Installed-update acceptance.** [#256](https://github.com/BerryUIKI/Omera/issues/256)
+  is the one open release gate. It is now a **per-release** check: record
+  0.7.1 → 0.8.0, 0.8.0 → 0.9.0, 0.9.0 → 1.0.0 and a skipped-version transition
+  on Windows x64, macOS aarch64 and Linux x64. See
+  [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md) §4.
+
+Scope for both is frozen in
+[OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md).
 
 ## Baselines
 
