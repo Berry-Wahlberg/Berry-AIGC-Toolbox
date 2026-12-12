@@ -10,8 +10,8 @@ Recorded: 2026-09-23. No release readiness is implied.
 
 ## Outstanding evidence for 1.0 (2026-12-13)
 
-Two items are carried forward from earlier milestones into 1.0 qualification and
-have no recorded evidence yet. They are listed here so they cannot be lost
+One item is carried forward from an earlier milestone into 1.0 qualification
+with no recorded evidence yet, and one gate restarts for the 1.0 train. They are listed here so they cannot be lost
 between this historical log and the release itself:
 
 - **M15 motion-score real-media measurement.** The feature ships and is
@@ -19,9 +19,11 @@ between this historical log and the release itself:
   [MOTION_SCORE_DESIGN.md](MOTION_SCORE_DESIGN.md) has not been recorded.
   Budget 0.5 engineer-week inside 1.0 hardening.
 - **Installed-update acceptance.** [#256](https://github.com/BerryUIKI/Omera/issues/256)
-  is the one open release gate. It is now a **per-release** check: record
-  0.7.1 → 0.8.0, 0.8.0 → 0.9.0, 0.9.0 → 1.0.0 and a skipped-version transition
-  on Windows x64, macOS aarch64 and Linux x64. See
+  closed on 2026-12-13 on the owner's report of installed updates on all three
+  platforms. It applies to the releases up to v0.7.1; the 1.0 train
+  (0.8.0 → 0.9.0 → 1.0.0) starts a fresh per-release ledger, because each tag
+  in that train has to be accepted before the next one is cut. See
+  [SIGNED_UPDATES.md](SIGNED_UPDATES.md) and
   [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md) §4.
 
 Scope for both is frozen in
@@ -72,7 +74,7 @@ release regardless of green development CI.
 
 - **Partly closed.** Native Grid, Waterfall and Table matrix at narrow/wide sizes, rapid dragging, stacks, keyboard and reduced motion. The same matrix passed in the production-app browser fixture on 2026-10-14 (synthetic media, mocked IPC). A native installed session, real-media/video codecs and a native reduced-motion run remain open.
 - **Build path closed.** macOS/Linux build and runtime validation for the working changes, including credential-store dependencies. Required CI has run on Windows, macOS and Linux for every change since, and the production macOS qualification signs, notarizes and Gatekeeper-checks a real build. Credential storage on those platforms is covered only by automated tests, not by a native session.
-- **Partly closed.** Actual Berry-to-Omera installer migration, App Store/provisioning implications, signed release artifacts, skipped-version upgrades and the next Omera update. v0.4.3–v0.7.0 ship signed artifacts, and three consecutive signed stable releases (v0.5.2, v0.6.0 and v0.7.0) now exist, so the installed transition, skipped-version and next-update matrix is executable rather than blocked on publication. It remains open in [#256](https://github.com/BerryUIKI/Omera/issues/256).
+- **Closed 2026-12-13.** Actual Berry-to-Omera installer migration, App Store/provisioning implications, signed release artifacts, skipped-version upgrades and the next Omera update. v0.4.3–v0.7.1 ship signed artifacts, four consecutive signed stable releases (v0.5.2, v0.6.0, v0.7.0 and v0.7.1) exist, and the owner reported installed in-application updates on Windows x64, macOS aarch64 and Linux x64 on both adjacent and skipped-version paths. [#256](https://github.com/BerryUIKI/Omera/issues/256) is closed; the negative cases and credential-store preservation were not itemised in that report — see [SIGNED_UPDATES.md](SIGNED_UPDATES.md). App Store/provisioning implications remain a separate Mac App Store question.
 - **Application flow closed.** Legacy source discovery, multi-artifact receipts, source selection, old WebView-origin export/import, final Omera activation and separately approved cleanup. The 2026-10-14 setup follow-up covers these against SQLite and browser fixtures; no real legacy directory, media, credential or shared vault was migrated or removed.
 - **Issue set closed.** Full file-operation fault/partial-result cases, config secret reuse/conflicts, watcher initialization/revocation races and the remaining #98–#117 acceptance cases described in the task cards. All twenty issues are closed as completed. A full crash-fault matrix against a native installation has still not been run.
 
@@ -352,8 +354,27 @@ records a documentation-only pass; it adds no application evidence.
   `cargo fmt --all -- --check`,
   `node scripts/generate-ipc-reference.mjs --check` (171 signatures) and
   `node scripts/generate-release-notes.mjs --check`.
-- Still open and unchanged: the installed-upgrade matrix in #256, motion
-  scoring's real-media measurements in
-  [MOTION_SCORE_DESIGN.md](MOTION_SCORE_DESIGN.md), and the measured
+- Open at the time of that reconciliation, then changed later the same day: the
+  installed-upgrade matrix in #256 closed on the owner's report — see the
+  section below. Still open: motion scoring's real-media measurements in
+  [MOTION_SCORE_DESIGN.md](MOTION_SCORE_DESIGN.md) and the measured
   storage-evolution work in [STORAGE_EVOLUTION.md](STORAGE_EVOLUTION.md). No
-  native installation, real media or personal ComfyUI server was exercised.
+  native installation, real media or personal ComfyUI server was exercised by
+  the documentation passes.
+
+## Installed-upgrade acceptance for #256 (2026-12-13)
+
+Recorded on the owner's report; this was not a Claude-run test session.
+
+- Owner reported that installed applications completed an in-application update
+  on macOS aarch64, Windows x64 and Linux x64, covering both an adjacent
+  version step and a step that skipped intermediate releases.
+- Published signed stable releases available for that matrix: v0.5.2, v0.6.0,
+  v0.7.0 and v0.7.1, each with adjacent `.minisig` assets verified during the
+  publication gate.
+- Not itemised in the report: the altered-installer, missing-signature and
+  wrong-key cases, credential-store preservation, and a per-platform
+  restart-and-reopen check. These stay unrecorded, not failed.
+- Effect: [#256](https://github.com/BerryUIKI/Omera/issues/256) is closed. The
+  remaining #256-adjacent question is Mac App Store identity/provisioning, which
+  is a separate distribution decision, not an automatic-update gate.

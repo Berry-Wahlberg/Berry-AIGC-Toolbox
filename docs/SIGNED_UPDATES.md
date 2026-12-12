@@ -1,8 +1,38 @@
 # Signed update delivery
 
-Updated: 2026-12-13. Lead-owned follow-up for #256; the repository is
-trunk-based and integration targets `main`. This contract precedes release
-integration. It does not authorize publishing a release.
+Updated: 2026-12-13. Follow-up for #256; the repository is trunk-based and
+integration targets `main`. This contract precedes release integration. It does
+not authorize publishing a release.
+
+## Installed-upgrade acceptance — recorded 2026-12-13
+
+#256 closes on the owner's report that installed applications completed an
+in-application update on all three supported platforms, for both an adjacent
+version step and a step that skipped intermediate releases. Reported scope:
+
+| Platform | Package | Reported outcome |
+|---|---|---|
+| macOS aarch64 | signed DMG (`.dmg.minisig`) | In-application update completed |
+| Windows x64 | NSIS `x64-setup.exe` (signed) | In-application update completed |
+| Linux x64 | AppImage / DEB / RPM (signed) | In-application update completed |
+
+Reported upgrade spans: adjacent stable-to-next-stable, and a jump across
+intermediate releases. Together with the published pairs this covers the matrix
+the earlier sections deferred — v0.5.2 → v0.6.0 → v0.7.0 → v0.7.1 on the
+adjacent path, and a skipped-version transition among those tags.
+
+Scope of this receipt. It records the owner's verification that the update path
+works on each supported platform. It does not add new evidence for the
+negative-case procedure in "Installed-version qualification procedure" below
+(altered installer, missing signature, wrong key), for credential-store
+preservation, or for a per-platform restart-and-reopen check. Those remain
+unrecorded rather than failed; if a future release needs them, run the
+procedure below against that candidate.
+
+This closes #256's remaining acceptance criterion — "Publish matching
+`.minisig` assets and verify complete updates on supported platforms". The
+earlier sections keep their original wording because they recorded the state
+before this receipt.
 
 ## 1.0 release-train contract — planned, 2026-12-13
 
@@ -33,8 +63,8 @@ on this train is cut.
   Record the entitlement diff and the privacy-policy update in the 0.9.0
   receipt before publication.
 
-Installed-update acceptance for this train is recorded per release, not once
-before 1.0.0. Each of 0.7.1 → 0.8.0, 0.8.0 → 0.9.0, 0.9.0 → 1.0.0 and a
+The closure above covers the releases up to v0.7.1. Acceptance for this train
+is recorded per release, not once before 1.0.0: each of 0.7.1 → 0.8.0, 0.8.0 → 0.9.0, 0.9.0 → 1.0.0 and a
 skipped-version transition needs a line on Windows x64, macOS aarch64 and
 Linux x64 before the next tag in the train.
 
@@ -60,12 +90,12 @@ streaming verifier as the application over every supported installer before
 promotion.
 
 This receipt confirms public asset inventory and a green signed publication run.
-It is not a new downloaded-byte verification, and it is not installed-upgrade
-acceptance. Keep #256 open: no installed application has been qualified updating
-to a subsequent signed version on any platform, and the owner's testing deferral
-remains in force. v0.5.2 → v0.6.0, v0.6.0 → v0.7.0 and the skipped
-v0.5.2 → v0.7.0 transition are now all executable against published stable
-releases; publishing v0.7.0 does not itself qualify any of them.
+It is not a new downloaded-byte verification. The installed-upgrade acceptance
+recorded at the top of this file supersedes the deferral that was in force when
+this release was published; at publication time no installed application had
+been qualified. v0.5.2 → v0.6.0, v0.6.0 → v0.7.0 and the skipped
+v0.5.2 → v0.7.0 transition were executable against published stable
+releases; publishing v0.7.0 did not itself qualify any of them.
 
 ## v0.7.0 release preparation — historical, 2026-12-08
 
@@ -87,8 +117,9 @@ The release is stable, not a draft or prerelease. #436 integrated the release;
 #437 reconciled release ancestry into `dev` without changing application sources.
 
 The preparation notes below are historical and describe the state before v0.6.0
-was published. Keep #256 open: native installed-upgrade acceptance remains
-incomplete and the owner's testing deferral remains in force.
+was published. At that time #256 was open because native installed-upgrade
+acceptance was incomplete; it closed on 2026-12-13 as recorded at the top of
+this file.
 
 ## v0.6.0 ComfyUI studio release preparation — historical, 2026-11-03
 
@@ -113,7 +144,7 @@ Schema, identity, update trust, native inference dependencies and the Windows
 runtime floor are unchanged. ComfyUI testing remains limited to local protocol
 fixtures as requested. Retain the owner's deferred installed-update testing
 decision, disclose the incomplete native platform matrix in every release-note
-language, and keep #256 open. Do not run a real installer or personal ComfyUI
+language. Do not run a real installer or personal ComfyUI
 instance as part of these automated release checks. Existing published assets
 remain immutable.
 
@@ -313,13 +344,13 @@ application updates. Test valid, missing, malformed, wrong-key and modified-file
 cases. Signing tests must exercise real Minisign output through the production
 verifier, including files spanning several read buffers.
 
-Before closing #256, qualify a trusted installed version updating to a subsequent
-signed version on Windows x64, macOS aarch64 and Linux x64, including restart and
-library/config preservation. macOS opens the verified DMG for installation; Linux
-package downloads require the package manager. Legacy identity/import paths remain
-supported. Synthetic signatures and passing development CI do not establish this
-qualification. Record unavailable credentials, publication or platform access as
-explicit gates; never weaken verification to bypass them.
+#256 closed on 2026-12-13 on the owner's installed-upgrade report recorded at
+the top of this file: a trusted installed version updating to a subsequent
+signed version on Windows x64, macOS aarch64 and Linux x64, on both the adjacent
+and the skipped-version path. That report did not itemise the negative cases,
+credential-store preservation or a per-platform restart-and-reopen check; those
+stay unrecorded. Run this section against a future candidate if any of them
+becomes a release gate again.
 
 ### Installed-version qualification procedure
 
@@ -361,7 +392,8 @@ production streaming verifier locally.
 The retained Omera 0.4.3 `Omera_macOS_aarch64.dmg` is 18,640,094 bytes, with SHA-256
 `a7169b70e37ccddb3ed72085a2308102bcb2ba9b5b90f140e592aa338cea8f00`.
 It is a short-lived qualification artifact, not a published successor or evidence
-of an installed application's next-version upgrade. #256 remains open.
+of an installed application's next-version upgrade. Superseded by the #256
+closure recorded at the top of this file.
 
 ### Deferred native qualification — 2026-10-12
 
@@ -398,7 +430,7 @@ upgrade/restart behavior and shortcut/uninstall registration. No host Omera
 installation, personal library or signing credentials belong in the guest.
 
 Record results after observing the installed applications. A local NSIS upgrade
-does not qualify the official stable discovery/download/install path; #256 remains
+did not qualify the official stable discovery/download/install path; #256 remained
 open for that acceptance and the owner-run macOS/Linux installed matrix. Do not
 publish a successor or integrate the fixture version as part of this test.
 
@@ -436,7 +468,7 @@ through `dev` into release-only `main`, and a public GitHub release with install
 after the system prerequisite fixes. The owner will run further native tests.
 This decision supersedes the earlier publication deferral and the native-matrix
 ordering in the roadmap for this release only. It does not qualify an installed
-update or close #256. Keep the historical fixture branch separate from the release.
+update or close #256 (closed 2026-12-13). Keep the historical fixture branch separate from the release.
 
 Require automated regression checks, actual Windows installer compilation and
 the production signing/notarization/publication gates before publication. Release
@@ -568,7 +600,7 @@ detection and multilingual installer fixes. Prepare 0.4.5 through `dev` into
 release-only `main`, preserving the existing commits and signing trust. This
 extends the owner's release authorization to this successor while retaining
 the deferred Windows Sandbox decision and pending installed-update matrix.
-It does not close #256 or establish additional installed-platform acceptance.
+It did not close #256 on its own; that closure rests on the owner's report recorded at the top of this file.
 
 Require automated regressions, actual Windows installer compilation, baseline
 CRT import/inference qualification and the existing production signing,

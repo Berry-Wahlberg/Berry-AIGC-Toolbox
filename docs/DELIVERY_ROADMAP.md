@@ -1,6 +1,6 @@
 # Omera delivery roadmap
 
-> **Historical delivery plan.** Phases 0–4 are complete and Phase 5 stabilization is the current phase; see [ROADMAP.md](ROADMAP.md) and [STABILIZATION_EXECUTION.md](STABILIZATION_EXECUTION.md). The only release gate still open is installed-update acceptance in [#256](https://github.com/BerryUIKI/Omera/issues/256).
+> **Historical delivery plan.** Phases 0–4 are complete and Phase 5 stabilization is the current phase; see [ROADMAP.md](ROADMAP.md) and [STABILIZATION_EXECUTION.md](STABILIZATION_EXECUTION.md). The release gate that was open, [#256](https://github.com/BerryUIKI/Omera/issues/256), closed on 2026-12-13 on the owner's installed-upgrade report; see [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
 
 This roadmap separates lead-owned safety work from general-engineer implementation. Detailed task cards and issue links are in [ENGINEERING_HANDOFF.md](ENGINEERING_HANDOFF.md). No dates are promised before dependencies and validation are complete.
 
@@ -55,9 +55,9 @@ Exit: required automated checks and platform/manual matrix pass; release blocker
 ## Phase 5 — Stabilization and 1.0 review (in progress)
 
 The October review task sequence and acceptance ledger is
-[STABILIZATION_EXECUTION.md](STABILIZATION_EXECUTION.md). All of its rows except
-[#256](https://github.com/BerryUIKI/Omera/issues/256) are closed, as are the six
-GUI refinement packages in [GUI_REFINEMENT.md](GUI_REFINEMENT.md). September
+[STABILIZATION_EXECUTION.md](STABILIZATION_EXECUTION.md). All of its rows now
+close, including [#256](https://github.com/BerryUIKI/Omera/issues/256), as do the
+six GUI refinement packages in [GUI_REFINEMENT.md](GUI_REFINEMENT.md). September
 baseline and assignment snapshots are historical; use current approved `main` for
 fixes.
 
@@ -96,7 +96,7 @@ Exit criteria verified: unit test suites across all crates (`omera-domain`, `ome
 
 ## Phase 7 — 1.0 scope and release train (planned)
 
-Scope is frozen in [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md); milestone and documentation impact is in [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md). Phase 5 stabilization is complete except the installed-update acceptance gate, and that gate now moves forward into Phase 7 as a **per-release** check rather than a single pre-1.0 event.
+Scope is frozen in [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md); milestone and documentation impact is in [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md). Phase 5 stabilization is complete, including the installed-update gate that closed with [#256](https://github.com/BerryUIKI/Omera/issues/256) on 2026-12-13. Phase 7 starts a fresh **per-release** acceptance ledger rather than inheriting a single pre-1.0 event.
 
 - **M21 — Library continuity** ships as **0.8.0**: Eagle `.library` import, Inbox for unfiled items, Smart Folders, folder-level tags, clipboard and drag ingest, schema v20 (`folders.parent_id`, `folders.inherit_tags`, `folder_tags`, `smart_folders`, `files.notes`, `files.source_url`, `files.content_hash`).
 - **M22 — Reference capture** ships as **0.9.0**: loopback `/v1/capture` endpoint with a credential-store pairing token, Chrome/Edge MV3 extension as a separate release asset, schema v21, the macOS `network.server` entitlement behind a default-off toggle, and the reference-to-ComfyUI handoff.

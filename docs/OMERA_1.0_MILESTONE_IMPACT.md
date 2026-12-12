@@ -42,7 +42,7 @@ one inside M21; Eagle import requires `files.notes` and `files.source_url` at
 | M18 — LAN web companion | Planned | Deferred behind 1.0. It becomes cheaper after the capture endpoint exists (same loopback service and auth pattern, same `network.server` entitlement), but LAN binding, PIN auth and two-way sync are still a separate product. Do not let it expand 1.0. | Post-1.0, third |
 | M19 — Color indexing and faceted analytics | Planned | Deferred behind 1.0, but it is the **first** post-1.0 item: the primary persona retrieves references by color. Eagle's `palettes` field is imported verbatim into item metadata and is not indexed in 1.0, so M19 can backfill without re-reading source libraries. | Post-1.0, first |
 | M20 — Image compression | Delivered | None | — |
-| Installed-update gate (#256) | Open; the only release gate | The new 0.8.0 and 0.9.0 releases add real transitions: 0.7.1 → 0.8.0 → 0.9.0 → 1.0.0, plus a skipped-version jump. Acceptance must be recorded **at each release**, not once before 1.0. | Per-release gate |
+| Installed-update gate (#256) | Closed 2026-12-13 on the owner's report of installed updates on all three platforms, for the releases up to v0.7.1 | The 1.0 train starts a fresh ledger: 0.8.0 and 0.9.0 add real transitions (0.7.1 → 0.8.0 → 0.9.0 → 1.0.0, plus a skipped-version jump), and each tag must be accepted before the next is cut. | Per-release gate |
 | Storage evolution | Baseline benchmarks only | The Smart Folder p95 measurement is already in 1.0 scope. The broader storage-evolution work stays post-1.0. | Post-1.0 |
 
 Note: milestone numbers are identifiers, not order. M19 shipping before M18 is
