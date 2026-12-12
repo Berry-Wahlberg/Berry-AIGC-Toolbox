@@ -2,11 +2,11 @@
 
 Updated: 2026-11-07; branch target corrected 2026-12-13. Integration target is now `main`, the trunk; `dev` was archived as the tag `archive/dev-final`.
 
-This ledger covers the October 2026 review reports. Rows 0–15 are closed with
-merged regression coverage. Row 16 (#256) is the only item still open: its
-automated and production-signing work is merged, while installed-to-next-version
-acceptance per platform remains a release gate. The GUI refinement packages that
-followed this ledger are recorded in [GUI_REFINEMENT.md](GUI_REFINEMENT.md).
+This ledger covers the October 2026 review reports. All sixteen rows are closed
+with merged regression coverage. Row 16 (#256) closed on 2026-12-13 on the
+owner's installed-upgrade report; its automated and production-signing work was
+already merged. The GUI refinement packages that followed this ledger are
+recorded in [GUI_REFINEMENT.md](GUI_REFINEMENT.md).
 
 The handoff ownership boundaries, migration safeguards, and release
 qualification requirements still apply. An implemented feature is not evidence
@@ -37,7 +37,7 @@ required CI checks pass; delete only the merged task branch.
 | 13 | #263 | Configurable Table columns at ordinary/narrow widths, compatible persistence defaults | Merged #363; CI and synthetic browser checks passed |
 | 14 | #297 | Session masking toggle and guarded shortcut; reset temporary reveals on enabling masking; saved startup default stays explicit | Merged #364; CI and synthetic browser checks passed |
 | 15 | #246 | Opt-in automatic backup scheduling, compatible defaults, snapshot safety, restart/failure status | Merged #365–#369; all three CI platforms passed; issue closed |
-| 16 | #256 | Provision signed update pipeline without a trust bypass; validate tampering/missing signatures; record credentials/platform gates | Merged #370–#376; six packages signed/verified, production macOS signing/notarization/Gatekeeper qualified, release preflight and Windows MSI dispatch fixed; signed publication and installed next-version qualification remain release gates; issue stays open |
+| 16 | #256 | Provision signed update pipeline without a trust bypass; validate tampering/missing signatures; record credentials/platform gates | Merged #370–#376; four consecutive signed stable releases published with verified adjacent `.minisig`; owner recorded installed in-application updates on Windows x64, macOS aarch64 and Linux x64 on both adjacent and skipped-version paths; issue closed 2026-12-13. Negative cases and credential-store preservation were not itemised — see [SIGNED_UPDATES.md](SIGNED_UPDATES.md) |
 
 Safety and correctness precede convenience controls. Lock changes precede new
 background backup scheduling. Shared gallery/App changes proceed sequentially.

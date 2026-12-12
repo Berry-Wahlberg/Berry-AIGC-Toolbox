@@ -73,5 +73,6 @@ remaining limits. Run the full frontend/Rust suites before release integration.
   closing restores focus to the activity button. Chinese update dialog at this
   size shows rendered headings/lists/bold text, a fixed action footer and explicit
   signature verification. No real installer or personal library was exercised.
-- Existing installed-version/platform migration matrix #256 remains pending;
-  these browser checks do not replace that native installation qualification.
+- The installed-version/platform matrix #256 closed on 2026-12-13 on the owner's
+  installed-upgrade report; see [SIGNED_UPDATES.md](SIGNED_UPDATES.md). These
+  browser checks are not that evidence.

@@ -5,6 +5,20 @@ All notable changes to the Omera project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Close the native installed-upgrade gate in
+  [#256](https://github.com/BerryUIKI/Omera/issues/256). The owner recorded
+  in-application updates completing on macOS aarch64, Windows x64 and Linux x64,
+  on both an adjacent version step and a step that skipped intermediate
+  releases, against the signed stable releases v0.5.2 → v0.6.0 → v0.7.0 →
+  v0.7.1. The altered-installer, missing-signature and wrong-key cases,
+  credential-store preservation and a per-platform restart-and-reopen check were
+  not itemised in that report and remain unrecorded. See
+  [docs/SIGNED_UPDATES.md](docs/SIGNED_UPDATES.md).
+
 ## [0.7.1] - 2026-12-13
 
 A documentation-only patch release. No application code, schema, configuration
