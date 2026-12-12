@@ -17,9 +17,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   folder-level tags, clipboard and drag ingest, a loopback capture endpoint with
   a Chrome/Edge extension, and a reference-to-ComfyUI handoff, shipping as
   0.8.0 → 0.9.0 → 1.0.0.
-- The 1.0 workstreams are broken down into nine issue drafts: Eagle import,
-  Inbox, Smart Folders, folder tags, clipboard and drag, capture endpoint,
-  extension, reference-to-ComfyUI, and the macOS `network.server` entitlement.
+- The 1.0 workstreams are tracked as nine issues: Eagle import
+  ([#457](https://github.com/BerryUIKI/Omera/issues/457)), Inbox
+  ([#458](https://github.com/BerryUIKI/Omera/issues/458)), Smart Folders
+  ([#459](https://github.com/BerryUIKI/Omera/issues/459)), folder tags
+  ([#460](https://github.com/BerryUIKI/Omera/issues/460)), clipboard and drag
+  ([#461](https://github.com/BerryUIKI/Omera/issues/461)), the capture endpoint
+  ([#462](https://github.com/BerryUIKI/Omera/issues/462)), the extension
+  ([#463](https://github.com/BerryUIKI/Omera/issues/463)),
+  reference-to-ComfyUI ([#464](https://github.com/BerryUIKI/Omera/issues/464)),
+  and the macOS `network.server` entitlement
+  ([#465](https://github.com/BerryUIKI/Omera/issues/465)).
 - Document the Eagle 4 on-disk format and its field mapping in the 1.0 plan,
   including the `star` (0–5) to `rating` (1–10) scale change and the
   multi-folder item mapping.
