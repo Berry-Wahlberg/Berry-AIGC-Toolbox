@@ -332,11 +332,13 @@ records a documentation-only pass; it adds no application evidence.
   `cargo fmt --all -- --check`,
   `node scripts/generate-ipc-reference.mjs --check` (171 signatures) and
   `node scripts/generate-release-notes.mjs --check`.
-- Still open and unchanged: the installed-upgrade matrix in #256, motion
-  scoring's real-media measurements in
-  [MOTION_SCORE_DESIGN.md](MOTION_SCORE_DESIGN.md), and the measured
+- Open at the time of that reconciliation, then changed later the same day: the
+  installed-upgrade matrix in #256 closed on the owner's report — see the
+  section below. Still open: motion scoring's real-media measurements in
+  [MOTION_SCORE_DESIGN.md](MOTION_SCORE_DESIGN.md) and the measured
   storage-evolution work in [STORAGE_EVOLUTION.md](STORAGE_EVOLUTION.md). No
-  native installation, real media or personal ComfyUI server was exercised.
+  native installation, real media or personal ComfyUI server was exercised by
+  the documentation passes.
 
 ## Installed-upgrade acceptance for #256 (2026-12-13)
 
