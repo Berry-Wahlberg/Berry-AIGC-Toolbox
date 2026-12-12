@@ -3560,6 +3560,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "omera-eagle"
+version = "0.7.1"
+dependencies = [
+ "hex",
+ "omera-domain",
+ "omera-metadata",
+ "omera-storage",
+ "png 0.18.1",
+ "serde",
+ "serde_json",
+ "sha2 0.11.0",
+ "tempfile",
+ "thiserror 2.0.20",
+ "walkdir",
+]
+
+[[package]]
 name = "omera-metadata"
 version = "0.7.1"
 dependencies = [

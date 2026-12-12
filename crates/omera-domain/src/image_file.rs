@@ -78,7 +78,11 @@ pub struct ImageFile {
     /// Database row id, `None` until the file is persisted.
     pub id: Option<i64>,
     /// Id of the [`Folder`](crate::Folder) this file was scanned from.
-    pub folder_id: i64,
+    ///
+    /// `None` means the item is unfiled: imported, captured or dropped without
+    /// a destination, or left behind when its folder was removed. Unfiled
+    /// items are the Inbox.
+    pub folder_id: Option<i64>,
     /// Absolute path of the file on disk.
     pub path: String,
     /// File size in bytes.
@@ -113,6 +117,24 @@ pub struct ImageFile {
     /// Order index within the stack (0 = Hero Cover, 1..N = members).
     #[serde(default)]
     pub stack_order: i32,
+    /// Free-form notes, mapped from Eagle's `annotation` on import.
+    #[serde(default)]
+    pub notes: Option<String>,
+    /// Original source page for a captured or imported item (Eagle `url`).
+    #[serde(default)]
+    pub source_url: Option<String>,
+    /// Stored SHA-256 of the file's bytes, used for duplicate detection.
+    #[serde(default)]
+    pub content_hash: Option<String>,
+    /// Source page title, set by capture.
+    #[serde(default)]
+    pub source_title: Option<String>,
+    /// Capture timestamp as an ISO-8601 UTC string.
+    #[serde(default)]
+    pub captured_at: Option<String>,
+    /// How the item arrived: `paste`, `drop`, `extension`, `url` or `import`.
+    #[serde(default)]
+    pub capture_channel: Option<String>,
 }
 
 /// Field by which to sort a list of [`ImageFile`]s.
@@ -166,6 +188,30 @@ mod tests {
         let json = serde_json::to_string(&Container::WebP).unwrap();
         let back: Container = serde_json::from_str(&json).unwrap();
         assert_eq!(back, Container::WebP);
+    }
+
+    #[test]
+    fn image_file_accepts_legacy_and_organization_fields() {
+        // Rows written before the 1.0 organization layer omit the new fields.
+        let legacy = r#"{
+            "id": 7, "folder_id": 3, "path": "/a.png", "size_bytes": 12,
+            "modified_at": 99, "container": "Png", "metadata": null,
+            "rating": null, "aesthetic_score": null
+        }"#;
+        let file: ImageFile = serde_json::from_str(legacy).unwrap();
+        assert_eq!(file.folder_id, Some(3));
+        assert!(file.notes.is_none());
+        assert!(file.content_hash.is_none());
+        assert!(file.captured_at.is_none());
+
+        // An unfiled item has no folder at all.
+        let unfiled = ImageFile {
+            folder_id: None,
+            ..file
+        };
+        let roundtrip: ImageFile =
+            serde_json::from_str(&serde_json::to_string(&unfiled).unwrap()).unwrap();
+        assert_eq!(roundtrip.folder_id, None);
     }
 
     #[test]

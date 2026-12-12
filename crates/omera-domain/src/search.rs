@@ -52,6 +52,9 @@ pub struct SearchCriteria {
     pub tag_id: Option<i64>,
     /// Optional folder constraint. If `None`, searches across all indexed folders.
     pub folder_id: Option<i64>,
+    /// Restrict to unfiled items (`folder_id IS NULL`), the Inbox predicate.
+    #[serde(default)]
+    pub unfiled: Option<bool>,
     /// Optional folder directory path constraint (e.g. subfolder path).
     #[serde(default)]
     pub folder_path: Option<String>,
@@ -159,6 +162,7 @@ mod tests {
             album_id: Some(10),
             tag_id: Some(5),
             folder_id: Some(42),
+            unfiled: Some(false),
             folder_path: Some("/library/sub".to_string()),
             recursive: Some(true),
             stack_id: Some("stack-a".to_string()),

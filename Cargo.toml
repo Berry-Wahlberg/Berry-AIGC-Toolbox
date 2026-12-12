@@ -9,6 +9,7 @@ members = [
     "crates/omera-tagger",
     "crates/omera-clip",
     "crates/omera-comfy",
+    "crates/omera-eagle",
 ]
 
 [workspace.package]

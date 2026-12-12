@@ -1123,7 +1123,9 @@ where
         }
 
         // Verify that folder is a managed vault, not an external reference folder
-        let folder = folders.iter().find(|f| f.id == file.folder_id);
+        let folder = file
+            .folder_id
+            .and_then(|id| folders.iter().find(|f| f.id == id));
         let Some(folder) = folder else {
             failed += 1;
             items.push(TransformItemReceipt {
