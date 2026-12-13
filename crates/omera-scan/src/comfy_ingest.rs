@@ -91,7 +91,7 @@ pub fn index_completed_images(
                 .get_file_by_path(&path.to_string_lossy())
                 .map_err(|e| e.to_string())?
             {
-                if existing.folder_id != folder_id {
+                if existing.folder_id != Some(folder_id) {
                     return Err("Output is already owned by another folder".into());
                 }
                 let meta = path.metadata().map_err(|e| e.to_string())?;

@@ -271,7 +271,7 @@ mod tests {
     fn index(db: &Database, folder_id: i64, path: &str) {
         db.upsert_file(&omera_domain::ImageFile {
             id: None,
-            folder_id,
+            folder_id: Some(folder_id),
             path: path.into(),
             size_bytes: 4,
             modified_at: 1,
@@ -284,6 +284,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         })
         .unwrap();
     }

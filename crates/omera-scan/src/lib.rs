@@ -10,6 +10,7 @@ pub mod cloud_sync;
 pub mod export;
 pub mod file_operations;
 pub mod html_showcase;
+pub mod ingest;
 pub mod pipeline;
 pub mod scanner;
 pub mod thumbnail;

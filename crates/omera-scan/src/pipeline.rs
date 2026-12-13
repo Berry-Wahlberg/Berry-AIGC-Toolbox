@@ -676,7 +676,7 @@ fn harvest_selected(
 
         let image_file = ImageFile {
             id: None,
-            folder_id,
+            folder_id: Some(folder_id),
             path: tgt_str.clone(),
             size_bytes: meta.len(),
             modified_at: file_mtime,
@@ -689,6 +689,12 @@ fn harvest_selected(
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let inserted_id = match db.upsert_file(&image_file) {
@@ -1559,7 +1565,7 @@ mod tests {
             .unwrap();
         let dummy_rec = ImageFile {
             id: None,
-            folder_id: folder0.id,
+            folder_id: Some(folder0.id),
             path: dest_file.to_string_lossy().to_string(),
             size_bytes: 67,
             modified_at: 1000,
@@ -1572,6 +1578,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let file_id_to_drop = db.upsert_file(&dummy_rec).unwrap();
         let q1 = db
@@ -1618,7 +1630,7 @@ mod tests {
         let missing_dest_path = tmp.path().join("non_existent_dest.png");
         let img_record = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: missing_dest_path.to_string_lossy().to_string(),
             size_bytes: 100,
             modified_at: 1000,
@@ -1631,6 +1643,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let file_id = db.upsert_file(&img_record).unwrap();
 
@@ -1647,7 +1665,7 @@ mod tests {
         std::fs::write(&empty_dest_path, b"").unwrap();
         let img_empty_record = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: empty_dest_path.to_string_lossy().to_string(),
             size_bytes: 0,
             modified_at: 1000,
@@ -1660,6 +1678,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let empty_id = db.upsert_file(&img_empty_record).unwrap();
 
@@ -1693,7 +1717,7 @@ mod tests {
 
         let img_record = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: dest_file.to_string_lossy().to_string(),
             size_bytes: 67,
             modified_at: 1000,
@@ -1706,6 +1730,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let file_id = db.upsert_file(&img_record).unwrap();
 
@@ -1808,7 +1838,7 @@ mod tests {
         // Register destination file in DB
         let img_record = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: normalize_path_string(&dest_sample),
             size_bytes: dest_bytes.len() as u64,
             modified_at: 1000,
@@ -1821,6 +1851,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let existing_dest_id = db.upsert_file(&img_record).unwrap();
 

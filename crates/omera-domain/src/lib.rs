@@ -6,6 +6,7 @@
 
 mod album;
 mod backup_schedule;
+mod capture_pairing;
 mod checkpoint;
 mod civitai;
 mod cloud_backup;
@@ -26,6 +27,7 @@ mod prompt_stat;
 mod search;
 mod search_parser;
 mod similarity;
+mod smart_folder;
 mod stack;
 mod storage_root;
 mod tag;
@@ -33,6 +35,7 @@ pub mod transform;
 
 pub use album::Album;
 pub use backup_schedule::{AutomaticBackupStatus, BackupSchedule};
+pub use capture_pairing::CapturePairing;
 pub use checkpoint::{CheckpointModelStat, ModelCacheEntry};
 pub use civitai::CivitaiModelInfo;
 pub use cloud_backup::{
@@ -70,6 +73,7 @@ pub use prompt_stat::{PromptInsights, PromptKeywordStat, PromptStat};
 pub use search::{CursorFilePage, FilePage, PageCursor, SearchCriteria};
 pub use search_parser::parse_query;
 pub use similarity::SimilarityMatch;
+pub use smart_folder::{SmartFolder, SMART_FOLDER_GRAMMAR_VERSION};
 pub use stack::StackSummary;
 pub use storage_root::{NormalizedPath, PathResolver, StorageRoot};
 pub use tag::Tag;

@@ -27,6 +27,7 @@ omera-storage = { path = "../crates/omera-storage" }
 omera-tagger = { path = "../crates/omera-tagger" }
 omera-clip = { path = "../crates/omera-clip" }
 omera-comfy = { path = "../crates/omera-comfy" }
+omera-eagle = { path = "../crates/omera-eagle" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
 tauri = { version = "2", features = ["protocol-asset"] }
 serde = { version = "1", features = ["derive"] }
@@ -46,6 +47,9 @@ keyring = { version = "3.6.3", features = ["apple-native", "windows-native", "sy
 base64 = "0.22"
 zip = { version = "2.2", default-features = false, features = ["deflate"] }
 libc = "0.2"
+axum = { version = "0.8", features = ["multipart", "tokio", "http1"] }
+url = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time"] }
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.55"

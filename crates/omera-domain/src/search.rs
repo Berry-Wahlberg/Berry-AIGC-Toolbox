@@ -52,6 +52,18 @@ pub struct SearchCriteria {
     pub tag_id: Option<i64>,
     /// Optional folder constraint. If `None`, searches across all indexed folders.
     pub folder_id: Option<i64>,
+    /// Restrict to unfiled items (`folder_id IS NULL`), the Inbox predicate.
+    #[serde(default)]
+    pub unfiled: Option<bool>,
+    /// One or more folder directory paths. An item matches when it is under any
+    /// of them; used to express "not in the Inbox" (any registered folder) and
+    /// multi-folder views.
+    #[serde(default)]
+    pub folder_paths: Option<Vec<String>>,
+    /// Tag name constraint resolved through the shared `tag:` token or a
+    /// folder tag. Resolved to `tag_id` before the query runs.
+    #[serde(default)]
+    pub tag_name: Option<String>,
     /// Optional folder directory path constraint (e.g. subfolder path).
     #[serde(default)]
     pub folder_path: Option<String>,
@@ -159,6 +171,9 @@ mod tests {
             album_id: Some(10),
             tag_id: Some(5),
             folder_id: Some(42),
+            unfiled: Some(false),
+            folder_paths: Some(vec!["/library/one".to_string()]),
+            tag_name: Some("brand".to_string()),
             folder_path: Some("/library/sub".to_string()),
             recursive: Some(true),
             stack_id: Some("stack-a".to_string()),

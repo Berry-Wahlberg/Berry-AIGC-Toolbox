@@ -42,7 +42,7 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use crate::AppState;
 
 /// Lock and return the shared database connection.
-fn db<'a>(state: &'a State<'a, AppState>) -> Result<MutexGuard<'a, Database>, String> {
+pub(crate) fn db<'a>(state: &'a State<'a, AppState>) -> Result<MutexGuard<'a, Database>, String> {
     state
         .db
         .lock()
@@ -440,6 +440,15 @@ fn criteria_with_query_context(query: &str, context: SearchCriteria) -> SearchCr
     }
     if context.tag_id.is_some() {
         criteria.tag_id = context.tag_id;
+    }
+    if context.tag_name.is_some() {
+        criteria.tag_name = context.tag_name;
+    }
+    if context.unfiled.is_some() {
+        criteria.unfiled = context.unfiled;
+    }
+    if context.folder_paths.is_some() {
+        criteria.folder_paths = context.folder_paths;
     }
     if context.stack_id.is_some() {
         criteria.stack_id = context.stack_id;
@@ -3622,6 +3631,13 @@ pub struct AppConfig {
     pub cloud_backup: omera_domain::CloudBackupConfig,
     #[serde(default)]
     pub allow_override_existing_prompt: bool,
+    /// Whether the loopback capture endpoint listens. Off by default; no
+    /// socket exists until the user turns this on.
+    #[serde(default)]
+    pub capture_enabled: bool,
+    /// Port the capture endpoint binds on `127.0.0.1`.
+    #[serde(default = "default_capture_port")]
+    pub capture_port: u16,
 }
 
 fn default_comfyui_url() -> String {
@@ -3638,6 +3654,10 @@ fn default_storage_backend() -> String {
 
 fn default_client_identifier() -> String {
     "local_client".to_string()
+}
+
+fn default_capture_port() -> u16 {
+    8724
 }
 
 fn default_auto_stack() -> bool {
@@ -3701,6 +3721,8 @@ impl Default for AppConfig {
             root_mappings: HashMap::new(),
             cloud_backup: omera_domain::CloudBackupConfig::default(),
             allow_override_existing_prompt: false,
+            capture_enabled: false,
+            capture_port: default_capture_port(),
         }
     }
 }
@@ -5145,7 +5167,7 @@ mod tests {
         let folder = database.add_folder("/synthetic").unwrap();
         let file = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: "/synthetic/image.png".into(),
             size_bytes: 10,
             modified_at: 100,
@@ -5158,6 +5180,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         database.upsert_file(&file).unwrap();
         let id = database.list_files(folder.id).unwrap()[0].id.unwrap();
@@ -5303,7 +5331,7 @@ mod tests {
             .get_file_by_id(file_id)
             .unwrap()
             .expect("file exists in db");
-        assert_eq!(file.folder_id, folder.id);
+        assert_eq!(file.folder_id, Some(folder.id));
 
         let dest_img = std::path::Path::new(&file.path);
         assert!(dest_img.exists());
@@ -5387,7 +5415,7 @@ mod tests {
 
         let dummy = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: subsub.join("img.png").to_string_lossy().to_string(),
             size_bytes: 10,
             modified_at: 100,
@@ -5400,6 +5428,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&dummy).unwrap();
 
@@ -5449,7 +5483,7 @@ mod tests {
 
         let file = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: img_path.to_string_lossy().to_string(),
             size_bytes: 400,
             modified_at: 1000,
@@ -5462,6 +5496,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let file_id = db.upsert_file(&file).unwrap();
 
@@ -5505,7 +5545,7 @@ mod tests {
         std::fs::write(&hero_path, b"hero").unwrap();
         let hero = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: hero_path.to_string_lossy().to_string(),
             size_bytes: 4,
             modified_at: 100,
@@ -5518,6 +5558,12 @@ mod tests {
             is_nsfw: false,
             stack_id: Some(stack_id.to_string()),
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&hero).unwrap();
 
@@ -5526,7 +5572,7 @@ mod tests {
         std::fs::write(&draft_path, b"draft").unwrap();
         let draft = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: draft_path.to_string_lossy().to_string(),
             size_bytes: 5,
             modified_at: 101,
@@ -5539,6 +5585,12 @@ mod tests {
             is_nsfw: false,
             stack_id: Some(stack_id.to_string()),
             stack_order: 1,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let draft_id = db.upsert_file(&draft).unwrap();
 
@@ -5547,7 +5599,7 @@ mod tests {
         std::fs::write(&keeper_path, b"keeper").unwrap();
         let keeper = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: keeper_path.to_string_lossy().to_string(),
             size_bytes: 6,
             modified_at: 102,
@@ -5560,6 +5612,12 @@ mod tests {
             is_nsfw: false,
             stack_id: Some(stack_id.to_string()),
             stack_order: 2,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let keeper_id = db.upsert_file(&keeper).unwrap();
 

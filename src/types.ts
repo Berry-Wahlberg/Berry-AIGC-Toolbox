@@ -19,6 +19,10 @@ export interface Folder {
   ingest_action?: IngestAction | null;
   grace_period_hours?: number | null;
   auto_harvest?: boolean;
+  /** Parent in the materialized Eagle tree; null for a top-level folder. */
+  parent_id?: number | null;
+  /** Whether this folder's tags apply to items beneath it. */
+  inherit_tags?: boolean;
 }
 
 // Native Serde enum names plus historical canonical IDs accepted by UI helpers.
@@ -65,11 +69,113 @@ export interface LibraryCounts {
   folders: Record<number, number>;
   favorites?: number;
   nsfw?: number;
+  /** Unfiled items waiting in the Inbox. */
+  inbox?: number;
+}
+
+export interface SmartFolder {
+  id: number;
+  name: string;
+  query: string;
+  grammar_version: number;
+  sort_field?: string | null;
+  sort_direction?: SortDirection | null;
+  icon?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SmartFolderCount {
+  id: number;
+  count: number;
+  error?: string | null;
+}
+
+export interface SidebarCounts {
+  inbox: number;
+  folders: Record<number, number>;
+  tags: Record<number, number>;
+}
+
+export interface FolderTagView {
+  folder: Folder;
+  tags: Tag[];
+}
+
+export interface FileTagBreakdown {
+  direct: Tag[];
+  inherited: Tag[];
+}
+
+export type EagleImportStatus =
+  | "imported"
+  | "duplicate"
+  | "trashed"
+  | "unsupported"
+  | "broken";
+
+export interface EagleItemOutcome {
+  eagle_id: string;
+  name: string;
+  status: EagleImportStatus;
+  folder_path?: string | null;
+  extra_folders: string[];
+  detail?: string | null;
+}
+
+export interface EagleImportPreview {
+  library_root: string;
+  folders: string[];
+  total_items: number;
+  counts: Record<string, number>;
+  items: EagleItemOutcome[];
+  inbox_path: string;
+  items_truncated: boolean;
+}
+
+export interface EagleImportReport {
+  imported: number;
+  duplicates: number;
+  trashed: number;
+  unsupported: number;
+  broken: number;
+  folder_tags: number;
+  library_root: string;
+}
+
+export type CaptureIngestStatus = "stored" | "duplicate" | "canceled" | "failed";
+
+/** One file's result after a paste or a drop. */
+export interface CaptureIngestItem {
+  file_id: number | null;
+  name: string;
+  status: CaptureIngestStatus;
+  content_hash: string | null;
+  folder_id: number | null;
+  path: string | null;
+  error: string | null;
+}
+
+/** The outcome of one paste or drop request. */
+export interface CaptureIngestReport {
+  items: CaptureIngestItem[];
+  imported: number;
+  file_ids: number[];
+  folder_id: number | null;
+}
+
+/** A hash match the user is asked about before a second copy is stored. */
+export interface CaptureDuplicatePrompt {
+  index: number;
+  name: string;
+  file_id: number;
+  path: string;
 }
 
 export interface ImageFile {
   id: number | null;
-  folder_id: number;
+  /** Null for an unfiled item, which is what the Inbox lists. */
+  folder_id?: number | null;
   path: string;
   size_bytes: number;
   modified_at: number;
@@ -84,6 +190,15 @@ export interface ImageFile {
   similarity_score?: number | null;
   stack_id?: string | null;
   stack_order?: number;
+  /** Eagle annotation on import. */
+  notes?: string | null;
+  /** Original source page for a captured or imported item. */
+  source_url?: string | null;
+  /** Stored SHA-256 used for duplicate detection. */
+  content_hash?: string | null;
+  source_title?: string | null;
+  captured_at?: string | null;
+  capture_channel?: string | null;
 }
 
 export interface PageCursor {
@@ -517,6 +632,12 @@ export interface SearchCriteria {
   min_motion?: number | null;
   /** Derived 0–100 motion score upper bound. */
   max_motion?: number | null;
+  /** Unfiled items only: the Inbox predicate. */
+  unfiled?: boolean | null;
+  /** Folder roots an item's folder must sit under (any one matches). */
+  folder_paths?: string[] | null;
+  /** Tag name resolved through the shared tag table, including folder tags. */
+  tag_name?: string | null;
   sort?: FileSortField | null;
   direction?: SortDirection | null;
   limit?: number | null;
@@ -535,6 +656,8 @@ export type NavTarget =
   | { type: "all" }
   | { type: "favorites" }
   | { type: "nsfw" }
+  | { type: "inbox" }
+  | { type: "smart_folder"; smartFolder: SmartFolder }
   | { type: "folder"; folder: Folder; subfolderPath?: string | null; recursive?: boolean }
   | { type: "album"; album: Album }
   | { type: "tag"; tag: Tag };

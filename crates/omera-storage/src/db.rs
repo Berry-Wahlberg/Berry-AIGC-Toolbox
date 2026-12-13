@@ -4,11 +4,11 @@ use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use omera_domain::{
-    Album, ChangeLogEntry, ChangeLogSyncQuery, CheckpointModelStat, CivitaiModelInfo,
-    CleanupQueueItem, Container, CursorFilePage, DatabaseStats, ExtractedMetadata, FilePage,
-    FileSortField, FilesystemChange, Folder, ImageFile, LoraModel, ModelCacheEntry, MutationResult,
-    PageCursor, PromptInsights, PromptKeywordStat, PromptStat, SearchCriteria, SimilarityMatch,
-    SortDirection, StackSummary, StorageRoot, Tag,
+    Album, CapturePairing, ChangeLogEntry, ChangeLogSyncQuery, CheckpointModelStat,
+    CivitaiModelInfo, CleanupQueueItem, Container, CursorFilePage, DatabaseStats,
+    ExtractedMetadata, FilePage, FileSortField, FilesystemChange, Folder, ImageFile, LoraModel,
+    ModelCacheEntry, MutationResult, PageCursor, PromptInsights, PromptKeywordStat, PromptStat,
+    SearchCriteria, SimilarityMatch, SmartFolder, SortDirection, StackSummary, StorageRoot, Tag,
 };
 use rusqlite::{params, Connection, OpenFlags, OptionalExtension};
 use uuid::Uuid;
@@ -47,6 +47,12 @@ pub enum DatabaseError {
     AlbumNotFound(i64),
     #[error("no tag with id {0}")]
     TagNotFound(i64),
+    #[error("no smart folder with id {0}")]
+    SmartFolderNotFound(i64),
+    #[error("smart folder name cannot be blank")]
+    BlankSmartFolderName,
+    #[error("a smart folder named {0:?} already exists")]
+    DuplicateSmartFolderName(String),
     #[error("no lora with id {0}")]
     LoraNotFound(i64),
     #[error("no image stack with id {0}")]
@@ -96,6 +102,8 @@ pub enum DatabaseError {
     CorruptStoredZeroNorm { file_id: i64 },
     #[error("unsupported database schema version {found}, latest supported is {latest}")]
     UnsupportedSchema { found: i64, latest: i64 },
+    #[error("migration to schema version {0} left dangling foreign-key references")]
+    MigrationForeignKeyViolation(i64),
 }
 
 #[derive(PartialEq)]
@@ -118,8 +126,8 @@ impl PartialOrd for RankedMatch {
 
 /// SQL that inserts or updates a file row keyed by its unique path.
 const UPSERT_FILE_SQL: &str =
-    "INSERT INTO files (folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
+    "INSERT INTO files (folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19)
      ON CONFLICT(path) DO UPDATE SET
          folder_id       = excluded.folder_id,
          container       = excluded.container,
@@ -132,12 +140,18 @@ const UPSERT_FILE_SQL: &str =
          is_favorite     = files.is_favorite,
          is_nsfw         = files.is_nsfw,
          stack_id        = coalesce(excluded.stack_id, files.stack_id),
-         stack_order     = coalesce(excluded.stack_order, files.stack_order)";
+         stack_order     = coalesce(excluded.stack_order, files.stack_order),
+         notes           = coalesce(excluded.notes, files.notes),
+         source_url      = coalesce(excluded.source_url, files.source_url),
+         content_hash    = coalesce(excluded.content_hash, files.content_hash),
+         source_title    = coalesce(excluded.source_title, files.source_title),
+         captured_at     = coalesce(excluded.captured_at, files.captured_at),
+         capture_channel = coalesce(excluded.capture_channel, files.capture_channel)";
 
 /// SQL that inserts or updates a file row keyed by its unique path, returning the affected row id.
 const UPSERT_FILE_RETURNING_ID_SQL: &str =
-    "INSERT INTO files (folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
+    "INSERT INTO files (folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19)
      ON CONFLICT(path) DO UPDATE SET
          folder_id       = excluded.folder_id,
          container       = excluded.container,
@@ -150,8 +164,50 @@ const UPSERT_FILE_RETURNING_ID_SQL: &str =
          is_favorite     = files.is_favorite,
          is_nsfw         = files.is_nsfw,
          stack_id        = coalesce(excluded.stack_id, files.stack_id),
-         stack_order     = coalesce(excluded.stack_order, files.stack_order)
+         stack_order     = coalesce(excluded.stack_order, files.stack_order),
+         notes           = coalesce(excluded.notes, files.notes),
+         source_url      = coalesce(excluded.source_url, files.source_url),
+         content_hash    = coalesce(excluded.content_hash, files.content_hash),
+         source_title    = coalesce(excluded.source_title, files.source_title),
+         captured_at     = coalesce(excluded.captured_at, files.captured_at),
+         capture_channel = coalesce(excluded.capture_channel, files.capture_channel)
      RETURNING id";
+
+/// Zero-based index of the `total_count` window column in the page queries.
+///
+/// The file columns occupy indices 0..=19 (see `map_row`); the running count
+/// follows them.
+const TOTAL_COUNT_COLUMN: usize = 20;
+
+/// Bind every column shared by the two upsert statements, in SQL order.
+///
+/// A macro rather than a tuple because a tuple only implements `Params` up to
+/// sixteen elements.
+macro_rules! upsert_params {
+    ($file:expr, $metadata:expr) => {
+        rusqlite::params![
+            $file.folder_id,
+            $file.path.as_str(),
+            $file.container.id(),
+            $file.size_bytes as i64,
+            $file.modified_at,
+            $metadata,
+            $file.rating.map(|r| r as i64),
+            $file.aesthetic_score,
+            $file.motion_score,
+            $file.is_favorite as i64,
+            $file.is_nsfw as i64,
+            $file.stack_id.as_deref(),
+            $file.stack_order as i64,
+            $file.notes.as_deref(),
+            $file.source_url.as_deref(),
+            $file.content_hash.as_deref(),
+            $file.source_title.as_deref(),
+            $file.captured_at.as_deref(),
+            $file.capture_channel.as_deref(),
+        ]
+    };
+}
 
 /// A SQLite database with a fully migrated schema.
 pub struct Database {
@@ -233,11 +289,34 @@ impl Database {
     }
 
     /// Apply a single migration script and bump `user_version`, atomically.
+    ///
+    /// Foreign keys are suspended for the duration: the documented SQLite
+    /// procedure for a table rebuild (`CREATE ... INSERT SELECT ... DROP ...
+    /// RENAME`) cannot run under `foreign_keys=ON`, because the drop performs
+    /// an implicit delete that fires `ON DELETE CASCADE` into child tables.
+    /// The pragma is a no-op inside a transaction, so it is toggled outside.
+    /// After commit the whole schema is checked with `foreign_key_check`, which
+    /// turns a migration that would leave dangling references into a hard
+    /// `DatabaseError` instead of silent corruption.
     fn apply_migration(&mut self, sql: &str, target_version: i64) -> Result<(), DatabaseError> {
-        let tx = self.conn.transaction()?;
-        tx.execute_batch(sql)?;
-        tx.pragma_update(None, "user_version", target_version)?;
-        tx.commit()?;
+        self.conn.pragma_update(None, "foreign_keys", "OFF")?;
+        let outcome: Result<(), DatabaseError> = (|| {
+            let tx = self.conn.transaction()?;
+            tx.execute_batch(sql)?;
+            tx.pragma_update(None, "user_version", target_version)?;
+            tx.commit()?;
+            Ok(())
+        })();
+        let restored = self.conn.pragma_update(None, "foreign_keys", "ON");
+        outcome?;
+        restored?;
+        if let Err(error) = self.conn.prepare("PRAGMA foreign_key_check")?.query([]) {
+            return Err(error.into());
+        }
+        let mut violations = self.conn.prepare("PRAGMA foreign_key_check")?;
+        if violations.query([])?.next()?.is_some() {
+            return Err(DatabaseError::MigrationForeignKeyViolation(target_version));
+        }
         Ok(())
     }
 
@@ -259,6 +338,39 @@ impl Database {
             Some(row) => Ok(Some(row.get(0)?)),
             None => Ok(None),
         }
+    }
+
+    /// Write a value to the `meta` table, replacing any existing one.
+    pub fn meta_set(&self, key: &str, value: &str) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "INSERT INTO meta (key, value) VALUES (?1, ?2)
+             ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            params![key, value],
+        )?;
+        Ok(())
+    }
+
+    /// Delete one `meta` key.
+    pub fn meta_delete(&self, key: &str) -> Result<(), DatabaseError> {
+        self.conn
+            .execute("DELETE FROM meta WHERE key = ?1", [key])?;
+        Ok(())
+    }
+
+    /// All `meta` keys starting with `prefix`, with their values.
+    pub fn meta_prefix(&self, prefix: &str) -> Result<Vec<(String, String)>, DatabaseError> {
+        let escaped = prefix
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_");
+        let mut stmt = self
+            .conn
+            .prepare_cached("SELECT key, value FROM meta WHERE key LIKE ?1 ESCAPE '\\'")?;
+        let rows = stmt.query_map([format!("{escaped}%")], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
     }
 
     /// Run SQLite VACUUM and PRAGMA optimize.
@@ -367,47 +479,191 @@ impl Database {
     /// All folders, ordered by id.
     pub fn list_folders(&self) -> Result<Vec<Folder>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, path, added_at, folder_type, source_path, ingest_action, grace_period_hours, auto_harvest
+            "SELECT id, path, added_at, folder_type, source_path, ingest_action, grace_period_hours, auto_harvest, parent_id, inherit_tags
              FROM folders ORDER BY id",
         )?;
-        let rows = stmt.query_map([], |row| {
-            let auto_harvest_int: i32 = row.get(7).unwrap_or(1);
-            Ok(Folder {
+        let rows = stmt.query_map([], Self::map_folder)?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
+    }
+
+    /// Insert a folder at an explicit place in the materialized tree.
+    ///
+    /// `parent_id` records the Eagle nesting an import recreated; Omera keeps
+    /// folder addressing path-based, so this never changes how files are
+    /// matched to a folder.
+    pub fn add_folder_with_parent(
+        &self,
+        path: &str,
+        folder_type: &str,
+        parent_id: Option<i64>,
+    ) -> Result<Folder, DatabaseError> {
+        if let Some(parent) = parent_id {
+            if self.find_folder_by_id(parent)?.is_none() {
+                return Err(DatabaseError::FolderNotFound(parent));
+            }
+        }
+        self.conn.execute(
+            "INSERT INTO folders (path, folder_type, parent_id) VALUES (?1, ?2, ?3)",
+            params![path, folder_type, parent_id],
+        )?;
+        let id = self.conn.last_insert_rowid();
+        self.find_folder_by_id(id)?
+            .ok_or(DatabaseError::FolderNotFound(id))
+    }
+
+    /// Whether this folder applies its tags to items beneath it.
+    pub fn set_folder_inherit_tags(&self, id: i64, inherit: bool) -> Result<(), DatabaseError> {
+        let affected = self.conn.execute(
+            "UPDATE folders SET inherit_tags = ?1 WHERE id = ?2",
+            params![if inherit { 1 } else { 0 }, id],
+        )?;
+        if affected == 0 {
+            return Err(DatabaseError::FolderNotFound(id));
+        }
+        Ok(())
+    }
+
+    /// Tags attached to a folder itself.
+    pub fn list_folder_tags(&self, folder_id: i64) -> Result<Vec<Tag>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT t.id, t.name, t.color, t.created_at
+             FROM tags t JOIN folder_tags ft ON ft.tag_id = t.id
+             WHERE ft.folder_id = ?1 ORDER BY t.name COLLATE NOCASE",
+        )?;
+        let rows = stmt.query_map([folder_id], |row| {
+            Ok(Tag {
                 id: row.get(0)?,
-                path: row.get(1)?,
-                added_at: row.get(2)?,
-                folder_type: row.get(3).unwrap_or_else(|_| "link".to_string()),
-                source_path: row.get(4).unwrap_or(None),
-                ingest_action: row.get(5).unwrap_or(None),
-                grace_period_hours: row.get(6).unwrap_or(None),
-                auto_harvest: auto_harvest_int != 0,
+                name: row.get(1)?,
+                color: row.get(2)?,
+                created_at: row.get(3)?,
             })
         })?;
         rows.collect::<rusqlite::Result<Vec<_>>>()
             .map_err(Into::into)
     }
 
+    /// Attach an existing tag to a folder. Idempotent, so a re-run of an
+    /// import never duplicates a folder tag.
+    pub fn add_folder_tag(&self, folder_id: i64, tag_id: i64) -> Result<(), DatabaseError> {
+        if self.find_folder_by_id(folder_id)?.is_none() {
+            return Err(DatabaseError::FolderNotFound(folder_id));
+        }
+        if self.get_tag(tag_id)?.is_none() {
+            return Err(DatabaseError::TagNotFound(tag_id));
+        }
+        self.conn.execute(
+            "INSERT OR IGNORE INTO folder_tags (folder_id, tag_id) VALUES (?1, ?2)",
+            params![folder_id, tag_id],
+        )?;
+        Ok(())
+    }
+
+    /// Detach a tag from a folder. Directly applied file tags are untouched.
+    pub fn remove_folder_tag(&self, folder_id: i64, tag_id: i64) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "DELETE FROM folder_tags WHERE folder_id = ?1 AND tag_id = ?2",
+            params![folder_id, tag_id],
+        )?;
+        Ok(())
+    }
+
+    /// Effective tag ids for a file under opt-in folder inheritance.
+    ///
+    /// Returns `(direct, inherited)`. Inheritance applies each tag exactly
+    /// once across the whole ancestor chain, so `A/B/C` all inheriting the same
+    /// tag still yields one entry for an item in `C`. Direct tags win when a
+    /// tag is both applied directly and inherited.
+    pub fn file_tag_breakdown(&self, file_id: i64) -> Result<(Vec<Tag>, Vec<Tag>), DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "WITH RECURSIVE chain(id, inherit_tags, parent_id, depth) AS (
+                 SELECT f.id, f.inherit_tags, f.parent_id, 0
+                 FROM files fi JOIN folders f ON f.id = fi.folder_id
+                 WHERE fi.id = ?1
+                 UNION ALL
+                 SELECT p.id, p.inherit_tags, p.parent_id, chain.depth + 1
+                 FROM folders p JOIN chain ON p.id = chain.parent_id
+             )
+             SELECT t.id, t.name, t.color, t.created_at,
+                    (EXISTS(SELECT 1 FROM file_tags rt
+                            WHERE rt.file_id = ?1 AND rt.tag_id = t.id)
+                     OR EXISTS(SELECT 1 FROM folder_tags ft
+                               WHERE ft.folder_id = (
+                                   SELECT folder_id FROM files WHERE id = ?1
+                               ) AND ft.tag_id = t.id)) AS direct,
+                    EXISTS(SELECT 1 FROM folder_tags ft
+                           JOIN chain c ON c.id = ft.folder_id
+                           WHERE ft.tag_id = t.id AND c.depth > 0 AND c.inherit_tags = 1) AS via_folder
+             FROM tags t
+             WHERE direct OR via_folder
+             ORDER BY t.name COLLATE NOCASE",
+        )?;
+        let rows = stmt.query_map([file_id], |row| {
+            let direct: i64 = row.get(4)?;
+            Ok((
+                Tag {
+                    id: row.get(0)?,
+                    name: row.get(1)?,
+                    color: row.get(2)?,
+                    created_at: row.get(3)?,
+                },
+                direct != 0,
+            ))
+        })?;
+        let mut direct = Vec::new();
+        let mut inherited = Vec::new();
+        for row in rows {
+            let (tag, is_direct) = row?;
+            if is_direct {
+                direct.push(tag);
+            } else {
+                inherited.push(tag);
+            }
+        }
+        Ok((direct, inherited))
+    }
+
+    /// Effective tag count per tag, including opt-in folder inheritance.
+    ///
+    /// The count is a bounded aggregation over `file_tags` and `folder_tags`;
+    /// it never walks the filesystem.
+    pub fn effective_tag_counts(&self) -> Result<HashMap<i64, i64>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT t.id, (
+                 SELECT COUNT(*) FROM files fi
+                 WHERE EXISTS (
+                     SELECT 1 FROM file_tags ft WHERE ft.file_id = fi.id AND ft.tag_id = t.id
+                 ) OR EXISTS (
+                     WITH RECURSIVE chain(id, inherit_tags, parent_id) AS (
+                         SELECT f.id, f.inherit_tags, f.parent_id
+                         FROM folders f WHERE f.id = fi.folder_id
+                         UNION ALL
+                         SELECT p.id, p.inherit_tags, p.parent_id
+                         FROM folders p JOIN chain ON p.id = chain.parent_id
+                     )
+                     SELECT 1 FROM folder_tags ft JOIN chain c ON c.id = ft.folder_id
+                     WHERE ft.tag_id = t.id AND (c.id = fi.folder_id OR c.inherit_tags = 1)
+                 )
+             ) FROM tags t",
+        )?;
+        let rows = stmt.query_map([], |row| Ok((row.get::<_, i64>(0)?, row.get(1)?)))?;
+        let mut counts = HashMap::new();
+        for row in rows {
+            let (tag_id, count) = row?;
+            counts.insert(tag_id, count);
+        }
+        Ok(counts)
+    }
+
     /// The folder registered at `path`, if any.
     pub fn find_folder_by_path(&self, path: &str) -> Result<Option<Folder>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, path, added_at, folder_type, source_path, ingest_action, grace_period_hours, auto_harvest
+            "SELECT id, path, added_at, folder_type, source_path, ingest_action, grace_period_hours, auto_harvest, parent_id, inherit_tags
              FROM folders WHERE path = ?1",
         )?;
         let mut rows = stmt.query([path])?;
         match rows.next()? {
-            Some(row) => {
-                let auto_harvest_int: i32 = row.get(7).unwrap_or(1);
-                Ok(Some(Folder {
-                    id: row.get(0)?,
-                    path: row.get(1)?,
-                    added_at: row.get(2)?,
-                    folder_type: row.get(3).unwrap_or_else(|_| "link".to_string()),
-                    source_path: row.get(4).unwrap_or(None),
-                    ingest_action: row.get(5).unwrap_or(None),
-                    grace_period_hours: row.get(6).unwrap_or(None),
-                    auto_harvest: auto_harvest_int != 0,
-                }))
-            }
+            Some(row) => Ok(Some(Self::map_folder(row)?)),
             None => Ok(None),
         }
     }
@@ -415,37 +671,258 @@ impl Database {
     /// The folder registered with `id`, if any.
     pub fn find_folder_by_id(&self, id: i64) -> Result<Option<Folder>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, path, added_at, folder_type, source_path, ingest_action, grace_period_hours, auto_harvest
+            "SELECT id, path, added_at, folder_type, source_path, ingest_action, grace_period_hours, auto_harvest, parent_id, inherit_tags
              FROM folders WHERE id = ?1",
         )?;
         let mut rows = stmt.query([id])?;
         match rows.next()? {
-            Some(row) => {
-                let auto_harvest_int: i32 = row.get(7).unwrap_or(1);
-                Ok(Some(Folder {
-                    id: row.get(0)?,
-                    path: row.get(1)?,
-                    added_at: row.get(2)?,
-                    folder_type: row.get(3).unwrap_or_else(|_| "link".to_string()),
-                    source_path: row.get(4).unwrap_or(None),
-                    ingest_action: row.get(5).unwrap_or(None),
-                    grace_period_hours: row.get(6).unwrap_or(None),
-                    auto_harvest: auto_harvest_int != 0,
-                }))
-            }
+            Some(row) => Ok(Some(Self::map_folder(row)?)),
             None => Ok(None),
         }
     }
 
-    /// Delete a folder and cascade-delete its indexed files.
+    /// Decode a `folders` row in the projection order shared by the folder
+    /// queries above.
+    fn map_folder(row: &rusqlite::Row<'_>) -> rusqlite::Result<Folder> {
+        let auto_harvest_int: i32 = row.get(7).unwrap_or(1);
+        let inherit_tags_int: i32 = row.get(9).unwrap_or(0);
+        Ok(Folder {
+            id: row.get(0)?,
+            path: row.get(1)?,
+            added_at: row.get(2)?,
+            folder_type: row.get(3).unwrap_or_else(|_| "link".to_string()),
+            source_path: row.get(4).unwrap_or(None),
+            ingest_action: row.get(5).unwrap_or(None),
+            grace_period_hours: row.get(6).unwrap_or(None),
+            auto_harvest: auto_harvest_int != 0,
+            parent_id: row.get(8).unwrap_or(None),
+            inherit_tags: inherit_tags_int != 0,
+        })
+    }
+
+    /// Delete a folder, leaving its indexed items unfiled.
+    ///
+    /// Removing a registered folder never deletes media records: the rows keep
+    /// their paths and become Inbox items, matching the user's expectation that
+    /// "remove" affects indexing, not the library (`files.folder_id` is
+    /// `ON DELETE SET NULL`). Returns the number of items moved to the Inbox.
     ///
     /// Errors with [`DatabaseError::FolderNotFound`] if the id does not exist.
-    pub fn remove_folder(&self, id: i64) -> Result<(), DatabaseError> {
+    pub fn remove_folder(&self, id: i64) -> Result<usize, DatabaseError> {
+        let unfiled = self.conn.execute(
+            "UPDATE files SET folder_id = NULL WHERE folder_id = ?1",
+            [id],
+        )?;
         let affected = self
             .conn
             .execute("DELETE FROM folders WHERE id = ?1", [id])?;
         if affected == 0 {
             return Err(DatabaseError::FolderNotFound(id));
+        }
+        Ok(unfiled)
+    }
+
+    // --- Capture pairings ---
+
+    /// One row of `capture_pairings`.
+    ///
+    /// `token_ref` is a credential-store reference; the secret never reaches
+    /// SQLite, so a database copy cannot leak a pairing token.
+    pub fn list_capture_pairings(&self) -> Result<Vec<CapturePairing>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, token_ref, created_at, revoked_at, last_used_at
+             FROM capture_pairings ORDER BY id",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok(CapturePairing {
+                id: row.get(0)?,
+                token_ref: row.get(1)?,
+                created_at: row.get(2)?,
+                revoked_at: row.get(3)?,
+                last_used_at: row.get(4)?,
+            })
+        })?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
+    }
+
+    /// Record a new pairing, returning its id.
+    pub fn create_capture_pairing(&self, token_ref: &str) -> Result<i64, DatabaseError> {
+        self.conn.execute(
+            "INSERT INTO capture_pairings (token_ref) VALUES (?1)",
+            [token_ref],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    /// Revoke a pairing. The row and its `last_used_at` stay for the record.
+    pub fn revoke_capture_pairing(&self, id: i64) -> Result<bool, DatabaseError> {
+        let affected = self.conn.execute(
+            "UPDATE capture_pairings SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+             WHERE id = ?1 AND revoked_at IS NULL",
+            [id],
+        )?;
+        Ok(affected == 1)
+    }
+
+    /// Mark a pairing as used, for the "last used" line in Settings.
+    pub fn touch_capture_pairing(&self, id: i64) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "UPDATE capture_pairings SET last_used_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+             WHERE id = ?1",
+            [id],
+        )?;
+        Ok(())
+    }
+
+    // --- Smart Folders ---
+
+    fn map_smart_folder(row: &rusqlite::Row<'_>) -> rusqlite::Result<SmartFolder> {
+        Ok(SmartFolder {
+            id: row.get(0)?,
+            name: row.get(1)?,
+            query: row.get(2)?,
+            grammar_version: row.get(3)?,
+            sort_field: row.get(4)?,
+            sort_direction: row.get(5)?,
+            icon: row.get(6)?,
+            created_at: row.get(7)?,
+            updated_at: row.get(8)?,
+        })
+    }
+
+    const SMART_FOLDER_PROJECTION: &'static str =
+        "id, name, query, grammar_version, sort_field, sort_direction, icon, created_at, updated_at";
+
+    /// Create a Smart Folder. The name is unique; a duplicate is an error the
+    /// UI turns into "pick another name" rather than a silent overwrite.
+    pub fn create_smart_folder(
+        &self,
+        name: &str,
+        query: &str,
+        sort_field: Option<&str>,
+        sort_direction: Option<&str>,
+        icon: Option<&str>,
+    ) -> Result<SmartFolder, DatabaseError> {
+        let name = name.trim();
+        if name.is_empty() {
+            return Err(DatabaseError::BlankSmartFolderName);
+        }
+        let affected = self.conn.execute(
+            "INSERT OR IGNORE INTO smart_folders (name, query, grammar_version, sort_field, sort_direction, icon)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![
+                name,
+                query,
+                omera_domain::SMART_FOLDER_GRAMMAR_VERSION,
+                sort_field,
+                sort_direction,
+                icon
+            ],
+        )?;
+        if affected == 0 {
+            return Err(DatabaseError::DuplicateSmartFolderName(name.to_string()));
+        }
+        let id = self.conn.last_insert_rowid();
+        self.get_smart_folder(id)?
+            .ok_or(DatabaseError::SmartFolderNotFound(id))
+    }
+
+    /// One Smart Folder by id.
+    pub fn get_smart_folder(&self, id: i64) -> Result<Option<SmartFolder>, DatabaseError> {
+        let sql = format!(
+            "SELECT {} FROM smart_folders WHERE id = ?1",
+            Self::SMART_FOLDER_PROJECTION
+        );
+        let mut stmt = self.conn.prepare_cached(&sql)?;
+        let mut rows = stmt.query([id])?;
+        match rows.next()? {
+            Some(row) => Ok(Some(Self::map_smart_folder(row)?)),
+            None => Ok(None),
+        }
+    }
+
+    /// All Smart Folders in sidebar order.
+    pub fn list_smart_folders(&self) -> Result<Vec<SmartFolder>, DatabaseError> {
+        let sql = format!(
+            "SELECT {} FROM smart_folders ORDER BY name COLLATE NOCASE",
+            Self::SMART_FOLDER_PROJECTION
+        );
+        let mut stmt = self.conn.prepare_cached(&sql)?;
+        let rows = stmt.query_map([], Self::map_smart_folder)?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
+    }
+
+    /// Replace a Smart Folder's editable fields.
+    pub fn update_smart_folder(
+        &self,
+        id: i64,
+        name: &str,
+        query: &str,
+        sort_field: Option<&str>,
+        sort_direction: Option<&str>,
+        icon: Option<&str>,
+    ) -> Result<SmartFolder, DatabaseError> {
+        let name = name.trim();
+        if name.is_empty() {
+            return Err(DatabaseError::BlankSmartFolderName);
+        }
+        let affected = self.conn.execute(
+            "UPDATE smart_folders
+             SET name = ?2, query = ?3, grammar_version = ?4, sort_field = ?5,
+                 sort_direction = ?6, icon = ?7,
+                 updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+             WHERE id = ?1",
+            params![
+                id,
+                name,
+                query,
+                omera_domain::SMART_FOLDER_GRAMMAR_VERSION,
+                sort_field,
+                sort_direction,
+                icon
+            ],
+        );
+        match affected {
+            Ok(0) => return Err(DatabaseError::SmartFolderNotFound(id)),
+            Ok(_) => {}
+            Err(rusqlite::Error::SqliteFailure(error, _))
+                if error.code == rusqlite::ErrorCode::ConstraintViolation =>
+            {
+                return Err(DatabaseError::DuplicateSmartFolderName(name.to_string()));
+            }
+            Err(error) => return Err(error.into()),
+        }
+        self.get_smart_folder(id)?
+            .ok_or(DatabaseError::SmartFolderNotFound(id))
+    }
+
+    /// Duplicate a Smart Folder under a new name.
+    pub fn duplicate_smart_folder(
+        &self,
+        id: i64,
+        new_name: &str,
+    ) -> Result<SmartFolder, DatabaseError> {
+        let source = self
+            .get_smart_folder(id)?
+            .ok_or(DatabaseError::SmartFolderNotFound(id))?;
+        self.create_smart_folder(
+            new_name,
+            &source.query,
+            source.sort_field.as_deref(),
+            source.sort_direction.as_deref(),
+            source.icon.as_deref(),
+        )
+    }
+
+    /// Delete a Smart Folder. File records are untouched.
+    pub fn delete_smart_folder(&self, id: i64) -> Result<(), DatabaseError> {
+        let affected = self
+            .conn
+            .execute("DELETE FROM smart_folders WHERE id = ?1", [id])?;
+        if affected == 0 {
+            return Err(DatabaseError::SmartFolderNotFound(id));
         }
         Ok(())
     }
@@ -465,21 +942,7 @@ impl Database {
             .transpose()?;
         let id = self.conn.query_row(
             UPSERT_FILE_RETURNING_ID_SQL,
-            params![
-                file.folder_id,
-                file.path,
-                file.container.id(),
-                file.size_bytes as i64,
-                file.modified_at,
-                metadata,
-                file.rating.map(|r| r as i64),
-                file.aesthetic_score,
-                file.motion_score,
-                file.is_favorite as i64,
-                file.is_nsfw as i64,
-                file.stack_id,
-                file.stack_order as i64,
-            ],
+            upsert_params!(file, metadata),
             |row| row.get(0),
         )?;
         Ok(id)
@@ -505,21 +968,7 @@ impl Database {
                     .as_ref()
                     .map(serde_json::to_string)
                     .transpose()?;
-                stmt.execute(params![
-                    file.folder_id,
-                    file.path,
-                    file.container.id(),
-                    file.size_bytes as i64,
-                    file.modified_at,
-                    metadata,
-                    file.rating.map(|r| r as i64),
-                    file.aesthetic_score,
-                    file.motion_score,
-                    file.is_favorite as i64,
-                    file.is_nsfw as i64,
-                    file.stack_id,
-                    file.stack_order as i64,
-                ])?;
+                stmt.execute(upsert_params!(file, metadata))?;
                 count += 1;
             }
         }
@@ -569,7 +1018,7 @@ impl Database {
     /// Helper to deserialize an image file row.
     fn map_row(row: &rusqlite::Row<'_>) -> Result<ImageFile, DatabaseError> {
         let id: i64 = row.get(0)?;
-        let folder_id: i64 = row.get(1)?;
+        let folder_id: Option<i64> = row.get(1)?;
         let path: String = row.get(2)?;
         let container_id: String = row.get(3)?;
         let size_bytes: i64 = row.get(4)?;
@@ -582,6 +1031,12 @@ impl Database {
         let is_nsfw: i64 = row.get(11).unwrap_or(0);
         let stack_id: Option<String> = row.get(12).unwrap_or(None);
         let stack_order: i64 = row.get(13).unwrap_or(0);
+        let notes: Option<String> = row.get(14).unwrap_or(None);
+        let source_url: Option<String> = row.get(15).unwrap_or(None);
+        let content_hash: Option<String> = row.get(16).unwrap_or(None);
+        let source_title: Option<String> = row.get(17).unwrap_or(None);
+        let captured_at: Option<String> = row.get(18).unwrap_or(None);
+        let capture_channel: Option<String> = row.get(19).unwrap_or(None);
 
         let container = Container::from_id(&container_id)
             .ok_or_else(|| DatabaseError::UnknownContainer(container_id))?;
@@ -604,6 +1059,12 @@ impl Database {
             is_nsfw: is_nsfw != 0,
             stack_id,
             stack_order: stack_order as i32,
+            notes,
+            source_url,
+            content_hash,
+            source_title,
+            captured_at,
+            capture_channel,
         })
     }
 
@@ -626,7 +1087,7 @@ impl Database {
     /// Retrieve a file by its file path.
     pub fn get_file_by_path(&self, path: &str) -> Result<Option<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
              FROM files WHERE path = ?1 LIMIT 1",
         )?;
         let mut rows = stmt.query_and_then([path], Self::map_row)?;
@@ -639,7 +1100,7 @@ impl Database {
     /// Retrieve a file by its database row ID.
     pub fn get_file_by_id(&self, id: i64) -> Result<Option<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
              FROM files WHERE id = ?1 LIMIT 1",
         )?;
         let mut rows = stmt.query_and_then([id], Self::map_row)?;
@@ -761,6 +1222,77 @@ impl Database {
         Ok(())
     }
 
+    /// The first item already stored with this content hash.
+    ///
+    /// Used by paste, drop and capture to offer "reuse the existing item"
+    /// instead of storing a second copy. The hash is indexed, so this is a
+    /// point lookup rather than a scan.
+    pub fn find_file_by_content_hash(
+        &self,
+        hash: &str,
+    ) -> Result<Option<ImageFile>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
+             FROM files WHERE content_hash = ?1 LIMIT 1",
+        )?;
+        let mut rows = stmt.query_and_then([hash], Self::map_row)?;
+        match rows.next() {
+            Some(row) => Ok(Some(row?)),
+            None => Ok(None),
+        }
+    }
+
+    /// Record (or clear) the stored content hash for one file.
+    pub fn set_file_content_hash(
+        &self,
+        file_id: i64,
+        hash: Option<&str>,
+    ) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "UPDATE files SET content_hash = ?1 WHERE id = ?2",
+            params![hash, file_id],
+        )?;
+        Ok(())
+    }
+
+    /// Ids of files that have no stored content hash yet.
+    ///
+    /// Backfill is lazy: the caller asks for a bounded page and hashes on its
+    /// own thread, so startup never scans the library.
+    pub fn list_files_without_content_hash(
+        &self,
+        after_id: Option<i64>,
+        limit: usize,
+    ) -> Result<Vec<(i64, String)>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, path FROM files
+             WHERE content_hash IS NULL AND id > ?1
+             ORDER BY id ASC LIMIT ?2",
+        )?;
+        let rows = stmt.query_map(
+            rusqlite::params![after_id.unwrap_or(0), limit as i64],
+            |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?)),
+        )?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
+    }
+
+    /// File an item into a folder without touching the file on disk.
+    ///
+    /// This is the Inbox triage operation: only `folder_id` changes, so no copy
+    /// is made and the path stays exactly where it was. Returns whether a row
+    /// matched.
+    pub fn file_into_folder(&self, file_id: i64, folder_id: i64) -> Result<bool, DatabaseError> {
+        if self.find_folder_by_id(folder_id)?.is_none() {
+            return Err(DatabaseError::FolderNotFound(folder_id));
+        }
+        let affected = self.conn.execute(
+            "UPDATE files SET folder_id = ?1 WHERE id = ?2",
+            params![folder_id, file_id],
+        )?;
+        Ok(affected == 1)
+    }
+
     /// Publish only if the source row still matches the snapshot used by the codec.
     /// Returns false for a changed/deleted source. Curation columns stay untouched.
     pub fn update_file_transformed_if_current(
@@ -878,6 +1410,70 @@ impl Database {
         if let Some(fid) = criteria.folder_id {
             conditions.push("folder_id = ?".to_string());
             params.push(rusqlite::types::Value::Integer(fid));
+        }
+
+        if criteria.unfiled == Some(true) {
+            conditions.push("folder_id IS NULL".to_string());
+        }
+
+        if let Some(paths) = criteria.folder_paths.as_ref().filter(|p| !p.is_empty()) {
+            // An item matches when its folder's registered path is one of the
+            // requested roots or sits beneath one. Expressed as a subquery over
+            // `folders` so it stays index-friendly for large libraries.
+            let mut clauses = Vec::new();
+            for path in paths {
+                let normalized = path.trim_end_matches(['/', '\\']);
+                let slash = normalized.replace('\\', "/");
+                let backslash = normalized.replace('/', "\\");
+                for pattern in [
+                    slash.clone(),
+                    format!("{slash}/%"),
+                    backslash.clone(),
+                    format!("{backslash}\\%"),
+                ] {
+                    let needs_like = pattern.contains('%');
+                    if needs_like {
+                        clauses.push("f.path LIKE ?");
+                    } else {
+                        clauses.push("f.path = ?");
+                    }
+                    params.push(rusqlite::types::Value::Text(pattern));
+                }
+            }
+            conditions.push(format!(
+                "folder_id IN (SELECT f.id FROM folders f WHERE {})",
+                clauses.join(" OR ")
+            ));
+        }
+
+        if let Some(name) = criteria
+            .tag_name
+            .as_ref()
+            .map(|n| n.trim())
+            .filter(|n| !n.is_empty())
+        {
+            // Direct file tags plus opt-in folder inheritance: the same
+            // effective-tag rule `file_tag_breakdown` reports, expressed as one
+            // predicate so a folder tag filters exactly what the sidebar counts.
+            conditions.push(
+                "id IN (SELECT file_id FROM file_tags WHERE tag_id IN \
+                 (SELECT id FROM tags WHERE name = ? COLLATE NOCASE)) \
+                 OR folder_id IN ( \
+                     WITH RECURSIVE chain(id, inherit_tags, parent_id) AS ( \
+                         SELECT f.id, f.inherit_tags, f.parent_id \
+                         FROM folders f WHERE f.id = files.folder_id \
+                         UNION ALL \
+                         SELECT p.id, p.inherit_tags, p.parent_id \
+                         FROM folders p JOIN chain c ON p.id = c.parent_id \
+                     ) \
+                     SELECT ft.folder_id FROM folder_tags ft JOIN chain c ON c.id = ft.folder_id \
+                     WHERE ft.tag_id IN (SELECT id FROM tags WHERE name = ? COLLATE NOCASE) \
+                       AND (c.id = files.folder_id OR c.inherit_tags = 1) \
+                 )"
+                .to_string(),
+            );
+            params.push(rusqlite::types::Value::Text(name.to_string()));
+            params.push(rusqlite::types::Value::Text(name.to_string()));
         }
 
         if let Some(folder_path) = &criteria.folder_path {
@@ -1150,7 +1746,7 @@ impl Database {
         };
 
         let sql = format!(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, COUNT(*) OVER() AS total_count
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, COUNT(*) OVER() AS total_count
              FROM files{where_clause} ORDER BY {order_clause}{limit_clause}"
         );
 
@@ -1160,7 +1756,7 @@ impl Database {
         let mut total = 0usize;
         while let Some(row) = rows.next()? {
             if files.is_empty() {
-                total = row.get::<_, i64>(14)? as usize;
+                total = row.get::<_, i64>(TOTAL_COUNT_COLUMN)? as usize;
             }
             files.push(Self::map_row(row)?);
         }
@@ -1307,7 +1903,7 @@ impl Database {
         };
 
         let sql = format!(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, {total_projection} AS total_count
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, {total_projection} AS total_count
              FROM files{where_clause} ORDER BY {order_clause} LIMIT ?"
         );
 
@@ -1318,7 +1914,7 @@ impl Database {
 
         while let Some(row) = rows.next()? {
             if files.is_empty() && criteria.cursor.is_none() {
-                total = Some(row.get::<_, i64>(14)? as usize);
+                total = Some(row.get::<_, i64>(TOTAL_COUNT_COLUMN)? as usize);
             }
             files.push(Self::map_row(row)?);
         }
@@ -1556,6 +2152,18 @@ impl Database {
         let count = self
             .conn
             .query_row("SELECT COUNT(*) FROM files", [], |row| row.get(0))?;
+        Ok(count)
+    }
+
+    /// Number of unfiled items: the Inbox count.
+    ///
+    /// One bounded aggregation over the `folder_id` index, never a walk.
+    pub fn count_unfiled(&self) -> Result<i64, DatabaseError> {
+        let (count,): (i64,) = self.conn.query_row(
+            "SELECT COUNT(*) FROM files WHERE folder_id IS NULL",
+            [],
+            |row| Ok((row.get(0)?,)),
+        )?;
         Ok(count)
     }
 
@@ -2008,7 +2616,7 @@ impl Database {
             return Err(DatabaseError::ZeroResultLimit);
         }
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
              FROM files
              WHERE container IN ('mp4', 'webm') AND motion_score IS NULL AND id > ?1
              ORDER BY id ASC
@@ -3010,7 +3618,7 @@ impl Database {
         let mut files = Vec::new();
         for chunk in ids.chunks(400) {
             let placeholders = vec!["?"; chunk.len()].join(",");
-            let sql = format!("SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order FROM files WHERE id IN ({placeholders})");
+            let sql = format!("SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel FROM files WHERE id IN ({placeholders})");
             let mut statement = self.conn.prepare(&sql)?;
             let mut rows = statement.query(rusqlite::params_from_iter(chunk))?;
             while let Some(row) = rows.next()? {
@@ -3204,7 +3812,7 @@ impl Database {
         }
 
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
              FROM files
              WHERE container IN ('png', 'jpg', 'webp')
              AND id NOT IN (SELECT file_id FROM file_embeddings WHERE model_id = ?1)
@@ -3352,7 +3960,7 @@ impl Database {
     /// Get all images belonging to a specific stack, ordered by stack_order ASC, id ASC.
     pub fn get_stack_members(&self, stack_id: &str) -> Result<Vec<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
              FROM files WHERE stack_id = ?1 ORDER BY stack_order ASC, id ASC",
         )?;
         let rows = stmt.query_and_then([stack_id], Self::map_row)?;
@@ -3856,6 +4464,267 @@ mod tests {
     }
 
     #[test]
+    fn v20_rebuilds_files_without_losing_rows_or_child_tables() {
+        let conn = Connection::open_in_memory().unwrap();
+        for migration in crate::migrations::MIGRATIONS.iter().take(19) {
+            conn.execute_batch(migration).unwrap();
+        }
+        conn.pragma_update(None, "user_version", 19).unwrap();
+        conn.execute("INSERT INTO folders (id, path) VALUES (1, '/vault')", [])
+            .unwrap();
+        conn.execute(
+            "INSERT INTO files (id, folder_id, path, container, size_bytes, modified_at, rating)
+             VALUES (7, 1, '/vault/a.png', 'png', 10, 100, 8)",
+            [],
+        )
+        .unwrap();
+        conn.execute("INSERT INTO albums (id, name) VALUES (1, 'A')", [])
+            .unwrap();
+        conn.execute(
+            "INSERT INTO album_files (album_id, file_id) VALUES (1, 7)",
+            [],
+        )
+        .unwrap();
+        conn.execute("INSERT INTO tags (id, name) VALUES (1, 't')", [])
+            .unwrap();
+        conn.execute("INSERT INTO file_tags (file_id, tag_id) VALUES (7, 1)", [])
+            .unwrap();
+        conn.execute(
+            "INSERT INTO file_embeddings (file_id, model_id, dimensions, embedding)
+             VALUES (7, 'm', 2, x'0000803f0000803f')",
+            [],
+        )
+        .unwrap();
+        drop(conn);
+
+        let path = std::env::temp_dir().join(format!("omera-v20-{}.db", uuid::Uuid::new_v4()));
+        {
+            // Recreate the same v19 database on disk so the real open path runs.
+            let conn = Connection::open(&path).unwrap();
+            for migration in crate::migrations::MIGRATIONS.iter().take(19) {
+                conn.execute_batch(migration).unwrap();
+            }
+            conn.pragma_update(None, "user_version", 19).unwrap();
+            conn.execute("INSERT INTO folders (id, path) VALUES (1, '/vault')", [])
+                .unwrap();
+            conn.execute(
+                "INSERT INTO files (id, folder_id, path, container, size_bytes, modified_at, rating)
+                 VALUES (7, 1, '/vault/a.png', 'png', 10, 100, 8)",
+                [],
+            )
+            .unwrap();
+            conn.execute("INSERT INTO albums (id, name) VALUES (1, 'A')", [])
+                .unwrap();
+            conn.execute(
+                "INSERT INTO album_files (album_id, file_id) VALUES (1, 7)",
+                [],
+            )
+            .unwrap();
+            conn.execute("INSERT INTO tags (id, name) VALUES (1, 't')", [])
+                .unwrap();
+            conn.execute("INSERT INTO file_tags (file_id, tag_id) VALUES (7, 1)", [])
+                .unwrap();
+            conn.execute(
+                "INSERT INTO file_embeddings (file_id, model_id, dimensions, embedding)
+                 VALUES (7, 'm', 2, x'0000803f0000803f')",
+                [],
+            )
+            .unwrap();
+        }
+
+        let db = Database::connect(&path).unwrap();
+        assert_eq!(db.user_version().unwrap(), LATEST_VERSION);
+
+        // The row survives the rebuild with its curation intact, and children
+        // were not cascade-deleted by the table swap.
+        let file = db.get_file_by_id(7).unwrap().expect("file survives v20");
+        assert_eq!(file.folder_id, Some(1));
+        assert_eq!(file.rating, Some(8));
+        assert!(file.notes.is_none());
+        for table in ["album_files", "file_tags", "file_embeddings"] {
+            let count: i64 = db
+                .conn
+                .query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| {
+                    row.get(0)
+                })
+                .unwrap();
+            assert_eq!(count, 1, "{table} must survive the files rebuild");
+        }
+
+        // folder_id became nullable and removing the folder files the item
+        // into the Inbox rather than deleting it.
+        db.remove_folder(1).unwrap();
+        assert_eq!(db.get_file_by_id(7).unwrap().unwrap().folder_id, None);
+        drop(db);
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn content_hash_lookup_backfill_and_reassignment() {
+        let db = Database::connect_in_memory().unwrap();
+        let vault = db.add_folder("/vault").unwrap();
+        let mut a = image(vault.id, "/vault/a.png");
+        a.content_hash = Some("abc123".into());
+        let a_id = db.upsert_file(&a).unwrap();
+        let b_id = db.upsert_file(&image(vault.id, "/vault/b.png")).unwrap();
+
+        // The point lookup finds only the row that carries the hash.
+        assert_eq!(
+            db.find_file_by_content_hash("abc123").unwrap().unwrap().id,
+            Some(a_id)
+        );
+        assert!(db.find_file_by_content_hash("missing").unwrap().is_none());
+
+        // The backfill queue returns only unhashed rows, in id order, paginated.
+        assert_eq!(
+            db.list_files_without_content_hash(None, 10).unwrap(),
+            vec![(b_id, "/vault/b.png".to_string())]
+        );
+        db.set_file_content_hash(b_id, Some("def456")).unwrap();
+        assert!(db
+            .list_files_without_content_hash(None, 10)
+            .unwrap()
+            .is_empty());
+        assert_eq!(
+            db.find_file_by_content_hash("def456").unwrap().unwrap().id,
+            Some(b_id)
+        );
+
+        // Re-upserting the same path without a hash must not erase one.
+        db.upsert_file(&image(vault.id, "/vault/b.png")).unwrap();
+        assert!(db.find_file_by_content_hash("def456").unwrap().is_some());
+    }
+
+    #[test]
+    fn filing_an_inbox_item_changes_no_path() {
+        let db = Database::connect_in_memory().unwrap();
+        let vault = db.add_folder("/vault").unwrap();
+        let mut item = image(vault.id, "/vault/capture.png");
+        item.folder_id = None;
+        let id = db.upsert_file(&item).unwrap();
+        assert_eq!(db.count_unfiled().unwrap(), 1);
+
+        assert!(db.file_into_folder(id, vault.id).unwrap());
+        let filed = db.get_file_by_id(id).unwrap().unwrap();
+        assert_eq!(filed.folder_id, Some(vault.id));
+        assert_eq!(filed.path, "/vault/capture.png");
+        assert_eq!(db.count_unfiled().unwrap(), 0);
+
+        // A missing folder is an error, not a silent unfile.
+        assert!(matches!(
+            db.file_into_folder(id, 9999),
+            Err(DatabaseError::FolderNotFound(9999))
+        ));
+    }
+
+    #[test]
+    fn smart_folders_crud_and_unique_names() {
+        let db = Database::connect_in_memory().unwrap();
+        let created = db
+            .create_smart_folder(
+                "Wide Flux",
+                "width:>=2000 model:flux",
+                Some("modified_at"),
+                Some("desc"),
+                Some("star"),
+            )
+            .unwrap();
+        assert_eq!(
+            created.grammar_version,
+            omera_domain::SMART_FOLDER_GRAMMAR_VERSION
+        );
+        assert_eq!(created.name, "Wide Flux");
+
+        assert!(matches!(
+            db.create_smart_folder("Wide Flux", "rating:>=5", None, None, None),
+            Err(DatabaseError::DuplicateSmartFolderName(_))
+        ));
+        assert!(matches!(
+            db.create_smart_folder("  ", "x", None, None, None),
+            Err(DatabaseError::BlankSmartFolderName)
+        ));
+
+        let updated = db
+            .update_smart_folder(created.id, "Narrow Flux", "model:flux", None, None, None)
+            .unwrap();
+        assert_eq!(updated.name, "Narrow Flux");
+        assert!(updated.sort_field.is_none());
+
+        let copy = db
+            .duplicate_smart_folder(created.id, "Narrow Flux copy")
+            .unwrap();
+        assert_eq!(copy.query, "model:flux");
+        assert_ne!(copy.id, created.id);
+        assert_eq!(db.list_smart_folders().unwrap().len(), 2);
+
+        db.delete_smart_folder(created.id).unwrap();
+        assert_eq!(db.list_smart_folders().unwrap().len(), 1);
+        assert!(matches!(
+            db.delete_smart_folder(created.id),
+            Err(DatabaseError::SmartFolderNotFound(_))
+        ));
+    }
+
+    #[test]
+    fn folder_tags_inherit_exactly_once_across_a_nested_path() {
+        let db = Database::connect_in_memory().unwrap();
+        let a = db.add_folder_with_parent("/a", "managed", None).unwrap();
+        let b = db
+            .add_folder_with_parent("/a/b", "managed", Some(a.id))
+            .unwrap();
+        let c = db
+            .add_folder_with_parent("/a/b/c", "managed", Some(b.id))
+            .unwrap();
+
+        let brand = db.create_tag("Brand refresh", None).unwrap();
+        let shared = db.create_tag("shared", None).unwrap();
+
+        // A folder's own tags are direct for the items it holds; inheritance is
+        // what carries a tag down from an ancestor. C itself carries no folder
+        // tag, so a tag set on A and B must arrive exactly once.
+        db.add_folder_tag(a.id, brand.id).unwrap();
+        db.set_folder_inherit_tags(a.id, true).unwrap();
+        db.add_folder_tag(b.id, brand.id).unwrap();
+        db.set_folder_inherit_tags(b.id, true).unwrap();
+        // Re-running an import must not duplicate a folder tag.
+        db.add_folder_tag(b.id, brand.id).unwrap();
+        assert_eq!(db.list_folder_tags(b.id).unwrap().len(), 1);
+        db.add_folder_tag(c.id, shared.id).unwrap();
+
+        let file = image(c.id, "/a/b/c/ref.png");
+        let file_id = db.upsert_file(&file).unwrap();
+
+        let (direct, inherited) = db.file_tag_breakdown(file_id).unwrap();
+        assert_eq!(
+            direct.iter().map(|t| t.name.as_str()).collect::<Vec<_>>(),
+            vec!["shared"],
+            "C's own folder tag is direct"
+        );
+        assert_eq!(
+            inherited
+                .iter()
+                .map(|t| t.name.as_str())
+                .collect::<Vec<_>>(),
+            vec!["Brand refresh"],
+            "inherited from both ancestors, once"
+        );
+        assert_eq!(db.effective_tag_counts().unwrap()[&brand.id], 1);
+
+        // Inheritance is per folder: turning it off above C removes the
+        // inherited tag without touching what is applied directly.
+        db.set_folder_inherit_tags(a.id, false).unwrap();
+        db.set_folder_inherit_tags(b.id, false).unwrap();
+        let (direct, inherited) = db.file_tag_breakdown(file_id).unwrap();
+        assert_eq!(direct.len(), 1);
+        assert!(
+            inherited.is_empty(),
+            "inheritance off leaves direct tags only"
+        );
+        assert_eq!(db.effective_tag_counts().unwrap()[&brand.id], 0);
+        assert_eq!(db.effective_tag_counts().unwrap()[&shared.id], 1);
+    }
+
+    #[test]
     fn upsert_preserves_an_existing_motion_score() {
         let db = Database::connect_in_memory().unwrap();
         let folder = db.add_folder("/tmp/motion").unwrap();
@@ -4041,7 +4910,7 @@ mod tests {
     fn image(folder_id: i64, path: &str) -> ImageFile {
         ImageFile {
             id: None,
-            folder_id,
+            folder_id: Some(folder_id),
             path: path.to_string(),
             size_bytes: 1,
             modified_at: 1,
@@ -4054,6 +4923,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         }
     }
 
@@ -5380,7 +6255,7 @@ mod tests {
             .unwrap()
             .expect("exists");
         assert_eq!(retrieved.id, Some(id));
-        assert_eq!(retrieved.folder_id, f1.id);
+        assert_eq!(retrieved.folder_id, Some(f1.id));
 
         // Move to folder2
         db.move_file_record("/folder1/cat.png", "/folder2/cat.png", f2.id)
@@ -5392,7 +6267,7 @@ mod tests {
             .unwrap()
             .expect("moved exists");
         assert_eq!(moved.id, Some(id));
-        assert_eq!(moved.folder_id, f2.id);
+        assert_eq!(moved.folder_id, Some(f2.id));
 
         // Delete file
         db.delete_file_by_path("/folder2/cat.png").unwrap();
@@ -5874,13 +6749,14 @@ mod tests {
             .unwrap();
         assert_eq!(count_after, 0);
 
-        // Also test folder removal cascades through files to embeddings
+        // Removing a folder keeps its items: they become unfiled Inbox items,
+        // so their derived rows (embeddings included) must survive too.
         let file2_id = db
             .upsert_file(&image(folder.id, "/test_folder/img2.png"))
             .unwrap();
         db.upsert_file_embedding(file2_id, "clip-vit-b32", &[1.0, 1.0, 1.0])
             .unwrap();
-        db.remove_folder(folder.id).unwrap();
+        assert_eq!(db.remove_folder(folder.id).unwrap(), 1);
 
         let count_folder_after: i64 = db
             .conn
@@ -5890,7 +6766,37 @@ mod tests {
                 |row| row.get(0),
             )
             .unwrap();
-        assert_eq!(count_folder_after, 0);
+        assert_eq!(count_folder_after, 1);
+        assert_eq!(
+            db.get_file_by_id(file2_id).unwrap().unwrap().folder_id,
+            None
+        );
+    }
+
+    #[test]
+    fn unfiled_items_are_the_inbox() {
+        let db = Database::connect_in_memory().unwrap();
+        let folder = db.add_folder("/vault").unwrap();
+        db.upsert_file(&image(folder.id, "/vault/filed.png"))
+            .unwrap();
+        let mut unfiled = image(folder.id, "/vault/unfiled.png");
+        unfiled.folder_id = None;
+        db.upsert_file(&unfiled).unwrap();
+
+        let criteria = SearchCriteria {
+            unfiled: Some(true),
+            ..Default::default()
+        };
+        let page = db.search_files_cursor_page(&criteria).unwrap();
+        assert_eq!(page.total, 1);
+        assert_eq!(page.items[0].path, "/vault/unfiled.png");
+
+        // The predicate is exclusive: filed items never match.
+        let filed = SearchCriteria {
+            unfiled: Some(false),
+            ..Default::default()
+        };
+        assert_eq!(db.search_files_cursor_page(&filed).unwrap().total, 2);
     }
 
     #[test]
@@ -6590,7 +7496,7 @@ mod tests {
         // Seed 3 test files
         let file1 = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: "/test/folder/img1.png".to_string(),
             size_bytes: 1024,
             modified_at: 100,
@@ -6603,6 +7509,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let mut file2 = file1.clone();
         file2.path = "/test/folder/img2.png".to_string();
@@ -6682,7 +7594,7 @@ mod tests {
         let folder = db.add_folder("/test/merge").unwrap();
         let base = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: String::new(),
             size_bytes: 1024,
             modified_at: 100,
@@ -6695,6 +7607,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let ids = (0..6)
             .map(|index| {
@@ -6735,7 +7653,7 @@ mod tests {
         let folder = db.add_folder("/test/merge-validation").unwrap();
         let mut file = ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: "/test/merge-validation/a.png".to_string(),
             size_bytes: 1,
             modified_at: 1,
@@ -6748,6 +7666,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let id1 = db.upsert_file(&file).unwrap();
         file.path = "/test/merge-validation/b.png".to_string();
@@ -6773,7 +7697,7 @@ mod tests {
 
         let make_file = |path: &str| ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: path.to_string(),
             size_bytes: 100,
             modified_at: 1000,
@@ -6786,6 +7710,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         db.upsert_file(&make_file("/library/root_img.png")).unwrap();

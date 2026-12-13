@@ -73,7 +73,7 @@ fn generate_mock_files(folder_id: i64, start_index: usize, count: usize) -> Vec<
 
             ImageFile {
                 id: None,
-                folder_id,
+                folder_id: Some(folder_id),
                 path: format!("F:/benchmark_media/folder_{}/image_{:06}.png", folder_id, i),
                 size_bytes: 1_200_000 + ((i % 1_000_000) as u64),
                 modified_at: 1_700_000_000 + (i as i64),
@@ -94,6 +94,12 @@ fn generate_mock_files(folder_id: i64, start_index: usize, count: usize) -> Vec<
                     None
                 },
                 stack_order: (i % 20) as i32,
+                notes: None,
+                source_url: None,
+                content_hash: None,
+                source_title: None,
+                captured_at: None,
+                capture_channel: None,
             }
         })
         .collect()

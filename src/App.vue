@@ -9,6 +9,8 @@ import type {
   Album,
   AppInfo,
   AutoStackResult,
+  CaptureDuplicatePrompt,
+  CaptureIngestReport,
   CursorFilePage,
   FileSortField,
   FilePage,
@@ -24,9 +26,23 @@ import type {
   SortDirection,
   Tag,
   StackSummary,
+  SmartFolder,
+  SmartFolderCount,
   ExportSummary,
   TransformJobReceipt,
 } from "./types";
+import { targetCriteria } from "./utils/context-actions";
+import {
+  clipboardImage,
+  droppedFilePath,
+  fileToBase64,
+  isInternalGalleryDrag,
+  isTextEntry,
+  pastedImageName,
+  readRememberedDestination,
+  shouldCapturePaste,
+  writeRememberedDestination,
+} from "./utils/capture";
 import { getFileName } from "./utils/image";
 import TitleBar from "./components/TitleBar.vue";
 import MenuBar from "./components/MenuBar.vue";
@@ -91,6 +107,10 @@ const AutoTagModal = defineAsyncComponent(() => import("./components/AutoTagModa
 const ClipManagerModal = defineAsyncComponent(() => import("./components/ClipManagerModal.vue"));
 const LoraManagerModal = defineAsyncComponent(() => import("./components/LoraManagerModal.vue"));
 const AddFolderModal = defineAsyncComponent(() => import("./components/AddFolderModal.vue"));
+const SmartFolderModal = defineAsyncComponent(() => import("./components/SmartFolderModal.vue"));
+const EagleImportModal = defineAsyncComponent(() => import("./components/EagleImportModal.vue"));
+const FolderTagsModal = defineAsyncComponent(() => import("./components/FolderTagsModal.vue"));
+const CaptureFlow = defineAsyncComponent(() => import("./components/CaptureFlow.vue"));
 const OnboardingModal = defineAsyncComponent(() => import("./components/OnboardingModal.vue"));
 const CompareModal = defineAsyncComponent(() => import("./components/CompareModal.vue"));
 const StackMergeWarningModal = defineAsyncComponent(
@@ -116,6 +136,9 @@ const libraryCounts = ref<LibraryCounts | null>(null);
 const albums = ref<Album[]>([]);
 const albumCounts = ref<Record<number, number>>({});
 const tagCounts = ref<Record<number, number>>({});
+const smartFolders = ref<SmartFolder[]>([]);
+const smartFolderCounts = ref<Record<number, number>>({});
+const smartFolderErrors = ref<Record<number, string>>({});
 const tags = ref<Tag[]>([]);
 const activeTarget = ref<NavTarget>({ type: "all" });
 const files = shallowRef<ImageFile[]>([]);
@@ -198,6 +221,11 @@ const autoTagTargetFile = ref<ImageFile | null>(null);
 const inspectorRef = ref<InstanceType<typeof InspectorPane> | null>(null);
 const lightboxRef = ref<InstanceType<typeof LightboxModal> | null>(null);
 const addFolderModalOpen = ref(false);
+const smartFolderModalOpen = ref(false);
+const smartFolderEditing = ref<SmartFolder | null>(null);
+const smartFolderInitialQuery = ref("");
+const eagleImportModalOpen = ref(false);
+const folderTagsTarget = ref<Folder | null>(null);
 const onboardingModalOpen = ref(false);
 /** Session-level guard: once the onboarding modal is dismissed it can never reopen. */
 let onboardingDismissedThisSession = false;
@@ -218,6 +246,37 @@ const batchTransformFilesList = ref<ImageFile[]>([]);
 const legacyMigrationModalOpen = ref(false);
 const allowOverrideExistingPrompt = ref(false);
 
+// --- Capture (paste / drop) ------------------------------------------------
+// One flat flow rather than a modal: a drop can be in flight while the user
+// changes the destination, and the state is small enough to keep here.
+//
+// The paste state keeps the `File` local and passes the flow a version with
+// the bytes removed, so the bytes never become reactive state.
+type CaptureFlowView =
+  | { phase: "destination"; source: "paste"; folderId: number | null }
+  | { phase: "destination"; source: "drop"; paths: string[]; folderId: number | null }
+  | { phase: "duplicates"; paths: string[]; folderId: number | null; prompts: CaptureDuplicatePrompt[] }
+  | { phase: "busy"; folderId: number | null; label: string; completed: number; total: number };
+
+type CaptureState =
+  | { phase: "idle" }
+  | { phase: "destination"; source: "paste"; file: File; folderId: number | null }
+  | Exclude<CaptureFlowView, { phase: "destination"; source: "paste" }>;
+
+const captureState = ref<CaptureState>({ phase: "idle" });
+const captureFlowView = computed<CaptureFlowView | null>(() => {
+  const state = captureState.value;
+  if (state.phase === "idle") return null;
+  if (state.phase === "destination" && state.source === "paste") {
+    return { phase: "destination", source: "paste", folderId: state.folderId };
+  }
+  return state;
+});
+const rememberedCaptureFolder = ref<number | null>(
+  readRememberedDestination({ getItem: (key) => getStorageItem(key) }),
+);
+const captureDropActive = ref(false);
+
 const isAnyModalOpen = computed(() =>
   updateModalOpen.value ||
   settingsModalOpen.value ||
@@ -232,6 +291,9 @@ const isAnyModalOpen = computed(() =>
   clipModalOpen.value ||
   loraModalOpen.value ||
   addFolderModalOpen.value ||
+  smartFolderModalOpen.value ||
+  eagleImportModalOpen.value ||
+  folderTagsTarget.value != null ||
   onboardingModalOpen.value ||
   compareModalOpen.value ||
   cullModalOpen.value ||
@@ -435,6 +497,7 @@ let organizeLibraryNoticeTimer: ReturnType<typeof setTimeout> | null = null;
 
 let unlisten: UnlistenFn | null = null;
 let unlistenLibraryChanges: UnlistenFn | null = null;
+let unlistenCaptureProgress: UnlistenFn | null = null;
 let libraryRefreshTimer: ReturnType<typeof setTimeout> | null = null;
 const pendingChangedFolders = new Set<number>();
 
@@ -460,6 +523,10 @@ function scheduleLibraryRefresh(event?: LibraryFilesChanged) {
       activeTarget.value.type === "all" ||
       activeTarget.value.type === "favorites" ||
       activeTarget.value.type === "nsfw" ||
+      // The Inbox and Smart Folders are derived views: any change can add to
+      // or remove from them, so they refresh alongside the general count.
+      activeTarget.value.type === "inbox" ||
+      activeTarget.value.type === "smart_folder" ||
       (activeTarget.value.type === "folder" && changed.has(activeTarget.value.folder.id));
 
     if (affectsActiveView) {
@@ -647,6 +714,18 @@ function handleWindowKeyDown(e: KeyboardEvent) {
       // The dialog owns completion and persistence.
       return;
     }
+    if (smartFolderModalOpen.value) {
+      smartFolderModalOpen.value = false;
+      return;
+    }
+    if (eagleImportModalOpen.value) {
+      eagleImportModalOpen.value = false;
+      return;
+    }
+    if (folderTagsTarget.value) {
+      folderTagsTarget.value = null;
+      return;
+    }
     if (addFolderModalOpen.value) {
       addFolderModalOpen.value = false;
       return;
@@ -823,6 +902,30 @@ onMounted(async () => {
     "library-files-changed",
     (event) => scheduleLibraryRefresh(event.payload),
   );
+  unlistenCaptureProgress = await listen<{
+    folder_id: number | null;
+    completed: number;
+    total: number;
+    name: string;
+    stored: number;
+    duplicates: number;
+    failed: number;
+  }>("omera://capture-progress", (event) => {
+    if (captureState.value.phase !== "busy") return;
+    captureState.value = {
+      ...captureState.value,
+      completed: event.payload.completed,
+      total: event.payload.total,
+    };
+  });
+
+  // Capture listens on `window` rather than on the gallery element so a paste
+  // works wherever focus is, with the text-field guard inside the handler.
+  window.addEventListener("paste", onCapturePaste);
+  window.addEventListener("drop", onWindowDrop);
+  window.addEventListener("dragenter", onWindowDragEnter);
+  window.addEventListener("dragover", onWindowDragOver);
+  window.addEventListener("dragleave", onWindowDragLeave);
 
   unlistenThumb = await listen<{ current: number; total: number; done: boolean }>(
     "thumbnail-progress",
@@ -845,11 +948,17 @@ onMounted(async () => {
 
 onUnmounted(() => {
   window.removeEventListener("keydown", handleWindowKeyDown);
+  window.removeEventListener("paste", onCapturePaste);
+  window.removeEventListener("drop", onWindowDrop);
+  window.removeEventListener("dragenter", onWindowDragEnter);
+  window.removeEventListener("dragover", onWindowDragOver);
+  window.removeEventListener("dragleave", onWindowDragLeave);
   collaborationSync.stop();
   if (organizeLibraryNoticeTimer) clearTimeout(organizeLibraryNoticeTimer);
   if (libraryRefreshTimer) clearTimeout(libraryRefreshTimer);
   unlisten?.();
   unlistenLibraryChanges?.();
+  unlistenCaptureProgress?.();
   unlistenThumb?.();
 });
 
@@ -882,9 +991,40 @@ async function runBackgroundStartupScan(intervalMinutes: number) {
 
 async function refreshCounts() {
   try {
-    libraryCounts.value = await invoke<LibraryCounts>("get_library_counts");
+    const counts = await invoke<{ inbox: number; folders: Record<number, number>; tags: Record<number, number> }>("get_sidebar_counts");
+    libraryCounts.value = {
+      total: libraryCounts.value?.total ?? 0,
+      folders: counts.folders,
+      favorites: libraryCounts.value?.favorites,
+      nsfw: libraryCounts.value?.nsfw,
+      inbox: counts.inbox,
+    };
+    // Effective tag counts include opt-in folder inheritance, so a folder tag
+    // and the sidebar agree with what `tag:` returns.
+    tagCounts.value = counts.tags;
   } catch (e) {
     console.error("Failed to fetch library counts:", e);
+  }
+  void refreshSmartFolderCounts();
+}
+
+async function refreshSmartFolderCounts() {
+  try {
+    const [folders, counts] = await Promise.all([
+      invoke<SmartFolder[]>("list_smart_folders"),
+      invoke<SmartFolderCount[]>("smart_folder_counts"),
+    ]);
+    smartFolders.value = folders;
+    const map: Record<number, number> = {};
+    const errors: Record<number, string> = {};
+    for (const entry of counts) {
+      map[entry.id] = entry.count;
+      if (entry.error) errors[entry.id] = entry.error;
+    }
+    smartFolderCounts.value = map;
+    smartFolderErrors.value = errors;
+  } catch (e) {
+    console.error("Failed to load Smart Folders:", e);
   }
 }
 
@@ -976,6 +1116,10 @@ const targetTitle = computed(() => {
       return `📚 ${activeTarget.value.album.name}`;
     case "tag":
       return `🏷️ #${activeTarget.value.tag.name}`;
+    case "inbox":
+      return t.value.nav.inbox;
+    case "smart_folder":
+      return `⌕ ${activeTarget.value.smartFolder.name}`;
   }
 });
 
@@ -994,7 +1138,9 @@ const galleryContextKey = computed(() =>
           ? ["album", activeTarget.value.album.id]
           : activeTarget.value.type === "tag"
             ? ["tag", activeTarget.value.tag.id]
-            : activeTarget.value.type,
+            : activeTarget.value.type === "smart_folder"
+              ? ["smart_folder", activeTarget.value.smartFolder.id, activeTarget.value.smartFolder.query]
+              : activeTarget.value.type,
     query: searchQuery.value.trim(),
     semantic: isSemanticSearch.value,
     similarity: similaritySourceFile.value?.id,
@@ -1915,27 +2061,13 @@ async function loadFiles() {
 }
 
 function currentPagedCriteria(offset: number, cursor?: PageCursor | null): SearchCriteria {
-  const criteria: SearchCriteria = {
+  return targetCriteria(activeTarget.value, folders.value, {
     sort: sortField.value,
     direction: sortDirection.value,
     limit: GALLERY_PAGE_SIZE,
     offset,
     cursor: cursor ?? null,
-  };
-  if (activeTarget.value.type === "folder") {
-    criteria.folder_id = activeTarget.value.folder.id;
-    if (activeTarget.value.subfolderPath) {
-      criteria.folder_path = activeTarget.value.subfolderPath;
-    }
-    if (activeTarget.value.recursive !== undefined) {
-      criteria.recursive = activeTarget.value.recursive;
-    }
-  }
-  else if (activeTarget.value.type === "favorites") criteria.is_favorite = true;
-  else if (activeTarget.value.type === "nsfw") criteria.is_nsfw = true;
-  else if (activeTarget.value.type === "album") criteria.album_id = activeTarget.value.album.id;
-  else if (activeTarget.value.type === "tag") criteria.tag_id = activeTarget.value.tag.id;
-  return criteria;
+  });
 }
 
 function toggleRecursiveView() {
@@ -2133,6 +2265,283 @@ function onFilterByHash(modelHash: string) {
   activeCriteria.value = { ...activeCriteria.value, model_hash: modelHash };
   searchQuery.value = criteriaToQuery(activeCriteria.value);
   void loadFiles();
+}
+
+function openSmartFolderModal(query: string | null) {
+  smartFolderEditing.value = null;
+  smartFolderInitialQuery.value = query ?? searchQuery.value.trim();
+  smartFolderModalOpen.value = true;
+}
+
+function editSmartFolder(folder: SmartFolder) {
+  smartFolderEditing.value = folder;
+  smartFolderInitialQuery.value = folder.query;
+  smartFolderModalOpen.value = true;
+}
+
+async function onSmartFolderSaved(folder: SmartFolder) {
+  smartFolderModalOpen.value = false;
+  smartFolderEditing.value = null;
+  await refreshSmartFolderCounts();
+  activeTarget.value = { type: "smart_folder", smartFolder: folder };
+  selectedFile.value = null;
+  lightboxFile.value = null;
+  void loadFiles();
+}
+
+async function onFolderTagsChanged() {
+  await refreshCounts();
+  void loadFiles();
+}
+
+async function onEagleImported() {
+  await reloadFolders();
+  await refreshCounts();
+  await loadFiles();
+}
+
+async function deleteSmartFolder(folder: SmartFolder) {
+  try {
+    await invoke("delete_smart_folder", { id: folder.id });
+    if (activeTarget.value.type === "smart_folder" && activeTarget.value.smartFolder.id === folder.id) {
+      activeTarget.value = { type: "all" };
+    }
+    await refreshSmartFolderCounts();
+    void loadFiles();
+  } catch (e) {
+    error.value = String(e);
+  }
+}
+
+// --- Capture: paste and drop ----------------------------------------------
+//
+// Both paths converge on `runCapture`, so cancellation, the destination
+// memory, the duplicate prompt and the refresh behave identically.
+
+function captureDestinationLabel(folderId: number | null): string {
+  if (folderId == null) return t.value.capture.destinationInbox;
+  const folder = folders.value.find((candidate) => candidate.id === folderId);
+  if (!folder) return t.value.capture.destinationInbox;
+  const parts = folder.path.replace(/[\\/]+$/, "").split(/[\\/]/);
+  return parts[parts.length - 1] || folder.path;
+}
+
+function rememberCaptureDestination(folderId: number | null) {
+  rememberedCaptureFolder.value = folderId;
+  writeRememberedDestination(
+    { setItem: (key, value) => setStorageItem(key, value) },
+    folderId,
+  );
+}
+
+function clearCaptureFlow() {
+  captureState.value = { phase: "idle" };
+  captureDropActive.value = false;
+}
+
+function announceCaptureReport(report: CaptureIngestReport, folderId: number | null) {
+  const stored = report.items.filter((item) => item.status === "stored").length;
+  const duplicates = report.items.filter((item) => item.status === "duplicate").length;
+  const failed = report.items.filter((item) => item.status === "failed").length;
+  const canceled = report.items.some((item) => item.status === "canceled");
+  if (canceled && stored === 0 && duplicates === 0) {
+    notification.showToast(t.value.capture.canceled, "info");
+  } else if (report.items.length === 1 && report.items[0].status !== "failed") {
+    const single = report.items[0];
+    notification.showSuccess(
+      folderId == null
+        ? t.value.capture.pastedInbox.replace("{name}", single.name)
+        : t.value.capture.pasted.replace("{name}", single.name).replace("{folder}", captureDestinationLabel(folderId)),
+    );
+  } else {
+    const message = (folderId == null ? t.value.capture.dropDoneInbox : t.value.capture.dropDone)
+      .replace("{stored}", String(stored))
+      .replace("{duplicates}", String(duplicates))
+      .replace("{failed}", String(failed));
+    if (failed > 0) notification.showToast(message, "warning");
+    else notification.showSuccess(message);
+  }
+  const failure = report.items.find((item) => item.error);
+  if (failure?.error) notification.showError(failure.error);
+}
+
+/** Select freshly captured items once the gallery has reloaded. */
+async function focusCapturedItems(fileIds: number[]) {
+  if (fileIds.length === 0) return;
+  const ids = new Set(fileIds);
+  await loadFiles();
+  const loaded = files.value.filter((file) => file.id != null && ids.has(file.id));
+  if (loaded.length > 0) {
+    selectedFilePaths.value = new Set(loaded.map((file) => file.path));
+    selectedFile.value = loaded[0];
+  }
+}
+
+async function runCapture(options: {
+  source: "paste" | "drop";
+  folderId: number | null;
+  paths?: string[];
+  file?: File;
+  reuseExisting: boolean;
+}) {
+  const { source, folderId, reuseExisting } = options;
+  const total = source === "drop" ? (options.paths?.length ?? 0) : 1;
+  captureState.value = {
+    phase: "busy",
+    folderId,
+    label: source === "paste"
+      ? t.value.capture.pasting
+      : t.value.capture.dropImporting.replace("{count}", String(total)),
+    completed: 0,
+    total,
+  };
+  try {
+    let report: CaptureIngestReport;
+    if (source === "paste" && options.file) {
+      const bytesBase64 = await fileToBase64(options.file);
+      report = await invoke<CaptureIngestReport>("capture_clipboard_image", {
+        payload: {
+          name: pastedImageName(options.file.type || "image/png"),
+          bytesBase64,
+          folderId,
+          reuseExisting,
+        },
+      });
+    } else {
+      report = await invoke<CaptureIngestReport>("capture_drop_files", {
+        paths: options.paths ?? [],
+        folderId,
+        reuseExisting,
+      });
+    }
+    clearCaptureFlow();
+    announceCaptureReport(report, folderId);
+    if (report.file_ids.length > 0) {
+      await refreshCounts();
+      await focusCapturedItems(report.file_ids);
+    }
+  } catch (error) {
+    clearCaptureFlow();
+    notification.showError(
+      (source === "paste" ? t.value.capture.pasteFailed : t.value.capture.dropFailed)
+        .replace("{error}", String(error)),
+    );
+  }
+}
+
+/** Start a paste: read the image off the clipboard, then ask where it goes. */
+async function onCapturePaste(event: ClipboardEvent) {
+  const items = event.clipboardData?.items ?? null;
+  const file = clipboardImage(items);
+  const allowed = shouldCapturePaste({
+    defaultPrevented: event.defaultPrevented,
+    target: event.target,
+    activeElement: document.activeElement,
+    dialogOpen: hasActiveDialog(),
+    hasFiles: file != null,
+  });
+  if (!allowed || !file) {
+    // A pasted image into a text field is left to the field. When an image is
+    // pasted with nothing editable focused, it is still prevented so no data
+    // URL is inserted into the gallery, and the paste is announced as ignored.
+    if (file && !isTextEntry(event.target) && !isTextEntry(document.activeElement) && !hasActiveDialog()) {
+      event.preventDefault();
+      notification.showToast(t.value.capture.pasteText, "info");
+    }
+    return;
+  }
+  event.preventDefault();
+  const folderId = rememberedCaptureFolder.value;
+  captureState.value = { phase: "destination", source: "paste", file, folderId };
+}
+
+function onCaptureDestinationChosen(folderId: number | null) {
+  const state = captureState.value;
+  if (state.phase !== "destination") return;
+  rememberCaptureDestination(folderId);
+  if (state.source === "paste") {
+    void runCapture({ source: "paste", folderId, file: state.file, reuseExisting: true });
+    return;
+  }
+  void beginDropWithDuplicateCheck(state.paths, folderId);
+}
+
+/** Check a drop for existing content before writing anything. */
+async function beginDropWithDuplicateCheck(paths: string[], folderId: number | null) {
+  captureState.value = { phase: "busy", folderId, label: t.value.capture.dropImporting.replace("{count}", String(paths.length)), completed: 0, total: paths.length };
+  let prompts: CaptureDuplicatePrompt[] = [];
+  try {
+    prompts = await invoke<CaptureDuplicatePrompt[]>("find_dropped_duplicates", { paths });
+  } catch (error) {
+    // Duplicate detection is an offer, not a gate: a failure to check must not
+    // block the import, so fall through to the plain path.
+    void error;
+  }
+  if (prompts.length === 0) {
+    await runCapture({ source: "drop", folderId, paths, reuseExisting: true });
+    return;
+  }
+  captureState.value = { phase: "duplicates", paths, folderId, prompts };
+}
+
+function onDuplicateChoice(reuseExisting: boolean) {
+  const state = captureState.value;
+  if (state.phase !== "duplicates") return;
+  void runCapture({
+    source: "drop",
+    folderId: state.folderId,
+    paths: state.paths,
+    reuseExisting,
+  });
+}
+
+async function cancelCapture() {
+  try {
+    await invoke("cancel_capture_ingest");
+  } catch (error) {
+    void error;
+  }
+  clearCaptureFlow();
+  notification.showToast(t.value.capture.canceled, "info");
+}
+
+/** Window-level drop: files only, never the gallery's own payload. */
+function onWindowDrop(event: DragEvent) {
+  captureDropActive.value = false;
+  if (isInternalGalleryDrag(event)) return;
+  const files = event.dataTransfer?.files;
+  if (!files || files.length === 0) return;
+  event.preventDefault();
+  const paths = Array.from(files)
+    .map(droppedFilePath)
+    .filter((path): path is string => path != null);
+  if (paths.length === 0) return;
+  captureState.value = {
+    phase: "destination",
+    source: "drop",
+    paths,
+    folderId: rememberedCaptureFolder.value,
+  };
+}
+
+function onWindowDragEnter(event: DragEvent) {
+  if (isInternalGalleryDrag(event)) return;
+  if (!event.dataTransfer?.types?.includes("Files")) return;
+  captureDropActive.value = true;
+}
+
+/** A file drag must be accepted here; the browser rejects the drop otherwise. */
+function onWindowDragOver(event: DragEvent) {
+  if (isInternalGalleryDrag(event)) return;
+  if (!event.dataTransfer?.types?.includes("Files")) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = "copy";
+  captureDropActive.value = true;
+}
+
+function onWindowDragLeave(event: DragEvent) {
+  // `relatedTarget` is null when the pointer leaves the window entirely.
+  if (event.relatedTarget == null) captureDropActive.value = false;
 }
 
 async function onDropMoveFiles(payload: { filePaths: string[]; folderId: number }) {
@@ -2348,6 +2757,8 @@ function onResetZoom() {
           :can-organize-all="folders.length > 0"
           :organizing="organizeLibraryRunning"
           @add-folder="onAddFolderFromMenu"
+          @import-eagle-library="eagleImportModalOpen = true"
+          @new-smart-folder="openSmartFolderModal(null)"
           @scan-active="onScanActiveFromMenu"
           @rescan-all="onRescanAllFromMenu"
           @open-db-manager="dbManagerModalOpen = true"
@@ -2427,6 +2838,9 @@ function onResetZoom() {
         :album-counts="albumCounts"
         :tags="tags"
         :tag-counts="tagCounts"
+        :smart-folders="smartFolders"
+        :smart-folder-counts="smartFolderCounts"
+        :smart-folder-errors="smartFolderErrors"
         :active-target="activeTarget"
         :progress="progress"
         @folder-added="onFolderAdded"
@@ -2441,6 +2855,11 @@ function onResetZoom() {
         @open-db-manager="dbManagerModalOpen = true"
         @open-shortcuts-help="shortcutsHelpModalOpen = true"
         @open-add-folder-modal="addFolderModalOpen = true"
+        @open-smart-folder-modal="openSmartFolderModal"
+        @edit-smart-folder="editSmartFolder"
+        @delete-smart-folder="deleteSmartFolder"
+        @open-eagle-import="eagleImportModalOpen = true"
+        @open-folder-tags="folderTagsTarget = $event"
         @move-files-to-folder="onDropMoveFiles"
         @add-files-to-album="onDropAddFilesToAlbum"
         @import-external-files-to-album="onDropImportExternalFilesToAlbum"
@@ -2724,6 +3143,28 @@ function onResetZoom() {
             @export-selected="handleOpenExportModal()"
             @transform-selected="handleOpenBatchTransformModal()"
           />
+
+          <!-- Capture is an inline flow, not a modal: a 50-file drop can run
+               while the destination picker is still open. -->
+          <CaptureFlow
+            v-if="captureFlowView"
+            :state="captureFlowView"
+            :folders="folders"
+            :remembered-id="rememberedCaptureFolder"
+            @choose-destination="onCaptureDestinationChosen"
+            @choose-duplicate="onDuplicateChoice"
+            @cancel="cancelCapture"
+            @close="clearCaptureFlow"
+          />
+
+          <Transition name="capture-drop">
+            <div v-if="captureDropActive" class="capture-drop-overlay" aria-hidden="true">
+              <div class="capture-drop-card">
+                <span class="capture-drop-icon">⬇</span>
+                <span>{{ t.capture.destination }}</span>
+              </div>
+            </div>
+          </Transition>
         </div>
         <LightboxModal
           v-else-if="lightboxFile" ref="lightboxRef" embedded v-model:details-open="inspectorOpen"
@@ -2897,6 +3338,29 @@ function onResetZoom() {
       v-if="addFolderModalOpen"
       @close="addFolderModalOpen = false"
       @folder-added="onFolderAdded"
+    />
+
+    <SmartFolderModal
+      v-if="smartFolderModalOpen"
+      :initial-query="smartFolderInitialQuery"
+      :editing="smartFolderEditing"
+      @close="smartFolderModalOpen = false"
+      @saved="onSmartFolderSaved"
+    />
+
+    <FolderTagsModal
+      v-if="folderTagsTarget"
+      :folder="folderTagsTarget"
+      :tags="tags"
+      @close="folderTagsTarget = null"
+      @changed="onFolderTagsChanged"
+    />
+
+    <EagleImportModal
+      v-if="eagleImportModalOpen"
+      :folders="folders"
+      @close="eagleImportModalOpen = false"
+      @imported="onEagleImported"
     />
 
     <!-- Onboarding Setup Wizard Modal -->
@@ -3256,6 +3720,44 @@ function onResetZoom() {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.capture-drop-overlay {
+  position: absolute;
+  inset: 12px;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--color-accent, #8b5cf6);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-accent, #8b5cf6) 12%, transparent);
+  pointer-events: none;
+}
+
+.capture-drop-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--color-bg-primary, #14141a);
+  color: var(--color-text-primary, #e5e7eb);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.capture-drop-icon { font-size: 16px; }
+
+.capture-drop-enter-active,
+.capture-drop-leave-active { transition: opacity 0.12s ease; }
+.capture-drop-enter-from,
+.capture-drop-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-drop-enter-active,
+  .capture-drop-leave-active { transition: none; }
 }
 
 .organize-library-notice {

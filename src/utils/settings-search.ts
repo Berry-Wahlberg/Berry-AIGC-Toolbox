@@ -1,4 +1,4 @@
-export type SettingsTab = "general" | "display" | "stacking" | "interop" | "collaboration" | "cloudBackup" | "parsers" | "developer" | "about";
+export type SettingsTab = "general" | "display" | "stacking" | "interop" | "capture" | "collaboration" | "cloudBackup" | "parsers" | "developer" | "about";
 export interface SettingsSearchEntry { tab: SettingsTab; id: string; target: string; label: string; description: string; category: string }
 // Index translated descriptions only. Configuration values and credentials never enter the index.
 const specifications: [SettingsTab, string, string, string][] = [
@@ -21,6 +21,11 @@ const specifications: [SettingsTab, string, string, string][] = [
   ["stacking", "settings.stackTimeWindow", "settings.stackTimeWindowDesc", "settings.stackTimeWindow"],
   ["interop", "interop.comfyUrl", "", "interop.comfyUrl"],
   ["interop", "interop.webuiUrl", "", "interop.webuiUrl"],
+  ["capture", "captureSettings.captureTitle", "captureSettings.captureSubtitle", "category-capture"],
+  ["capture", "captureSettings.captureEnable", "captureSettings.captureEnableDesc", "captureSettings.captureEnable"],
+  ["capture", "captureSettings.capturePort", "captureSettings.capturePortDesc", "captureSettings.capturePort"],
+  ["capture", "captureSettings.capturePairings", "captureSettings.captureNoPairings", "category-capture"],
+  ["capture", "captureSettings.captureInstallTitle", "captureSettings.captureInstallStep3", "category-capture"],
   ["collaboration", "settings.storageBackend", "review.remoteUnavailable", "settings.storageBackend"],
   ["collaboration", "settings.clientId", "settings.clientIdDesc", "settings.clientId"],
   ["collaboration", "settings.syncStatus", "settings.lastSynced", "settings.syncStatus"],
@@ -59,6 +64,7 @@ const categories: Record<SettingsTab, string> = {
   "display": "settings.tabs.display",
   "stacking": "settings.tabs.stacking",
   "interop": "interop.title",
+  "capture": "captureSettings.captureTab",
   "collaboration": "settings.tabs.collaboration",
   "cloudBackup": "settings.tabs.cloudBackup",
   "parsers": "settings.tabs.parsers",

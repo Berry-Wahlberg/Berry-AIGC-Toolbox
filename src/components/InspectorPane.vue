@@ -2,7 +2,7 @@
 import AppIcon from "./AppIcon.vue";
 import { computed, ref, watch, onBeforeUnmount, defineAsyncComponent } from "vue";
 import { invoke } from "@tauri-apps/api/core";
-import type { DetectedLora, ImageFile, Tag } from "../types";
+import type { DetectedLora, FileTagBreakdown, ImageFile, Tag } from "../types";
 import { assetUrl, formatBytes, formatDuration, formatPlatformName, getFileName, normalizePath } from "../utils/image";
 import { getThumbnailUrl } from "../utils/thumbnail";
 import { rawMetadata } from "../utils/inspector";
@@ -52,6 +52,7 @@ defineExpose({
 });
 
 const fileTags = ref<Tag[]>([]);
+const inheritedTags = ref<Tag[]>([]);
 const detectedLoras = ref<DetectedLora[]>([]);
 const triggerCopied = ref<string | null>(null);
 const promptCopied = ref(false);
@@ -84,7 +85,7 @@ watch([() => props.file?.id, () => props.file?.path, () => props.file?.modified_
   rawExpanded.value = false;
   promptExpanded.value = false;
   revealedNsfw.value = false;
-  thumbUrl.value = ""; fileTags.value = []; detectedLoras.value = [];
+  thumbUrl.value = ""; fileTags.value = []; inheritedTags.value = []; detectedLoras.value = [];
   if (snapshot && !props.embedded) {
     void getThumbnailUrl(snapshot).then(url => {
       if (request === thumbnailRequest && isCurrent(snapshot)) thumbUrl.value = url;
@@ -119,11 +120,31 @@ async function loadDetectedLoras() {
 async function loadTags() {
   const snapshot = props.file;
   const request = ++tagsRequest;
-  if (snapshot?.id == null) { fileTags.value = []; return; }
+  if (snapshot?.id == null) { fileTags.value = []; inheritedTags.value = []; return; }
+  // Direct versus inherited is what tells a user "my folder tagged this", so
+  // the Inspector asks for the breakdown. Older or partial backends answer
+  // without one; fall back to the flat list rather than hiding every tag.
   try {
-    const tags = await invoke<Tag[]>("get_file_tags", { fileId: snapshot.id });
-    if (request === tagsRequest && isCurrent(snapshot)) fileTags.value = tags;
-  } catch { if (request === tagsRequest && isCurrent(snapshot)) fileTags.value = []; }
+    const breakdown = await invoke<FileTagBreakdown>("get_file_tag_breakdown", { fileId: snapshot.id });
+    if (!Array.isArray(breakdown?.direct)) throw new Error("breakdown unavailable");
+    if (request === tagsRequest && isCurrent(snapshot)) {
+      fileTags.value = breakdown.direct;
+      inheritedTags.value = Array.isArray(breakdown.inherited) ? breakdown.inherited : [];
+    }
+  } catch {
+    try {
+      const tags = await invoke<Tag[]>("get_file_tags", { fileId: snapshot.id });
+      if (request === tagsRequest && isCurrent(snapshot)) {
+        fileTags.value = Array.isArray(tags) ? tags : [];
+        inheritedTags.value = [];
+      }
+    } catch {
+      if (request === tagsRequest && isCurrent(snapshot)) {
+        fileTags.value = [];
+        inheritedTags.value = [];
+      }
+    }
+  }
 }
 
 const notification = useNotification();
@@ -708,8 +729,8 @@ function onWorkflowDragStart(e: DragEvent) {
           <span class="section-title">{{ t.nav.tags }}</span>
           <button class="copy-btn" :disabled="file.id == null" @click="file.id != null && emit('openTagModal', file.id)">{{ t.preview.addTag }}</button>
         </div>
-        <p v-if="!fileTags.length" class="empty-field">{{ t.workbench.noTags }}</p>
-        <div v-else class="tag-chips">
+        <p v-if="!fileTags.length && !inheritedTags.length" class="empty-field">{{ t.workbench.noTags }}</p>
+        <div v-if="fileTags.length" class="tag-chips">
           <span
             v-for="tag in fileTags"
             :key="tag.id"
@@ -725,6 +746,20 @@ function onWorkflowDragStart(e: DragEvent) {
             >
               ×
             </button>
+          </span>
+        </div>
+        <div v-if="inheritedTags.length" class="tag-chips inherited-tags">
+          <span class="inherited-label">{{ t.workbench.inheritedTags }}</span>
+          <span
+            v-for="tag in inheritedTags"
+            :key="`inherited-${tag.id}`"
+            class="tag-pill inherited"
+            :class="{ inheritedTag: true }"
+            :style="{ borderColor: tag.color || '#8b5cf6' }"
+            :title="t.workbench.inheritedTagHint"
+          >
+            <span class="tag-dot" :style="{ backgroundColor: tag.color || '#8b5cf6' }"></span>
+            {{ tag.name }}
           </span>
         </div>
       </div>
@@ -994,6 +1029,9 @@ function onWorkflowDragStart(e: DragEvent) {
   text-overflow: ellipsis;
 }
 
+.tag-chips.inherited-tags { margin-top: 6px; opacity: .85; }
+.inherited-label { font-size: 11px; opacity: .7; margin-right: 4px; align-self: center; }
+.tag-pill.inherited { border-style: dashed; }
 .file-meta-tags {
   display: flex;
   flex-wrap: wrap;

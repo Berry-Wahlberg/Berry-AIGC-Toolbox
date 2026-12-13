@@ -47,10 +47,14 @@ test('slow tag/LoRA replies cannot overwrite the newly selected image', async ()
   const pending = [];
   await withProductionComponent('InspectorPane', { file: generated, embedded: true }, (command, args) => {
     if (args.fileId === 2) return new Promise(resolve => pending.push([command, resolve]));
+    if (command === 'get_file_tag_breakdown') return Promise.resolve({ direct: [{ id: 3, name: 'Current tag' }], inherited: [] });
     return Promise.resolve(command === 'get_file_tags' ? [{ id: 3, name: 'Current tag' }] : []);
   }, async ({ controls, props }) => {
     props.file = photo; await nextTick(); await nextTick();
-    for (const [command, resolve] of pending) resolve(command === 'get_file_tags' ? [{ id: 4, name: 'Stale tag' }] : [{ name: 'stale LoRA' }]);
+    for (const [command, resolve] of pending) {
+      if (command === 'get_file_tag_breakdown') resolve({ direct: [{ id: 4, name: 'Stale tag' }], inherited: [] });
+      else resolve(command === 'get_file_tags' ? [{ id: 4, name: 'Stale tag' }] : [{ name: 'stale LoRA' }]);
+    }
     await nextTick(); await nextTick();
     assert.equal(controls.fileTags.value[0].name, 'Current tag');
     assert.equal(controls.detectedLoras.value.length, 0);
