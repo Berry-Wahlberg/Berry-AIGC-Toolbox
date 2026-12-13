@@ -9,6 +9,9 @@ const props = defineProps<{
   tags: Tag[];
 }>();
 
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
+
 const emit = defineEmits<{
   close: [];
   changed: [];
@@ -138,8 +141,8 @@ async function toggleInheritance() {
         <div v-if="loading" class="form-hint">{{ t.folderTags.loading }}</div>
         <template v-else>
           <div v-if="view?.tags.length" class="tag-chips">
-            <span v-for="tag in view.tags" :key="tag.id" class="tag-pill" :style="{ borderColor: tag.color || '#8b5cf6' }">
-              <span class="tag-dot" :style="{ backgroundColor: tag.color || '#8b5cf6' }"></span>
+            <span v-for="tag in view.tags" :key="tag.id" class="tag-pill" :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }">
+              <span class="tag-dot" :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"></span>
               {{ tag.name }}
               <button type="button" class="tag-del-btn" :disabled="saving" :aria-label="`${t.nav.remove} ${tag.name}`" @click="detachTag(tag.id)">×</button>
             </span>

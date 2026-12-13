@@ -6,13 +6,13 @@ defineProps<{ modelValue: AppTheme }>();
 const emit = defineEmits<{ "update:modelValue": [theme: AppTheme] }>();
 const name = useId();
 const choices = [
-  // Swatches name the depth and the accent each theme resolves to. Violet is
-  // retired: a stored preference degrades to the brand default, so it is not
-  // offered as a choice.
-  { theme: "system", label: "themeSystem", colors: ["#F0F2F5", "#18181D", "#12B5CB"] },
-  { theme: "midnight", label: "themeMidnight", colors: ["#0B0B0E", "#1E1E24", "#12B5CB"] },
-  { theme: "graphite", label: "themeGraphite", colors: ["#1E1E24", "#33333D", "#94A3B8"] },
-  { theme: "light", label: "themeLight", colors: ["#FAFBFC", "#E8EAEF", "#0C6F7C"] },
+  // Swatches read the token layer, so a swatch can never disagree with the
+  // theme it previews. Violet is retired: a stored preference degrades to the
+  // brand default, so it is not offered as a choice.
+  { theme: "system", label: "themeSystem", colors: ["var(--om-paper-200)", "var(--om-bg-panel)", "var(--om-cyan-500)"] },
+  { theme: "midnight", label: "themeMidnight", colors: ["var(--om-graphite-950)", "var(--om-bg-raised)", "var(--om-cyan-500)"] },
+  { theme: "graphite", label: "themeGraphite", colors: ["var(--om-bg-raised)", "var(--om-line-strong)", "var(--om-text-secondary)"] },
+  { theme: "light", label: "themeLight", colors: ["var(--om-bg-raised)", "var(--om-line-rule)", "var(--om-cyan-700)"] },
 ] as const;
 </script>
 <template>

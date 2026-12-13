@@ -498,7 +498,7 @@ async function handleOpenOutputFolder() {
               <input v-model="exportHtmlShowcase" type="checkbox" :disabled="exporting" />
               <span>{{ t.exportModal.generateHtmlShowcase }}</span>
             </label>
-            <p class="section-desc" style="margin-top: 6px; font-size: 0.8rem; color: #94a3b8; line-height: 1.4;">
+            <p class="section-desc" style="margin-top: 6px; font-size: 0.8rem; color: var(--om-text-secondary); line-height: 1.4;">
               {{ t.exportModal.htmlShowcaseDesc }}
             </p>
           </div>

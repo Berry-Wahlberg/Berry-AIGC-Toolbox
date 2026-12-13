@@ -160,8 +160,8 @@ const loraModalOpen = ref(false);
 // Thumbnails reflow inside 96–320 px; the gutter never changes. Remembering
 // the width lets a user keep the density they chose.
 const THUMB_STORAGE_KEY = "thumbnail_width";
-const savedThumbWidth = Number(getStorageItem(THUMB_STORAGE_KEY));
-const gridItemWidth = ref(clampThumb(savedThumbWidth));
+const savedThumbWidth = getStorageItem(THUMB_STORAGE_KEY);
+const gridItemWidth = ref(clampThumb(savedThumbWidth === null ? Number.NaN : Number(savedThumbWidth)));
 const similaritySourceFile = ref<ImageFile | null>(null);
 const rawSimilarityFiles = shallowRef<ImageFile[]>([]);
 const semanticSearchFiles = shallowRef<ImageFile[]>([]);
@@ -998,12 +998,15 @@ async function runBackgroundStartupScan(intervalMinutes: number) {
 
 async function refreshCounts() {
   try {
-    const counts = await invoke<{ inbox: number; folders: Record<number, number>; tags: Record<number, number> }>("get_sidebar_counts");
+    const [counts, summary] = await Promise.all([
+      invoke<{ inbox: number; folders: Record<number, number>; tags: Record<number, number> }>("get_sidebar_counts"),
+      invoke<{ total: number; favorites: number; nsfw: number }>("get_library_counts"),
+    ]);
     libraryCounts.value = {
-      total: libraryCounts.value?.total ?? 0,
+      total: summary.total,
       folders: counts.folders,
-      favorites: libraryCounts.value?.favorites,
-      nsfw: libraryCounts.value?.nsfw,
+      favorites: summary.favorites,
+      nsfw: summary.nsfw,
       inbox: counts.inbox,
     };
     // Effective tag counts include opt-in folder inheritance, so a folder tag
@@ -2886,12 +2889,10 @@ function onResetZoom() {
       <main class="gallery-canvas">
         <!-- Top Toolbar -->
         <div v-show="!lightboxFile" class="gallery-topbar">
-          <!-- Breadcrumbs / Title -->
+          <!-- Breadcrumbs / Title: the count is a fact, so it follows the name in mono -->
           <div class="topbar-left">
-            <h2 class="target-title">
-              {{ targetTitle }}
-              <span class="items-count-badge">({{ galleryTotal }})</span>
-            </h2>
+            <h2 class="target-title">{{ targetTitle }}</h2>
+            <span class="items-count-badge" :aria-label="`${galleryTotal}`">{{ galleryTotal }}</span>
             <button
               v-if="activeTarget.type === 'folder'"
               type="button"
@@ -2900,7 +2901,6 @@ function onResetZoom() {
               :title="(activeTarget.recursive ?? (activeTarget.subfolderPath ? false : true)) ? t.nav.recursiveMode : t.nav.singleLevelMode"
               @click="toggleRecursiveView"
             >
-              <span class="mode-icon">{{ (activeTarget.recursive ?? (activeTarget.subfolderPath ? false : true)) ? '🌳' : '📄' }}</span>
               <span class="mode-label">{{ (activeTarget.recursive ?? (activeTarget.subfolderPath ? false : true)) ? t.nav.recursiveMode : t.nav.singleLevelMode }}</span>
             </button>
           </div>
@@ -3006,7 +3006,7 @@ function onResetZoom() {
               @click="onToggleGlobalMasking"
             >
               <AppIcon :name="blurNsfw ? 'lock' : 'eye'" />
-              {{ blurNsfw ? t.view.maskingOn : t.view.contentVisible }}
+              <span class="session-mask-label">{{ blurNsfw ? t.view.maskingOn : t.view.contentVisible }}</span>
             </button>
 
 
@@ -3525,14 +3525,13 @@ function onResetZoom() {
 }
 
 .gallery-topbar {
-  height: auto;
-  flex-wrap: wrap;
+  height: var(--om-space-11);
   min-height: var(--om-space-11);
-  padding: var(--om-space-5) var(--om-space-5);
+  padding: 0 var(--om-space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--om-space-4);
+  gap: var(--om-space-5);
   background: var(--om-bg-panel);
   border-bottom: 1px solid var(--om-line-rule);
   z-index: 10;
@@ -3543,9 +3542,8 @@ function onResetZoom() {
   display: flex;
   align-items: center;
   gap: var(--om-space-4);
-  max-width: 260px;
   min-width: 0;
-  flex-shrink: 0;
+  flex: 0 1 auto;
   overflow: hidden;
 }
 
@@ -3609,12 +3607,12 @@ function onResetZoom() {
 }
 
 .topbar-center {
-  flex: 1;
-  min-width: 100px;
-  max-width: 460px;
+  flex: 1 1 220px;
+  min-width: 140px;
+  max-width: 420px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--om-space-3);
 }
 
 /* The chip pattern from ui-kit: 26 px, hairline, no fill until pressed. */
@@ -3663,12 +3661,20 @@ function onResetZoom() {
 }
 
 .topbar-right {
-  max-width: 100%;
-  flex-wrap: wrap;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--om-space-3);
   flex-shrink: 0;
+}
+
+/* At narrow widths the toolbar keeps its row: the masking label and the zoom
+ * ramp are the first things to go, never the primary controls. */
+@media (max-width: 1180px) {
+  .session-mask-label { display: none; }
+}
+
+@media (max-width: 1020px) {
+  .zoom-slider-wrapper { display: none; }
 }
 
 .zoom-slider-wrapper {
@@ -3701,6 +3707,7 @@ function onResetZoom() {
 .session-mask-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--om-space-3);
   border: 1px solid var(--om-line-rule);
   border-radius: var(--om-radius-sm);

@@ -1767,6 +1767,14 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   line-height: 14px;
   color: var(--om-text-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.card-meta > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-container {

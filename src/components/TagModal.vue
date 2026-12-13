@@ -20,17 +20,18 @@ const loading = ref(false);
 const error = ref("");
 
 // The eight content hues from the identity: tags are content, never action or
-// value (docs/DESIGN_LANGUAGE.md 5.4). Stored per tag, so these are data values.
-const DEFAULT_TAG_COLOR = "#7C93B0";
+// value (docs/DESIGN_LANGUAGE.md 5.4). A tag stores a token reference rather
+// than a hex, so the chip re-tints with the theme instead of freezing a step.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
 const PRESET_COLORS = [
-  "#8FAE8B", // sage
-  "#4E9E9B", // teal
-  "#B25F52", // clay
-  "#7C93B0", // slate
-  "#A98BB5", // mauve
-  "#C2A87E", // sand
-  "#12B5CB", // cyan
-  "#FAB82B", // amber
+  "var(--om-content-sage)",
+  "var(--om-content-teal)",
+  "var(--om-content-clay)",
+  "var(--om-content-slate)",
+  "var(--om-content-mauve)",
+  "var(--om-content-sand)",
+  "var(--om-content-cyan)",
+  "var(--om-content-amber)",
 ];
 
 const newTagName = ref("");

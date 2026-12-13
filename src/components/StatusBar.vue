@@ -75,7 +75,7 @@ const thumbPercent = computed(() => {
     <div class="status-right">
       <!-- Thumbnail generation progress -->
       <div v-if="thumbProgress?.active && thumbProgress.total > 0 && thumbProgress.current < thumbProgress.total" class="scan-status">
-        <span class="scan-label" style="color: var(--badge-cyan-text, #155e75);">
+        <span class="scan-label" style="color: var(--badge-cyan-text, var(--badge-cyan-text));">
           {{ t.statusbar.generatingThumb }} {{ thumbProgress.current }} / {{ thumbProgress.total }} ({{ thumbPercent }}%)
         </span>
         <div class="mini-progress-track">

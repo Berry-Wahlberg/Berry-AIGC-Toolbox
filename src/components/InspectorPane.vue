@@ -30,6 +30,9 @@ const props = defineProps<{
   embedded?: boolean;
 }>();
 
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
+
 const emit = defineEmits<{
   close: [];
   openLightbox: [file: ImageFile];
@@ -735,9 +738,9 @@ function onWorkflowDragStart(e: DragEvent) {
             v-for="tag in fileTags"
             :key="tag.id"
             class="tag-pill"
-            :style="{ borderColor: tag.color || '#8b5cf6' }"
+            :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }"
           >
-            <span class="tag-dot" :style="{ backgroundColor: tag.color || '#8b5cf6' }"></span>
+            <span class="tag-dot" :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"></span>
             {{ tag.name }}
             <button
               type="button"
@@ -755,10 +758,10 @@ function onWorkflowDragStart(e: DragEvent) {
             :key="`inherited-${tag.id}`"
             class="tag-pill inherited"
             :class="{ inheritedTag: true }"
-            :style="{ borderColor: tag.color || '#8b5cf6' }"
+            :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }"
             :title="t.workbench.inheritedTagHint"
           >
-            <span class="tag-dot" :style="{ backgroundColor: tag.color || '#8b5cf6' }"></span>
+            <span class="tag-dot" :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"></span>
             {{ tag.name }}
           </span>
         </div>
@@ -959,7 +962,7 @@ function onWorkflowDragStart(e: DragEvent) {
   position: relative;
   width: 100%;
   height: 170px;
-  background: var(--color-bg-app);
+  background: var(--om-bg-inset);
   display: flex;
   align-items: center;
   justify-content: center;

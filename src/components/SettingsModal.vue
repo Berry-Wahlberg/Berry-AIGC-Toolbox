@@ -1027,10 +1027,10 @@ async function saveSettings() {
                 <span class="row-label">{{ t.settings.cacheManagement }}</span>
                 <span class="row-desc">
                   {{ t.settings.currentUsage }}
-                  <strong style="color: var(--badge-cyan-text, #155e75);">
+                  <strong style="color: var(--badge-cyan-text, var(--badge-cyan-text));">
                     {{ cacheStats ? `${formatBytes(cacheStats.total_bytes)} / ${formatBytes(cacheStats.budget_bytes)} (${cacheStats.file_count} ${t.settings.thumbnailsCount})` : t.settings.calculating }}
                   </strong>
-                  <span v-if="cacheMessage" style="margin-left: 8px; color: #4ade80;">{{ cacheMessage }}</span>
+                  <span v-if="cacheMessage" style="margin-left: 8px; color: var(--om-status-success);">{{ cacheMessage }}</span>
                 </span>
               </div>
               <div class="cache-actions" style="display: flex; gap: 8px;">
@@ -1058,7 +1058,7 @@ async function saveSettings() {
                 <span class="row-label">{{ t.settings.motionScan }}</span>
                 <span class="row-desc">
                   {{ t.settings.motionScanDesc }}
-                  <span v-if="motionMessage" style="margin-left: 8px; color: #4ade80;">{{ motionMessage }}</span>
+                  <span v-if="motionMessage" style="margin-left: 8px; color: var(--om-status-success);">{{ motionMessage }}</span>
                 </span>
               </div>
               <div class="cache-actions" style="display: flex; gap: 8px;">
@@ -1347,7 +1347,7 @@ async function saveSettings() {
                 <button
                   type="button"
                   class="btn-open-wizard"
-                  style="background: #0284c7; border-color: #38bdf8;"
+                  style="background: var(--om-signal-action); border-color: var(--om-content-cyan-on-dark);"
                   @click="showLegacyMigrationModal = true"
                 >
                   📥 {{ t.legacyMigration.openSettingsMigration }}
@@ -1523,13 +1523,13 @@ async function saveSettings() {
               <div>
                 <span
                   v-if="cloudPingStatus === 'success'"
-                  style="color: #4ade80; font-size: 0.85rem; font-weight: 500;"
+                  style="color: var(--om-status-success); font-size: 0.85rem; font-weight: 500;"
                 >
                   ✓ {{ cloudPingMessage }} ({{ cloudPingLatency }} ms)
                 </span>
                 <span
                   v-else-if="cloudPingStatus === 'error'"
-                  style="color: #f87171; font-size: 0.85rem;"
+                  style="color: var(--om-status-danger); font-size: 0.85rem;"
                 >
                   ✕ {{ cloudPingMessage }}
                 </span>
@@ -1559,10 +1559,10 @@ async function saveSettings() {
                   <span v-else>🚀 {{ t.settings.cloudBackup.createSnapshot }}</span>
                 </button>
               </div>
-              <div v-if="cloudActionMessage" style="margin-top: 8px; color: #4ade80; font-size: 0.85rem;">
+              <div v-if="cloudActionMessage" style="margin-top: 8px; color: var(--om-status-success); font-size: 0.85rem;">
                 {{ cloudActionMessage }}
               </div>
-              <div v-if="cloudActionError" style="margin-top: 8px; color: #f87171; font-size: 0.85rem;">
+              <div v-if="cloudActionError" style="margin-top: 8px; color: var(--om-status-danger); font-size: 0.85rem;">
                 ✕ {{ cloudActionError }}
               </div>
             </div>
@@ -1619,7 +1619,7 @@ async function saveSettings() {
                         <button
                           type="button"
                           class="btn-browse-mapping"
-                          style="padding: 4px 10px; font-size: 0.75rem; border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;"
+                          style="padding: 4px 10px; font-size: 0.75rem; border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent); color: var(--om-status-danger);"
                           :disabled="cloudRestoringSnapshot"
                           @click="handleRestoreSnapshot(item)"
                         >
@@ -1708,7 +1708,7 @@ async function saveSettings() {
                 <input
                   v-model="syncDryRun"
                   type="checkbox"
-                  style="width: 18px; height: 18px; accent-color: var(--accent-color, #0284c7);"
+                  style="width: 18px; height: 18px; accent-color: var(--color-accent);"
                 />
               </div>
 
@@ -1728,7 +1728,7 @@ async function saveSettings() {
                     v-else
                     type="button"
                     class="btn-browse-mapping"
-                    style="border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;"
+                    style="border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent); color: var(--om-status-danger);"
                     @click="handleCancelCloudSync"
                   >
                     ⏹ {{ t.settings.cloudBackup.cancelSync }}
@@ -1737,14 +1737,13 @@ async function saveSettings() {
                   <div v-if="syncProgress && syncProgress.phase !== 'idle'">
                     <span
                       :style="{
-                        color:
-                          syncProgress.phase === 'completed'
-                            ? '#4ade80'
+                        color: syncProgress.phase === 'completed'
+                            ? 'var(--om-status-success)'
                             : syncProgress.phase === 'syncing' || syncProgress.phase === 'scanning'
-                            ? '#38bdf8'
+                            ? 'var(--om-content-cyan-on-dark)'
                             : syncProgress.phase === 'cancelled'
-                            ? '#fbbf24'
-                            : '#f87171',
+                            ? 'var(--om-signal-value)'
+                            : 'var(--om-status-danger)',
                         fontSize: '0.85rem',
                         fontWeight: '500',
                       }"
@@ -1761,7 +1760,7 @@ async function saveSettings() {
                       :style="{
                         width: `${syncProgress.total_files > 0 ? Math.min(100, Math.round(((syncProgress.completed_files + syncProgress.skipped_files + syncProgress.failed_files) / syncProgress.total_files) * 100)) : 0}%`,
                         height: '100%',
-                        background: 'var(--accent-color, #0284c7)',
+                        background:  'var(--color-accent)',
                         transition: 'width 0.2s ease',
                       }"
                     ></div>
@@ -2035,8 +2034,8 @@ async function saveSettings() {
 
 .settings-tabs {
   width: 205px;
-  background: var(--color-bg-app);
-  border-right: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
+  background: var(--om-bg-panel);
+  border-right: 1px solid var(--om-line-rule);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -2332,13 +2331,12 @@ async function saveSettings() {
 
 .dialog-footer {
   min-height: 60px;
-  padding: 0 22px;
+  padding: 0 var(--om-space-8);
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  border-top: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
-  background: var(--color-bg-app);
+  gap: var(--om-space-4);
+  border-top: 1px solid var(--om-line-rule);
 }
 
 .btn {

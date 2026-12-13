@@ -15,6 +15,9 @@ const props = defineProps<{
   progress: ScanProgress | null;
 }>();
 
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
+
 const emit = defineEmits<{
   removed: [folderId: number];
   scanned: [folderId: number];
@@ -311,14 +314,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           type="button"
           class="tag-nav-chip"
           :class="{ active: isTargetActive({ type: 'tag', tag }) }"
-          :style="{ borderColor: tag.color || '#3b82f6' }"
+          :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }"
           @dragover.prevent
           @drop="onDropOnTag($event, tag)"
           @click="emit('selectNav', { type: 'tag', tag })"
         >
           <span
             class="tag-nav-dot"
-            :style="{ backgroundColor: tag.color || '#3b82f6' }"
+            :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"
           />
           <span class="tag-nav-name">{{ tag.name }}</span>
         </button>

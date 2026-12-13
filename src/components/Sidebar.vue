@@ -23,6 +23,9 @@ const props = defineProps<{
   collapsed?: boolean;
 }>();
 
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
+
 const emit = defineEmits<{
   folderAdded: [folder: Folder];
   removed: [folderId: number];
@@ -1035,7 +1038,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
             <span
               class="tag-dot"
               aria-hidden="true"
-              :style="{ backgroundColor: tag.color || '#8b5cf6' }"
+              :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"
             ></span>
             <span class="tag-name">{{ tag.name }}</span>
             <span v-if="tagCounts?.[tag.id]" class="tag-count" aria-hidden="true">{{ tagCounts[tag.id] }}</span>
@@ -1605,13 +1608,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-style: italic;
 }
 
+/* The footer is part of the panel, not the window frame, so it follows the
+ * panel depth and only a hairline separates it. */
 .sidebar-footer {
-  padding: 12px var(--nav-inset);
-  border-top: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
-  background: var(--color-bg-app);
+  padding: var(--om-space-5) var(--nav-inset);
+  border-top: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--om-space-4);
 }
 
 .footer-tools {
