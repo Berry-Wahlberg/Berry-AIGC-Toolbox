@@ -518,6 +518,7 @@ export const zhTW: typeof en = {
     confirmBatchMessage: "確定要對選中的 {count} 張圖片進行 WD14 自動辨識標記嗎？",
   },
   clipModal: {
+    modelChangedReindex: "切換嵌入模型後需要重新為圖庫建庫。",
     title: "CLIP / SigLIP AI 文字語意搜圖引擎",
     downloadModel: "下載模型",
     reinstallModel: "重新下載",

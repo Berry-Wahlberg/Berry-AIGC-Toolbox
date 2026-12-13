@@ -518,6 +518,7 @@ export const ja: typeof en = {
     confirmBatchMessage: "選択された {count} 枚の画像に対して WD14 自動タグ付けを実行しますか？",
   },
   clipModal: {
+    modelChangedReindex: "埋め込みモデルを変更したため、ライブラリの再インデックスが必要です。",
     title: "CLIP / SigLIP AI テキストセマンティック検索エンジン",
     downloadModel: "モデルをダウンロード",
     reinstallModel: "再ダウンロード",

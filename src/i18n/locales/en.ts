@@ -516,6 +516,7 @@ export const en = {
     confirmBatchMessage: "Are you sure you want to run WD14 tag recognition across {count} selected images?",
   },
   clipModal: {
+    modelChangedReindex: "Changing the embedding model requires indexing the library again.",
     title: "CLIP / SigLIP AI Semantic Search Engine",
     downloadModel: "Download",
     reinstallModel: "Re-download",
