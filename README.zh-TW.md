@@ -225,6 +225,7 @@ pnpm tauri build      # 打包正式版 → src-tauri/target/release/bundle/
 pnpm dev                                  # Vite 執行於 http://localhost:1420
 node scripts/capture-site-shots.mjs       # 產生官網與本 README 使用的截圖
 node scripts/generate-readme-diagrams.mjs # 產生上面兩張示意圖
+node scripts/generate-og-card.mjs         # site/assets/og/omera-link-card.png
 ```
 
 `site/` 下的官網是與應用程式共用 token 層的純 HTML 與 CSS：`site/assets/tokens.css` 是 `src/design-tokens/tokens.css` 的逐位元組副本，`site/assets/site.css` 裡的每條規則都只透過 `--om-*` 變數取值。字型為自架 WOFF2 —— 沒有任何 CDN 請求，否則會與離線承諾自相矛盾。

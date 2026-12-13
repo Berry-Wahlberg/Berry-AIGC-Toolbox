@@ -225,6 +225,7 @@ pnpm tauri build      # リリースビルド → src-tauri/target/release/bundl
 pnpm dev                                  # Vite は http://localhost:1420
 node scripts/capture-site-shots.mjs       # サイトとこの README 用のスクリーンショット
 node scripts/generate-readme-diagrams.mjs # 上の 2 つの図
+node scripts/generate-og-card.mjs         # site/assets/og/omera-link-card.png
 ```
 
 `site/` のサイトはアプリケーションと同じトークン層の素の HTML と CSS です。`site/assets/tokens.css` は `src/design-tokens/tokens.css` の逐字节（バイト単位）のコピーで、`site/assets/site.css` のすべての規則は `--om-*` 変数だけで値を取ります。フォントは自前で配信する WOFF2 です —— CDN へのリクエストはオフラインの約束と矛盾するため、一切ありません。

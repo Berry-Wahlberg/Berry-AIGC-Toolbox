@@ -225,6 +225,7 @@ pnpm tauri build      # release bundle → src-tauri/target/release/bundle/
 pnpm dev                                  # Vite on http://localhost:1420
 node scripts/capture-site-shots.mjs       # screenshots for the site and this README
 node scripts/generate-readme-diagrams.mjs # the two diagrams below
+node scripts/generate-og-card.mjs         # site/assets/og/omera-link-card.png
 ```
 
 The site under `site/` is plain HTML and CSS on the same token layer as the application: `site/assets/tokens.css` is a verbatim copy of `src/design-tokens/tokens.css`, and `site/assets/site.css` holds every rule, expressed only through `--om-*` variables. Fonts are self-hosted WOFF2 — there is no CDN request, which would contradict the offline claim.
