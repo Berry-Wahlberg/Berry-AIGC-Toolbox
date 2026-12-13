@@ -21,7 +21,7 @@ Keep original media on disk, large model weights outside the database, and thumb
 | Full-text search | Evaluate SQLite FTS5 alongside existing behavior | Multilingual tokenization, substring expectations, update cost, index size and correctness |
 | Sidebar totals | Aggregate counts in bounded query groups and invalidate by mutation category | Startup query count and refresh latency, with accurate counts |
 | Thumbnail bookkeeping | Reuse worker connections, coalesce access/budget writes, bound eviction batches | Decode throughput, lock wait and write amplification |
-| Semantic search | Bounded top-k selection and bulk hydration first; evaluate optional vector indexes later | Exact-search baseline, recall@k, memory, latency and packaging cost |
+| Semantic search | Bounded top-k selection and bulk hydration first; evaluate optional vector indexes later | Exact-search baseline, recall@k, memory, latency and packaging cost — first measurement in [benchmarks/SEMANTIC_SEARCH_BASELINE.md](benchmarks/SEMANTIC_SEARCH_BASELINE.md): 51 ms p50 at 50k × 768-dim |
 | Background indexing | Short bounded write transactions and explicit busy handling; separate background reads | UI latency while scan/inference/cache jobs run together |
 
 Do not add indexes for every column or introduce a second authoritative database without measurements. Separating cache metadata into another SQLite database may reduce contention, but also loses cross-database foreign-key guarantees and complicates recovery; retain the existing layout until contention measurements justify it. Optional vector indexes must be rebuildable derivatives of versioned authoritative embeddings.

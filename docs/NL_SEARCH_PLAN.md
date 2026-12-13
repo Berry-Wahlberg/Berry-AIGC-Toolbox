@@ -164,6 +164,21 @@ just in the export that includes the projection.
   for the chosen model, so the "bounded top-k before vector indexes" decision in
   `docs/STORAGE_EVOLUTION.md` is backed by numbers.
 
+#### Measured baseline
+
+`cargo bench -p omera-scan --bench semantic_search` (deterministic 768-dim
+vectors, exact scan). Full figures: [benchmarks/SEMANTIC_SEARCH_BASELINE.md](benchmarks/SEMANTIC_SEARCH_BASELINE.md).
+
+| Indexed files | Unscoped top-50 p50 | Empty-scope p50 |
+|---:|---:|---:|
+| 1,000 | 1.0 ms | 3.8 µs |
+| 10,000 | 10.2 ms | 3.8 µs |
+| 50,000 | 51.3 ms | 4.0 µs |
+
+Conclusion: exact scan is acceptable up to ~50k; the shared database mutex,
+not the distance loop, is the constraint. A vector index stays deferred until
+a measured library exceeds ~50 ms p95 on the reference machine.
+
 ## 5. Schema changes
 
 - v22: trigger deleting `file_embeddings` rows on file revision change.
