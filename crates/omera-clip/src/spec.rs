@@ -226,7 +226,7 @@ pub fn load_spec(dir: &Path) -> Result<EmbeddingModelSpec, SpecError> {
                 .image_std
                 .as_deref()
                 .and_then(|s| <[f32; 3]>::try_from(s).ok())
-                .unwrap_or([0.268_629_54, 0.261_302_58, 0.275_777_1]),
+                .unwrap_or([0.268_629_54, 0.261_302_6, 0.275_777_1]),
         },
     };
 
@@ -235,7 +235,7 @@ pub fn load_spec(dir: &Path) -> Result<EmbeddingModelSpec, SpecError> {
         .as_ref()
         .and_then(|t| t.max_position_embeddings)
         .filter(|n| *n > 0)
-        .unwrap_or_else(|| match architecture {
+        .unwrap_or(match architecture {
             ModelArchitecture::Siglip => 64,
             ModelArchitecture::Clip => 77,
         });
