@@ -5,10 +5,13 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { INCLUDED, packageExtension, readManifest, sha256 } from "../scripts/package-extension.mjs";
 import { readZip } from "../scripts/zip.mjs";
 
-const root = new URL("../", import.meta.url).pathname;
+// `URL.pathname` keeps the leading slash and the drive letter on Windows
+// (`/D:/a/...`), which `join` then turns into `D:\D:\...`.
+const root = fileURLToPath(new URL("../", import.meta.url));
 const manifestPath = join(root, "extension/capture/manifest.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
