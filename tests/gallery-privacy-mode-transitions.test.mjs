@@ -89,6 +89,8 @@ function loadProductionComponent(relativePath, componentId) {
 
   scriptCode = scriptCode.replace(/import { t } from [^;]+;/, mockI18n);
   scriptCode = scriptCode.replace(/(['"])\.\.\/utils\//g, "$1../src/utils/");
+  scriptCode = scriptCode.replace(/import AppIcon from [^;]+;/,
+    'const AppIcon = { ssrRender(_ctx, push) { push("<svg aria-hidden=\"true\"></svg>"); }, render: () => null };');
   scriptCode = scriptCode.replace(/import type [^\n]+;/g, "");
 
   let templateCode = template.code.replace("export function ssrRender", "function ssrRender");

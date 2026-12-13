@@ -21,7 +21,9 @@ export const grid = {
   padding: 12,
 } as const;
 
-/** Row and control heights. */
+/** Row heights. 28 px nav, 44 px toolbar, 26 px chip and field, 30 px
+ * button, 22 px icon button, 18 px tag; these are spec numbers, not spacing
+ * steps, so they stay explicit. */
 export const rows = {
   nav: 28,
   toolbar: 44,

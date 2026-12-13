@@ -23,6 +23,7 @@ import {
   THUMBNAIL_PRIORITY,
 } from "../utils/thumbnail";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { shouldAttemptMotionScore, scoreVideoElement } from "../utils/motion-sweep";
 import { resolveStackHeroPaths } from "../utils/stack";
 import { calculateGalleryColumns, calculateGalleryTrackOffset } from "../utils/gallery-layout";
@@ -758,7 +759,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 :title="t.preview.findSimilar"
                 @click.stop="emit('findSimilar', file)"
               >
-                🔍
+                <AppIcon name="search" />
               </button>
 
               <!-- Video actively scrubbing on hover (strictly bounded to single active card) -->
@@ -795,7 +796,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 class="thumbnail-video-placeholder"
                 :class="{ 'nsfw-blurred': isMasked(file) }"
               >
-                <div class="video-placeholder-icon">🎬</div>
+                <div class="video-placeholder-icon"><AppIcon name="image" /></div>
               </div>
 
               <div
@@ -834,7 +835,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 class="card-badge badge-video"
                 :title="`Video (${file.container.toUpperCase()})`"
               >
-                ▶ {{ formatDuration(file.metadata?.duration_seconds) || file.container.toUpperCase() }}
+                <AppIcon name="eye" /> {{ formatDuration(file.metadata?.duration_seconds) || file.container.toUpperCase() }}
               </span>
 
               <!-- Dynamic Hover Scrubbing Time Badge -->
@@ -866,7 +867,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 @click.stop="toggleNsfwReveal(file.path)"
               >
                 <div class="nsfw-overlay-content">
-                  <span class="nsfw-icon" aria-hidden="true">🔞</span>
+                  <span class="nsfw-icon" aria-hidden="true"><AppIcon name="lock" /></span>
                   <span class="nsfw-text">NSFW</span>
                 </div>
               </button>
@@ -880,7 +881,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 :aria-label="t.preview.remaskContent"
                 @click.stop="toggleNsfwReveal(file.path)"
               >
-                <span class="card-remask-icon" aria-hidden="true">🔒</span>
+                <span class="card-remask-icon" aria-hidden="true"><AppIcon name="eye" /></span>
               </button>
 
               <!-- Badges Container -->
@@ -891,7 +892,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   class="card-badge badge-fav"
                   title="Favorite"
                 >
-                  ★
+                  <AppIcon name="star" />
                 </span>
 
                 <!-- NSFW badge -->
@@ -918,7 +919,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   class="card-badge badge-rating"
                   :title="`Rating: ${file.rating}/10`"
                 >
-                  ★ {{ file.rating }}
+                  <AppIcon name="star" /> {{ file.rating }}
                 </span>
 
                 <!-- Similarity score badge -->
@@ -927,7 +928,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   class="card-badge badge-similarity"
                   :title="`${t.preview.similarityScore}: ${Math.round(file.similarity_score * 100)}%`"
                 >
-                  ⚡ {{ Math.round(file.similarity_score * 100) }}%
+                  {{ Math.round(file.similarity_score * 100) }}%
                 </span>
 
                 <!-- Stacking badge -->
@@ -954,7 +955,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   :title="t.compare.title || 'Compare Stack'"
                   @click.stop="emit('compareStack', file.stack_id)"
                 >
-                  ⚖️
+                  <AppIcon name="chart" />
                 </button>
 
                 <!-- Stack cull drafts trigger button -->
@@ -965,7 +966,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   :title="t.stack.cullDrafts || 'Cull Lower-Rated Drafts'"
                   @click.stop="emit('cullStack', file.stack_id)"
                 >
-                  🧹
+                  <AppIcon name="filter" />
                 </button>
               </template>
             </div>

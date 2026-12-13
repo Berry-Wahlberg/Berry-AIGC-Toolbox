@@ -3525,8 +3525,9 @@ function onResetZoom() {
 }
 
 .gallery-topbar {
-  height: var(--om-space-11);
-  min-height: var(--om-space-11);
+  /* 44 px toolbar from the layout spec. */
+  height: 44px;
+  min-height: 44px;
   padding: 0 var(--om-space-5);
   display: flex;
   align-items: center;

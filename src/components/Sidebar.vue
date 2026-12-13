@@ -1129,10 +1129,11 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   overflow: hidden;
   --nav-inset: var(--om-space-5);
   --nav-radius: var(--om-radius-sm);
-  --nav-row-height: var(--om-space-8);
+  /* 28 px is the nav row from the layout spec; it is not a spacing step. */
+  --nav-row-height: 28px;
   --nav-font-size: var(--om-fs-body-2);
   --nav-icon-size: 15px;
-  --nav-control-size: var(--om-space-7);
+  --nav-control-size: 22px;
 }
 
 .sidebar-scrollable {
@@ -1263,16 +1264,19 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   width: 100%;
 }
 
+/* 28 px rows; the active row carries a 2 px action bar on its leading edge, so
+ * the current location never depends on colour alone (UI-3). */
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--om-space-4);
+  padding: 0 var(--om-space-4);
   border-radius: var(--nav-radius);
   font-size: var(--nav-font-size);
   color: var(--om-text-secondary);
   cursor: pointer;
-  transition: background-color 0.12s, color 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
   position: relative;
   background: transparent;
   border: none;
@@ -1285,14 +1289,27 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .nav-item:hover {
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
-.nav-item.active {
-  background: var(--color-bg-active);
-  color: var(--color-text-primary);
-  font-weight: 600;
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
+  font-weight: 500;
+}
+
+.nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: var(--om-space-1);
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  transform: translateY(-50%);
+  border-radius: var(--om-radius-full);
+  background: var(--om-signal-action);
 }
 
 .nav-item:focus-visible {
@@ -1306,8 +1323,8 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  color: var(--om-text-secondary);
+  width: 15px;
+  color: var(--om-text-muted);
   font-size: var(--nav-icon-size);
   flex-shrink: 0;
 }
@@ -1336,19 +1353,22 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   white-space: nowrap;
 }
 
+/* Counts are mono facts, muted, tabular (UI-10, UI-11). */
 .item-badge {
-  font-size: 0.7rem;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--om-text-primary) 5%, transparent);
+  font-family: var(--om-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 var(--om-space-1);
+  border-radius: var(--om-radius-xs);
+  background: transparent;
   color: var(--om-text-muted);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .nav-item.active .item-badge,
 .folder-item-btn.active .item-badge {
-  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
-  color: var(--om-content-cyan-on-dark);
+  color: var(--om-text-secondary);
 }
 
 .folder-actions {
