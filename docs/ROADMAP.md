@@ -11,6 +11,13 @@ This roadmap documents completed milestones and future engineering goals for **O
 > **Status graphic is stale.** The SVG pair still renders the post-0.7.0 state
 > ("14 complete", "Milestones 18–19 planned"). It is regenerated in W1 of the
 > 1.0 work; until then this checklist, not the graphic, is authoritative.
+>
+> **Shipped as v1.0.0 on 2026-12-13.** The 1.0 train went 0.8.0 → 1.0.0; 0.9.0
+> was not cut. *Reference to generation*, the one item reserved for 0.9.0, was
+> not built and is deferred to the post-1.0 roadmap. The blockers below were
+> recorded before the tag and are still open; see
+> [VALIDATION_STATUS.md](VALIDATION_STATUS.md) and
+> [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
 
 ---
 
@@ -217,9 +224,15 @@ Scope, field mapping and acceptance: [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA
 - [x] **macOS `network.server` entitlement**: Required for the listener to bind under the App Sandbox on the notarized DMG; added behind a Settings toggle that defaults to off.
 - [x] **Schema v21**: `files.source_title`, `files.captured_at`, `files.capture_channel`.
 - [x] **Reference to ComfyUI**: Upload a captured, imported or selected reference to the ComfyUI input directory and inject it into the selected workflow as an input or ControlNet image. This needs a new image-upload path; `send_to_comfyui` only submits workflow JSON to `/prompt`.
-- [ ] **Reference to generation** (carried into 0.9.0) is the piece that makes 1.0 more than parity: without it the release is import plus capture plus organizing.
+- [ ] **Reference to generation** (deferred past 1.0.0) is the piece that would make the release more than parity: without it the shipping product is import plus capture plus organizing. It was reserved for 0.9.0, that tag was not cut, and the item moves to the post-1.0 roadmap.
 
 ### 🚧 Milestone 23: 1.0 Qualification (no new features, ships as 1.0.0)
+
+**Tagged 1.0.0 on 2026-12-13.** The identity work from the 1.0 handover
+(tokens, self-hosted fonts, frame metrics, the drawn icon set, themes and app
+assets) shipped in this release. The checklist below was written as the plan
+and is kept as the evidence ledger: items still unchecked are gates that were
+not recorded before the tag.
 
 - [ ] Seven locales for every new user-facing string.
 - [ ] Installer size measured against `scripts/installer-budget.mjs`.

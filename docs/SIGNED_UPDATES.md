@@ -123,6 +123,43 @@ Acceptance for this tag restarts the per-release ledger: 0.7.1 → 0.8.0 has no
 record on any platform yet, and it is recorded in
 [VALIDATION_STATUS.md](VALIDATION_STATUS.md) when the owner reports it.
 
+## v1.0.0 release preparation — 2026-12-13
+
+**The train shipped as 0.8.0 → 1.0.0.** 0.9.0 was not cut. It carried one
+scope item, *reference to generation*, and that item was not built: no code path
+takes a reference through to a generated output beyond the 0.8.0
+reference-to-ComfyUI upload. Publishing a tag with no content would have added a
+install-step to the ledger without testing anything new, so 1.0.0 follows 0.8.0
+directly and *reference to generation* moves to the post-1.0 roadmap
+([ROADMAP.md](ROADMAP.md) Milestone 22).
+
+What this changes in the contract above:
+
+- **The ledger is two transitions, not three.** Acceptance is recorded for
+  0.7.1 → 0.8.0 and 0.8.0 → 1.0.0; the 0.8.0 → 1.0.0 step is itself the
+  skipped-version transition the contract asked for, because no 0.9.0 exists
+  between them. A client that never installed 0.8.0 exercises 0.7.1 → 1.0.0.
+- **The entitlement receipt moves to 1.0.0.** The `network.server` receipt that
+  the section above assigned to a notarized 0.9.0 DMG is recorded, when it is
+  recorded, against the 1.0.0 DMG. The entitlement itself is unchanged and the
+  listener is still off by default.
+- **Extension assets keep the 0.9.0 file names.** `omera-capture-0.9.0.zip` is
+  the extension bundle's own versioned name, set by
+  `scripts/package-extension.mjs`, and it does not track the application
+  version. It is published beside the 1.0.0 installers by the same
+  publish-release step, still outside the installer signing path.
+
+- **Version.** `package.json`, `Cargo.toml` (`[workspace.package]`),
+  `src-tauri/tauri.conf.json` and `Cargo.lock` are synchronized at `1.0.0`, and
+  the seven-language release notes are authored in
+  `src/i18n/locales/release-notes.json`.
+- **Schema.** No migration in this release. The database stays at v21, the
+  version 0.8.0 introduced.
+- **Channel.** A normal release with `--draft=false`, never a prerelease.
+
+Acceptance for this tag begins a new ledger line: 0.8.0 → 1.0.0 has no record on
+any platform yet, and 0.7.1 → 0.8.0 is still unrecorded.
+
 ## v0.7.0 published release receipt — recorded 2026-12-13
 
 [v0.7.0](https://github.com/BerryUIKI/Omera/releases/tag/v0.7.0) was published
