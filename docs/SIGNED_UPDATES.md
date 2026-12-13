@@ -3,6 +3,30 @@
 Updated: 2026-12-13. Follow-up for #256; the repository is trunk-based and
 integration targets `main`.
 
+## Capture listener entitlement — prepared 2026-12-13
+
+`src-tauri/Entitlements.plist` now includes
+`com.apple.security.network.server`, alongside the existing
+`com.apple.security.app-sandbox`,
+`com.apple.security.files.user-selected.read-write` and
+`com.apple.security.network.client`. The shipped DMG (via
+`tauri.conf.json` → `bundle.macOS.entitlements`) and the Mac App Store build
+(`mas-release.yml`) both sign with this same file.
+
+Why it is required: the App Sandbox refuses to bind any TCP listener,
+including on loopback, without this entitlement. The capture endpoint
+(`/v1/capture`) would therefore work in a dev build and fail in the notarized
+release artifact. It is added here with the endpoint, not separately.
+
+Scope of the entitlement: the listener still binds `127.0.0.1` only and is
+started only when the user turns on **Settings → Capture** (default off).
+With the toggle off, no socket exists. The entitlement permits a listener; it
+does not make one run, and it opens no port to the LAN or the internet.
+
+Receipt status: pending a notarized 0.9.0 DMG that binds the listener with the
+toggle on and shows no listener with it off. Until that receipt is recorded
+here, this section describes the prepared change, not a verified artifact.
+
 ## Installed-upgrade acceptance — recorded 2026-12-13
 
 #256 closes on the owner's report that installed applications completed an

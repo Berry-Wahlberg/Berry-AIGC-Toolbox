@@ -56,7 +56,7 @@ disconnected still require the planned history catch-up package.
 | Update DTOs | Rust `UpdateDownloadProgress` and `update_metadata::UpdateMetadataResponse` | `src/utils/updater.ts` |
 | Watcher events | `src-tauri/src/watcher.rs` | App refresh scheduling |
 
-[IPC_REFERENCE.md](IPC_REFERENCE.md) inventories all 192 commands currently registered in `src-tauri/src/lib.rs`, their actual request keys and Rust return types. On any checkout, validate with `node scripts/generate-ipc-reference.mjs --check`. The generator fails if a registered signature is not recognized. It does not validate nested DTOs; engineers must test Serde/TypeScript compatibility explicitly. See [VALIDATION_STATUS.md](VALIDATION_STATUS.md).
+[IPC_REFERENCE.md](IPC_REFERENCE.md) inventories all 196 commands currently registered in `src-tauri/src/lib.rs`, their actual request keys and Rust return types. On any checkout, validate with `node scripts/generate-ipc-reference.mjs --check`. The generator fails if a registered signature is not recognized. It does not validate nested DTOs; engineers must test Serde/TypeScript compatibility explicitly. See [VALIDATION_STATUS.md](VALIDATION_STATUS.md).
 
 Current commands are local Tauri IPC, not HTTP endpoints. Do not invent REST routes or expose these commands through a network server. Commands are restricted to the configured application WebView; IPC arguments still require backend validation.
 
@@ -538,3 +538,72 @@ from command inventory validation. Existing generation submission gains the acti
 monitor client_id only for the same normalized endpoint, preserving any explicit
 client_id already supplied. Server-scoped progress for another client's jobs may
 be unavailable; queue snapshots still report those jobs without invented progress.
+
+## Capture ingest and the loopback endpoint (#461, #462) — IMPLEMENTED
+
+Capture is one publication routine reached three ways: the gallery's paste and
+drop handlers, the loopback `/v1/capture` endpoint, and (later) the browser
+extension. All three share the same guarantees.
+
+**Ingest IPC.**
+
+| Command | Purpose |
+|---|---|
+| `capture_clipboard_image` | Publish pasted image bytes (base64) into a managed vault or the Inbox. |
+| `capture_drop_files` | Import OS-dropped paths, one outcome per file. |
+| `find_dropped_duplicates` | Report which dropped paths already match stored content. |
+| `cancel_capture_ingest` | Set the cooperative cancellation flag for the batch in flight. |
+| `backfill_content_hashes` | Hash a bounded page of pre-1.0 rows so duplicates can be found among them. |
+| `get_capture_status` | Endpoint state, address, minimum extension version and pairings. |
+| `apply_capture_settings` | Start or stop the listener to match the saved toggle. |
+| `create_capture_pairing` | Mint a token; the plaintext is returned exactly once. |
+| `revoke_capture_pairing` | Revoke a pairing; its token stops working immediately. |
+
+**Publication order.** Bytes are written into `<vault>/.omera_staging`, moved
+into their final name without overwriting, and only then is the row written. A
+cancellation is checked before the move and leaves neither a record nor a file.
+A failed row insert removes the published file, so an aborted capture cannot
+orphan media. Drops stream from disk (`ingest_path`) and hash while copying, so
+a large video never has to fit in memory.
+
+**Inbox.** A capture with no destination is recorded with `folder_id = NULL`
+and its bytes live in `<vault>/.omera_inbox`, a dot-directory the scanner
+prunes. Scanning the vault therefore never silently files an Inbox item. Filing
+changes only `folder_id`; the path on disk never changes.
+
+**Destinations.** Only a managed vault is writable. A linked or pipeline folder
+is refused before anything is staged, and no capture ever writes into a linked
+folder.
+
+**Duplicates.** `files.content_hash` is a SHA-256 written on ingest and
+backfilled lazily in bounded pages, never at startup. `reuse_existing` (the
+default for the extension) reports the existing row and does not store a second
+file; `keep` stores another copy under a free name. The gallery asks before a
+drop chooses either.
+
+**Endpoint.** `/v1/capture` (multipart) and `/v1/capture/url` (JSON `{url}`)
+are served by an `axum` listener bound to `127.0.0.1` only, started only when
+`capture_enabled` is on. `/v1/health` answers without authentication.
+
+- **Auth.** `Authorization: Bearer <token>`. Tokens are 32 random bytes, stored
+  in the OS credential store; SQLite holds only a `keyring:<uuid>` reference,
+  so `config.json`, a configuration export and a cloud snapshot all lack it.
+  Comparison is constant-time. Revocation removes the in-memory secret first, so
+  an old token fails immediately while its `last_used_at` stays visible.
+- **Version handshake.** `X-Omera-Version` is required. Older than
+  `0.9.0` answers `426` with `{ code: "outdated_extension", min_extension_version }`;
+  `/v1/health` also reports the minimum.
+- **Size.** A `Content-Length` above 64 MiB is rejected before reading, and the
+  body extractor is capped at the same value; URL fetches use a hard `take`.
+- **Type.** A declared `image/*`, `video/*` or `application/octet-stream` is
+  required, and the magic bytes must agree with it. Anything else answers `415`.
+- **URL path.** http/https only, no credentials; the host is resolved and every
+  address checked against loopback, private, link-local, CGNAT, multicast,
+  documentation, IPv4-mapped and unique-local ranges. Redirects are followed
+  manually and re-validated at each hop, up to three.
+- **CORS.** `Access-Control-Allow-Origin` echoes only `chrome-extension://`
+  origins, with `Access-Control-Allow-Private-Network: true` and a preflight on
+  both POST routes.
+- **macOS.** The listener requires `com.apple.security.network.server` in
+  `src-tauri/Entitlements.plist`; without it the App Sandbox refuses to bind
+  even on loopback. See [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
