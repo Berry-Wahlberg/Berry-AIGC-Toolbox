@@ -94,6 +94,10 @@ function loadProductionMenuBar() {
     "const getCurrentWindow = () => ({ close: async () => {} });"
   );
   scriptCode = scriptCode.replace(/import type [^\n]+;/, "");
+  scriptCode = scriptCode.replace(
+    /import BrandMark from [^\n]+;/,
+    'const BrandMark = { ssrRender(_ctx, push) { push(`<img class="brand-mark" alt="Omera">`); }, render: () => null };'
+  );
 
   let templateCode = template.code.replace("export function ssrRender", "function ssrRender");
   templateCode = templateCode.replace(/import\s+(_imports_\d+)\s+from\s+['"][^'"]+\.png['"];?/g, (match, varName) => {

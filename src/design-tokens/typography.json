@@ -1,0 +1,144 @@
+{
+  "name": "Omera",
+  "version": "1.0.0",
+  "families": {
+    "sans": {
+      "stack": "\"Inter\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "file": "brand/fonts/InterVariable.ttf",
+      "licence": "SIL Open Font License 1.1",
+      "axes": {
+        "wght": [
+          100,
+          900
+        ],
+        "opsz": [
+          14,
+          32
+        ]
+      },
+      "note": "Set wght and opsz explicitly. Inter's optical axis is why 56px display type does not look like scaled 11px type."
+    },
+    "mono": {
+      "stack": "\"JetBrains Mono\", \"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace",
+      "file": "brand/fonts/JetBrainsMonoVariable.ttf",
+      "licence": "SIL Open Font License 1.1",
+      "axes": {
+        "wght": [
+          100,
+          800
+        ]
+      },
+      "note": "Prompts, hashes, seeds, file sizes, shortcuts. Never body copy."
+    }
+  },
+  "scale": {
+    "display-1": {
+      "size": 56,
+      "line": 58,
+      "weight": 600,
+      "tracking": "-0.030",
+      "family": "sans",
+      "use": "Brand book covers, campaign headlines. One per surface."
+    },
+    "display-2": {
+      "size": 40,
+      "line": 44,
+      "weight": 600,
+      "tracking": "-0.025",
+      "family": "sans",
+      "use": "Section openers, empty-state headlines."
+    },
+    "title-1": {
+      "size": 28,
+      "line": 34,
+      "weight": 600,
+      "tracking": "-0.020",
+      "family": "sans",
+      "use": "Page titles in documentation and the website."
+    },
+    "title-2": {
+      "size": 22,
+      "line": 28,
+      "weight": 600,
+      "tracking": "-0.015",
+      "family": "sans",
+      "use": "Dialog titles, panel headings."
+    },
+    "title-3": {
+      "size": 18,
+      "line": 24,
+      "weight": 600,
+      "tracking": "-0.010",
+      "family": "sans",
+      "use": "Card titles, inspector section heads."
+    },
+    "body-1": {
+      "size": 15,
+      "line": 24,
+      "weight": 400,
+      "tracking": "-0.005",
+      "family": "sans",
+      "use": "Default interface text."
+    },
+    "body-reading": {
+      "size": 14,
+      "line": 22,
+      "weight": 400,
+      "tracking": "0",
+      "family": "sans",
+      "use": "Prose in the inspector, settings descriptions."
+    },
+    "body-2": {
+      "size": 13,
+      "line": 20,
+      "weight": 400,
+      "tracking": "0",
+      "family": "sans",
+      "use": "Dense rows, table cells."
+    },
+    "label": {
+      "size": 12,
+      "line": 16,
+      "weight": 500,
+      "tracking": "0.005",
+      "family": "sans",
+      "use": "Buttons, tabs, field labels."
+    },
+    "overline": {
+      "size": 11,
+      "line": 14,
+      "weight": 600,
+      "tracking": "0.080",
+      "family": "sans",
+      "use": "Section labels. Uppercase; the only uppercase in the system."
+    },
+    "mono-body": {
+      "size": 13,
+      "line": 20,
+      "weight": 400,
+      "tracking": "0",
+      "family": "mono",
+      "use": "File paths, dimensions, model names."
+    },
+    "mono-ui": {
+      "size": 11,
+      "line": 16,
+      "weight": 500,
+      "tracking": "0.020",
+      "family": "mono",
+      "use": "Badges, counters, keyboard hints."
+    },
+    "mono-prompt": {
+      "size": 13,
+      "line": 22,
+      "weight": 400,
+      "tracking": "-0.010",
+      "family": "mono",
+      "use": "The prompt editor. Line height is generous on purpose: prompts are edited, not read once."
+    }
+  },
+  "features": {
+    "sans": "\"liga\" 1, \"calt\" 1, \"kern\" 1",
+    "numeric": "\"tnum\" 1, \"lnum\" 1"
+  }
+}

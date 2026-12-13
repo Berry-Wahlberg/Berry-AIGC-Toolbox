@@ -1,9 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="system" data-om-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <title>Omera</title>
+    <script>
+      // Paint the remembered theme before Vue mounts so the first frame is not
+      // the wrong one. Mirrors src/utils/theme.ts; never a second source of truth.
+      (function () {
+        try {
+          var stored = localStorage.getItem("omera_theme") || "system";
+          var light = stored === "light" ||
+            (stored === "system" && window.matchMedia("(prefers-color-scheme: light)").matches);
+          var root = document.documentElement;
+          root.dataset.theme = stored === "system" ? (light ? "light" : "midnight") : stored;
+          root.dataset.omTheme = light ? "light" : "dark";
+          root.style.colorScheme = light ? "light" : "dark";
+        } catch (_) {
+          /* first run, storage blocked */
+        }
+      })();
+    </script>
   </head>
 
   <body>

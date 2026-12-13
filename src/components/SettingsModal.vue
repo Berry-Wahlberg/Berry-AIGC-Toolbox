@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
+import BrandMark from "./BrandMark.vue";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
   AppInfo,
@@ -1871,7 +1872,7 @@ async function saveSettings() {
 
             <div class="about-card">
               <div class="about-logo">
-                <img src="../assets/logo.png" alt="Omera Logo" width="48" height="48" class="about-logo-img" />
+                <BrandMark :size="48" />
               </div>
               <div class="about-details">
                 <h5 class="about-name">Omera</h5>
@@ -2285,11 +2286,6 @@ async function saveSettings() {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.about-logo-img {
-  display: block;
-  object-fit: contain;
 }
 
 .about-details {

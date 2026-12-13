@@ -2,6 +2,7 @@
 import { nextTick, onMounted, onUnmounted, ref, shallowRef } from "vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { currentLocaleSetting, setLocale, SUPPORTED_LOCALES, t, type LocaleSetting } from "../i18n";
+import BrandMark from "./BrandMark.vue";
 
 withDefaults(defineProps<{
   canOrganizeCurrent?: boolean;
@@ -1085,7 +1086,7 @@ onUnmounted(() => {
           @click="handleAction(() => emit('openAbout'))"
         >
           <span class="item-icon" aria-hidden="true">
-            <img src="../assets/logo.png" alt="" width="14" height="14" style="display:block; object-fit:contain;" />
+            <BrandMark :size="14" />
           </span>
           <span class="item-title">{{ t.menu.about }}</span>
         </button>

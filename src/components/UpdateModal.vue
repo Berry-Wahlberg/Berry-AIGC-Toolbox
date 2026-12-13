@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { runBackgroundTask } from "../utils/background-tasks";
+import BrandMark from "./BrandMark.vue";
 import { computed, ref, watch, onMounted } from "vue";
 import { currentLocale, t } from "../i18n";
 import {
@@ -165,7 +166,7 @@ function handleOpenUpdatesFolder() {
       <!-- Header -->
       <div class="dialog-header">
         <div class="header-left">
-          <img src="../assets/logo.png" alt="Omera" width="20" height="20" class="dialog-logo" />
+          <BrandMark :size="20" class="dialog-logo" />
           <h3 class="dialog-title">{{ t.updater.title }}</h3>
         </div>
         <button type="button" class="close-btn" :disabled="busy" @click="handleClose">✕</button>
@@ -176,7 +177,7 @@ function handleOpenUpdatesFolder() {
         <!-- 1. Checking State -->
         <div v-if="checking" class="state-container">
           <div class="spinner-pulse">
-            <img src="../assets/logo.png" alt="Omera" width="40" height="40" class="pulsing-logo" />
+            <BrandMark :size="40" class="pulsing-logo" />
           </div>
           <h4 class="state-title">{{ t.updater.checkingTitle }}</h4>
           <p class="state-desc">{{ t.updater.checkingDesc }}</p>

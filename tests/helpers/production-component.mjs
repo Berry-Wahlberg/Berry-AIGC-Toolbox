@@ -24,6 +24,7 @@ export async function withProductionComponent(name, initialProps, invoke, run, t
   assert.deepEqual(template.errors, []);
   let code = transform(script.content)
     .replace(/import AppIcon from [^;]+;/, 'const AppIcon = { ssrRender(_ctx, push) { push(`<svg aria-hidden="true"></svg>`); }, render: () => null };')
+    .replace(/import BrandMark from [^;]+;/, 'const BrandMark = { ssrRender(_ctx, push) { push(`<img class="brand-mark" alt="Omera">`); }, render: () => null };')
     .replace(/import PanelResizeHandle from [^;]+;/, 'const PanelResizeHandle = { render: () => null };')
     .replace(/import \{ invoke \} from [^;]+;/, `const invoke = (...args) => globalThis[${JSON.stringify(key)}](...args);`)
     .replace(/import \{ getThumbnailUrl \} from [^;]+;/, 'const getThumbnailUrl = async file => "thumbnail:" + file.id;')

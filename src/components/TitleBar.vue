@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref } from "vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { UnlistenFn } from "@tauri-apps/api/event";
 import { t } from "../i18n";
+import BrandMark from "./BrandMark.vue";
 
 defineProps<{
   title?: string;
@@ -74,7 +75,7 @@ async function onClose() {
 
       <div class="titlebar-brand" data-tauri-drag-region>
         <div class="brand-icon">
-          <img src="../assets/logo.png" alt="Omera Logo" width="18" height="18" class="brand-logo-img" />
+          <BrandMark :size="18" />
         </div>
         <span class="brand-title">{{ title || "Omera" }}</span>
         <button
@@ -185,11 +186,6 @@ async function onClose() {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.brand-logo-img {
-  display: block;
-  object-fit: contain;
 }
 
 .brand-title {
