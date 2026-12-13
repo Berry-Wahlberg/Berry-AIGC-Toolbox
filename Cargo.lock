@@ -3504,6 +3504,7 @@ dependencies = [
  "omera-clip",
  "omera-comfy",
  "omera-domain",
+ "omera-eagle",
  "omera-metadata",
  "omera-scan",
  "omera-storage",

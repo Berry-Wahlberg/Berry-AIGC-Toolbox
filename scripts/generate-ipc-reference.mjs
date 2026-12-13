@@ -12,11 +12,14 @@ if (refArgument >= 0 && (!sourceRef || sourceRef.startsWith('-'))) throw new Err
 const readSource = path => sourceRef
   ? execFileSync('git', ['show', `${sourceRef}:${path}`], { cwd: root, encoding: 'utf8' })
   : readFileSync(resolve(root, path), 'utf8');
-const source = readSource('src-tauri/src/commands.rs');
+// Commands live in `commands.rs` plus focused modules beside it. Each is read
+// and concatenated so a command moved out of commands.rs is still inventoried.
+const sourceFiles = ['src-tauri/src/commands.rs', 'src-tauri/src/library_continuity.rs'];
+const source = sourceFiles.map(readSource).join('\n');
 const shell = readSource('src-tauri/src/lib.rs');
 const handler = shell.match(/generate_handler!\[([\s\S]*?)\]/)?.[1];
 if (!handler) throw new Error('Cannot find the Tauri command registry');
-const registered = [...handler.matchAll(/commands::(\w+)/g)].map(match => match[1]);
+const registered = [...handler.matchAll(/(?:commands|\w+)::(\w+),/g)].map(match => match[1]);
 const signatures = new Map();
 const pattern = /#\[tauri::command\]\s*(?:#\[[^\n]*\]\s*)*pub\s+(?:async\s+)?fn\s+(\w+)\s*\(([\s\S]*?)\)\s*(?:->\s*([^\{]+))?\{/g;
 

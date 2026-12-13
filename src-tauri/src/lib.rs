@@ -5,6 +5,7 @@ pub mod cloud_sync;
 mod commands;
 mod config_store;
 pub mod legacy_migration;
+mod library_continuity;
 mod net;
 #[cfg(any(target_os = "windows", test))]
 mod update_installation;
@@ -328,6 +329,22 @@ pub fn run() {
             commands::preview_legacy_cleanup,
             commands::confirm_legacy_cleanup,
             commands::defer_legacy_cleanup,
+            library_continuity::eagle_import_preview,
+            library_continuity::eagle_import_run,
+            library_continuity::eagle_import_reset,
+            library_continuity::get_sidebar_counts,
+            library_continuity::create_smart_folder,
+            library_continuity::list_smart_folders,
+            library_continuity::update_smart_folder,
+            library_continuity::duplicate_smart_folder,
+            library_continuity::delete_smart_folder,
+            library_continuity::smart_folder_counts,
+            library_continuity::get_folder_tags,
+            library_continuity::add_folder_tag,
+            library_continuity::remove_folder_tag,
+            library_continuity::set_folder_inherit_tags,
+            library_continuity::get_file_tag_breakdown,
+            library_continuity::file_inbox_items,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

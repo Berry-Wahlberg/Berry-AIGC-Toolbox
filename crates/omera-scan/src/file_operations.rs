@@ -101,7 +101,7 @@ pub fn execute(
                 let mut copied = original.clone();
                 copied.id = None;
                 copied.path = destinations[0].to_string_lossy().into_owned();
-                let destination_folder = destination.ok_or("Missing destination")?;
+                let destination_folder = target.as_ref().ok_or("Missing destination")?;
                 copied.folder_id = Some(destination_folder.id);
                 copied.stack_id = None;
                 copied.stack_order = 0;
@@ -212,7 +212,7 @@ mod tests {
 
         let image_file = omera_domain::ImageFile {
             id: None,
-            folder_id: link_folder.id,
+            folder_id: Some(link_folder.id),
             path: file_path.to_string_lossy().to_string(),
             size_bytes: 17,
             modified_at: 1000,
@@ -225,6 +225,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&image_file).unwrap();
 
@@ -272,7 +278,7 @@ mod tests {
 
         let image_file = omera_domain::ImageFile {
             id: None,
-            folder_id: managed_folder.id,
+            folder_id: Some(managed_folder.id),
             path: file_path.to_string_lossy().to_string(),
             size_bytes: 13,
             modified_at: 1000,
@@ -285,6 +291,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&image_file).unwrap();
 
@@ -341,7 +353,7 @@ mod tests {
 
         let image_file = omera_domain::ImageFile {
             id: None,
-            folder_id: link_folder.id,
+            folder_id: Some(link_folder.id),
             path: file_path.to_string_lossy().to_string(),
             size_bytes: 16,
             modified_at: 1000,
@@ -354,6 +366,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&image_file).unwrap();
 

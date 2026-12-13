@@ -24,9 +24,12 @@ import type {
   SortDirection,
   Tag,
   StackSummary,
+  SmartFolder,
+  SmartFolderCount,
   ExportSummary,
   TransformJobReceipt,
 } from "./types";
+import { targetCriteria } from "./utils/context-actions";
 import { getFileName } from "./utils/image";
 import TitleBar from "./components/TitleBar.vue";
 import MenuBar from "./components/MenuBar.vue";
@@ -91,6 +94,9 @@ const AutoTagModal = defineAsyncComponent(() => import("./components/AutoTagModa
 const ClipManagerModal = defineAsyncComponent(() => import("./components/ClipManagerModal.vue"));
 const LoraManagerModal = defineAsyncComponent(() => import("./components/LoraManagerModal.vue"));
 const AddFolderModal = defineAsyncComponent(() => import("./components/AddFolderModal.vue"));
+const SmartFolderModal = defineAsyncComponent(() => import("./components/SmartFolderModal.vue"));
+const EagleImportModal = defineAsyncComponent(() => import("./components/EagleImportModal.vue"));
+const FolderTagsModal = defineAsyncComponent(() => import("./components/FolderTagsModal.vue"));
 const OnboardingModal = defineAsyncComponent(() => import("./components/OnboardingModal.vue"));
 const CompareModal = defineAsyncComponent(() => import("./components/CompareModal.vue"));
 const StackMergeWarningModal = defineAsyncComponent(
@@ -116,6 +122,9 @@ const libraryCounts = ref<LibraryCounts | null>(null);
 const albums = ref<Album[]>([]);
 const albumCounts = ref<Record<number, number>>({});
 const tagCounts = ref<Record<number, number>>({});
+const smartFolders = ref<SmartFolder[]>([]);
+const smartFolderCounts = ref<Record<number, number>>({});
+const smartFolderErrors = ref<Record<number, string>>({});
 const tags = ref<Tag[]>([]);
 const activeTarget = ref<NavTarget>({ type: "all" });
 const files = shallowRef<ImageFile[]>([]);
@@ -198,6 +207,11 @@ const autoTagTargetFile = ref<ImageFile | null>(null);
 const inspectorRef = ref<InstanceType<typeof InspectorPane> | null>(null);
 const lightboxRef = ref<InstanceType<typeof LightboxModal> | null>(null);
 const addFolderModalOpen = ref(false);
+const smartFolderModalOpen = ref(false);
+const smartFolderEditing = ref<SmartFolder | null>(null);
+const smartFolderInitialQuery = ref("");
+const eagleImportModalOpen = ref(false);
+const folderTagsTarget = ref<Folder | null>(null);
 const onboardingModalOpen = ref(false);
 /** Session-level guard: once the onboarding modal is dismissed it can never reopen. */
 let onboardingDismissedThisSession = false;
@@ -232,6 +246,9 @@ const isAnyModalOpen = computed(() =>
   clipModalOpen.value ||
   loraModalOpen.value ||
   addFolderModalOpen.value ||
+  smartFolderModalOpen.value ||
+  eagleImportModalOpen.value ||
+  folderTagsTarget.value != null ||
   onboardingModalOpen.value ||
   compareModalOpen.value ||
   cullModalOpen.value ||
@@ -460,6 +477,10 @@ function scheduleLibraryRefresh(event?: LibraryFilesChanged) {
       activeTarget.value.type === "all" ||
       activeTarget.value.type === "favorites" ||
       activeTarget.value.type === "nsfw" ||
+      // The Inbox and Smart Folders are derived views: any change can add to
+      // or remove from them, so they refresh alongside the general count.
+      activeTarget.value.type === "inbox" ||
+      activeTarget.value.type === "smart_folder" ||
       (activeTarget.value.type === "folder" && changed.has(activeTarget.value.folder.id));
 
     if (affectsActiveView) {
@@ -645,6 +666,18 @@ function handleWindowKeyDown(e: KeyboardEvent) {
     }
     if (onboardingModalOpen.value) {
       // The dialog owns completion and persistence.
+      return;
+    }
+    if (smartFolderModalOpen.value) {
+      smartFolderModalOpen.value = false;
+      return;
+    }
+    if (eagleImportModalOpen.value) {
+      eagleImportModalOpen.value = false;
+      return;
+    }
+    if (folderTagsTarget.value) {
+      folderTagsTarget.value = null;
       return;
     }
     if (addFolderModalOpen.value) {
@@ -882,9 +915,40 @@ async function runBackgroundStartupScan(intervalMinutes: number) {
 
 async function refreshCounts() {
   try {
-    libraryCounts.value = await invoke<LibraryCounts>("get_library_counts");
+    const counts = await invoke<{ inbox: number; folders: Record<number, number>; tags: Record<number, number> }>("get_sidebar_counts");
+    libraryCounts.value = {
+      total: libraryCounts.value?.total ?? 0,
+      folders: counts.folders,
+      favorites: libraryCounts.value?.favorites,
+      nsfw: libraryCounts.value?.nsfw,
+      inbox: counts.inbox,
+    };
+    // Effective tag counts include opt-in folder inheritance, so a folder tag
+    // and the sidebar agree with what `tag:` returns.
+    tagCounts.value = counts.tags;
   } catch (e) {
     console.error("Failed to fetch library counts:", e);
+  }
+  void refreshSmartFolderCounts();
+}
+
+async function refreshSmartFolderCounts() {
+  try {
+    const [folders, counts] = await Promise.all([
+      invoke<SmartFolder[]>("list_smart_folders"),
+      invoke<SmartFolderCount[]>("smart_folder_counts"),
+    ]);
+    smartFolders.value = folders;
+    const map: Record<number, number> = {};
+    const errors: Record<number, string> = {};
+    for (const entry of counts) {
+      map[entry.id] = entry.count;
+      if (entry.error) errors[entry.id] = entry.error;
+    }
+    smartFolderCounts.value = map;
+    smartFolderErrors.value = errors;
+  } catch (e) {
+    console.error("Failed to load Smart Folders:", e);
   }
 }
 
@@ -976,6 +1040,10 @@ const targetTitle = computed(() => {
       return `📚 ${activeTarget.value.album.name}`;
     case "tag":
       return `🏷️ #${activeTarget.value.tag.name}`;
+    case "inbox":
+      return t.value.nav.inbox;
+    case "smart_folder":
+      return `⌕ ${activeTarget.value.smartFolder.name}`;
   }
 });
 
@@ -994,7 +1062,9 @@ const galleryContextKey = computed(() =>
           ? ["album", activeTarget.value.album.id]
           : activeTarget.value.type === "tag"
             ? ["tag", activeTarget.value.tag.id]
-            : activeTarget.value.type,
+            : activeTarget.value.type === "smart_folder"
+              ? ["smart_folder", activeTarget.value.smartFolder.id, activeTarget.value.smartFolder.query]
+              : activeTarget.value.type,
     query: searchQuery.value.trim(),
     semantic: isSemanticSearch.value,
     similarity: similaritySourceFile.value?.id,
@@ -1915,27 +1985,13 @@ async function loadFiles() {
 }
 
 function currentPagedCriteria(offset: number, cursor?: PageCursor | null): SearchCriteria {
-  const criteria: SearchCriteria = {
+  return targetCriteria(activeTarget.value, folders.value, {
     sort: sortField.value,
     direction: sortDirection.value,
     limit: GALLERY_PAGE_SIZE,
     offset,
     cursor: cursor ?? null,
-  };
-  if (activeTarget.value.type === "folder") {
-    criteria.folder_id = activeTarget.value.folder.id;
-    if (activeTarget.value.subfolderPath) {
-      criteria.folder_path = activeTarget.value.subfolderPath;
-    }
-    if (activeTarget.value.recursive !== undefined) {
-      criteria.recursive = activeTarget.value.recursive;
-    }
-  }
-  else if (activeTarget.value.type === "favorites") criteria.is_favorite = true;
-  else if (activeTarget.value.type === "nsfw") criteria.is_nsfw = true;
-  else if (activeTarget.value.type === "album") criteria.album_id = activeTarget.value.album.id;
-  else if (activeTarget.value.type === "tag") criteria.tag_id = activeTarget.value.tag.id;
-  return criteria;
+  });
 }
 
 function toggleRecursiveView() {
@@ -2133,6 +2189,52 @@ function onFilterByHash(modelHash: string) {
   activeCriteria.value = { ...activeCriteria.value, model_hash: modelHash };
   searchQuery.value = criteriaToQuery(activeCriteria.value);
   void loadFiles();
+}
+
+function openSmartFolderModal(query: string | null) {
+  smartFolderEditing.value = null;
+  smartFolderInitialQuery.value = query ?? searchQuery.value.trim();
+  smartFolderModalOpen.value = true;
+}
+
+function editSmartFolder(folder: SmartFolder) {
+  smartFolderEditing.value = folder;
+  smartFolderInitialQuery.value = folder.query;
+  smartFolderModalOpen.value = true;
+}
+
+async function onSmartFolderSaved(folder: SmartFolder) {
+  smartFolderModalOpen.value = false;
+  smartFolderEditing.value = null;
+  await refreshSmartFolderCounts();
+  activeTarget.value = { type: "smart_folder", smartFolder: folder };
+  selectedFile.value = null;
+  lightboxFile.value = null;
+  void loadFiles();
+}
+
+async function onFolderTagsChanged() {
+  await refreshCounts();
+  void loadFiles();
+}
+
+async function onEagleImported() {
+  await reloadFolders();
+  await refreshCounts();
+  await loadFiles();
+}
+
+async function deleteSmartFolder(folder: SmartFolder) {
+  try {
+    await invoke("delete_smart_folder", { id: folder.id });
+    if (activeTarget.value.type === "smart_folder" && activeTarget.value.smartFolder.id === folder.id) {
+      activeTarget.value = { type: "all" };
+    }
+    await refreshSmartFolderCounts();
+    void loadFiles();
+  } catch (e) {
+    error.value = String(e);
+  }
 }
 
 async function onDropMoveFiles(payload: { filePaths: string[]; folderId: number }) {
@@ -2348,6 +2450,8 @@ function onResetZoom() {
           :can-organize-all="folders.length > 0"
           :organizing="organizeLibraryRunning"
           @add-folder="onAddFolderFromMenu"
+          @import-eagle-library="eagleImportModalOpen = true"
+          @new-smart-folder="openSmartFolderModal(null)"
           @scan-active="onScanActiveFromMenu"
           @rescan-all="onRescanAllFromMenu"
           @open-db-manager="dbManagerModalOpen = true"
@@ -2427,6 +2531,9 @@ function onResetZoom() {
         :album-counts="albumCounts"
         :tags="tags"
         :tag-counts="tagCounts"
+        :smart-folders="smartFolders"
+        :smart-folder-counts="smartFolderCounts"
+        :smart-folder-errors="smartFolderErrors"
         :active-target="activeTarget"
         :progress="progress"
         @folder-added="onFolderAdded"
@@ -2441,6 +2548,11 @@ function onResetZoom() {
         @open-db-manager="dbManagerModalOpen = true"
         @open-shortcuts-help="shortcutsHelpModalOpen = true"
         @open-add-folder-modal="addFolderModalOpen = true"
+        @open-smart-folder-modal="openSmartFolderModal"
+        @edit-smart-folder="editSmartFolder"
+        @delete-smart-folder="deleteSmartFolder"
+        @open-eagle-import="eagleImportModalOpen = true"
+        @open-folder-tags="folderTagsTarget = $event"
         @move-files-to-folder="onDropMoveFiles"
         @add-files-to-album="onDropAddFilesToAlbum"
         @import-external-files-to-album="onDropImportExternalFilesToAlbum"
@@ -2897,6 +3009,29 @@ function onResetZoom() {
       v-if="addFolderModalOpen"
       @close="addFolderModalOpen = false"
       @folder-added="onFolderAdded"
+    />
+
+    <SmartFolderModal
+      v-if="smartFolderModalOpen"
+      :initial-query="smartFolderInitialQuery"
+      :editing="smartFolderEditing"
+      @close="smartFolderModalOpen = false"
+      @saved="onSmartFolderSaved"
+    />
+
+    <FolderTagsModal
+      v-if="folderTagsTarget"
+      :folder="folderTagsTarget"
+      :tags="tags"
+      @close="folderTagsTarget = null"
+      @changed="onFolderTagsChanged"
+    />
+
+    <EagleImportModal
+      v-if="eagleImportModalOpen"
+      :folders="folders"
+      @close="eagleImportModalOpen = false"
+      @imported="onEagleImported"
     />
 
     <!-- Onboarding Setup Wizard Modal -->

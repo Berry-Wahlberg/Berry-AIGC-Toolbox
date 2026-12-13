@@ -1169,6 +1169,22 @@ impl Database {
         Ok(())
     }
 
+    /// File an item into a folder without touching the file on disk.
+    ///
+    /// This is the Inbox triage operation: only `folder_id` changes, so no copy
+    /// is made and the path stays exactly where it was. Returns whether a row
+    /// matched.
+    pub fn file_into_folder(&self, file_id: i64, folder_id: i64) -> Result<bool, DatabaseError> {
+        if self.find_folder_by_id(folder_id)?.is_none() {
+            return Err(DatabaseError::FolderNotFound(folder_id));
+        }
+        let affected = self.conn.execute(
+            "UPDATE files SET folder_id = ?1 WHERE id = ?2",
+            params![folder_id, file_id],
+        )?;
+        Ok(affected == 1)
+    }
+
     /// Publish only if the source row still matches the snapshot used by the codec.
     /// Returns false for a changed/deleted source. Curation columns stay untouched.
     pub fn update_file_transformed_if_current(
@@ -1290,6 +1306,66 @@ impl Database {
 
         if criteria.unfiled == Some(true) {
             conditions.push("folder_id IS NULL".to_string());
+        }
+
+        if let Some(paths) = criteria.folder_paths.as_ref().filter(|p| !p.is_empty()) {
+            // An item matches when its folder's registered path is one of the
+            // requested roots or sits beneath one. Expressed as a subquery over
+            // `folders` so it stays index-friendly for large libraries.
+            let mut clauses = Vec::new();
+            for path in paths {
+                let normalized = path.trim_end_matches(['/', '\\']);
+                let slash = normalized.replace('\\', "/");
+                let backslash = normalized.replace('/', "\\");
+                for pattern in [
+                    slash.clone(),
+                    format!("{slash}/%"),
+                    backslash.clone(),
+                    format!("{backslash}\\%"),
+                ] {
+                    let needs_like = pattern.contains('%');
+                    if needs_like {
+                        clauses.push("f.path LIKE ?");
+                    } else {
+                        clauses.push("f.path = ?");
+                    }
+                    params.push(rusqlite::types::Value::Text(pattern));
+                }
+            }
+            conditions.push(format!(
+                "folder_id IN (SELECT f.id FROM folders f WHERE {})",
+                clauses.join(" OR ")
+            ));
+        }
+
+        if let Some(name) = criteria
+            .tag_name
+            .as_ref()
+            .map(|n| n.trim())
+            .filter(|n| !n.is_empty())
+        {
+            // Direct file tags plus opt-in folder inheritance: the same
+            // effective-tag rule `file_tag_breakdown` reports, expressed as one
+            // predicate so a folder tag filters exactly what the sidebar counts.
+            conditions.push(
+                "id IN (SELECT file_id FROM file_tags WHERE tag_id IN \
+                 (SELECT id FROM tags WHERE name = ? COLLATE NOCASE)) \
+                 OR folder_id IN ( \
+                     WITH RECURSIVE chain(id, inherit_tags, parent_id) AS ( \
+                         SELECT f.id, f.inherit_tags, f.parent_id \
+                         FROM folders f WHERE f.id = files.folder_id \
+                         UNION ALL \
+                         SELECT p.id, p.inherit_tags, p.parent_id \
+                         FROM folders p JOIN chain c ON p.id = c.parent_id \
+                     ) \
+                     SELECT ft.folder_id FROM folder_tags ft JOIN chain c ON c.id = ft.folder_id \
+                     WHERE ft.tag_id IN (SELECT id FROM tags WHERE name = ? COLLATE NOCASE) \
+                       AND (c.id = files.folder_id OR c.inherit_tags = 1) \
+                 )"
+                .to_string(),
+            );
+            params.push(rusqlite::types::Value::Text(name.to_string()));
+            params.push(rusqlite::types::Value::Text(name.to_string()));
         }
 
         if let Some(folder_path) = &criteria.folder_path {
@@ -1968,6 +2044,18 @@ impl Database {
         let count = self
             .conn
             .query_row("SELECT COUNT(*) FROM files", [], |row| row.get(0))?;
+        Ok(count)
+    }
+
+    /// Number of unfiled items: the Inbox count.
+    ///
+    /// One bounded aggregation over the `folder_id` index, never a walk.
+    pub fn count_unfiled(&self) -> Result<i64, DatabaseError> {
+        let (count,): (i64,) = self.conn.query_row(
+            "SELECT COUNT(*) FROM files WHERE folder_id IS NULL",
+            [],
+            |row| Ok((row.get(0)?,)),
+        )?;
         Ok(count)
     }
 
@@ -4361,6 +4449,28 @@ mod tests {
         assert_eq!(db.get_file_by_id(7).unwrap().unwrap().folder_id, None);
         drop(db);
         let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn filing_an_inbox_item_changes_no_path() {
+        let db = Database::connect_in_memory().unwrap();
+        let vault = db.add_folder("/vault").unwrap();
+        let mut item = image(vault.id, "/vault/capture.png");
+        item.folder_id = None;
+        let id = db.upsert_file(&item).unwrap();
+        assert_eq!(db.count_unfiled().unwrap(), 1);
+
+        assert!(db.file_into_folder(id, vault.id).unwrap());
+        let filed = db.get_file_by_id(id).unwrap().unwrap();
+        assert_eq!(filed.folder_id, Some(vault.id));
+        assert_eq!(filed.path, "/vault/capture.png");
+        assert_eq!(db.count_unfiled().unwrap(), 0);
+
+        // A missing folder is an error, not a silent unfile.
+        assert!(matches!(
+            db.file_into_folder(id, 9999),
+            Err(DatabaseError::FolderNotFound(9999))
+        ));
     }
 
     #[test]

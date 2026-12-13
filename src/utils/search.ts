@@ -82,6 +82,16 @@ export function criteriaToQuery(c: SearchCriteria): string {
     parts.push(`aesthetic:<=${c.max_aesthetic}`);
   }
 
+  // Organization constraints used by Smart Folders.
+  const extra = c as Record<string, unknown>;
+  if (c.album_id != null) parts.push(`album:${c.album_id}`);
+  if (c.tag_id != null) parts.push(`tag:${c.tag_id}`);
+  if (typeof extra.tag_name === "string" && extra.tag_name.trim()) {
+    const name = extra.tag_name.trim();
+    parts.push(name.includes(" ") ? `tag:"${name}"` : `tag:${name}`);
+  }
+  if (c.folder_id != null) parts.push(`folder:${c.folder_id}`);
+
   // Favorite
   if (c.is_favorite === true) {
     parts.push("fav:true");
@@ -406,6 +416,27 @@ export function parseSearchQuery(query: string): SearchCriteria {
             n == null ? null : Math.max(0, Math.min(100, n));
           criteria.min_motion = clamp(min);
           criteria.max_motion = clamp(max);
+          break;
+        }
+        case "album":
+        case "album_id": {
+          const id = Number(val);
+          if (Number.isInteger(id)) criteria.album_id = id;
+          break;
+        }
+        case "tag":
+        case "tag_id": {
+          // A numeric value is a tag id; anything else is a tag name resolved
+          // through the shared tag table, so folder tags filter the same way.
+          const id = Number(val);
+          if (Number.isInteger(id)) criteria.tag_id = id;
+          else (criteria as Record<string, unknown>).tag_name = val.trim();
+          break;
+        }
+        case "folder":
+        case "folder_id": {
+          const id = Number(val);
+          if (Number.isInteger(id)) criteria.folder_id = id;
           break;
         }
         default:

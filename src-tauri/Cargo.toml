@@ -27,6 +27,7 @@ omera-storage = { path = "../crates/omera-storage" }
 omera-tagger = { path = "../crates/omera-tagger" }
 omera-clip = { path = "../crates/omera-clip" }
 omera-comfy = { path = "../crates/omera-comfy" }
+omera-eagle = { path = "../crates/omera-eagle" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
 tauri = { version = "2", features = ["protocol-asset"] }
 serde = { version = "1", features = ["derive"] }

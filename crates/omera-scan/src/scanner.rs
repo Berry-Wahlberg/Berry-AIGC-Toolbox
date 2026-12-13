@@ -311,7 +311,7 @@ impl Scanner {
                 .unwrap_or(false);
             pending.push(ImageFile {
                 id: None,
-                folder_id,
+                folder_id: Some(folder_id),
                 path: path_str.clone(),
                 size_bytes: file.size_bytes,
                 modified_at: file.modified_at,
@@ -324,6 +324,12 @@ impl Scanner {
                 is_nsfw,
                 stack_id: None,
                 stack_order: 0,
+                notes: None,
+                source_url: None,
+                content_hash: None,
+                source_title: None,
+                captured_at: None,
+                capture_channel: None,
             });
 
             if cache.is_some() {
@@ -418,7 +424,7 @@ impl Scanner {
                             .unwrap_or(false);
                         db.upsert_file(&ImageFile {
                             id: None,
-                            folder_id,
+                            folder_id: Some(folder_id),
                             path: path_str.clone(),
                             size_bytes: file.size_bytes,
                             modified_at: file.modified_at,
@@ -431,6 +437,12 @@ impl Scanner {
                             is_nsfw,
                             stack_id: None,
                             stack_order: 0,
+                            notes: None,
+                            source_url: None,
+                            content_hash: None,
+                            source_title: None,
+                            captured_at: None,
+                            capture_channel: None,
                         })?;
                         if existing.is_some() {
                             stats.updated += 1;

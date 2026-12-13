@@ -15,6 +15,8 @@ withDefaults(defineProps<{
 
 const emit = defineEmits<{
   addFolder: [];
+  importEagleLibrary: [];
+  newSmartFolder: [];
   scanActive: [];
   rescanAll: [];
   openDbManager: [];
@@ -480,6 +482,26 @@ onUnmounted(() => {
           <span class="item-icon" aria-hidden="true">📁</span>
           <span class="item-title">{{ t.menu.addFolder }}</span>
           <span class="item-key" aria-hidden="true">Ctrl+O</span>
+        </button>
+        <button
+          type="button"
+          class="dropdown-item"
+          role="menuitem"
+          tabindex="-1"
+          @click="handleAction(() => emit('importEagleLibrary'))"
+        >
+          <span class="item-icon" aria-hidden="true">🦅</span>
+          <span class="item-title">{{ t.menu.importEagleLibrary }}</span>
+        </button>
+        <button
+          type="button"
+          class="dropdown-item"
+          role="menuitem"
+          tabindex="-1"
+          @click="handleAction(() => emit('newSmartFolder'))"
+        >
+          <span class="item-icon" aria-hidden="true">⌕</span>
+          <span class="item-title">{{ t.menu.newSmartFolder }}</span>
         </button>
         <button
           type="button"

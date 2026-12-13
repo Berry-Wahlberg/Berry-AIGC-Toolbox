@@ -4,7 +4,7 @@ import { ref, computed } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
-import type { Album, Folder, LibraryCounts, NavTarget, ScanProgress, ScanStats, SubdirectoryEntry, Tag } from "../types";
+import type { Album, Folder, LibraryCounts, NavTarget, ScanProgress, ScanStats, SmartFolder, SubdirectoryEntry, Tag } from "../types";
 import FolderTreeNode from "./FolderTreeNode.vue";
 import { useNotification } from "../utils/notification";
 
@@ -15,6 +15,9 @@ const props = defineProps<{
   albumCounts?: Record<number, number>;
   tags?: Tag[];
   tagCounts?: Record<number, number>;
+  smartFolders?: SmartFolder[];
+  smartFolderCounts?: Record<number, number>;
+  smartFolderErrors?: Record<number, string>;
   activeTarget: NavTarget;
   progress: ScanProgress | null;
   collapsed?: boolean;
@@ -38,6 +41,11 @@ const emit = defineEmits<{
   addFilesToAlbum: [payload: { fileIds: number[]; albumId: number }];
   importExternalFilesToAlbum: [payload: { filePaths: string[]; albumId: number }];
   tagFiles: [payload: { fileIds: number[]; tagId: number }];
+  openSmartFolderModal: [query: string | null];
+  editSmartFolder: [smartFolder: SmartFolder];
+  deleteSmartFolder: [smartFolder: SmartFolder];
+  openEagleImport: [];
+  openFolderTags: [folder: Folder];
   toggleCollapse: [];
 }>();
 
@@ -471,6 +479,9 @@ function isTargetActive(target: NavTarget): boolean {
   if (target.type === "tag" && props.activeTarget.type === "tag") {
     return props.activeTarget.tag.id === target.tag.id;
   }
+  if (target.type === "smart_folder" && props.activeTarget.type === "smart_folder") {
+    return props.activeTarget.smartFolder.id === target.smartFolder.id;
+  }
   return true;
 }
 
@@ -684,6 +695,35 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
         </ul>
       </section>
 
+      <!-- Section: Inbox -->
+      <section class="nav-group" aria-labelledby="sidebar-heading-inbox">
+        <div class="group-header">
+          <span id="sidebar-heading-inbox" class="group-title">{{ t.nav.inbox }}</span>
+        </div>
+        <ul class="nav-list" role="list">
+          <li role="none">
+            <button
+              type="button"
+              class="nav-item inbox-item"
+              :class="{ active: isTargetActive({ type: 'inbox' }) }"
+              :aria-current="isTargetActive({ type: 'inbox' }) ? 'page' : undefined"
+              :aria-label="t.nav.inbox + (counts?.inbox !== undefined ? ` (${counts.inbox})` : '')"
+              :title="t.nav.inboxHint"
+              @click="emit('selectNav', { type: 'inbox' })"
+            >
+              <span class="item-icon" aria-hidden="true">
+                <AppIcon name="inbox" />
+              </span>
+              <span class="item-label">{{ t.nav.inbox }}</span>
+              <span v-if="counts?.inbox !== undefined" class="item-badge" aria-hidden="true">{{ counts.inbox }}</span>
+            </button>
+          </li>
+          <li v-if="counts?.inbox === 0" class="empty-hint">
+            {{ t.nav.inboxEmpty }}
+          </li>
+        </ul>
+      </section>
+
       <!-- Section: Folders -->
       <section class="nav-group" aria-labelledby="sidebar-heading-folders">
         <div class="group-header">
@@ -777,6 +817,15 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                 </button>
                 <button
                   type="button"
+                  class="icon-btn folder-tags-btn"
+                  :title="t.folderTags.title"
+                  :aria-label="t.folderTags.title"
+                  @click="emit('openFolderTags', folder)"
+                >
+                  🏷️
+                </button>
+                <button
+                  type="button"
                   class="icon-btn remove-btn"
                   :title="t.nav.remove"
                   :aria-label="t.nav.remove"
@@ -810,6 +859,69 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           </template>
           <li v-if="folders.length === 0" class="empty-hint">
             {{ t.nav.noFolders }}
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section: Smart Folders -->
+      <section class="nav-group" aria-labelledby="sidebar-heading-smart-folders">
+        <div class="group-header">
+          <span id="sidebar-heading-smart-folders" class="group-title">{{ t.nav.smartFolders }}</span>
+          <button
+            type="button"
+            class="group-action-btn"
+            :title="t.nav.newSmartFolder"
+            :aria-label="t.nav.newSmartFolder"
+            @click="emit('openSmartFolderModal', null)"
+          >
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+              <path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2z"/>
+            </svg>
+          </button>
+        </div>
+        <ul class="nav-list" role="list">
+          <li
+            v-for="smartFolder in smartFolders || []"
+            :key="smartFolder.id"
+            class="smart-folder-item-container"
+            role="none"
+          >
+            <button
+              type="button"
+              class="nav-item smart-folder-item"
+              :class="{ active: isTargetActive({ type: 'smart_folder', smartFolder }), invalid: !!smartFolderErrors?.[smartFolder.id] }"
+              :aria-current="isTargetActive({ type: 'smart_folder', smartFolder }) ? 'page' : undefined"
+              :aria-label="smartFolder.name + (smartFolderErrors?.[smartFolder.id] ? `: ${t.nav.smartFolderInvalid}` : smartFolderCounts?.[smartFolder.id] !== undefined ? ` (${smartFolderCounts[smartFolder.id]})` : '')"
+              :title="smartFolderErrors?.[smartFolder.id] ? t.nav.smartFolderInvalid : smartFolder.query"
+              @click="emit('selectNav', { type: 'smart_folder', smartFolder })"
+            >
+              <span class="item-icon" aria-hidden="true">{{ smartFolderErrors?.[smartFolder.id] ? '⚠️' : '⌕' }}</span>
+              <span class="item-label truncate">{{ smartFolder.name }}</span>
+              <span
+                v-if="!smartFolderErrors?.[smartFolder.id] && smartFolderCounts?.[smartFolder.id] !== undefined"
+                class="item-badge"
+                aria-hidden="true"
+              >{{ smartFolderCounts[smartFolder.id] }}</span>
+            </button>
+            <div class="folder-actions" @click.stop>
+              <button
+                type="button"
+                class="icon-btn"
+                :title="t.nav.editSmartFolder"
+                :aria-label="t.nav.editSmartFolder"
+                @click="emit('editSmartFolder', smartFolder)"
+              >✎</button>
+              <button
+                type="button"
+                class="icon-btn remove-btn"
+                :title="t.nav.deleteSmartFolder"
+                :aria-label="t.nav.deleteSmartFolder"
+                @click="emit('deleteSmartFolder', smartFolder)"
+              >✕</button>
+            </div>
+          </li>
+          <li v-if="!smartFolders || smartFolders.length === 0" class="empty-hint">
+            {{ t.nav.noSmartFolders }}
           </li>
         </ul>
       </section>
