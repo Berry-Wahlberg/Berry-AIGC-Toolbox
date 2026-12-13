@@ -3048,6 +3048,63 @@ pub struct ClipBatchIndexResult {
     pub failed_count: usize,
 }
 
+/// List the vetted, downloadable embedding models and whether each is installed.
+#[tauri::command]
+pub fn list_downloadable_clip_models(
+    app: AppHandle,
+) -> Result<Vec<crate::clip_download::DownloadableModel>, String> {
+    let data_dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let mut models = crate::clip_download::manifest();
+    for model in &mut models {
+        model.installed = crate::clip_download::is_installed(&data_dir, model);
+    }
+    Ok(models)
+}
+
+/// Download a manifest model, verify it and load it into the active engine.
+#[tauri::command]
+pub async fn download_clip_model(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    model_id: String,
+) -> Result<ClipModelInfo, String> {
+    let model = crate::clip_download::manifest()
+        .into_iter()
+        .find(|m| m.id == model_id)
+        .ok_or_else(|| format!("Unknown embedding model: {model_id}"))?;
+    let data_dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let cancel_flag = state.clip_download_cancel.clone();
+    cancel_flag.store(false, Ordering::Relaxed);
+
+    let app_clone = app.clone();
+    let data_dir_clone = data_dir.clone();
+    let model_clone = model.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        crate::clip_download::download_model(
+            &app_clone,
+            &cancel_flag,
+            &data_dir_clone,
+            &model_clone,
+        )
+    })
+    .await
+    .map_err(|e| format!("Download task panicked: {e}"))??;
+
+    let dir = crate::clip_download::model_dir(&data_dir, &model.id);
+    let engine = ClipEngine::load_from_dir(&dir).map_err(|e| e.to_string())?;
+    let info = engine.info.clone();
+    let mut guard = clip_guard(&state)?;
+    *guard = Some(engine);
+    Ok(info)
+}
+
+/// Cancel an in-flight embedding model download.
+#[tauri::command]
+pub fn cancel_clip_model_download(state: State<'_, AppState>) -> Result<(), String> {
+    state.clip_download_cancel.store(true, Ordering::Relaxed);
+    Ok(())
+}
+
 /// Scan for available CLIP / SigLIP models.
 /// Checks `<AppData>/models/clip/` directory and any model currently loaded in state.
 #[tauri::command]

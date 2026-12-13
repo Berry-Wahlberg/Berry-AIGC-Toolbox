@@ -517,6 +517,9 @@ export const en = {
   },
   clipModal: {
     title: "CLIP / SigLIP AI Semantic Search Engine",
+    downloadModel: "Download",
+    reinstallModel: "Re-download",
+    cancelDownload: "Cancel download",
     modelLabel: "CLIP Model",
     noModels: "No CLIP models found. Place visual.onnx, textual.onnx, and tokenizer.json into models/clip/<model_name>/, or select a local model directory.",
     loadModel: "Load Model",

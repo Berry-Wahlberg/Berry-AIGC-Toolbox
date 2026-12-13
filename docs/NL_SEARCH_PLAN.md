@@ -107,6 +107,36 @@ re-indexing a transformed file produces a new vector and no stale match.
 - Add unit tests for preprocessing (shape, mean/std branch) and tokenizer
   padding/length using small synthetic configs; no ONNX inference in CI.
 
+#### Verified graph layout (decides the plumbing)
+
+The published ONNX exports do not have the same shape:
+
+| Repo | File | Inputs | Outputs |
+|---|---|---|---|
+| `onnx-community/siglip2-base-patch16-224-ONNX` | `vision_model.onnx` | `pixel_values` | `last_hidden_state`, `pooler_output` |
+| same | `text_model.onnx` | `input_ids` | `last_hidden_state`, `pooler_output` |
+| same | `model.onnx` (combined) | `pixel_values`, `input_ids` | `image_embeds`, `text_embeds`, `logits_per_image`, `logits_per_text` |
+
+The split towers expose the **tower** output, not the projected embedding.
+`SiglipModel` applies `visual_projection` / `text_projection` on top of
+`pooler_output`, and the combined graph folds that in. Consequences:
+
+- Embedding dimension cannot be read from the split tower's output shape; it is
+  the projection width (768 for Base), not the tower hidden size.
+- The first implementation therefore uses the **combined int8 graph** for text
+  encoding and image embedding, which keeps the projection inside ONNX and needs
+  no hand-rolled matrix multiply. The combined int8 graph is 378 MB.
+- Loading the split towers without a projection is only correct for cosine
+  ranking if both sides are projected consistently; do not mix split towers with
+  combined embeddings.
+- The current `ClipEngine` selects `visual.onnx` / `textual.onnx` candidates, so
+  the SigLIP 2 loader adds `model.onnx` as an accepted single-graph layout and
+  marks the spec as `combined`. First-generation CLIP directories keep the
+  two-tower path unchanged.
+
+This is a plumbing detail, not a quality trade-off: the same weights are used,
+just in the export that includes the projection.
+
 ### P2 — In-app model download
 
 - New command `download_clip_model(modelId)`, modelled on

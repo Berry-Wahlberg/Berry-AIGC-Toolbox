@@ -812,6 +812,38 @@ export interface ClipModelInfo {
   embedding_dim: number;
 }
 
+/** One file of a downloadable embedding model. */
+export interface ClipModelFile {
+  name: string;
+  url: string;
+  mirror_url?: string | null;
+  size_bytes: number;
+  sha256: string;
+}
+
+/** A vetted embedding model the app can download. */
+export interface DownloadableClipModel {
+  id: string;
+  name: string;
+  architecture: string;
+  embedding_dim: number;
+  image_size: number;
+  total_bytes: number;
+  files: ClipModelFile[];
+  default: boolean;
+  installed: boolean;
+}
+
+export interface ClipDownloadProgress {
+  model_id: string;
+  phase: string;
+  current_file: string;
+  downloaded_bytes: number;
+  total_bytes: number;
+  percent: number;
+  error?: string | null;
+}
+
 export interface LoraModel {
   id: number;
   name: string;

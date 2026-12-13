@@ -519,6 +519,9 @@ export const zhCN: typeof en = {
   },
   clipModal: {
     title: "CLIP / SigLIP AI 文本语义搜图引擎",
+    downloadModel: "下载模型",
+    reinstallModel: "重新下载",
+    cancelDownload: "取消下载",
     modelLabel: "CLIP 模型",
     noModels: "未找到 CLIP 模型。请将 visual.onnx、textual.onnx 和 tokenizer.json 放入 models/clip/<model_name>/ 目录，或选择本地模型文件夹。",
     loadModel: "加载模型",
