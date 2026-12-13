@@ -1118,18 +1118,18 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   max-width: var(--sidebar-width, 220px);
   flex-shrink: 0;
   height: 100%;
-  background: var(--color-bg-primary);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--om-bg-inset);
+  border-right: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
   user-select: none;
   overflow: hidden;
-  --nav-inset: 12px;
-  --nav-radius: 6px;
-  --nav-row-height: 36px;
-  --nav-font-size: 14px;
-  --nav-icon-size: 13px;
-  --nav-control-size: 28px;
+  --nav-inset: var(--om-space-5);
+  --nav-radius: var(--om-radius-sm);
+  --nav-row-height: var(--om-space-8);
+  --nav-font-size: var(--om-fs-body-2);
+  --nav-icon-size: 15px;
+  --nav-control-size: var(--om-space-7);
 }
 
 .sidebar-scrollable {
@@ -1146,8 +1146,8 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   width: 4px;
 }
 .sidebar-scrollable::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
+  background: var(--om-line-strong);
+  border-radius: var(--om-radius-sm);
 }
 
 .nav-group {
@@ -1164,19 +1164,21 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   min-height: 32px;
 }
 
+/* The product's one uppercase register: overline, 10/14, +0.1 em. */
 .group-title {
-  font-size: 12px;
-  font-weight: 700;
+  font-family: var(--om-font-sans);
+  font-size: 10px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  line-height: 18px;
+  letter-spacing: 0.1em;
+  color: var(--om-text-muted);
+  line-height: 14px;
 }
 
 .group-action-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   width: var(--nav-control-size);
   height: var(--nav-control-size);
   border-radius: var(--nav-radius);
@@ -1184,12 +1186,13 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .group-action-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
 .nav-list {
@@ -1204,7 +1207,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .folder-row-container {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--om-space-1);
   width: 100%;
   border-radius: var(--nav-radius);
   position: relative;
@@ -1216,13 +1219,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--om-space-4);
+  padding: 0 var(--om-space-4);
   border-radius: var(--nav-radius);
   font-size: var(--nav-font-size);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  transition: background-color 0.12s, color 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
   background: transparent;
   border: none;
   text-align: left;
@@ -1245,7 +1249,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .folder-item-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: -1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1263,7 +1267,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   padding: 8px;
   border-radius: var(--nav-radius);
   font-size: var(--nav-font-size);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   cursor: pointer;
   transition: background-color 0.12s, color 0.12s;
   position: relative;
@@ -1289,7 +1293,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .nav-item:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: -1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1300,18 +1304,18 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   justify-content: center;
   width: 16px;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   font-size: var(--nav-icon-size);
   flex-shrink: 0;
 }
 
 .nav-item.active .item-icon,
 .folder-item-btn.active .item-icon {
-  color: #a855f7;
+  color: var(--om-signal-action);
 }
 
 .item-icon.star-icon {
-  color: #fbbf24;
+  color: var(--om-signal-value);
 }
 
 .item-icon :deep(svg) {
@@ -1334,14 +1338,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   padding: 0 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
-  color: #64748b;
+  color: var(--om-text-muted);
   font-weight: 500;
 }
 
 .nav-item.active .item-badge,
 .folder-item-btn.active .item-badge {
   background: rgba(168, 85, 247, 0.2);
-  color: #e9d5ff;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .folder-actions {
@@ -1376,7 +1380,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .tree-arrow-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: 0.65rem;
   width: var(--nav-control-size);
   height: var(--nav-control-size);
@@ -1391,22 +1395,22 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tree-arrow-btn:hover {
-  color: #f8fafc;
+  color: var(--om-text-primary);
   background: rgba(255, 255, 255, 0.08);
 }
 
 .tree-arrow-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  color: #f8fafc;
+  color: var(--om-text-primary);
   background: rgba(255, 255, 255, 0.08);
 }
 
 .group-action-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .tree-loading-dot {
@@ -1431,7 +1435,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .icon-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   cursor: pointer;
   padding: 2px;
   border-radius: var(--nav-radius);
@@ -1449,7 +1453,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .icon-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1476,15 +1480,15 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-search-input-wrapper:focus-within {
-  border-color: var(--color-accent, #6366f1);
-  box-shadow: 0 0 0 1px var(--color-accent, #6366f1);
+  border-color: var(--om-line-focus);
+  box-shadow: 0 0 0 1px var(--om-line-focus);
 }
 
 .tag-search-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: var(--om-text-muted);
   flex-shrink: 0;
 }
 
@@ -1494,7 +1498,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--color-text-primary, #f1f5f9);
+  color: var(--om-text-primary);
   font-size: 13px;
   font-family: inherit;
   padding: 0;
@@ -1503,14 +1507,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-search-input::placeholder {
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: inherit;
 }
 
 .tag-search-clear-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: 0.68rem;
   width: var(--nav-control-size);
   height: var(--nav-control-size);
@@ -1526,17 +1530,17 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .tag-search-clear-btn:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .tag-search-clear-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .no-match-hint {
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .tags-container {
@@ -1570,12 +1574,12 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .tag-chip-eagle.active {
   background: rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
+  color: var(--om-content-cyan-on-dark);
   font-weight: 600;
 }
 
 .tag-chip-eagle:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   background: var(--color-bg-active);
   color: var(--color-text-primary);
@@ -1595,7 +1599,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .empty-hint {
   font-size: 0.74rem;
-  color: #475569;
+  color: var(--om-text-muted);
   padding: 4px 8px;
   margin: 0;
   font-style: italic;
@@ -1624,7 +1628,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: var(--nav-radius);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   font-size: 13px;
   cursor: pointer;
   transition: all 0.12s;
@@ -1634,14 +1638,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .tool-btn:hover {
   background: rgba(255, 255, 255, 0.07);
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .tool-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   background: rgba(255, 255, 255, 0.07);
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .tool-icon {

@@ -19,15 +19,18 @@ const tagCounts = ref<Record<number, number>>({});
 const loading = ref(false);
 const error = ref("");
 
+// The eight content hues from the identity: tags are content, never action or
+// value (docs/DESIGN_LANGUAGE.md 5.4). Stored per tag, so these are data values.
+const DEFAULT_TAG_COLOR = "#7C93B0";
 const PRESET_COLORS = [
-  "#3b82f6", // Blue
-  "#10b981", // Emerald
-  "#ec4899", // Pink
-  "#f59e0b", // Amber
-  "#8b5cf6", // Purple
-  "#ef4444", // Red
-  "#06b6d4", // Cyan
-  "#6b7280", // Gray
+  "#8FAE8B", // sage
+  "#4E9E9B", // teal
+  "#B25F52", // clay
+  "#7C93B0", // slate
+  "#A98BB5", // mauve
+  "#C2A87E", // sand
+  "#12B5CB", // cyan
+  "#FAB82B", // amber
 ];
 
 const newTagName = ref("");
@@ -191,12 +194,12 @@ async function onApplyTag(tag: Tag) {
             :key="tag.id"
             class="tag-chip"
             :class="{ 'selectable': fileIds && fileIds.length > 0 }"
-            :style="{ borderColor: tag.color || '#3b82f6' }"
+            :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }"
             @click="onApplyTag(tag)"
           >
             <span
               class="tag-dot"
-              :style="{ backgroundColor: tag.color || '#3b82f6' }"
+              :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"
             />
             <span class="tag-label">{{ tag.name }}</span>
             <span v-if="tagCounts[tag.id]" class="tag-count-badge">{{ tagCounts[tag.id] }}</span>

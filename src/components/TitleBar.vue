@@ -150,9 +150,9 @@ async function onClose() {
 
 <style scoped>
 .titlebar {
-  height: 38px;
-  min-height: 38px;
-  background: var(--color-bg-app);
+  height: var(--om-titlebar);
+  min-height: var(--om-titlebar);
+  background: var(--om-bg-inset);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -204,9 +204,9 @@ async function onClose() {
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--badge-cyan-bg, rgba(18, 181, 203, 0.15));
-  color: var(--badge-cyan-text, #155e75);
-  border: 1px solid var(--badge-cyan-border, rgba(18, 181, 203, 0.3));
+  background: var(--badge-cyan-bg);
+  color: var(--badge-cyan-text);
+  border: 1px solid var(--badge-cyan-border);
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -214,11 +214,6 @@ async function onClose() {
 .brand-subtitle:hover {
   background: var(--color-bg-hover);
   border-color: var(--color-accent);
-}
-
-.brand-subtitle:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
 }
 
 .titlebar-drag-spacer {
@@ -247,8 +242,15 @@ async function onClose() {
   border: none;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
-  outline: none;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
+}
+
+/* Never remove a focus ring without a replacement (UI-4). */
+.control-btn:focus-visible,
+.brand-subtitle:focus-visible {
+  outline: 2px solid var(--om-line-focus);
+  outline-offset: -2px;
 }
 
 .control-btn:hover {
@@ -257,8 +259,9 @@ async function onClose() {
 }
 
 .control-btn.close:hover {
-  background: #ef4444;
-  color: #ffffff;
+  background: var(--om-status-danger);
+  /* Paper on a status fill is the sanctioned pair; danger is not cyan/amber. */
+  color: var(--om-paper-50);
 }
 
 .control-btn:active {
@@ -266,11 +269,6 @@ async function onClose() {
 }
 
 .control-btn.close:active {
-  background: #dc2626;
-}
-
-.control-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -2px;
+  background: var(--om-status-danger);
 }
 </style>
