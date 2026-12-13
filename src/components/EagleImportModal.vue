@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { EagleImportPreview, EagleImportReport, Folder } from "../types";
 
 const props = defineProps<{
@@ -94,13 +95,13 @@ function countOf(status: string): number {
     <div class="modal-dialog eagle-import-modal" role="dialog" aria-modal="true" :aria-label="t.eagleImport.title">
       <div class="modal-header">
         <div class="header-title-wrap">
-          <span class="header-icon">🦅</span>
+          <span class="header-icon"><AppIcon name="box" :size="16" /></span>
           <h2>{{ t.eagleImport.title }}</h2>
         </div>
-        <button type="button" class="btn-close" :disabled="!!busy" @click="emit('close')">✕</button>
+        <button type="button" class="btn-close" :disabled="!!busy" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
-      <div v-if="error" class="modal-error" role="alert">⚠️ {{ error }}</div>
+      <div v-if="error" class="modal-error" role="alert"><AppIcon name="alert" :size="14" /> {{ error }}</div>
 
       <div class="modal-body">
         <p class="modal-desc">{{ t.eagleImport.intro }}</p>
@@ -170,6 +171,15 @@ function countOf(status: string): number {
 </template>
 
 <style scoped>
+.header-title-wrap { display: flex; align-items: center; gap: var(--om-space-4); }
+.header-icon { display: inline-flex; align-items: center; color: var(--om-text-secondary); }
+.modal-error {
+  display: flex; align-items: center; gap: var(--om-space-3);
+  padding: var(--om-space-4) var(--om-space-8);
+  color: var(--om-status-danger);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  font-size: var(--om-fs-body-2);
+}
 .eagle-import-modal { max-width: 620px; width: min(94vw, 620px); }
 .eagle-preview, .eagle-report {
   margin-top: 14px; padding: 12px 14px; border-radius: var(--om-radius-md);

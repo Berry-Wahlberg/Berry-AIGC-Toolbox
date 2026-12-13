@@ -209,8 +209,8 @@ textarea {
 
 select option {
   color-scheme: inherit;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  color: var(--om-text-primary);
+  background-color: var(--om-bg-raised);
 }
 
 /* Focus: 2 px cyan at 2 px offset, on every interactive element. */
@@ -269,4 +269,24 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared interface atoms
+ *
+ * Small things the shell needs in more than one place. They live here so a
+ * component never re-invents them, which the identity's rules forbid.
+ * ------------------------------------------------------------------------- */
+
+/* Busy state: the glyph turns, nothing scales. */
+.is-spinning {
+  animation: omera-spin 900ms linear infinite;
+}
+
+@keyframes omera-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-spinning { animation: none; }
 }

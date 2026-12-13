@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder } from "../types";
 
 /**
@@ -137,7 +138,7 @@ onUnmounted(() => {
         @focus="onFocus(index)"
         @click="select(option.id)"
       >
-        <span class="option-check" aria-hidden="true">{{ option.id === modelValue ? "✓" : "" }}</span>
+        <span class="option-check" aria-hidden="true"><AppIcon v-if="option.id === modelValue" name="check" :size="12" /></span>
         <span class="option-text">
           <span class="option-label">{{ option.label }}</span>
           <span v-if="option.hint" class="option-hint">{{ option.hint }}</span>
@@ -198,7 +199,7 @@ onUnmounted(() => {
   outline-offset: 1px;
 }
 .capture-destination-option:disabled { opacity: 0.6; cursor: default; }
-.option-check { width: 14px; color: var(--om-signal-action); }
+.option-check { width: 14px; height: 14px; display: inline-flex; align-items: center; color: var(--om-signal-action); }
 .option-text { display: flex; flex-direction: column; min-width: 0; }
 .option-label { font-weight: 500; }
 .option-hint {

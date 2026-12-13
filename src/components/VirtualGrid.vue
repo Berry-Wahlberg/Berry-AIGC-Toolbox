@@ -750,7 +750,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 :title="fileSelectionLabel(file.path, !!selectedFilePaths?.has(file.path), t.view)"
                 @click.stop="toggleSelect(file)"
               >
-                {{ selectedFilePaths?.has(file.path) ? "✓" : "" }}
+                <AppIcon v-if="selectedFilePaths?.has(file.path)" name="check" :size="12" />
               </button>
               <button
                 v-if="file.id"
@@ -822,7 +822,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   :aria-label="t.preview.retryThumbnail"
                   @click.stop="retryImage(file)"
                 >
-                  ↻
+                  <AppIcon name="refresh" :size="12" />
                 </button>
               </div>
               <div v-else class="thumbnail-fallback">
@@ -1192,9 +1192,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 60%, transparent);
   background: var(--om-shadow);
-  color: var(--color-on-accent);
-  font-size: 0.8em;
-  font-weight: bold;
+  color: var(--om-text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1278,7 +1276,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 .retry-thumb-btn {
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
-  color: var(--om-content-cyan-on-dark);
+  color: var(--om-text-primary);
   border-radius: var(--om-radius-sm);
   width: 26px;
   height: 26px;
@@ -1286,15 +1284,13 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 1rem;
   transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .retry-thumb-btn:hover {
-  background: var(--om-content-cyan-on-dark);
-  color: var(--color-on-accent);
+  background: var(--om-signal-action);
+  color: var(--om-signal-on-action);
   border-color: var(--om-signal-action);
-  transform: rotate(90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

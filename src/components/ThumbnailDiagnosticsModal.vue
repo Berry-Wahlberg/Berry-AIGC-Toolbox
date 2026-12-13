@@ -5,6 +5,7 @@ import {
   resetThumbnailDiagnostics,
   type ThumbnailDiagnosticsSummary,
 } from "../utils/thumbnail";
+import AppIcon from "./AppIcon.vue";
 
 defineProps<{
   show: boolean;
@@ -65,10 +66,10 @@ onUnmounted(() => {
     <div class="diag-dialog">
       <div class="diag-header">
         <div class="diag-title-area">
-          <h3 class="diag-title">⚡ Thumbnail Queue Diagnostics</h3>
+          <h3 class="diag-title"><AppIcon name="activity" :size="16" /> Thumbnail Queue Diagnostics</h3>
           <span class="diag-badge">Dev / Diagnostic Mode</span>
         </div>
-        <button type="button" class="close-btn" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="diag-body">
@@ -160,15 +161,16 @@ onUnmounted(() => {
             :class="{ active: autoRefresh }"
             @click="toggleAutoRefresh"
           >
-            {{ autoRefresh ? "⏸ Pause Auto-Refresh" : "▶ Resume Auto-Refresh" }}
+            <AppIcon :name="autoRefresh ? 'pause' : 'play'" :size="12" />
+            {{ autoRefresh ? "Pause Auto-Refresh" : "Resume Auto-Refresh" }}
           </button>
         </div>
         <div class="footer-right">
           <button type="button" class="action-btn" :disabled="loading" @click="refresh">
-            🔄 Refresh
+            <AppIcon name="refresh" :size="12" /> Refresh
           </button>
           <button type="button" class="action-btn danger-btn" :disabled="loading" @click="handleReset">
-            🗑 Reset Counters
+            <AppIcon name="trash" :size="12" /> Reset Counters
           </button>
           <button type="button" class="action-btn primary" @click="emit('close')">
             Done
@@ -195,8 +197,8 @@ onUnmounted(() => {
 .diag-dialog {
   width: min(720px, 94vw);
   max-height: 85vh;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
   border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
@@ -221,10 +223,13 @@ onUnmounted(() => {
 }
 
 .diag-title {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-size: var(--om-fs-title-3);
+  font-weight: var(--om-fw-title-3);
+  color: var(--om-text-primary);
 }
 
 .diag-badge {
@@ -239,12 +244,15 @@ onUnmounted(() => {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-muted);
-  font-size: 1.1rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px;
   border-radius: var(--om-radius-sm);
 }
 

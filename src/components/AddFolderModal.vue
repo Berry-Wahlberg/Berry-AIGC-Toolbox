@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder, FolderType, IngestAction, PipelineDetectedPath } from "../types";
 
 const emit = defineEmits<{
@@ -116,14 +117,14 @@ function close() {
       <!-- Header -->
       <div class="modal-header">
         <div class="header-title-wrap">
-          <span class="header-icon">📁</span>
+          <span class="header-icon"><AppIcon name="folder" :size="16" /></span>
           <h2>{{ t.addFolder.title }}</h2>
         </div>
-        <button type="button" class="btn-close" @click="close">✕</button>
+        <button type="button" class="btn-close" @click="close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div v-if="error" class="modal-error">
-        ⚠️ {{ error }}
+        <AppIcon name="alert" :size="14" /> {{ error }}
       </div>
 
       <div class="modal-body">
@@ -140,7 +141,7 @@ function close() {
             </div>
             <div class="card-content">
               <div class="mode-header">
-                <span class="mode-emoji">🔗</span>
+                <span class="mode-icon"><AppIcon name="link" :size="18" /></span>
                 <strong>{{ t.addFolder.modeLinkTitle }}</strong>
               </div>
               <p class="mode-desc">{{ t.addFolder.modeLinkDesc }}</p>
@@ -158,7 +159,7 @@ function close() {
             </div>
             <div class="card-content">
               <div class="mode-header">
-                <span class="mode-emoji">📦</span>
+                <span class="mode-icon"><AppIcon name="box" :size="18" /></span>
                 <strong>{{ t.addFolder.modeManagedTitle }}</strong>
               </div>
               <p class="mode-desc">{{ t.addFolder.modeManagedDesc }}</p>
@@ -176,7 +177,7 @@ function close() {
             </div>
             <div class="card-content">
               <div class="mode-header">
-                <span class="mode-emoji">⚡</span>
+                <span class="mode-icon"><AppIcon name="sparkles" :size="18" /></span>
                 <strong>{{ t.addFolder.modePipelineTitle }}</strong>
                 <span class="badge-tag">AIGC</span>
               </div>
@@ -223,7 +224,7 @@ function close() {
             <!-- Detected AI Tool Quick Pick -->
             <div v-if="detectedPaths.length > 0" class="detected-box">
               <div class="detected-title">
-                <span>🤖 {{ t.addFolder.detectedAiOutputs }}</span>
+                <span class="detected-title-text"><AppIcon name="sparkles" :size="13" /> {{ t.addFolder.detectedAiOutputs }}</span>
                 <button type="button" class="btn-rescan" :disabled="detecting" @click="scanLocalAiPaths">
                   {{ detecting ? t.addFolder.detecting : t.addFolder.refresh }}
                 </button>
@@ -335,7 +336,9 @@ function close() {
 }
 
 .header-icon {
-  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .modal-header h2 {
@@ -359,10 +362,13 @@ function close() {
 }
 
 .modal-error {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
   color: var(--om-status-danger);
-  padding: 0.6rem 1.2rem;
-  font-size: 0.85em;
+  padding: var(--om-space-4) var(--om-space-6);
+  font-size: var(--om-fs-body-2);
   border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
@@ -433,8 +439,14 @@ function close() {
   font-size: 0.95em;
 }
 
-.mode-emoji {
-  font-size: 1.1em;
+.mode-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
+}
+
+.mode-card.active .mode-icon {
+  color: var(--om-signal-action);
 }
 
 .badge-tag {

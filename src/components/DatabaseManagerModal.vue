@@ -3,6 +3,7 @@ import { ref, watch, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { save, open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { DatabaseStats } from "../types";
 import { formatBytes } from "../utils/image";
 
@@ -133,10 +134,10 @@ onMounted(() => {
     <div class="modal-container">
       <div class="modal-header">
         <div class="header-left">
-          <span class="header-icon">🗄️</span>
+          <span class="header-icon"><AppIcon name="database" :size="16" /></span>
           <h2>{{ t.dbModal.title }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" :title="t.dbModal.close">✕</button>
+        <button class="close-btn" @click="emit('close')" :title="t.dbModal.close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -191,7 +192,7 @@ onMounted(() => {
             <!-- Vacuum & Optimize -->
             <div class="action-card">
               <div class="action-info">
-                <div class="action-name">⚡ {{ t.dbModal.compactTitle }}</div>
+                <div class="action-name"><AppIcon name="sparkles" :size="14" /> {{ t.dbModal.compactTitle }}</div>
                 <div class="action-desc">
                   {{ t.dbModal.compactDesc }}
                 </div>
@@ -209,7 +210,7 @@ onMounted(() => {
             <!-- Backup Database -->
             <div class="action-card">
               <div class="action-info">
-                <div class="action-name">💾 {{ t.dbModal.backupTitle }}</div>
+                <div class="action-name"><AppIcon name="save" :size="14" /> {{ t.dbModal.backupTitle }}</div>
                 <div class="action-desc">
                   {{ t.dbModal.backupDesc }}
                 </div>
@@ -227,7 +228,7 @@ onMounted(() => {
             <!-- Restore Database -->
             <div class="action-card danger-card">
               <div class="action-info">
-                <div class="action-name">🔄 {{ t.dbModal.restoreTitle }}</div>
+                <div class="action-name"><AppIcon name="refresh" :size="14" /> {{ t.dbModal.restoreTitle }}</div>
                 <div class="action-desc">
                   {{ t.dbModal.restoreDesc }}
                 </div>
@@ -294,7 +295,9 @@ onMounted(() => {
 }
 
 .header-icon {
-  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .modal-header h2 {
@@ -304,12 +307,15 @@ onMounted(() => {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
   border-radius: var(--om-radius-sm);
 }
 
@@ -422,10 +428,13 @@ onMounted(() => {
 }
 
 .action-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-body-2);
+  font-weight: var(--om-fw-label);
+  color: var(--om-text-primary);
+  margin-bottom: var(--om-space-2);
 }
 
 .action-desc {

@@ -5,6 +5,7 @@ import { runBackgroundTask, isTaskActive } from "../utils/background-tasks";
 import { subscribeTaskEvents } from "../utils/task-events";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type {
   ImageFile,
   TaggerConfig,
@@ -430,10 +431,10 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
       <!-- Header -->
       <div class="modal-header">
         <div class="header-left">
-          <span class="header-icon">🏷️</span>
+          <span class="header-icon"><AppIcon name="tag" :size="16" /></span>
           <h2 class="modal-title">{{ t.autoTagModal.title }}</h2>
         </div>
-        <button type="button" class="close-btn" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Body -->
@@ -443,7 +444,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
         <div v-if="isDownloading" class="section-box download-progress-box">
           <div class="download-header-row">
             <div class="download-title-group">
-              <span class="download-icon">⚡</span>
+              <span class="download-icon"><AppIcon name="download" :size="14" /></span>
               <span class="download-filename">
                 {{ getDownloadStatusText() }}
               </span>
@@ -484,7 +485,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 
         <!-- Empty Model Guide Card (When no model installed and not downloading) -->
         <div v-else-if="models.length === 0" class="section-box empty-model-box">
-          <div class="empty-model-icon">🤖</div>
+          <div class="empty-model-icon"><AppIcon name="sparkles" :size="28" /></div>
           <h3 class="empty-model-title">{{ t.autoTagModal.noModelTitle }}</h3>
           <p class="empty-model-desc">{{ t.autoTagModal.noModelDesc }}</p>
 
@@ -506,14 +507,14 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
                 class="btn-primary auto-download-btn"
                 @click="startDownloadModel"
               >
-                ⚡ {{ t.autoTagModal.downloadModel }}
+                <AppIcon name="download" :size="13" /> {{ t.autoTagModal.downloadModel }}
               </button>
               <button
                 type="button"
                 class="browse-btn"
                 @click="browseModelFolder"
               >
-                📁 {{ t.autoTagModal.browseFolder }}
+                <AppIcon name="folderOpen" :size="13" /> {{ t.autoTagModal.browseFolder }}
               </button>
             </div>
           </div>
@@ -524,10 +525,12 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
           <div class="section-title-row">
             <span class="section-title">{{ t.autoTagModal.modelLabel }}</span>
             <span v-if="loadedModel" class="model-status-pill online">
-              ● {{ t.autoTagModal.modelLoaded }}: {{ loadedModel.name }}
+              <span class="status-dot" aria-hidden="true"></span>
+              {{ t.autoTagModal.modelLoaded }}: {{ loadedModel.name }}
             </span>
             <span v-else class="model-status-pill offline">
-              ○ Not Loaded
+              <span class="status-dot off" aria-hidden="true"></span>
+              {{ t.autoTagModal.notLoaded || 'Not Loaded' }}
             </span>
           </div>
 
@@ -541,7 +544,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
               }"
             >
               <option v-for="m in models" :key="m.model_path" :value="m.model_path">
-                {{ m.name }} {{ m.is_loaded ? `(★ ${t.autoTagModal.modelLoaded})` : '' }}
+                {{ m.name }} {{ m.is_loaded ? `(${t.autoTagModal.modelLoaded})` : '' }}
               </option>
             </select>
             <button
@@ -551,7 +554,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
               :title="t.autoTagModal.unloadModel"
               @click="unloadModel"
             >
-              ⏏ {{ t.autoTagModal.unloadModel }}
+              <AppIcon name="stop" :size="13" /> {{ t.autoTagModal.unloadModel }}
             </button>
             <button
               type="button"
@@ -559,7 +562,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
               :title="t.autoTagModal.browseFolder"
               @click="browseModelFolder"
             >
-              📁 {{ t.autoTagModal.browseFolder }}
+              <AppIcon name="folderOpen" :size="13" /> {{ t.autoTagModal.browseFolder }}
             </button>
             <button
               type="button"
@@ -567,7 +570,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
               :title="t.autoTagModal.downloadModel"
               @click="startDownloadModel"
             >
-              ⚡ {{ t.autoTagModal.downloadShort }}
+              <AppIcon name="download" :size="13" /> {{ t.autoTagModal.downloadShort }}
             </button>
           </div>
         </div>
@@ -643,7 +646,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
                 <span>{{ t.autoTagModal.appendPrompt }}</span>
               </label>
               <span v-if="isPromptWriteLocked" class="locked-hint" :title="t.settings.promptProtected">
-                🔒 {{ t.settings.promptProtected }}
+                <AppIcon name="lock" :size="12" /> {{ t.settings.promptProtected }}
               </span>
             </div>
 
@@ -721,7 +724,8 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
               :disabled="isDetecting || !loadedModel || isDownloading"
               @click="detectTags"
             >
-              {{ isDetecting ? t.autoTagModal.tagging : `🔍 ${t.autoTagModal.detectTags}` }}
+              <AppIcon :name="isDetecting ? 'refresh' : 'wand'" :size="13" :class="{ 'is-spinning': isDetecting }" />
+              {{ isDetecting ? t.autoTagModal.tagging : t.autoTagModal.detectTags }}
             </button>
           </div>
 
@@ -821,7 +825,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .header-icon {
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .modal-title {
@@ -832,14 +838,17 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px;
   border-radius: var(--om-radius-sm);
-  transition: all 0.15s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover {
@@ -879,9 +888,13 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .model-status-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  padding: 0 var(--om-space-3);
+  height: 18px;
   border-radius: var(--om-radius-full);
 }
 
@@ -930,6 +943,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .unload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  height: var(--om-control-height, 30px);
+
   background: var(--color-bg-primary);
   border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
   color: var(--om-status-danger);
@@ -948,6 +966,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .browse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  height: var(--om-control-height, 30px);
+
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
@@ -966,6 +989,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .download-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  height: var(--om-control-height, 30px);
+
   background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   color: var(--om-content-cyan-on-dark);
@@ -1003,8 +1031,10 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .empty-model-icon {
-  font-size: 2rem;
-  margin-bottom: 6px;
+  display: flex;
+  justify-content: center;
+  color: var(--om-text-muted);
+  margin-bottom: var(--om-space-4);
 }
 
 .empty-model-title {
@@ -1104,7 +1134,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .download-icon {
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-action);
 }
 
 .download-filename {
@@ -1418,7 +1450,22 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   background: color-mix(in srgb, var(--om-signal-action) 25%, transparent);
 }
 
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-dot.off {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
 .detect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
   background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 35%, transparent);
   color: var(--om-content-cyan-on-dark);
@@ -1587,6 +1634,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  height: var(--om-control-height, 30px);
+
   background: var(--om-signal-action);
   border: none;
   color: var(--color-on-accent);

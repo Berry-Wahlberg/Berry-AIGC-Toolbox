@@ -474,6 +474,7 @@ export const zhCN: typeof en = {
     browseFolder: "选择模型文件夹...",
     modelLoaded: "模型已就绪",
     unloadModel: "卸载释放模型",
+    notLoaded: "未加载",
     modelUnloaded: "模型已成功卸载并释放内存",
     generalThreshold: "常规标签阈值",
     characterThreshold: "角色标签阈值",

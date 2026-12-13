@@ -2,6 +2,7 @@
 import { ref, computed, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type {
   Folder,
   Album,
@@ -175,23 +176,23 @@ async function handleStartImport() {
       <!-- Modal Header -->
       <div class="modal-header">
         <div class="header-titles">
-          <h3 class="modal-title">📥 {{ t.importModal.title }}</h3>
+          <h3 class="modal-title"><AppIcon name="download" :size="16" /> {{ t.importModal.title }}</h3>
           <p class="modal-subtitle">
             {{ t.importModal.itemsCount.replace('{count}', String(filePaths.length)) }}
           </p>
         </div>
-        <button type="button" class="close-btn" :disabled="importing" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" :disabled="importing" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Error Alert -->
       <div v-if="error" class="alert-box error">
-        <span>⚠️ {{ error }}</span>
+        <AppIcon name="alert" :size="14" /><span>{{ error }}</span>
       </div>
 
       <!-- Success Banner -->
       <div v-if="successCount !== null" class="summary-box success">
         <div class="summary-header">
-          <span class="summary-icon">✅</span>
+          <AppIcon class="summary-icon" name="check" :size="16" />
           <span class="summary-text">
             {{ t.importModal.importSuccess.replace('{count}', String(successCount)) }}
           </span>
@@ -202,7 +203,7 @@ async function handleStartImport() {
       <div class="modal-body">
         <!-- 0. Quick Preset Selector (T4) -->
         <div class="section-card">
-          <h4 class="section-title">⚡ {{ t.importModal.presetsTitle }}</h4>
+          <h4 class="section-title"><AppIcon name="sparkles" :size="14" /> {{ t.importModal.presetsTitle }}</h4>
           <div class="form-group">
             <select
               :value="selectedPreset"
@@ -221,7 +222,7 @@ async function handleStartImport() {
 
         <!-- 1. Destination Managed Vault & Album -->
         <div class="section-card">
-          <h4 class="section-title">📦 {{ t.importModal.targetVault }}</h4>
+          <h4 class="section-title"><AppIcon name="box" :size="14" /> {{ t.importModal.targetVault }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.targetVault }}</label>
@@ -230,7 +231,7 @@ async function handleStartImport() {
                   {{ t.importModal.selectManagedVault }}
                 </option>
                 <option v-for="folder in managedFolders" :key="folder.id" :value="folder.id">
-                  📦 {{ getFolderName(folder.path) }}
+{{ getFolderName(folder.path) }}
                 </option>
               </select>
             </div>
@@ -240,7 +241,7 @@ async function handleStartImport() {
               <select v-model="targetAlbumId" class="form-select" :disabled="importing || successCount !== null">
                 <option :value="null">{{ t.importModal.noAlbum }}</option>
                 <option v-for="album in albums" :key="album.id" :value="album.id">
-                  🗂️ {{ album.name }}
+{{ album.name }}
                 </option>
               </select>
             </div>
@@ -249,7 +250,7 @@ async function handleStartImport() {
 
         <!-- 2. Transcoding & Compression -->
         <div class="section-card">
-          <h4 class="section-title">🎨 {{ t.importModal.transcodeSection }}</h4>
+          <h4 class="section-title"><AppIcon name="image" :size="14" /> {{ t.importModal.transcodeSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.format }}</label>
@@ -281,7 +282,7 @@ async function handleStartImport() {
             <div v-else-if="format === 'webp'" class="form-group">
               <label class="form-label">{{ t.importModal.quality }}</label>
               <div class="lossless-badge">
-                <span>🛡️ {{ t.exportModal.losslessWebpNote }}</span>
+                <AppIcon name="shield" :size="13" /><span>{{ t.exportModal.losslessWebpNote }}</span>
               </div>
             </div>
           </div>
@@ -289,7 +290,7 @@ async function handleStartImport() {
 
         <!-- 3. Resolution Constraint & Scaling (T4) -->
         <div class="section-card">
-          <h4 class="section-title">📐 {{ t.importModal.dimensionSection }}</h4>
+          <h4 class="section-title"><AppIcon name="frame" :size="14" /> {{ t.importModal.dimensionSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.maxEdge }}</label>
@@ -349,7 +350,7 @@ async function handleStartImport() {
 
         <!-- 4. Target File Size Limit (T4) -->
         <div class="section-card">
-          <h4 class="section-title">🎯 {{ t.importModal.targetSize }}</h4>
+          <h4 class="section-title"><AppIcon name="target" :size="14" /> {{ t.importModal.targetSize }}</h4>
           <div class="form-group">
             <input
               v-model.number="targetSizeKb"
@@ -369,7 +370,7 @@ async function handleStartImport() {
 
         <!-- 4. Policies (Metadata & Collision) -->
         <div class="section-card">
-          <h4 class="section-title">🛡️ {{ t.importModal.metadataPolicy }} & {{ t.importModal.collisionPolicy }}</h4>
+          <h4 class="section-title"><AppIcon name="shield" :size="14" /> {{ t.importModal.metadataPolicy }} & {{ t.importModal.collisionPolicy }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.metadataPolicy }}</label>
@@ -391,14 +392,14 @@ async function handleStartImport() {
 
           <!-- Source Safety Guarantee Note -->
           <div class="safety-notice">
-            <span>🔒 {{ t.importModal.sourceSafetyNotice }}</span>
+            <AppIcon name="lock" :size="13" /><span>{{ t.importModal.sourceSafetyNotice }}</span>
           </div>
         </div>
 
         <!-- Progress Spinner / State -->
         <div v-if="importing" class="progress-section">
           <div class="progress-info">
-            <span class="progress-status">⏳ {{ t.importModal.importing }}</span>
+            <span class="progress-status"><AppIcon name="refresh" :size="13" class="is-spinning" /> {{ t.importModal.importing }}</span>
           </div>
           <div class="progress-track indeterminate">
             <div class="progress-fill-indeterminate"></div>
@@ -426,7 +427,8 @@ async function handleStartImport() {
             :disabled="!targetFolderId || importing || filePaths.length === 0"
             @click="handleStartImport"
           >
-            {{ importing ? '⏳ ...' : '🚀 ' + t.importModal.startImport }}
+            <template v-if="importing"><AppIcon name="refresh" :size="14" class="is-spinning" /> ...</template>
+            <template v-else>{{ t.importModal.startImport }}</template>
           </button>
         </div>
       </div>
@@ -497,10 +499,13 @@ async function handleStartImport() {
 }
 
 .alert-box {
-  margin: 1rem 1.5rem 0 1.5rem;
-  padding: 0.75rem 1rem;
+  margin: var(--om-space-6) var(--om-space-8) 0 var(--om-space-8);
+  padding: var(--om-space-5) var(--om-space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   border-radius: var(--om-radius-sm);
-  font-size: 0.85rem;
+  font-size: var(--om-fs-body-2);
 }
 .alert-box.error {
   background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
@@ -550,9 +555,14 @@ async function handleStartImport() {
 
 .section-title {
   margin: 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--om-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  color: var(--om-text-secondary);
 }
 
 .grid-2-cols {

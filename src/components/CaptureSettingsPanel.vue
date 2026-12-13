@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 
 /**
  * Settings → Capture.
@@ -120,7 +121,7 @@ onMounted(() => {
       <p class="panel-subtitle">{{ t.captureSettings.captureSubtitle }}</p>
     </div>
 
-    <div v-if="error" class="capture-error" role="alert">⚠️ {{ error }}</div>
+    <div v-if="error" class="capture-error" role="alert"><AppIcon name="alert" :size="14" /> {{ error }}</div>
 
     <div
       class="setting-row"
@@ -246,11 +247,14 @@ onMounted(() => {
 <style scoped>
 .capture-settings { display: flex; flex-direction: column; gap: 12px; }
 .capture-error {
-  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  padding: var(--om-space-4) var(--om-space-5);
   border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
   color: var(--om-status-danger);
-  font-size: 13px;
+  font-size: var(--om-fs-body-2);
 }
 .capture-status { display: flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; }
 .capture-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--om-bg-hover); }

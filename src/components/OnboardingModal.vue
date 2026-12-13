@@ -7,6 +7,7 @@ import { saveAppConfig, type AppConfig, type StoragePaths } from "../utils/confi
 import { databaseDirectory, migrationMessage } from "../utils/legacy-migration";
 import type { Folder, PipelineDetectedPath, LegacyMigrationStatus } from "../types";
 import LegacyMigrationModal from "./LegacyMigrationModal.vue";
+import AppIcon from "./AppIcon.vue";
 
 const emit = defineEmits<{
   (e: "close"): void;
@@ -117,17 +118,17 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   <div class="modal-backdrop" @click.self="skip" v-dialog="skip">
     <div class="modal-dialog">
       <!-- Close button -->
-      <button type="button" class="btn-modal-close" :aria-label="t.legacyMigration.close" :disabled="submitting" @click="skip">✕</button>
+      <button type="button" class="btn-modal-close" :aria-label="t.legacyMigration.close" :disabled="submitting" @click="skip"><AppIcon name="close" :size="14" /></button>
 
       <!-- Header -->
       <div class="modal-header">
-        <div class="header-badge">🚀 {{ t.onboarding.badge }}</div>
+        <div class="header-badge"><AppIcon name="sparkles" :size="12" /> {{ t.onboarding.badge }}</div>
         <h2>{{ t.onboarding.title }}</h2>
         <p class="header-subtitle">{{ t.onboarding.subtitle }}</p>
       </div>
 
       <div v-if="error" class="modal-error">
-        ⚠️ {{ migrationMessage(error) }}
+        <AppIcon name="alert" :size="14" /> {{ migrationMessage(error) }}
         <details><summary>{{ t.legacyMigration.errorDetails }}</summary>{{ error }}</details>
       </div>
 
@@ -152,7 +153,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           >
             <div>
               <strong style="color: var(--color-text-primary); font-size: 0.95rem;">
-                📦 {{ t.legacyMigration.discoveredTitle }}
+                <AppIcon name="box" :size="14" /> {{ t.legacyMigration.discoveredTitle }}
               </strong>
               <p style="margin: 4px 0 0 0; font-size: 0.82rem; color: var(--color-text-secondary);">
                 {{ t.legacyMigration.discoveredDesc }}
@@ -164,7 +165,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
               style="white-space: nowrap; padding: 6px 14px; font-size: 0.82rem;"
               :disabled="submitting || checkingLegacy" @click="showLegacyMigrationModal = true"
             >
-              🚀 {{ t.legacyMigration.title }}
+              {{ t.legacyMigration.title }}
             </button>
           </div>
         </div>
@@ -177,7 +178,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           </div>
 
           <div v-if="detecting" class="loading-state">
-            <span class="spinner">⏳</span>
+            <span class="spinner"><AppIcon name="refresh" :size="13" class="is-spinning" /></span>
             <span>{{ t.addFolder.detecting }}</span>
           </div>
 
@@ -221,14 +222,14 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           </div>
 
           <div v-else class="empty-detected">
-            <span class="empty-icon">📁</span>
+            <span class="empty-icon"><AppIcon name="folder" :size="24" /></span>
             <p>{{ t.onboarding.noAiDetected }}</p>
           </div>
         </div>
 
         <!-- Step 3: All Ready -->
         <div v-else-if="step === 3" class="step-pane ready-pane">
-          <div class="ready-hero">🎉</div>
+          <div class="ready-hero"><AppIcon name="check" :size="28" /></div>
           <h3>{{ t.onboarding.readyTitle }}</h3>
           <p>{{ t.onboarding.readyDesc }}</p>
           <div class="ready-tips">
@@ -350,7 +351,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .header-badge {
-  font-size: 0.75em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-size: var(--om-fs-overline);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  line-height: 1;
   font-weight: 600;
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   color: var(--om-content-cyan-on-dark);
@@ -372,10 +379,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .modal-error {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
   color: var(--om-status-danger);
-  padding: 0.6rem 1.2rem;
-  font-size: 0.85em;
+  padding: var(--om-space-4) var(--om-space-6);
+  font-size: var(--om-fs-body-2);
   border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
@@ -560,9 +570,11 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .empty-icon {
-  font-size: 2.2rem;
-  display: block;
-  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--om-text-muted);
+  margin-bottom: var(--om-space-4);
 }
 
 .ready-pane {
@@ -570,8 +582,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .ready-hero {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--om-space-5);
+  border-radius: var(--om-radius-full);
+  background: color-mix(in srgb, var(--om-status-success) 14%, transparent);
+  color: var(--om-status-success);
 }
 
 .ready-pane h3 {

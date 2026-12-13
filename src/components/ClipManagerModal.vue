@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted, computed } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { ClipModelSummary, ClipIndexStatus } from "../types";
 import { ClipIndexingController } from "../utils/clip-indexing";
 
@@ -195,10 +196,10 @@ onUnmounted(() => {
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title">
-          <span class="title-icon">🧠</span>
+          <span class="title-icon"><AppIcon name="sparkles" :size="16" /></span>
           <h3>{{ t.clipModal.title }}</h3>
         </div>
-        <button class="close-btn" @click="emit('close')">✕</button>
+        <button class="close-btn" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -232,17 +233,17 @@ onUnmounted(() => {
               :title="t.clipModal.unloadModel"
               @click="onUnloadModel"
             >
-              ⏏ {{ t.clipModal.unloadModel }}
+              <AppIcon name="stop" :size="13" /> {{ t.clipModal.unloadModel }}
             </button>
             <button class="action-btn secondary" @click="onBrowseFolder">
-              📂 {{ t.clipModal.browseFolder }}
+              <AppIcon name="folderOpen" :size="13" /> {{ t.clipModal.browseFolder }}
             </button>
           </div>
 
           <div v-else class="empty-hint">
             <p>{{ t.clipModal.noModels }}</p>
             <button class="action-btn primary" @click="onBrowseFolder">
-              📂 {{ t.clipModal.browseFolder }}
+              <AppIcon name="folderOpen" :size="13" /> {{ t.clipModal.browseFolder }}
             </button>
           </div>
 
@@ -294,7 +295,7 @@ onUnmounted(() => {
                 :disabled="!loadedModel || Boolean(indexStatus && indexStatus.indexed_images + failureCount >= indexStatus.total_images && failureCount === 0)"
                 @click="runBatchIndexingLoop(false)"
               >
-                ⚡ {{ t.clipModal.startIndexing }}
+                <AppIcon name="sparkles" :size="13" /> {{ t.clipModal.startIndexing }}
               </button>
               <button
                 v-if="!isIndexing && failureCount > 0"
@@ -302,20 +303,20 @@ onUnmounted(() => {
                 :disabled="!loadedModel"
                 @click="runBatchIndexingLoop(true)"
               >
-                🔄 {{ t.clipModal.retryFailed }}
+                <AppIcon name="refresh" :size="13" /> {{ t.clipModal.retryFailed }}
               </button>
               <button
                 v-else-if="isIndexing"
                 class="action-btn danger"
                 @click="stopIndexing"
               >
-                🛑 {{ t.clipModal.stopIndexing }}
+                <AppIcon name="stop" :size="13" /> {{ t.clipModal.stopIndexing }}
               </button>
             </div>
           </div>
 
           <div v-if="isIndexing" class="indexing-indicator">
-            <span class="spinner">⏳</span>
+            <span class="spinner"><AppIcon name="refresh" :size="13" class="is-spinning" /></span>
             <span>{{ t.clipModal.indexing }}</span>
           </div>
 
@@ -384,16 +385,21 @@ onUnmounted(() => {
 }
 
 .title-icon {
-  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px;
   border-radius: var(--om-radius-sm);
 }
 
@@ -525,7 +531,11 @@ onUnmounted(() => {
 }
 
 .action-btn {
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  padding: 0 var(--om-space-5);
+  height: var(--om-control-height, 30px);
   border-radius: var(--om-radius-sm);
   font-size: 0.82rem;
   font-weight: 500;

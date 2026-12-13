@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder, FolderTagView, Tag } from "../types";
 
 const props = defineProps<{
@@ -127,13 +128,13 @@ async function toggleInheritance() {
     <div class="modal-dialog folder-tags-modal" role="dialog" aria-modal="true" :aria-label="t.folderTags.title">
       <div class="modal-header">
         <div class="header-title-wrap">
-          <span class="header-icon">🏷️</span>
+          <span class="header-icon"><AppIcon name="tag" :size="16" /></span>
           <h2>{{ t.folderTags.title }}</h2>
         </div>
-        <button type="button" class="btn-close" :disabled="saving" @click="emit('close')">✕</button>
+        <button type="button" class="btn-close" :disabled="saving" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
-      <div v-if="error" class="modal-error" role="alert">⚠️ {{ error }}</div>
+      <div v-if="error" class="modal-error" role="alert"><AppIcon name="alert" :size="14" /> {{ error }}</div>
 
       <div class="modal-body">
         <p class="modal-desc">{{ folder.path }}</p>
@@ -187,6 +188,15 @@ async function toggleInheritance() {
 </template>
 
 <style scoped>
+.header-title-wrap { display: flex; align-items: center; gap: var(--om-space-4); }
+.header-icon { display: inline-flex; align-items: center; color: var(--om-text-secondary); }
+.modal-error {
+  display: flex; align-items: center; gap: var(--om-space-3);
+  padding: var(--om-space-4) var(--om-space-8);
+  color: var(--om-status-danger);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  font-size: var(--om-fs-body-2);
+}
 .folder-tags-modal { max-width: 520px; width: min(92vw, 520px); }
 .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tag-pill {

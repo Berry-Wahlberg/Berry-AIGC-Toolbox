@@ -22,6 +22,7 @@ import {
   invalidateThumbnail,
 } from "../utils/thumbnail";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { hasActiveDialog, isEditableTarget } from "../utils/dialog";
 import { useGalleryNavigation } from "../utils/gallery-navigation";
 import {
@@ -444,7 +445,7 @@ onUnmounted(() => {
               @keydown.space.prevent="onHeaderSort('path')"
             >
               <span>{{ t.sort.name }}</span>
-              <span v-if="sortField === 'path'" class="sort-indicator">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+              <AppIcon v-if="sortField === 'path'" class="sort-indicator" :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="12" />
             </th>
             <th v-if="showColumn('container')" role="columnheader">{{ t.preview.container }}</th>
             <th
@@ -458,7 +459,7 @@ onUnmounted(() => {
               @keydown.space.prevent="onHeaderSort('size_bytes')"
             >
               <span>{{ t.sort.size }}</span>
-              <span v-if="sortField === 'size_bytes'" class="sort-indicator">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+              <AppIcon v-if="sortField === 'size_bytes'" class="sort-indicator" :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="12" />
             </th>
             <th
               v-if="showColumn('modified')"
@@ -471,7 +472,7 @@ onUnmounted(() => {
               @keydown.space.prevent="onHeaderSort('modified_at')"
             >
               <span>{{ t.sort.modified }}</span>
-              <span v-if="sortField === 'modified_at'" class="sort-indicator">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+              <AppIcon v-if="sortField === 'modified_at'" class="sort-indicator" :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="12" />
             </th>
             <th v-if="showColumn('platform')" role="columnheader">{{ t.preview.platform }}</th>
             <th v-if="showColumn('prompt')" role="columnheader">{{ t.preview.prompt }}</th>
@@ -535,7 +536,7 @@ onUnmounted(() => {
                     :aria-label="t.preview.retryThumbnail"
                     @click.stop="retryImage(file)"
                   >
-                    ↻
+                    <AppIcon name="refresh" :size="12" />
                   </button>
                 </div>
                 <div
@@ -570,7 +571,7 @@ onUnmounted(() => {
                   :aria-label="t.preview.clickToReveal"
                   @click.stop="toggleNsfwReveal(file.path)"
                 >
-                  <span class="table-nsfw-badge" aria-hidden="true">🔞</span>
+                  <span class="table-nsfw-badge" aria-hidden="true"><AppIcon name="shield" :size="14" /></span>
                 </button>
 
                 <!-- Sensitive content re-mask button (when revealed) -->
@@ -582,7 +583,7 @@ onUnmounted(() => {
                   :aria-label="t.preview.remaskContent"
                   @click.stop="toggleNsfwReveal(file.path)"
                 >
-                  <span class="table-remask-icon" aria-hidden="true">🔒</span>
+                  <span class="table-remask-icon" aria-hidden="true"><AppIcon name="lock" :size="13" /></span>
                 </button>
               </div>
             </td>
@@ -597,7 +598,7 @@ onUnmounted(() => {
                 @click.stop="emit('toggleStackExpand', file.stack_id!)"
                 @dblclick.stop
               >
-                <span aria-hidden="true">{{ expandedStacks?.has(file.stack_id!) ? '▾' : '▸' }} {{ stackMap?.[file.stack_id!]?.count }}</span>
+                <span aria-hidden="true"><AppIcon :name="expandedStacks?.has(file.stack_id!) ? 'chevronDown' : 'chevronRight'" :size="11" /> {{ stackMap?.[file.stack_id!]?.count }}</span>
               </button>
               {{ getFileName(file.path) }}
             </td>
@@ -687,13 +688,15 @@ onUnmounted(() => {
 .column-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
 .table-stack-btn {
-  margin-right: 6px;
-  padding: 2px 5px;
-  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
+  margin-right: var(--om-space-3);
+  padding: 0 var(--om-space-2);
+  border: 1px solid var(--om-line-rule);
   border-radius: var(--om-radius-sm);
-  color: var(--color-text-primary);
-  background: var(--color-bg-secondary);
-  cursor: pointer;
+  color: var(--om-text-primary);
+  background: var(--om-bg-raised);
 }
 .table-stack-btn:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -759,9 +762,8 @@ onUnmounted(() => {
 }
 
 .sort-indicator {
-  margin-left: 4px;
-  color: var(--color-primary);
-  font-weight: 700;
+  margin-left: var(--om-space-1);
+  color: var(--om-signal-action);
 }
 
 .spacer-row {
@@ -852,8 +854,9 @@ onUnmounted(() => {
 }
 
 .table-nsfw-badge {
-  font-size: 1.15rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-value);
   user-select: none;
 }
 
@@ -893,8 +896,8 @@ onUnmounted(() => {
 }
 
 .table-remask-icon {
-  font-size: 0.65rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
 }
 
 .thumb-video {

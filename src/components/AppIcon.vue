@@ -3,8 +3,14 @@ import { computed } from "vue";
 import { iconPaths, type IconName } from "../utils/icons";
 
 const props = withDefaults(
-  defineProps<{ name: IconName; size?: number | string; strokeWidth?: number }>(),
-  { size: undefined, strokeWidth: 1.75 },
+  defineProps<{
+    name: IconName;
+    size?: number | string;
+    strokeWidth?: number;
+    /** Fill the path as well as stroke it — for state, never for decoration. */
+    filled?: boolean;
+  }>(),
+  { size: undefined, strokeWidth: 1.75, filled: false },
 );
 
 const dimension = computed(() =>
@@ -25,7 +31,7 @@ const dimension = computed(() =>
     aria-hidden="true"
     focusable="false"
   >
-    <path :d="iconPaths[name]" />
+    <path :d="iconPaths[name]" :fill="filled ? 'currentColor' : 'none'" />
   </svg>
 </template>
 <style scoped>

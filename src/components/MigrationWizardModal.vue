@@ -3,6 +3,7 @@ import { ref, watch, computed } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { DatabaseStats, MigrationOptions, MigrationSummary } from "../types";
 import { formatBytes } from "../utils/image";
 
@@ -130,10 +131,10 @@ async function copyCliCommand() {
       <!-- Header -->
       <div class="modal-header">
         <div class="header-titles">
-          <h3 class="modal-title">📦 {{ t.migrationWizard.title }}</h3>
+          <h3 class="modal-title"><AppIcon name="box" :size="16" /> {{ t.migrationWizard.title }}</h3>
           <p class="modal-subtitle">{{ t.migrationWizard.subtitle }}</p>
         </div>
-        <button type="button" class="close-btn" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Step Indicator Bar -->
@@ -161,7 +162,7 @@ async function copyCliCommand() {
 
       <!-- Error Alert -->
       <div v-if="exportError" class="alert-box error">
-        <span>⚠️ {{ exportError }}</span>
+        <AppIcon name="alert" :size="14" /><span>{{ exportError }}</span>
       </div>
 
       <!-- Modal Body -->
@@ -175,7 +176,7 @@ async function copyCliCommand() {
 
           <div class="stats-grid">
             <div class="stat-card">
-              <span class="stat-icon">🖼️</span>
+              <span class="stat-icon"><AppIcon name="image" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? stats.file_count.toLocaleString() : '...' }}</span>
                 <span class="stat-name">{{ t.migrationWizard.totalFiles }}</span>
@@ -183,7 +184,7 @@ async function copyCliCommand() {
             </div>
 
             <div class="stat-card">
-              <span class="stat-icon">📁</span>
+              <span class="stat-icon"><AppIcon name="folder" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? stats.album_count.toLocaleString() : '...' }}</span>
                 <span class="stat-name">{{ t.migrationWizard.totalAlbums }}</span>
@@ -191,7 +192,7 @@ async function copyCliCommand() {
             </div>
 
             <div class="stat-card">
-              <span class="stat-icon">🏷️</span>
+              <span class="stat-icon"><AppIcon name="tag" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? stats.tag_count.toLocaleString() : '...' }}</span>
                 <span class="stat-name">{{ t.migrationWizard.totalTags }}</span>
@@ -199,7 +200,7 @@ async function copyCliCommand() {
             </div>
 
             <div class="stat-card">
-              <span class="stat-icon">💾</span>
+              <span class="stat-icon"><AppIcon name="database" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? formatBytes(stats.db_size_bytes) : '...' }}</span>
                 <span class="stat-name">Local SQLite Size</span>
@@ -226,7 +227,7 @@ async function copyCliCommand() {
           <div class="form-group">
             <div class="label-with-hint">
               <label class="form-label">{{ t.migrationWizard.targetRootUuid }}</label>
-              <button type="button" class="btn-text-action" @click="generateNewUuid">🎲 New UUID</button>
+              <button type="button" class="btn-text-action" @click="generateNewUuid">New UUID</button>
             </div>
             <input v-model="targetRootUuid" type="text" class="form-input mono" placeholder="Canonical UUID" />
             <span class="input-hint">{{ t.migrationWizard.targetRootUuidDesc }}</span>
@@ -259,7 +260,7 @@ async function copyCliCommand() {
         <!-- Step 4: Ready -->
         <div v-if="currentStep === 4 && exportSummary" class="step-content">
           <div class="success-banner">
-            <span class="banner-icon">✅</span>
+            <span class="banner-icon"><AppIcon name="check" :size="14" /></span>
             <span class="banner-text">
               {{ t.migrationWizard.successNotice.replace('{duration}', String(exportSummary.duration_ms)) }}
             </span>
@@ -305,7 +306,7 @@ async function copyCliCommand() {
 
         <div class="footer-right">
           <button v-if="currentStep === 1" type="button" class="btn-primary" @click="currentStep = 2">
-            {{ t.migrationWizard.next }} ➔
+            {{ t.migrationWizard.next }} <AppIcon name="arrowRight" :size="13" />
           </button>
 
           <button
@@ -315,7 +316,7 @@ async function copyCliCommand() {
             :disabled="!destPath.trim()"
             @click="handleStartExport"
           >
-            🚀 {{ t.migrationWizard.startExport }}
+            <AppIcon name="download" :size="13" /> {{ t.migrationWizard.startExport }}
           </button>
 
           <button v-if="currentStep === 4" type="button" class="btn-primary" @click="emit('close')">
@@ -366,10 +367,13 @@ async function copyCliCommand() {
 }
 
 .modal-title {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-size: var(--om-fs-title-3);
+  font-weight: var(--om-fw-title-3);
+  color: var(--om-text-primary);
 }
 
 .modal-subtitle {
@@ -379,12 +383,15 @@ async function copyCliCommand() {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
   border-radius: var(--om-radius-sm);
 }
 .close-btn:hover {
@@ -446,10 +453,13 @@ async function copyCliCommand() {
 }
 
 .alert-box {
-  margin: 1rem 1.5rem 0 1.5rem;
-  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  margin: var(--om-space-6) var(--om-space-8) 0;
+  padding: var(--om-space-5) var(--om-space-6);
   border-radius: var(--om-radius-sm);
-  font-size: 0.85rem;
+  font-size: var(--om-fs-body-2);
 }
 .alert-box.error {
   background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
@@ -498,7 +508,14 @@ async function copyCliCommand() {
 }
 
 .stat-icon {
-  font-size: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-bg-inset);
+  color: var(--om-text-secondary);
 }
 
 .stat-meta {
@@ -538,10 +555,13 @@ async function copyCliCommand() {
 }
 
 .btn-text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
   background: none;
   border: none;
-  color: var(--om-content-cyan-on-dark);
-  font-size: 0.78rem;
+  color: var(--om-signal-action);
+  font-size: var(--om-fs-label);
   cursor: pointer;
   padding: 0;
 }
@@ -726,15 +746,19 @@ async function copyCliCommand() {
 }
 
 .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  height: var(--om-control-height, 30px);
   background: var(--om-signal-action);
   border: 1px solid var(--om-signal-action);
-  color: var(--color-on-accent);
+  color: var(--om-signal-on-action);
   border-radius: var(--om-radius-sm);
-  padding: 0.5rem 1.1rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  padding: 0 var(--om-space-6);
+  font: inherit;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   cursor: pointer;
-  transition: background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--om-signal-action);

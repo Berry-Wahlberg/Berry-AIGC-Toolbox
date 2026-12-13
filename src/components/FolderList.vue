@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Album, Folder, LibraryCounts, NavTarget, ScanProgress, ScanStats, Tag } from "../types";
 
 const props = defineProps<{
@@ -154,7 +155,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'all' })"
         >
           <div class="path">
-            <span class="row-icon">🖼️</span>
+            <span class="row-icon"><AppIcon name="image" :size="14" /></span>
             <span class="name">{{ t.nav.allImages }}</span>
             <span class="count-badge">{{ counts?.total ?? 0 }}</span>
           </div>
@@ -165,7 +166,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'favorites' })"
         >
           <div class="path">
-            <span class="row-icon">★</span>
+            <span class="row-icon"><AppIcon name="star" :size="14" /></span>
             <span class="name">{{ t.nav.favorites }}</span>
           </div>
         </li>
@@ -175,7 +176,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'nsfw' })"
         >
           <div class="path">
-            <span class="row-icon">🔞</span>
+            <span class="row-icon"><AppIcon name="alert" :size="14" /></span>
             <span class="name">{{ t.nav.sensitive }}</span>
           </div>
         </li>
@@ -186,7 +187,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('openPromptStats')"
         >
           <div class="path">
-            <span class="row-icon">📊</span>
+            <span class="row-icon"><AppIcon name="chart" :size="14" /></span>
             <span class="name">{{ t.nav.promptInsights }}</span>
           </div>
         </li>
@@ -206,7 +207,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'folder', folder })"
         >
           <div class="path">
-            <span class="row-icon">📁</span>
+            <span class="row-icon"><AppIcon name="folder" :size="14" /></span>
             <span class="name" :title="displayPath(folder.path)">
               {{ displayPath(folder.path).split(/[\\/]/).pop() || displayPath(folder.path) }}
             </span>
@@ -282,7 +283,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'album', album })"
         >
           <div class="path">
-            <span class="row-icon">🗂️</span>
+            <span class="row-icon"><AppIcon name="album" :size="14" /></span>
             <span class="name" :title="album.name">{{ album.name }}</span>
             <span v-if="albumCounts && albumCounts[album.id] !== undefined" class="count-badge">
               {{ albumCounts[album.id] }}
@@ -427,8 +428,9 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .row-icon {
-  font-size: 1.05em;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
   user-select: none;
 }
 

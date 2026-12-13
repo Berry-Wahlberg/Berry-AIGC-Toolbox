@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { SearchCriteria } from "../types";
 
 const props = defineProps<{
@@ -202,11 +203,11 @@ function reset() {
     <div class="drawer-panel" role="dialog" aria-modal="true">
       <header class="drawer-header">
         <div class="header-title">
-          <span class="header-icon">⚙</span>
+          <span class="header-icon"><AppIcon name="filter" :size="16" /></span>
           <h3>{{ t.filterDrawer.title }}</h3>
         </div>
         <button type="button" class="close-btn" title="Close (Esc)" @click="close">
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </header>
 
@@ -241,7 +242,7 @@ function reset() {
               <span class="sub-label">Min</span>
               <select v-model="minRating" class="form-select small-select">
                 <option value="">Any</option>
-                <option v-for="r in 10" :key="r" :value="r">★ {{ r }}+</option>
+                <option v-for="r in 10" :key="r" :value="r">{{ r }}+</option>
               </select>
             </div>
             <span class="range-sep">to</span>
@@ -249,7 +250,7 @@ function reset() {
               <span class="sub-label">Max</span>
               <select v-model="maxRating" class="form-select small-select">
                 <option value="">Any</option>
-                <option v-for="r in 10" :key="r" :value="r">★ {{ r }}</option>
+                <option v-for="r in 10" :key="r" :value="r">{{ r }}</option>
               </select>
             </div>
           </div>
@@ -342,7 +343,7 @@ function reset() {
               :class="{ active: isFavorite === true }"
               @click="isFavorite = true"
             >
-              ★ Favorites
+              <AppIcon name="star" :size="12" /> {{ t.sort.rating === undefined ? '' : '' }}Favorites
             </button>
           </div>
         </div>
@@ -365,7 +366,7 @@ function reset() {
               :class="{ active: isNsfw === false }"
               @click="isNsfw = false"
             >
-              🛡 SFW
+              <AppIcon name="shield" :size="12" /> SFW
             </button>
             <button
               type="button"
@@ -373,7 +374,7 @@ function reset() {
               :class="{ active: isNsfw === true }"
               @click="isNsfw = true"
             >
-              🔞 NSFW
+              <AppIcon name="alert" :size="12" /> NSFW
             </button>
           </div>
         </div>
@@ -396,7 +397,7 @@ function reset() {
               :class="{ active: mediaType === 'image' }"
               @click="mediaType = 'image'"
             >
-              🖼 {{ t.filterDrawer.mediaTypeImages }}
+              <AppIcon name="image" :size="12" /> {{ t.filterDrawer.mediaTypeImages }}
             </button>
             <button
               type="button"
@@ -404,7 +405,7 @@ function reset() {
               :class="{ active: mediaType === 'video' }"
               @click="mediaType = 'video'"
             >
-              🎬 {{ t.filterDrawer.mediaTypeVideos }}
+              <AppIcon name="video" :size="12" /> {{ t.filterDrawer.mediaTypeVideos }}
             </button>
           </div>
         </div>

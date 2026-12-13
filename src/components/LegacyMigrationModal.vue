@@ -3,6 +3,7 @@ import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { formatBytes } from "../utils/image";
 import { migrationMessage } from "../utils/legacy-migration";
 import type { LegacyMigrationStatus, LegacyMigrationPreview, LegacyMigrationJob, LegacyCleanupPreview, LegacyCleanupResult } from "../types";
@@ -105,8 +106,8 @@ async function close() {
   <div v-if="show" class="modal-backdrop" v-dialog="close" @click.self="close">
     <div class="modal-dialog legacy-migration-dialog" role="dialog" aria-modal="true" :aria-label="t.legacyMigration.title">
       <div class="modal-header">
-        <div class="header-titles"><h3>📦 {{ t.legacyMigration.title }}</h3><p class="subtitle">{{ t.setup.cacheNotice }}</p></div>
-        <button type="button" class="btn-close" :aria-label="t.legacyMigration.close" :disabled="busy || restarting" @click="close">✕</button>
+        <div class="header-titles"><h3><AppIcon name="box" :size="16" /> {{ t.legacyMigration.title }}</h3><p class="subtitle">{{ t.setup.cacheNotice }}</p></div>
+        <button type="button" class="btn-close" :aria-label="t.legacyMigration.close" :disabled="busy || restarting" @click="close"><AppIcon name="close" :size="14" /></button>
       </div>
       <div class="modal-body">
         <div v-if="error" class="alert-box error" role="alert">
@@ -229,14 +230,16 @@ async function close() {
 }
 
 .btn-close {
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: none;
   border: none;
-  font-size: 1.1rem;
-  color: var(--color-text-secondary, var(--om-text-secondary));
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
   border-radius: var(--om-radius-sm);
-  transition: all 0.2s ease;
 }
 
 .btn-close:hover {

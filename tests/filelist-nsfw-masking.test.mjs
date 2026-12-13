@@ -84,6 +84,8 @@ function loadProductionFileList(componentId, viewMessages = {}) {
   `;
 
   scriptCode = scriptCode.replace(/import { t } from [^;]+;/, mockI18n);
+  scriptCode = scriptCode.replace(/import AppIcon from [^;]+;/,
+    'const AppIcon = { props: ["name", "size", "strokeWidth", "filled"], ssrRender(_ctx, push) { push(`<svg class="app-icon app-icon-${_ctx.name}" aria-hidden="true"></svg>`); }, render: () => null };');
   scriptCode = scriptCode.replace(/(['"])\.\.\/utils\//g, "$1../src/utils/");
   scriptCode = scriptCode.replace(/import type [^\n]+;/g, "");
 
@@ -140,7 +142,7 @@ test("FileList renders masked thumbnails and accessible reveal overlay for sensi
     assert.ok(html.includes('class="table-nsfw-overlay"'), "Must render table-nsfw-overlay button for masked rows");
     assert.ok(html.includes('title="Click to reveal sensitive content"'), "Reveal button must have localized title");
     assert.ok(html.includes('aria-label="Click to reveal sensitive content"'), "Reveal button must have accessible aria-label");
-    assert.ok(html.includes("🔞"), "Reveal button shows sensitive warning badge icon");
+    assert.ok(html.includes("app-icon-shield"), "Reveal button shows sensitive warning badge icon");
 
     // Case 2: blurNsfw disabled (blurNsfw: false)
     const appDisabled = createSSRApp(FileList, {
@@ -167,7 +169,7 @@ test("FileList renders masked thumbnails and accessible reveal overlay for sensi
     assert.ok(htmlRevealed.includes('class="table-nsfw-remask-btn"'), "Revealed sensitive row must render re-mask button");
     assert.ok(htmlRevealed.includes('title="Conceal sensitive content"'), "Re-mask button must have localized title");
     assert.ok(htmlRevealed.includes('aria-label="Conceal sensitive content"'), "Re-mask button must have accessible aria-label");
-    assert.ok(htmlRevealed.includes("🔒"), "Re-mask button shows lock icon");
+    assert.ok(htmlRevealed.includes("app-icon-lock"), "Re-mask button shows lock icon");
   } finally {
     if (fs.existsSync(loader.tmpPath)) fs.unlinkSync(loader.tmpPath);
   }

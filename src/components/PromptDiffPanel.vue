@@ -5,6 +5,7 @@ import { t } from '../i18n';
 import type { ImageFile, ExtractedMetadata } from '../types';
 import { useComparisonDetails } from '../utils/comparison-details';
 import { diffPrompts, visibleDiff } from '../utils/prompt-diff';
+import AppIcon from './AppIcon.vue';
 const props = defineProps<{left: ImageFile | null; right: ImageFile | null}>();
 const {files, partial, loading} = useComparisonDetails(() => [props.left, props.right],
   fileId => invoke<ImageFile | null>('get_file_details', {fileId}));
@@ -53,7 +54,7 @@ async function copy(side: number) {
       <div class="prompt-tabs" :aria-label="t.compare.promptDiff">
         <button v-for="tab in tabs" :key="tab.key" type="button" :aria-pressed="active === tab.key" @click="active = tab.key">{{ tab.label }}</button>
       </div>
-      <div class="diff-legend"><ins>+ {{ t.compare.added }}</ins><del>− {{ t.compare.removed }}</del><mark>↔ {{ t.compare.weightChanged }}</mark></div>
+      <div class="diff-legend"><ins>+ {{ t.compare.added }}</ins><del>− {{ t.compare.removed }}</del><mark><AppIcon name="arrowLeftRight" :size="12" /> {{ t.compare.weightChanged }}</mark></div>
       <p v-if="diff.coarse" class="notice">{{ t.compare.longDiff }}</p>
       <p v-if="originals.some(text => text.length > 20000)" class="notice">{{ t.compare.truncated }}</p>
       <p v-if="!diff.changed && originals[0] && !partial.some(Boolean)" role="status">{{ t.compare.noChanges }}</p>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { computed } from "vue";
 
 defineProps<{
@@ -35,7 +36,7 @@ const shortcuts = computed(() => [
           <span class="header-icon">⌨️</span>
           <h2>{{ t.shortcutsModal.title }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" :title="t.shortcutsModal.close">✕</button>
+        <button class="close-btn" @click="emit('close')" :title="t.shortcutsModal.close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -116,12 +117,15 @@ const shortcuts = computed(() => [
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
   border-radius: var(--om-radius-sm);
 }
 

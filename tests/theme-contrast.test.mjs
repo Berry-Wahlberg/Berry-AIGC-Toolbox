@@ -41,8 +41,8 @@ test("fonts are self-hosted woff2 with display swap and no remote origin", () =>
 test("light theme resolves to the paper depth and leaves no illegible select options", () => {
   const css = read("src", "style.css");
   assert.match(css, /:root\[data-theme="light"\]\s*\{[^}]*color-scheme:\s*light;/);
-  assert.match(css, /select\s*option\s*\{[^}]*color:\s*var\(--color-text-primary\);/);
-  assert.match(css, /select\s*option\s*\{[^}]*background-color:\s*var\(--color-bg-primary\);/);
+  assert.match(css, /select\s*option\s*\{[^}]*color:\s*var\(--om-text-primary\);/);
+  assert.match(css, /select\s*option\s*\{[^}]*background-color:\s*var\(--om-bg-raised\);/);
   assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*2px\s*solid\s*var\(--om-line-focus\);[^}]*outline-offset:\s*2px;/);
 });
 
@@ -71,24 +71,26 @@ test("TitleBar.vue draws the brand mark, not a bitmap logo", () => {
 });
 
 test("Core components and modals use semantic theme variables instead of hardcoded dark colors", () => {
+  // Surfaces read the token layer directly: menus and dialogs are raised, the
+  // status bar is the panel depth. No literal colour, no legacy alias.
   const menuBar = read("src", "components", "MenuBar.vue");
-  assert.match(menuBar, /background:\s*var\(--color-bg-primary\)/);
+  assert.match(menuBar, /background:\s*var\(--om-bg-raised\)/);
 
   const statusBar = read("src", "components", "StatusBar.vue");
-  assert.match(statusBar, /background:\s*var\(--color-bg-primary\)/);
+  assert.match(statusBar, /background:\s*var\(--om-bg-panel\)/);
 
   const virtualGrid = read("src", "components", "VirtualGrid.vue");
   assert.match(virtualGrid, /background:\s*var\(--om-bg-raised\)/);
   assert.match(virtualGrid, /box-shadow:\s*0 0 0 2px var\(--om-bg-canvas\), 0 0 0 3\.5px var\(--om-signal-action\)/);
 
   const updateModal = read("src", "components", "UpdateModal.vue");
-  assert.match(updateModal, /background:\s*var\(--color-bg-primary\)/);
+  assert.match(updateModal, /background:\s*var\(--om-bg-raised\)/);
 
   const promptStats = read("src", "components", "PromptStatsModal.vue");
-  assert.match(promptStats, /background:\s*var\(--color-bg-primary\)/);
+  assert.match(promptStats, /background:\s*var\(--om-bg-raised\)/);
 
   const diagModal = read("src", "components", "ThumbnailDiagnosticsModal.vue");
-  assert.match(diagModal, /background:\s*var\(--color-bg-primary\)/);
+  assert.match(diagModal, /background:\s*var\(--om-bg-raised\)/);
 
   const autoTagModal = read("src", "components", "AutoTagModal.vue");
   assert.match(autoTagModal, /\.section-title\s*\{[^}]*color:\s*var\(--color-text-primary\)/);

@@ -22,6 +22,7 @@ async function renderModal(name, handler, props) {
     .replace('import { invoke } from "@tauri-apps/api/core";', "const invoke = async () => { throw new Error('unexpected IPC'); };")
     .replace('import { listen, type UnlistenFn } from "@tauri-apps/api/event";', "type UnlistenFn = () => void; const listen = async () => () => {};")
     .replace('from "../i18n"', 'from "../src/i18n/index.ts"')
+    .replace(/import AppIcon from [^;]+;/, 'const AppIcon = { props: ["name", "size", "strokeWidth", "filled"], ssrRender(_ctx, push) { push(`<svg class="app-icon app-icon-${_ctx.name}"></svg>`); }, render: () => null };')
     .replace('export default', 'const component =');
   code += `\n${template.code.replace('export function ssrRender', 'function ssrRender')}\ncomponent.ssrRender = ssrRender;\nexport default component;`;
   const file = path.resolve("tests", `.tmp-avif-${randomUUID()}.mjs`);

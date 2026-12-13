@@ -492,7 +492,8 @@ function onWorkflowDragStart(e: DragEvent) {
             :title="t.interop.sendToComfyUI"
             @click="handleSendToComfyUI"
           >
-            <span>⚡ {{ sendingComfy ? t.interop.checking : t.interop.sendToComfyUI }}</span>
+            <AppIcon :name="sendingComfy ? 'refresh' : 'sparkles'" :size="13" :class="{ 'is-spinning': sendingComfy }" />
+            <span>{{ sendingComfy ? t.interop.checking : t.interop.sendToComfyUI }}</span>
           </button>
 
           <!-- Send this image as a workflow input -->
@@ -503,7 +504,8 @@ function onWorkflowDragStart(e: DragEvent) {
             :title="t.interop.sendAsInput"
             @click="handleSendAsComfyInput"
           >
-            <span>🖼️ {{ t.interop.sendAsInput }}</span>
+            <AppIcon name="image" :size="13" />
+            <span>{{ t.interop.sendAsInput }}</span>
           </button>
 
           <!-- Send to SD WebUI -->
@@ -515,7 +517,8 @@ function onWorkflowDragStart(e: DragEvent) {
             :title="t.interop.sendToWebUI"
             @click="handleSendToWebUI"
           >
-            <span>🎨 {{ sendingWebui ? t.interop.checking : t.interop.sendToWebUI }}</span>
+            <AppIcon :name="sendingWebui ? 'refresh' : 'image'" :size="13" :class="{ 'is-spinning': sendingWebui }" />
+            <span>{{ sendingWebui ? t.interop.checking : t.interop.sendToWebUI }}</span>
           </button>
         </div>
 
@@ -530,7 +533,8 @@ function onWorkflowDragStart(e: DragEvent) {
           @dragstart="onWorkflowDragStart"
           @click="handleCopyWorkflowJson"
         >
-          <span>🧩 {{ workflowCopied ? t.preview.copied : t.interop.dragWorkflow }}</span>
+          <AppIcon :name="workflowCopied ? 'check' : 'workflow'" :size="13" />
+          <span>{{ workflowCopied ? t.preview.copied : t.interop.dragWorkflow }}</span>
           <span class="drag-hint">⋮⋮</span>
         </button>
 
@@ -1531,19 +1535,20 @@ function onWorkflowDragStart(e: DragEvent) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--om-space-2);
   width: 100%;
-  padding: 6px 10px;
-  font-size: 0.74rem;
-  font-weight: 500;
+  height: var(--om-control-height, 30px);
+  padding: 0 var(--om-space-3);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
   user-select: none;
 }
 
 .interop-action-btn:active:not(:disabled) {
-  transform: scale(0.98);
+  background: color-mix(in srgb, currentColor 18%, transparent);
 }
 
 .interop-action-btn:disabled {
@@ -1576,10 +1581,11 @@ function onWorkflowDragStart(e: DragEvent) {
 .workflow-drag-pill {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-top: 6px;
-  padding: 5px 8px;
-  font-size: 0.7rem;
+  gap: var(--om-space-2);
+  margin-top: var(--om-space-3);
+  height: 26px;
+  padding: 0 var(--om-space-3);
+  font-size: var(--om-fs-mono-ui);
   border-radius: var(--om-radius-sm);
   background: var(--color-bg-hover);
   border: 1px dashed var(--border-color-strong);
@@ -1599,7 +1605,7 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .drag-hint {
-  font-size: 0.8rem;
+  margin-left: auto;
   opacity: 0.5;
   letter-spacing: -2px;
 }

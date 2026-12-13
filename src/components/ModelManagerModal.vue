@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { assetUrl } from "../utils/image";
 import type { CheckpointModelStat, CivitaiModelInfo, ModelCacheEntry } from "../types";
 
@@ -191,10 +192,10 @@ onMounted(() => {
     <div class="modal-container">
       <div class="modal-header">
         <div class="header-left">
-          <span class="header-icon">🧠</span>
+          <span class="header-icon"><AppIcon name="sparkles" :size="16" /></span>
           <h2>{{ t.modelsModal.title }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" title="Close">✕</button>
+        <button class="close-btn" @click="emit('close')" title="Close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -383,12 +384,15 @@ onMounted(() => {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
   border-radius: var(--om-radius-sm);
 }
 

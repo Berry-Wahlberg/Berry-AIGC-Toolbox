@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { SmartFolder, SortDirection } from "../types";
 
 const props = defineProps<{
@@ -79,10 +80,10 @@ async function save() {
           <span class="header-icon">⌕</span>
           <h2>{{ isEditing ? t.nav.editSmartFolder : t.nav.newSmartFolder }}</h2>
         </div>
-        <button type="button" class="btn-close" :disabled="submitting" @click="emit('close')">✕</button>
+        <button type="button" class="btn-close" :disabled="submitting" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
-      <div v-if="error" class="modal-error" role="alert">⚠️ {{ error }}</div>
+      <div v-if="error" class="modal-error" role="alert"><AppIcon name="alert" :size="14" /> {{ error }}</div>
 
       <div class="modal-body">
         <label class="form-group">

@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Album } from "../types";
 
 const props = defineProps<{
@@ -137,7 +138,7 @@ function startEditing(album: Album) {
           aria-label="Close"
           @click="emit('update:open', false)"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
@@ -187,7 +188,7 @@ function startEditing(album: Album) {
 
         <div v-else class="header-action">
           <button type="button" class="btn-create" @click="isCreating = true">
-            + {{ t.nav.newAlbum }}
+            <AppIcon name="plus" :size="13" /> {{ t.nav.newAlbum }}
           </button>
         </div>
 
@@ -218,7 +219,7 @@ function startEditing(album: Album) {
                   Save
                 </button>
                 <button type="button" class="btn-cancel-mini" @click="editingAlbumId = null">
-                  ✕
+                  <AppIcon name="close" :size="12" />
                 </button>
               </div>
               <template v-else>
@@ -241,7 +242,7 @@ function startEditing(album: Album) {
                 title="Rename Album"
                 @click="startEditing(album)"
               >
-                ✎
+                <AppIcon name="edit" :size="13" />
               </button>
               <button
                 type="button"
@@ -249,11 +250,11 @@ function startEditing(album: Album) {
                 title="Delete Album"
                 @click="onDeleteAlbum(album.id)"
               >
-                🗑
+                <AppIcon name="trash" :size="13" />
               </button>
             </div>
             <div v-else class="album-select-arrow">
-              →
+              <AppIcon name="arrowRight" :size="14" />
             </div>
           </div>
         </div>
@@ -339,20 +340,24 @@ function startEditing(album: Album) {
 }
 
 .btn-create {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
   background: var(--om-signal-action);
-  color: var(--color-on-accent);
+  color: var(--om-signal-on-action);
   border: none;
   border-radius: var(--om-radius-sm);
-  padding: 0.4rem 0.85rem;
+  height: var(--om-control-height, 30px);
+  padding: 0 var(--om-space-5);
   font: inherit;
-  font-size: 0.85em;
-  font-weight: 500;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-create:hover {
-  opacity: 0.9;
+  background: color-mix(in srgb, var(--om-signal-action) 88%, var(--om-content-ink));
 }
 
 .create-form {

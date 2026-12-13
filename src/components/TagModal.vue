@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Tag } from "../types";
 
 const props = defineProps<{
@@ -124,7 +125,7 @@ async function onApplyTag(tag: Tag) {
           aria-label="Close"
           @click="emit('update:open', false)"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
@@ -211,7 +212,7 @@ async function onApplyTag(tag: Tag) {
               title="Delete Tag"
               @click.stop="onDeleteTag(tag.id)"
             >
-              ✕
+              <AppIcon name="close" :size="14" />
             </button>
           </div>
         </div>
@@ -262,12 +263,15 @@ async function onApplyTag(tag: Tag) {
 }
 
 .btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
   color: inherit;
-  font-size: 1.1em;
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
   border-radius: var(--om-radius-sm);
 }
 

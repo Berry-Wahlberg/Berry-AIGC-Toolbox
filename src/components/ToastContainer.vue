@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useNotification } from "../utils/notification";
+import AppIcon from "./AppIcon.vue";
 
 const { toasts, dismissToast } = useNotification();
 </script>
@@ -14,10 +15,10 @@ const { toasts, dismissToast } = useNotification();
         role="alert"
       >
         <div class="toast-icon">
-          <span v-if="toast.type === 'error'">⚠️</span>
-          <span v-else-if="toast.type === 'warning'">⚡</span>
-          <span v-else-if="toast.type === 'success'">✓</span>
-          <span v-else>ℹ️</span>
+          <AppIcon v-if="toast.type === 'error'" name="alert" :size="16" />
+          <AppIcon v-else-if="toast.type === 'warning'" name="info" :size="16" />
+          <AppIcon v-else-if="toast.type === 'success'" name="check" :size="16" />
+          <AppIcon v-else name="info" :size="16" />
         </div>
         <div class="toast-body">
           <h4 v-if="toast.title" class="toast-title">{{ toast.title }}</h4>
@@ -29,7 +30,7 @@ const { toasts, dismissToast } = useNotification();
           aria-label="Dismiss notification"
           @click="dismissToast(toast.id)"
         >
-          ✕
+          <AppIcon name="close" :size="12" />
         </button>
       </div>
     </transition-group>
@@ -59,37 +60,43 @@ const { toasts, dismissToast } = useNotification();
   pointer-events: auto;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: var(--om-space-5);
+  padding: var(--om-space-6) var(--om-space-7);
   border-radius: var(--om-radius-md);
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px var(--om-shadow);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  box-shadow: 0 12px 32px var(--om-shadow);
+  transition: transform var(--om-dur-base) var(--om-ease-enter),
+    opacity var(--om-dur-base) var(--om-ease-enter);
 }
 
 .toast-error {
-  border-left: 4px solid var(--color-danger, var(--om-status-danger));
-  background: var(--color-bg-secondary);
+  border-left: 2px solid var(--om-status-danger);
 }
 
 .toast-warning {
-  border-left: 4px solid var(--color-warning, var(--om-signal-value));
+  border-left: 2px solid var(--om-signal-value);
 }
 
 .toast-success {
-  border-left: 4px solid var(--color-success, var(--om-status-success));
+  border-left: 2px solid var(--om-status-success);
 }
 
 .toast-info {
-  border-left: 4px solid var(--color-primary, var(--om-signal-action));
+  border-left: 2px solid var(--om-signal-action);
 }
 
 .toast-icon {
-  font-size: 1rem;
-  line-height: 1.2;
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
+  padding-top: 1px;
 }
+
+.toast-error .toast-icon { color: var(--om-status-danger); }
+.toast-warning .toast-icon { color: var(--om-signal-value); }
+.toast-success .toast-icon { color: var(--om-status-success); }
+.toast-info .toast-icon { color: var(--om-signal-action); }
 
 .toast-body {
   flex: 1;

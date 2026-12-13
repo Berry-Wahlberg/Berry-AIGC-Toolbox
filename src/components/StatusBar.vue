@@ -147,8 +147,8 @@ const thumbPercent = computed(() => {
 .statusbar {
   height: 32px;
   min-height: 32px;
-  background: var(--color-bg-primary);
-  border-top: 1px solid var(--border-color);
+  background: var(--om-bg-panel);
+  border-top: 1px solid var(--om-line-rule);
   display: flex;
   align-items: center;
   justify-content: space-between;

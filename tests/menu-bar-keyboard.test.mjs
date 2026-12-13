@@ -98,6 +98,10 @@ function loadProductionMenuBar() {
     /import BrandMark from [^\n]+;/,
     'const BrandMark = { ssrRender(_ctx, push) { push(`<img class="brand-mark" alt="Omera">`); }, render: () => null };'
   );
+  scriptCode = scriptCode.replace(
+    /import AppIcon from [^\n]+;/,
+    'const AppIcon = { props: ["name", "size", "strokeWidth", "filled"], ssrRender(_ctx, push) { push(`<svg class="app-icon app-icon-${_ctx.name}"></svg>`); }, render: () => null };'
+  );
 
   let templateCode = template.code.replace("export function ssrRender", "function ssrRender");
   templateCode = templateCode.replace(/import\s+(_imports_\d+)\s+from\s+['"][^'"]+\.png['"];?/g, (match, varName) => {

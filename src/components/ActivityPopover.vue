@@ -89,12 +89,12 @@ const formattedLastReconcile = computed(() => {
         <AppIcon name="activity" />
         <span>{{ t.statusbar.activity }}</span>
       </div>
-      <button type="button" class="close-btn" @click="emit('close')" :aria-label="t.updater.close">✕</button>
+      <button type="button" class="close-btn" @click="emit('close')" :aria-label="t.updater.close"><AppIcon name="close" :size="14" /></button>
     </div>
 
     <div class="popover-body">
       <section class="activity-card">
-        <div class="card-title"><strong>ComfyUI</strong><button type="button" class="action-link" @click="emit('openComfyStudio')">{{ t.comfy.queueTitle }} ↗</button></div>
+        <div class="card-title"><strong>ComfyUI</strong><button type="button" class="action-link" @click="emit('openComfyStudio')">{{ t.comfy.queueTitle }} <AppIcon name="external" :size="11" /></button></div>
         <p>{{ t.comfy[comfyMonitor.state.status] }}</p>
         <p v-if="comfyMonitor.state.snapshot">{{ t.comfy.running }}: {{ comfyMonitor.state.snapshot.running_total }} · {{ t.comfy.pending }}: {{ comfyMonitor.state.snapshot.pending_total }}</p>
         <p v-for="(device,i) in comfyMonitor.state.snapshot?.devices" :key="i">{{ device.name }} · {{ device.device_type === 'cpu' ? t.comfy.memory : t.comfy.vram }}:
@@ -167,7 +167,7 @@ const formattedLastReconcile = computed(() => {
             class="action-link"
             @click="emit('openThumbnailDiagnostics'); emit('close')"
           >
-            {{ t.tasks.diagnostics }} ↗
+            {{ t.tasks.diagnostics }} <AppIcon name="external" :size="11" />
           </button>
         </div>
 
@@ -317,10 +317,13 @@ const formattedLastReconcile = computed(() => {
 }
 
 .action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
   background: transparent;
   border: none;
-  color: var(--badge-cyan-text, var(--badge-cyan-text));
-  font-size: 0.72rem;
+  color: var(--om-signal-action);
+  font-size: var(--om-fs-label);
   cursor: pointer;
   padding: 0;
 }

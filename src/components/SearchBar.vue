@@ -276,12 +276,12 @@ function toggleMode() {
         :title="t.search.clipManager"
         @click="emit('open-clip-manager')"
       >
-        ⚙️
+        <AppIcon name="sliders" :size="14" />
       </button>
 
-      <span v-if="loading" class="spinner" :title="t.view.loading">⏳</span>
+      <span v-if="loading" class="spinner" :title="t.view.loading"><AppIcon name="refresh" :size="13" class="is-spinning" /></span>
 
-      <span v-if="syntaxWarning" class="syntax-warning-badge" :title="syntaxWarning">⚠️</span>
+      <span v-if="syntaxWarning" class="syntax-warning-badge" :title="syntaxWarning"><AppIcon name="alert" :size="13" /></span>
 
       <button
         v-if="localQuery"
@@ -290,7 +290,7 @@ function toggleMode() {
         :title="t.search.clearSearch"
         @click="clear"
       >
-        ✕
+        <AppIcon name="close" :size="12" />
       </button>
     </div>
 
@@ -370,23 +370,20 @@ function toggleMode() {
 }
 
 .clip-index-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 2px 4px;
   border-radius: var(--om-radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
-  color: var(--om-content-cyan-on-dark);
-  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
-  line-height: 1;
+  color: var(--om-text-muted);
 }
 
 .clip-index-btn:hover {
-  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
-  transform: scale(1.08);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  color: var(--om-signal-action);
 }
 
 .search-icon {
@@ -413,7 +410,9 @@ function toggleMode() {
 }
 
 .spinner {
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
   flex-shrink: 0;
 }
 
@@ -447,7 +446,9 @@ function toggleMode() {
 }
 
 .syntax-warning-badge {
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-value);
   cursor: help;
   user-select: none;
 }

@@ -3,6 +3,7 @@ import { ref, computed, watch, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { assetUrl } from "../utils/image";
 import type { CivitaiModelInfo, LoraModel } from "../types";
 
@@ -554,7 +555,7 @@ function injectPrompt(lora: LoraModel) {
                   @click="copyText(word, word)"
                 >
                   {{ word }}
-                  <span class="copy-icon">📋</span>
+                  <span class="copy-icon"><AppIcon name="copy" :size="13" /></span>
                 </span>
               </div>
             </div>
@@ -1066,7 +1067,8 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .copy-icon {
-  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
   opacity: 0.6;
 }
 

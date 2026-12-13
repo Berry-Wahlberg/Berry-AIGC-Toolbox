@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref, shallowRef } from "vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { currentLocaleSetting, setLocale, SUPPORTED_LOCALES, t, type LocaleSetting } from "../i18n";
 import BrandMark from "./BrandMark.vue";
+import AppIcon from "./AppIcon.vue";
 
 withDefaults(defineProps<{
   canOrganizeCurrent?: boolean;
@@ -480,7 +481,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Control+O"
           @click="handleAction(() => emit('addFolder'))"
         >
-          <span class="item-icon" aria-hidden="true">📁</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="folder" /></span>
           <span class="item-title">{{ t.menu.addFolder }}</span>
           <span class="item-key" aria-hidden="true">Ctrl+O</span>
         </button>
@@ -491,7 +492,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('importEagleLibrary'))"
         >
-          <span class="item-icon" aria-hidden="true">🦅</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="box" /></span>
           <span class="item-title">{{ t.menu.importEagleLibrary }}</span>
         </button>
         <button
@@ -501,7 +502,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('newSmartFolder'))"
         >
-          <span class="item-icon" aria-hidden="true">⌕</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="search" /></span>
           <span class="item-title">{{ t.menu.newSmartFolder }}</span>
         </button>
         <button
@@ -511,7 +512,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('scanActive'))"
         >
-          <span class="item-icon" aria-hidden="true">🔄</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="refresh" /></span>
           <span class="item-title">{{ t.menu.scanActive }}</span>
         </button>
         <button
@@ -521,7 +522,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('rescanAll'))"
         >
-          <span class="item-icon" aria-hidden="true">⚡</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="sparkles" /></span>
           <span class="item-title">{{ t.menu.rescanAll }}</span>
         </button>
         <div class="menu-divider" role="separator" aria-orientation="horizontal"></div>
@@ -532,7 +533,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openDbManager'))"
         >
-          <span class="item-icon" aria-hidden="true">🗄️</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="database" /></span>
           <span class="item-title">{{ t.menu.dbManager }}</span>
         </button>
         <button
@@ -542,7 +543,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openLegacyMigration'))"
         >
-          <span class="item-icon" aria-hidden="true">📦</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="box" /></span>
           <span class="item-title">{{ t.legacyMigration.title }}</span>
         </button>
         <button
@@ -553,7 +554,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Control+,"
           @click="handleAction(() => emit('openSettings'))"
         >
-          <span class="item-icon" aria-hidden="true">⚙️</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="sliders" /></span>
           <span class="item-title">{{ t.menu.preferences }}</span>
           <span class="item-key" aria-hidden="true">Ctrl+,</span>
         </button>
@@ -566,7 +567,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Alt+F4"
           @click="quitApp"
         >
-          <span class="item-icon" aria-hidden="true">❌</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="close" /></span>
           <span class="item-title">{{ t.menu.exit }}</span>
           <span class="item-key" aria-hidden="true">Alt+F4</span>
         </button>
@@ -610,7 +611,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Control+A"
           @click="handleAction(() => emit('selectAll'))"
         >
-          <span class="item-icon" aria-hidden="true">✓</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="check" /></span>
           <span class="item-title">{{ t.menu.selectAll }}</span>
           <span class="item-key" aria-hidden="true">Ctrl+A</span>
         </button>
@@ -622,7 +623,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Escape"
           @click="handleAction(() => emit('clearSelection'))"
         >
-          <span class="item-icon" aria-hidden="true">✕</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="close" /></span>
           <span class="item-title">{{ t.menu.clearSelection }}</span>
           <span class="item-key" aria-hidden="true">Esc</span>
         </button>
@@ -634,7 +635,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('batchTag'))"
         >
-          <span class="item-icon" aria-hidden="true">🏷️</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="tag" /></span>
           <span class="item-title">{{ t.menu.batchTag }}</span>
         </button>
         <button
@@ -644,7 +645,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('batchAutoTag'))"
         >
-          <span class="item-icon" aria-hidden="true">🤖</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="sparkles" /></span>
           <span class="item-title">{{ t.menu.batchAutoTag }}</span>
         </button>
         <button
@@ -654,7 +655,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('batchAlbum'))"
         >
-          <span class="item-icon" aria-hidden="true">📚</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="album" /></span>
           <span class="item-title">{{ t.menu.batchAlbum }}</span>
         </button>
         <button
@@ -664,7 +665,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('batchMove'))"
         >
-          <span class="item-icon" aria-hidden="true">↗</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="external" /></span>
           <span class="item-title">{{ t.menu.batchMove }}</span>
         </button>
         <button
@@ -674,7 +675,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('batchCopy'))"
         >
-          <span class="item-icon" aria-hidden="true">📋</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="copy" /></span>
           <span class="item-title">{{ t.menu.batchCopy }}</span>
         </button>
         <button
@@ -685,7 +686,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Control+E"
           @click="handleAction(() => emit('batchExport'))"
         >
-          <span class="item-icon" aria-hidden="true">📤</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="upload" /></span>
           <span class="item-title">{{ t.batch.export }}</span>
           <span class="item-key" aria-hidden="true">Ctrl+E</span>
         </button>
@@ -698,7 +699,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Delete"
           @click="handleAction(() => emit('batchTrash'))"
         >
-          <span class="item-icon" aria-hidden="true">🗑️</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="trash" /></span>
           <span class="item-title">{{ t.menu.batchTrash }}</span>
           <span class="item-key" aria-hidden="true">Del</span>
         </button>
@@ -741,7 +742,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('setViewMode', 'grid'))"
         >
-          <span class="item-icon" aria-hidden="true">⊞</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="grid" /></span>
           <span class="item-title">{{ t.menu.grid }}</span>
         </button>
         <button
@@ -751,7 +752,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('setViewMode', 'table'))"
         >
-          <span class="item-icon" aria-hidden="true">☰</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="list" /></span>
           <span class="item-title">{{ t.menu.table }}</span>
         </button>
         <div class="menu-divider" role="separator" aria-orientation="horizontal"></div>
@@ -763,7 +764,7 @@ onUnmounted(() => {
           aria-keyshortcuts="B"
           @click="handleAction(() => emit('toggleSidebar'))"
         >
-          <span class="item-icon" aria-hidden="true">📁</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="folder" /></span>
           <span class="item-title">{{ t.menu.toggleSidebar }}</span>
           <span class="item-key" aria-hidden="true">B</span>
         </button>
@@ -775,7 +776,7 @@ onUnmounted(() => {
           aria-keyshortcuts="I"
           @click="handleAction(() => emit('toggleInspector'))"
         >
-          <span class="item-icon" aria-hidden="true">👁️</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="eye" /></span>
           <span class="item-title">{{ t.menu.toggleInspector }}</span>
           <span class="item-key" aria-hidden="true">I</span>
         </button>
@@ -787,7 +788,7 @@ onUnmounted(() => {
           aria-keyshortcuts="Space"
           @click="handleAction(() => emit('openLightbox'))"
         >
-          <span class="item-icon" aria-hidden="true">🔍</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="search" /></span>
           <span class="item-title">{{ t.menu.lightbox }}</span>
           <span class="item-key" aria-hidden="true">Space</span>
         </button>
@@ -799,7 +800,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('zoomIn'))"
         >
-          <span class="item-icon" aria-hidden="true">➕</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="plus" /></span>
           <span class="item-title">{{ t.menu.zoomIn }}</span>
         </button>
         <button
@@ -809,7 +810,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('zoomOut'))"
         >
-          <span class="item-icon" aria-hidden="true">➖</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="minus" /></span>
           <span class="item-title">{{ t.menu.zoomOut }}</span>
         </button>
         <button
@@ -819,7 +820,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('resetZoom'))"
         >
-          <span class="item-icon" aria-hidden="true">↺</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="refresh" /></span>
           <span class="item-title">{{ t.menu.resetZoom }}</span>
         </button>
       </div>
@@ -871,9 +872,9 @@ onUnmounted(() => {
             tabindex="-1"
             @click="isOrganizeSubmenuOpen ? closeOrganizeSubmenu(true) : openOrganizeSubmenu(true)"
           >
-            <span class="item-icon" aria-hidden="true">🗂️</span>
+            <span class="item-icon" aria-hidden="true"><AppIcon name="album" /></span>
             <span class="item-title">{{ t.menu.organizeByPrompt }}</span>
-            <span class="submenu-arrow" aria-hidden="true">▶</span>
+            <span class="submenu-arrow" aria-hidden="true"><AppIcon name="chevronRight" /></span>
           </button>
           <div
             v-if="isOrganizeSubmenuOpen"
@@ -894,7 +895,7 @@ onUnmounted(() => {
               :aria-disabled="!canOrganizeCurrent || organizing"
               @click="handleAction(() => emit('organizeLibrary', 'current'))"
             >
-              <span class="item-icon" aria-hidden="true">📂</span>
+              <span class="item-icon" aria-hidden="true"><AppIcon name="folderOpen" /></span>
               <span class="item-title">{{ t.menu.organizeCurrentFolder }}</span>
             </button>
             <button
@@ -906,7 +907,7 @@ onUnmounted(() => {
               :aria-disabled="!canOrganizeAll || organizing"
               @click="handleAction(() => emit('organizeLibrary', 'all'))"
             >
-              <span class="item-icon" aria-hidden="true">🗃️</span>
+              <span class="item-icon" aria-hidden="true"><AppIcon name="box" /></span>
               <span class="item-title">{{ t.menu.organizeAllFolders }}</span>
             </button>
           </div>
@@ -919,7 +920,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openPromptStats'))"
         >
-          <span class="item-icon" aria-hidden="true">📊</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="chart" /></span>
           <span class="item-title">{{ t.menu.promptStats }}</span>
         </button>
         <button
@@ -929,7 +930,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openAutoTagger'))"
         >
-          <span class="item-icon" aria-hidden="true">🤖</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="sparkles" /></span>
           <span class="item-title">{{ t.menu.autoTagger }}</span>
         </button>
         <button
@@ -939,7 +940,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openModelManager'))"
         >
-          <span class="item-icon" aria-hidden="true">🧠</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="sparkles" /></span>
           <span class="item-title">{{ t.menu.modelManager }}</span>
         </button>
         <button
@@ -949,7 +950,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openClipManager'))"
         >
-          <span class="item-icon" aria-hidden="true">🔎</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="search" /></span>
           <span class="item-title">{{ t.clipModal.title }}</span>
         </button>
         <button
@@ -959,7 +960,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openLoraManager'))"
         >
-          <span class="item-icon" aria-hidden="true">🎨</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="image" /></span>
           <span class="item-title">{{ t.loraModal.title }}</span>
         </button>
       </div>
@@ -1012,9 +1013,9 @@ onUnmounted(() => {
             tabindex="-1"
             @click="isLanguageSubmenuOpen ? closeLanguageSubmenu(true) : openLanguageSubmenu(true)"
           >
-            <span class="item-icon" aria-hidden="true">🌐</span>
+            <span class="item-icon" aria-hidden="true"><AppIcon name="globe" /></span>
             <span class="item-title">{{ t.menu.language }}</span>
-            <span class="submenu-arrow" aria-hidden="true">▶</span>
+            <span class="submenu-arrow" aria-hidden="true"><AppIcon name="chevronRight" /></span>
           </button>
           <div
             v-if="isLanguageSubmenuOpen"
@@ -1037,7 +1038,7 @@ onUnmounted(() => {
               tabindex="-1"
               @click="onSelectLocale(loc.key)"
             >
-              <span class="check-icon" aria-hidden="true">{{ currentLocaleSetting === loc.key ? '✓' : '' }}</span>
+              <span class="check-icon" aria-hidden="true"><AppIcon v-if="currentLocaleSetting === loc.key" name="check" /></span>
               <span class="item-title">{{ loc.label }}</span>
             </button>
           </div>
@@ -1051,7 +1052,7 @@ onUnmounted(() => {
           aria-keyshortcuts="F1"
           @click="handleAction(() => emit('openHelpGuide'))"
         >
-          <span class="item-icon" aria-hidden="true">📖</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="book" /></span>
           <span class="item-title">{{ t.menu.helpGuide || 'Feature Guide & Documentation' }}</span>
           <span class="item-key" aria-hidden="true">F1</span>
         </button>
@@ -1063,7 +1064,7 @@ onUnmounted(() => {
           aria-keyshortcuts="?"
           @click="handleAction(() => emit('openShortcutsHelp'))"
         >
-          <span class="item-icon" aria-hidden="true">⌨️</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="keyboard" /></span>
           <span class="item-title">{{ t.menu.shortcuts }}</span>
           <span class="item-key" aria-hidden="true">?</span>
         </button>
@@ -1074,7 +1075,7 @@ onUnmounted(() => {
           tabindex="-1"
           @click="handleAction(() => emit('openUpdater'))"
         >
-          <span class="item-icon" aria-hidden="true">🚀</span>
+          <span class="item-icon" aria-hidden="true"><AppIcon name="sparkles" /></span>
           <span class="item-title">{{ t.menu.checkUpdates }}</span>
         </button>
         <div class="menu-divider" role="separator" aria-orientation="horizontal"></div>
@@ -1209,7 +1210,9 @@ onUnmounted(() => {
 
 .item-icon {
   width: 16px;
-  font-size: 0.8rem;
+  height: 16px;
+  font-size: 16px;
+  color: var(--om-text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1247,18 +1250,20 @@ onUnmounted(() => {
 }
 
 .submenu-arrow {
-  font-size: 0.6rem;
-  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  color: var(--om-text-muted);
+  font-size: 12px;
 }
 
 .dropdown-submenu {
   position: absolute;
   top: 0;
   left: 100%;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--om-radius-sm);
-  box-shadow: 0 10px 25px var(--om-shadow);
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
+  box-shadow: 0 12px 32px var(--om-shadow);
   min-width: 175px;
   padding: 4px 0;
   z-index: 1002;
@@ -1272,9 +1277,8 @@ onUnmounted(() => {
 
 .check-icon {
   width: 14px;
-  font-size: 0.72rem;
-  color: var(--badge-cyan-text, var(--badge-cyan-text));
-  font-weight: 700;
+  height: 14px;
+  color: var(--om-signal-action);
   display: flex;
   align-items: center;
   justify-content: center;

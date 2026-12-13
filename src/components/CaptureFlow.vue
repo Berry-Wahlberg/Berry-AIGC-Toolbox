@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { CaptureDuplicatePrompt, Folder } from "../types";
 import CaptureDestinationPicker from "./CaptureDestinationPicker.vue";
 
@@ -72,7 +73,7 @@ const samplePrompts = computed(() =>
         :disabled="state.phase === 'busy'"
         @click="emit('close')"
       >
-        ✕
+        <AppIcon name="close" :size="14" />
       </button>
     </div>
 

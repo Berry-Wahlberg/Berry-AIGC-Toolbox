@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick } from "vue";
 import { currentLocale } from "../i18n";
 import { HELP_TOPICS, HELP_UI } from "../i18n/help-content";
+import AppIcon from "./AppIcon.vue";
 
 
 const props = withDefaults(
@@ -85,7 +86,7 @@ watch(
       <!-- Drawer Header -->
       <div class="drawer-header">
         <div class="header-branding">
-          <span class="header-icon">📖</span>
+          <span class="header-icon"><AppIcon name="book" :size="16" /></span>
           <div>
             <h2 id="help-drawer-title" class="drawer-title">{{ ui.title }}</h2>
             <p class="drawer-subtitle">{{ ui.subtitle }}</p>
@@ -97,20 +98,20 @@ watch(
           :aria-label="ui.closeLabel"
           @click="emit('close')"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
       <!-- Search Input -->
       <div class="drawer-search-bar">
-        <span class="search-icon">🔎</span>
+        <span class="search-icon"><AppIcon name="search" :size="14" /></span>
         <input
           v-model="searchQuery"
           type="search"
           class="drawer-search-input"
           :placeholder="ui.searchPlaceholder"
         />
-        <button v-if="searchQuery" class="clear-search-btn" @click="searchQuery = ''">✕</button>
+        <button v-if="searchQuery" class="clear-search-btn" @click="searchQuery = ''"><AppIcon name="close" :size="12" /></button>
       </div>
 
       <!-- Drawer Body: Split Navigation and Reader -->
@@ -130,7 +131,7 @@ watch(
                   :class="{ active: selectedTopicId === item.id }"
                   @click="selectTopic(item.id)"
                 >
-                  <span class="topic-icon">{{ item.icon }}</span>
+                  <span class="topic-icon"><AppIcon :name="item.icon" :size="15" /></span>
                   <span class="topic-label">{{ item.title }}</span>
                   <span v-if="item.badge" class="topic-badge">{{ item.badge }}</span>
                 </button>
@@ -147,7 +148,7 @@ watch(
         <main ref="articleContainer" class="drawer-content" tabindex="0">
           <div class="article-header">
             <div class="article-category">{{ activeTopic.category }}</div>
-            <h1 class="article-title">{{ activeTopic.icon }} {{ activeTopic.title }}</h1>
+            <h1 class="article-title"><AppIcon :name="activeTopic.icon" :size="20" /> {{ activeTopic.title }}</h1>
             <p class="article-summary">{{ activeTopic.summary }}</p>
           </div>
 
@@ -158,7 +159,7 @@ watch(
 
             <!-- Shortcuts Table if provided -->
             <div v-if="activeTopic.shortcuts && activeTopic.shortcuts.length" class="shortcuts-section">
-              <h4 class="section-heading">{{ ui.shortcutsHeading }}</h4>
+              <h4 class="section-heading"><AppIcon name="keyboard" :size="13" /> {{ ui.shortcutsHeading }}</h4>
               <div class="shortcut-matrix">
                 <div v-for="(sc, sidx) in activeTopic.shortcuts" :key="sidx" class="shortcut-row">
                   <kbd class="key-pill">{{ sc.key }}</kbd>
@@ -169,7 +170,7 @@ watch(
 
             <!-- Pro Tips Callout if provided -->
             <div v-if="activeTopic.tips && activeTopic.tips.length" class="pro-tips-card">
-              <div class="tip-badge">{{ ui.tipBadge }}</div>
+              <div class="tip-badge"><AppIcon name="info" :size="12" /> {{ ui.tipBadge }}</div>
               <ul class="tip-list">
                 <li v-for="(tip, tidx) in activeTopic.tips" :key="tidx">{{ tip }}</li>
               </ul>
@@ -245,7 +246,9 @@ watch(
 }
 
 .header-icon {
-  font-size: 26px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .drawer-title {
@@ -289,8 +292,8 @@ watch(
 .search-icon {
   position: absolute;
   left: 30px;
-  font-size: 14px;
-  color: var(--color-text-muted);
+  display: inline-flex;
+  color: var(--om-text-muted);
   pointer-events: none;
 }
 

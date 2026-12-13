@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch, nextTick } from "vue";
 import type { ImageFile } from "../types";
 import { assetUrl, formatBytes, formatDuration, formatPlatformName, getFileName, isVideoContainer } from "../utils/image";
 import { useFileCuration, type CurationChange } from "../utils/file-curation";
+import AppIcon from "./AppIcon.vue";
 import InspectorPane from "./InspectorPane.vue";
 import PanelResizeHandle from "./PanelResizeHandle.vue";
 import { conditionalDialog as vViewerDialog, getTopDialog, isEditableTarget } from "../utils/dialog";
@@ -423,7 +424,7 @@ onUnmounted(() => {
           :aria-label="t.preview.close"
           @click="emit('close')"
         >
-          ✕
+          <AppIcon name="close" :size="16" />
         </button>
       </div>
     </header>
@@ -511,7 +512,7 @@ onUnmounted(() => {
         :title="`${isPlaying ? t.preview.pause : t.preview.play} (Space)`"
         @click.stop="togglePlay"
       >
-        {{ isPlaying ? '⏸' : '▶' }}
+        <AppIcon :name="isPlaying ? 'pause' : 'play'" :size="14" />
       </button>
       <button
         type="button"
@@ -550,7 +551,7 @@ onUnmounted(() => {
         :title="`${t.preview.loop} (L)`"
         @click.stop="toggleLoop"
       >
-        🔁
+        <AppIcon name="refresh" :size="14" />
       </button>
 
       <!-- Playback Speed -->
@@ -573,7 +574,7 @@ onUnmounted(() => {
         :title="`${isMuted ? t.preview.unmute : t.preview.mute} (M)`"
         @click.stop="toggleMute"
       >
-        {{ isMuted ? '🔇' : '🔊' }}
+        <AppIcon :name="isMuted ? 'volumeOff' : 'volume'" :size="14" />
       </button>
 
       <!-- Workflow Inspector Toggle Button -->
@@ -584,7 +585,8 @@ onUnmounted(() => {
         :title="`${t.preview.videoWorkflow} (I)`"
         @click.stop="showDetails = !showDetails"
       >
-        <span>⚡ {{ t.preview.videoWorkflow }}</span>
+        <AppIcon name="workflow" :size="13" />
+        <span>{{ t.preview.videoWorkflow }}</span>
       </button>
     </div>
 
@@ -603,7 +605,7 @@ onUnmounted(() => {
             :class="{ active: (file.rating ?? 0) >= star }"
             :disabled="curationBusy || file.id == null" @click="setRating(star)"
           >
-            ★
+            <AppIcon name="star" :size="12" />
           </button>
         </div>
 
@@ -617,7 +619,7 @@ onUnmounted(() => {
           :title="file.is_favorite ? t.preview.removeFavorite : t.preview.addFavorite"
           :disabled="curationBusy || file.id == null" @click="toggleFavorite"
         >
-          {{ file.is_favorite ? '❤️' : '🤍' }}
+          <AppIcon name="heart" :size="14" :filled="file.is_favorite" />
         </button>
 
         <!-- Find Similar -->
@@ -627,7 +629,7 @@ onUnmounted(() => {
           :title="t.preview.findSimilar"
           @click="emit('findSimilar', file)"
         >
-          <span>🔍 {{ t.preview.findSimilar }}</span>
+          <AppIcon name="search" :size="13" /> <span>{{ t.preview.findSimilar }}</span>
         </button>
 
         <!-- Prompt Copy -->
@@ -638,7 +640,7 @@ onUnmounted(() => {
           :title="file.metadata.prompt"
           @click="copyPrompt"
         >
-          <span>📝 {{ promptCopied ? t.preview.copied : t.preview.copyPrompt }}</span>
+          <AppIcon name="copy" :size="13" /> <span>{{ promptCopied ? t.preview.copied : t.preview.copyPrompt }}</span>
         </button>
       </div>
     </footer>
@@ -852,17 +854,17 @@ onUnmounted(() => {
 }
 
 .star-hud-btn {
+  display: inline-flex;
+  align-items: center;
   background: transparent;
   border: none;
   color: var(--om-text-muted);
-  font-size: 1.1rem;
   cursor: pointer;
   padding: 0 2px;
-  transition: all 0.1s;
+  transition: color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .star-hud-btn:hover {
-  transform: scale(1.2);
   color: var(--om-signal-value);
 }
 
@@ -881,13 +883,14 @@ onUnmounted(() => {
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   color: var(--om-text-primary);
   border-radius: var(--om-radius-full);
-  padding: 3px 9px;
-  font-size: 0.78rem;
+  height: 26px;
+  padding: 0 var(--om-space-4);
+  font-size: var(--om-fs-label);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 4px;
-  transition: all 0.15s;
+  gap: var(--om-space-2);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .hud-action-btn:hover {
@@ -895,6 +898,7 @@ onUnmounted(() => {
 }
 
 .hud-action-btn.active {
+  color: var(--om-content-clay);
   background: color-mix(in srgb, var(--om-content-clay) 25%, transparent);
   border-color: color-mix(in srgb, var(--om-content-clay) 50%, transparent);
 }
@@ -940,8 +944,8 @@ onUnmounted(() => {
   border: 1px solid transparent;
   color: var(--om-text-primary);
   border-radius: var(--om-radius-sm);
-  padding: 4px 8px;
-  font-size: 0.85rem;
+  height: 28px;
+  padding: 0 var(--om-space-3);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -951,7 +955,7 @@ onUnmounted(() => {
 
 .v-ctrl-btn:hover {
   background: color-mix(in srgb, var(--om-text-primary) 12%, transparent);
-  color: var(--color-on-accent);
+  color: var(--om-text-primary);
 }
 
 .v-ctrl-btn.active {
@@ -961,8 +965,7 @@ onUnmounted(() => {
 }
 
 .v-ctrl-btn.play-btn {
-  font-size: 1rem;
-  padding: 4px 10px;
+  padding: 0 var(--om-space-4);
 }
 
 .video-time-display {
@@ -1006,8 +1009,8 @@ onUnmounted(() => {
 }
 
 .workflow-btn {
-  font-size: 0.76rem;
-  padding: 4px 8px;
+  gap: var(--om-space-2);
+  padding: 0 var(--om-space-3);
   border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   border-color: color-mix(in srgb, var(--om-signal-action) 30%, transparent);

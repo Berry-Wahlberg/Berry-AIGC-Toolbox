@@ -2,6 +2,7 @@
 import { ref, computed } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder, ImageFile } from "../types";
 
 const props = defineProps<{
@@ -87,10 +88,12 @@ async function handleConfirm() {
     <div class="modal-container">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <span class="modal-icon">{{ mode === 'trash' ? '🗑' : mode === 'move' ? '📂' : '📄' }}</span>
+          <span class="modal-icon">
+            <AppIcon :name="mode === 'trash' ? 'trash' : mode === 'move' ? 'folderOpen' : 'file'" :size="18" />
+          </span>
           <h2>{{ modalTitle }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" :title="t.fileOpModal.cancel">✕</button>
+        <button class="close-btn" @click="emit('close')" :title="t.fileOpModal.cancel"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -99,7 +102,7 @@ async function handleConfirm() {
         </div>
 
         <div v-if="isMoveBlocked" class="warning-banner">
-          ⚠️ {{ t.fileOpModal.linkedReadOnlyWarning }}
+          <AppIcon name="alert" :size="14" /> {{ t.fileOpModal.linkedReadOnlyWarning }}
         </div>
 
         <div v-if="mode === 'trash'" class="trash-warning">
@@ -214,7 +217,9 @@ async function handleConfirm() {
 }
 
 .modal-icon {
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .modal-header h2 {
@@ -224,12 +229,15 @@ async function handleConfirm() {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
   border-radius: var(--om-radius-sm);
 }
 
@@ -256,13 +264,13 @@ async function handleConfirm() {
 }
 
 .warning-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 40%, transparent);
   color: var(--om-signal-value);
-  padding: 8px 12px;
-  border-radius: var(--om-radius-sm);
-  font-size: 0.85rem;
-  line-height: 1.4;
+  padding: var(--om-space-4) var(--om-space-5);
 }
 
 .trash-warning p {

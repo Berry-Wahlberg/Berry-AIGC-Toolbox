@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import BrandMark from "./BrandMark.vue";
+import AppIcon from "./AppIcon.vue";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
   AppInfo,
@@ -297,7 +298,7 @@ async function handleCreateSnapshot() {
       description: newSnapshotDescription.value.trim() || null,
     });
     if (res.success && res.snapshot) {
-      cloudActionMessage.value = `✓ Snapshot created: ${res.snapshot.filename} (${(res.snapshot.size_bytes / 1024 / 1024).toFixed(2)} MB)`;
+      cloudActionMessage.value = `Snapshot created: ${res.snapshot.filename} (${(res.snapshot.size_bytes / 1024 / 1024).toFixed(2)} MB)`;
       newSnapshotDescription.value = "";
       await handleListSnapshots();
     } else {
@@ -339,7 +340,7 @@ async function handleRestoreSnapshot(snapshot: CloudSnapshotMeta) {
       snapshotFilename: snapshot.filename,
     });
     if (res.success) {
-      cloudActionMessage.value = `✓ Successfully restored! (${res.restored_files_count} files in ${res.duration_ms} ms). Reloading...`;
+      cloudActionMessage.value = `Restored: (${res.restored_files_count} files in ${res.duration_ms} ms). Reloading...`;
       setTimeout(() => {
         window.location.reload();
       }, 1200);
@@ -457,7 +458,7 @@ async function handleMotionScan() {
     if (result.canceled) {
       motionMessage.value = t.value.settings.motionScanCanceled;
     } else {
-      motionMessage.value = `✓ ${result.scored} ${t.value.settings.motionScanScored}, ${result.failed} ${t.value.settings.motionScanFailed}`;
+      motionMessage.value = `${result.scored} ${t.value.settings.motionScanScored}, ${result.failed} ${t.value.settings.motionScanFailed}`;
     }
   } catch (e) {
     motionMessage.value = String(e);
@@ -541,7 +542,7 @@ async function handleClearCache() {
   cacheMessage.value = "";
   try {
     const count = await clearThumbnailCache();
-    cacheMessage.value = `✓ ${count} ${t.value.settings.thumbnailsCount}`;
+    cacheMessage.value = `${count} ${t.value.settings.thumbnailsCount}`;
     await loadCacheStats();
   } catch (e) {
     cacheMessage.value = `${e}`;
@@ -735,10 +736,10 @@ async function saveSettings() {
       <!-- Header -->
       <div class="dialog-header">
         <div class="header-left">
-          <span class="dialog-icon">⚙️</span>
+          <span class="dialog-icon"><AppIcon name="sliders" :size="18" /></span>
           <h3 class="dialog-title">{{ t.settings.title }}</h3>
         </div>
-        <button type="button" class="close-btn" :aria-label="t.settings.cancel" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" :aria-label="t.settings.cancel" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Body: Left Tabs + Right Content -->
@@ -746,7 +747,7 @@ async function saveSettings() {
         <aside class="settings-tabs">
           <div class="settings-search">
             <input v-model="searchQuery" type="search" :aria-label="t.settingsSearch.label" :placeholder="t.settingsSearch.placeholder" />
-            <button v-if="searchQuery" type="button" :aria-label="t.settingsSearch.clear" @click="searchQuery = ''">×</button>
+            <button v-if="searchQuery" type="button" :aria-label="t.settingsSearch.clear" @click="searchQuery = ''"><AppIcon name="close" :size="12" /></button>
           </div>
           <div role="tablist" :aria-label="t.settings.title">
           <button
@@ -757,7 +758,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'general'"
             @click="selectTab('general')"
           >
-            <span aria-hidden="true">⚙</span><span>{{ t.settings.tabs.general }}</span>
+            <span aria-hidden="true"><AppIcon name="sliders" :size="14" /></span><span>{{ t.settings.tabs.general }}</span>
           </button>
           <button
             type="button"
@@ -767,7 +768,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'display'"
             @click="selectTab('display')"
           >
-            <span aria-hidden="true">▦</span><span>{{ t.settings.tabs.display }}</span>
+            <span aria-hidden="true"><AppIcon name="grid" :size="14" /></span><span>{{ t.settings.tabs.display }}</span>
           </button>
           <button
             type="button"
@@ -777,7 +778,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'stacking'"
             @click="selectTab('stacking')"
           >
-            <span aria-hidden="true">▱</span><span>{{ t.settings.tabs.stacking || 'Stacks' }}</span>
+            <span aria-hidden="true"><AppIcon name="album" :size="14" /></span><span>{{ t.settings.tabs.stacking || 'Stacks' }}</span>
           </button>
           <button
             type="button"
@@ -787,7 +788,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'interop'"
             @click="selectTab('interop')"
           >
-            <span aria-hidden="true">🔌</span><span>{{ t.interop.title }}</span>
+            <span aria-hidden="true"><AppIcon name="link" :size="14" /></span><span>{{ t.interop.title }}</span>
           </button>
           <button
             type="button"
@@ -797,7 +798,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'capture'"
             @click="selectTab('capture')"
           >
-            <span aria-hidden="true">🖼️</span><span>{{ t.captureSettings.captureTab }}</span>
+            <span aria-hidden="true"><AppIcon name="image" :size="14" /></span><span>{{ t.captureSettings.captureTab }}</span>
           </button>
           <button
             type="button"
@@ -807,7 +808,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'collaboration'"
             @click="selectTab('collaboration')"
           >
-            <span aria-hidden="true">👥</span><span>{{ t.settings.tabs.collaboration || 'Team & Database' }}</span>
+            <span aria-hidden="true"><AppIcon name="users" :size="14" /></span><span>{{ t.settings.tabs.collaboration || 'Team & Database' }}</span>
           </button>
           <button
             type="button"
@@ -817,7 +818,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'cloudBackup'"
             @click="selectTab('cloudBackup')"
           >
-            <span aria-hidden="true">☁️</span><span>{{ t.settings.tabs.cloudBackup }}</span>
+            <span aria-hidden="true"><AppIcon name="cloud" :size="14" /></span><span>{{ t.settings.tabs.cloudBackup }}</span>
           </button>
           <button
             type="button"
@@ -827,7 +828,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'parsers'"
             @click="selectTab('parsers')"
           >
-            <span aria-hidden="true">⌘</span><span>{{ t.settings.tabs.parsers }}</span>
+            <span aria-hidden="true"><AppIcon name="database" :size="14" /></span><span>{{ t.settings.tabs.parsers }}</span>
           </button>
           <button
             type="button"
@@ -837,7 +838,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'developer'"
             @click="selectTab('developer')"
           >
-            <span aria-hidden="true">🛠️</span><span>{{ t.settings.developer }}</span>
+            <span aria-hidden="true"><AppIcon name="sparkles" :size="14" /></span><span>{{ t.settings.developer }}</span>
           </button>
           <button
             type="button"
@@ -847,7 +848,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'about'"
             @click="selectTab('about')"
           >
-            <span aria-hidden="true">ⓘ</span><span>{{ t.settings.tabs.about }}</span>
+            <span aria-hidden="true"><AppIcon name="info" :size="14" /></span><span>{{ t.settings.tabs.about }}</span>
           </button>
           </div>
         </aside>
@@ -1047,7 +1048,7 @@ async function saveSettings() {
                   class="btn secondary"
                   @click="showDiagnosticsModal = true"
                 >
-                  ⚡ {{ t.settings.diagnostics || 'Diagnostics' }}
+                  <AppIcon name="activity" :size="13" /> {{ t.settings.diagnostics || 'Diagnostics' }}
                 </button>
               </div>
 
@@ -1162,7 +1163,8 @@ async function saveSettings() {
                   class="status-pill"
                   :class="comfyStatus"
                 >
-                  {{ comfyStatus === 'online' ? '🟢 ' + t.interop.online : '🔴 ' + t.interop.offline }}
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ comfyStatus === 'online' ? t.interop.online : t.interop.offline }}
                 </span>
               </div>
             </div>
@@ -1193,7 +1195,8 @@ async function saveSettings() {
                   class="status-pill"
                   :class="webuiStatus"
                 >
-                  {{ webuiStatus === 'online' ? '🟢 ' + t.interop.online : '🔴 ' + t.interop.offline }}
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ webuiStatus === 'online' ? t.interop.online : t.interop.offline }}
                 </span>
               </div>
             </div>
@@ -1260,7 +1263,8 @@ async function saveSettings() {
             <!-- Connection Ping Result Banner -->
             <div v-if="storageBackend !== 'sqlite' && pingStatus !== 'unknown'" class="setting-row ping-result-row">
               <span class="status-pill" :class="pingStatus === 'success' ? 'online' : 'offline'">
-                {{ pingStatus === 'success' ? '🟢 ' + t.settings.connectionSuccess + (pingLatency !== null ? ' (' + pingLatency + ' ms)' : '') : '🔴 ' + t.settings.connectionFailed }}
+                <span class="status-dot" aria-hidden="true"></span>
+                {{ pingStatus === 'success' ? t.settings.connectionSuccess + (pingLatency !== null ? ' (' + pingLatency + ' ms)' : '') : t.settings.connectionFailed }}
               </span>
               <span class="ping-message">{{ pingMessage }}</span>
             </div>
@@ -1284,7 +1288,7 @@ async function saveSettings() {
               <div v-if="Object.keys(rootMappings).length > 0" class="mappings-list">
                 <div v-for="(path, uuid) in rootMappings" :key="uuid" class="mapping-item">
                   <span class="mapping-uuid">{{ uuid }}</span>
-                  <span class="mapping-arrow">➔</span>
+                  <span class="mapping-arrow"><AppIcon name="arrowRight" :size="13" /></span>
                   <span class="mapping-path">{{ path }}</span>
                   <button type="button" class="btn-remove-mapping" @click="removeRootMappingEntry(String(uuid))">
                     {{ t.settings.removeRootMapping }}
@@ -1332,7 +1336,7 @@ async function saveSettings() {
                   class="btn-open-wizard"
                   @click="showMigrationWizardModal = true"
                 >
-                  🚀 {{ t.settings.openMigrationWizard }}
+                  <AppIcon name="download" :size="13" /> {{ t.settings.openMigrationWizard }}
                 </button>
               </div>
             </div>
@@ -1341,7 +1345,7 @@ async function saveSettings() {
             <div class="settings-subsection migration-card-section" style="margin-top: 14px;">
               <div class="migration-card-header">
                 <div>
-                  <h5 class="subsection-title">📦 {{ t.legacyMigration.title }}</h5>
+                  <h5 class="subsection-title"><AppIcon name="box" :size="13" /> {{ t.legacyMigration.title }}</h5>
                   <p class="panel-subtitle">{{ t.legacyMigration.subtitle }}</p>
                 </div>
                 <button
@@ -1350,7 +1354,7 @@ async function saveSettings() {
                   style="background: var(--om-signal-action); border-color: var(--om-content-cyan-on-dark);"
                   @click="showLegacyMigrationModal = true"
                 >
-                  📥 {{ t.legacyMigration.openSettingsMigration }}
+                  <AppIcon name="download" :size="13" /> {{ t.legacyMigration.openSettingsMigration }}
                 </button>
               </div>
             </div>
@@ -1516,8 +1520,8 @@ async function saveSettings() {
                   :disabled="cloudPingStatus === 'testing'"
                   @click="handleTestCloudConnection"
                 >
-                  <span v-if="cloudPingStatus === 'testing'">⏳ Testing...</span>
-                  <span v-else>📡 {{ t.settings.cloudBackup.testConnection }}</span>
+                  <span v-if="cloudPingStatus === 'testing'"><AppIcon name="refresh" :size="13" class="is-spinning" /> Testing...</span>
+                  <span v-else><AppIcon name="signal" :size="13" /> {{ t.settings.cloudBackup.testConnection }}</span>
                 </button>
               </div>
               <div>
@@ -1525,13 +1529,13 @@ async function saveSettings() {
                   v-if="cloudPingStatus === 'success'"
                   style="color: var(--om-status-success); font-size: 0.85rem; font-weight: 500;"
                 >
-                  ✓ {{ cloudPingMessage }} ({{ cloudPingLatency }} ms)
+                  <AppIcon name="check" :size="13" /> {{ cloudPingMessage }} ({{ cloudPingLatency }} ms)
                 </span>
                 <span
                   v-else-if="cloudPingStatus === 'error'"
                   style="color: var(--om-status-danger); font-size: 0.85rem;"
                 >
-                  ✕ {{ cloudPingMessage }}
+                  <AppIcon name="close" :size="13" /> {{ cloudPingMessage }}
                 </span>
               </div>
             </div>
@@ -1539,7 +1543,7 @@ async function saveSettings() {
             <!-- Snapshot Creation Card -->
             <div class="settings-subsection" style="margin-top: 20px; padding: 16px; background: var(--om-bg-raised); border-radius: var(--om-radius-md); border: 1px solid var(--om-line-rule);">
               <h5 class="subsection-title" style="margin-bottom: 8px; font-size: 0.95rem; color: var(--color-text-primary);">
-                📦 {{ t.settings.cloudBackup.createSnapshot }}
+                <AppIcon name="box" :size="13" /> {{ t.settings.cloudBackup.createSnapshot }}
               </h5>
               <div style="display: flex; gap: 8px; margin-top: 8px;">
                 <input
@@ -1555,15 +1559,15 @@ async function saveSettings() {
                   :disabled="cloudCreatingSnapshot"
                   @click="handleCreateSnapshot"
                 >
-                  <span v-if="cloudCreatingSnapshot">⏳ {{ t.settings.cloudBackup.creating }}</span>
-                  <span v-else>🚀 {{ t.settings.cloudBackup.createSnapshot }}</span>
+                  <span v-if="cloudCreatingSnapshot"><AppIcon name="refresh" :size="13" class="is-spinning" /> {{ t.settings.cloudBackup.creating }}</span>
+                  <span v-else><AppIcon name="box" :size="13" /> {{ t.settings.cloudBackup.createSnapshot }}</span>
                 </button>
               </div>
               <div v-if="cloudActionMessage" style="margin-top: 8px; color: var(--om-status-success); font-size: 0.85rem;">
                 {{ cloudActionMessage }}
               </div>
               <div v-if="cloudActionError" style="margin-top: 8px; color: var(--om-status-danger); font-size: 0.85rem;">
-                ✕ {{ cloudActionError }}
+                <AppIcon name="alert" :size="13" /> {{ cloudActionError }}
               </div>
             </div>
 
@@ -1571,7 +1575,7 @@ async function saveSettings() {
             <div class="settings-subsection" style="margin-top: 20px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <h5 class="subsection-title" style="margin: 0; font-size: 0.95rem; color: var(--color-text-primary);">
-                  ☁️ {{ t.settings.cloudBackup.snapshotsTitle }}
+                  <AppIcon name="cloud" :size="13" /> {{ t.settings.cloudBackup.snapshotsTitle }}
                 </h5>
                 <button
                   type="button"
@@ -1579,7 +1583,9 @@ async function saveSettings() {
                   :disabled="cloudSnapshotsLoading"
                   @click="handleListSnapshots"
                 >
-                  {{ cloudSnapshotsLoading ? '...' : '↻ ' + t.settings.cloudBackup.refreshSnapshots }}
+                  <AppIcon v-if="cloudSnapshotsLoading" name="refresh" :size="12" class="is-spinning" />
+                  <AppIcon v-else name="refresh" :size="12" />
+                  {{ cloudSnapshotsLoading ? '...' : t.settings.cloudBackup.refreshSnapshots }}
                 </button>
               </div>
 
@@ -1636,7 +1642,7 @@ async function saveSettings() {
             <div class="settings-subsection" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color);">
               <div class="panel-heading" style="margin-bottom: 12px;">
                 <h5 class="subsection-title" style="font-size: 1rem; color: var(--color-text-primary); margin-bottom: 4px;">
-                  🔄 {{ t.settings.cloudBackup.mediaSyncTitle }}
+                  <AppIcon name="refresh" :size="13" /> {{ t.settings.cloudBackup.mediaSyncTitle }}
                 </h5>
                 <p class="panel-subtitle" style="font-size: 0.8rem; color: var(--color-text-muted); margin: 0;">
                   {{ t.settings.cloudBackup.mediaSyncSubtitle }}
@@ -1722,7 +1728,8 @@ async function saveSettings() {
                     :disabled="syncStarting"
                     @click="handleStartCloudSync"
                   >
-                    🚀 {{ syncStarting ? t.settings.cloudBackup.syncing : t.settings.cloudBackup.startSync }}
+                    <AppIcon :name="syncStarting ? 'refresh' : 'download'" :size="13" :class="{ 'is-spinning': syncStarting }" />
+                    {{ syncStarting ? t.settings.cloudBackup.syncing : t.settings.cloudBackup.startSync }}
                   </button>
                   <button
                     v-else
@@ -1731,7 +1738,7 @@ async function saveSettings() {
                     style="border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent); color: var(--om-status-danger);"
                     @click="handleCancelCloudSync"
                   >
-                    ⏹ {{ t.settings.cloudBackup.cancelSync }}
+                    <AppIcon name="stop" :size="13" /> {{ t.settings.cloudBackup.cancelSync }}
                   </button>
 
                   <div v-if="syncProgress && syncProgress.phase !== 'idle'">
@@ -1748,7 +1755,7 @@ async function saveSettings() {
                         fontWeight: '500',
                       }"
                     >
-                      ● {{ syncProgress.phase.toUpperCase() }}
+                      <span class="status-dot" aria-hidden="true"></span> {{ syncProgress.phase.toUpperCase() }}
                     </span>
                   </div>
                 </div>
@@ -1791,7 +1798,7 @@ async function saveSettings() {
 
                   <!-- Summary Box -->
                   <div v-if="syncSummary" style="margin-top: 10px; padding: 8px 12px; background: var(--om-bg-inset); border: 1px solid var(--om-line-rule); border-radius: var(--om-radius-sm); font-size: 0.8rem; color: var(--om-text-primary);">
-                    ✓ {{ syncSummary.dry_run ? '[Dry Run] ' : '' }}{{ t.settings.cloudBackup.syncCompleted }}:
+                    <AppIcon name="check" :size="12" style="vertical-align: -2px" /> {{ syncSummary.dry_run ? '[Dry Run] ' : '' }}{{ t.settings.cloudBackup.syncCompleted }}:
                     {{ syncSummary.synced_files }} synced, {{ syncSummary.skipped_files }} skipped, {{ syncSummary.failed_files }} failed ({{ (syncSummary.transferred_bytes / (1024 * 1024)).toFixed(2) }} MB in {{ (syncSummary.duration_ms / 1000).toFixed(1) }}s).
                   </div>
                 </div>
@@ -1891,7 +1898,7 @@ async function saveSettings() {
               <h5 class="storage-section-title">{{ t.settings.storageTitle }}</h5>
 
               <div class="storage-notice-box">
-                <span class="notice-icon">🛡️</span>
+                <span class="notice-icon"><AppIcon name="shield" :size="14" /></span>
                 <span>{{ t.settings.storageNotice }}</span>
               </div>
 
@@ -1902,7 +1909,7 @@ async function saveSettings() {
                   <span class="storage-item-path" :title="storagePaths?.config_file">{{ storagePaths?.config_file || '—' }}</span>
                 </div>
                 <button type="button" class="btn secondary mini-action-btn" @click="handleOpenDir('config')">
-                  📁 {{ t.settings.openFolder }}
+                  <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
                 </button>
               </div>
 
@@ -1913,7 +1920,7 @@ async function saveSettings() {
                   <span class="storage-item-path" :title="storagePaths?.database_file">{{ storagePaths?.database_file || info?.database_path || '—' }}</span>
                 </div>
                 <button type="button" class="btn secondary mini-action-btn" @click="handleOpenDir('database')">
-                  📁 {{ t.settings.openFolder }}
+                  <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
                 </button>
               </div>
 
@@ -1924,7 +1931,7 @@ async function saveSettings() {
                   <span class="storage-item-path" :title="storagePaths?.thumbnails_dir">{{ storagePaths?.thumbnails_dir || '—' }}</span>
                 </div>
                 <button type="button" class="btn secondary mini-action-btn" @click="handleOpenDir('thumbnails')">
-                  📁 {{ t.settings.openFolder }}
+                  <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
                 </button>
               </div>
             </div>
@@ -1996,7 +2003,7 @@ async function saveSettings() {
   height: 30px;
   border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
-  font-size: 1rem;
+  color: var(--om-signal-action);
 }
 
 .dialog-title {
@@ -2014,15 +2021,14 @@ async function saveSettings() {
   width: 32px;
   height: 32px;
   border-radius: var(--om-radius-sm);
-  font-size: 0.85rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover {
-  color: var(--color-on-accent);
+  color: var(--om-text-primary);
   background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
 }
 
@@ -2059,10 +2065,11 @@ async function saveSettings() {
 }
 
 .tab-btn > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 18px;
   color: var(--om-text-muted);
-  text-align: center;
-  font-size: 0.9rem;
 }
 
 .tab-btn:hover {
@@ -2071,13 +2078,13 @@ async function saveSettings() {
 }
 
 .tab-btn.active {
-  background: var(--badge-cyan-bg, color-mix(in srgb, var(--om-signal-action) 18%, transparent));
-  color: var(--badge-cyan-text, var(--badge-cyan-text));
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  color: var(--om-text-primary);
   font-weight: 600;
 }
 
 .tab-btn.active > span:first-child {
-  color: var(--badge-cyan-text, var(--badge-cyan-text));
+  color: var(--om-signal-action);
 }
 
 .tab-btn:focus-visible,
@@ -2389,6 +2396,11 @@ async function saveSettings() {
   color: var(--om-text-primary);
 }
 
+.notice-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
 .storage-notice-box {
   display: flex;
   align-items: flex-start;
@@ -2530,13 +2542,22 @@ async function saveSettings() {
 }
 
 .status-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 8px;
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  font-weight: var(--om-fw-mono-ui);
+  padding: 0 var(--om-space-3);
+  height: 18px;
   border-radius: var(--om-radius-full);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--om-space-2);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--om-radius-full);
+  background: currentColor;
 }
 
 .status-pill.online {
@@ -2610,7 +2631,9 @@ async function saveSettings() {
 }
 
 .mapping-arrow {
-  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
 }
 
 .mapping-path {

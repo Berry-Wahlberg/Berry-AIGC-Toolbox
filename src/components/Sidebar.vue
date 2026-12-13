@@ -765,7 +765,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                 @click.stop="toggleFolderExpand(folder)"
               >
                 <span v-if="loadingPaths.has(folder.path)" class="tree-loading-dot">…</span>
-                <span v-else>{{ expandedPaths.has(folder.path) ? '▼' : '▶' }}</span>
+                <AppIcon v-else :name="expandedPaths.has(folder.path) ? 'chevronDown' : 'chevronRight'" :size="12" />
               </button>
 
               <button
@@ -795,7 +795,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.importModal.title"
                   @click="handleImportToManaged(folder, $event)"
                 >
-                  📥
+                  <AppIcon name="download" :size="12" />
                 </button>
                 <button
                   v-if="folder.folder_type === 'pipeline'"
@@ -806,7 +806,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.nav.harvest"
                   @click="harvest(folder, $event)"
                 >
-                  {{ isBusy(folder.id) ? '⏳' : '⚡' }}
+                  <AppIcon :name="isBusy(folder.id) ? 'refresh' : 'sparkles'" :size="12" :class="{ 'is-spinning': isBusy(folder.id) }" />
                 </button>
                 <button
                   type="button"
@@ -816,7 +816,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.nav.scan"
                   @click="scan(folder, 'scan')"
                 >
-                  {{ isBusy(folder.id) ? '⏳' : '🔄' }}
+                  <AppIcon name="refresh" :size="12" :class="{ 'is-spinning': isBusy(folder.id) }" />
                 </button>
                 <button
                   type="button"
@@ -825,7 +825,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.folderTags.title"
                   @click="emit('openFolderTags', folder)"
                 >
-                  🏷️
+                  <AppIcon name="tag" :size="12" />
                 </button>
                 <button
                   type="button"
@@ -834,7 +834,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.nav.remove"
                   @click="removeFolder(folder, $event)"
                 >
-                  ✕
+                  <AppIcon name="close" :size="12" />
                 </button>
               </div>
             </li>
@@ -898,7 +898,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               :title="smartFolderErrors?.[smartFolder.id] ? t.nav.smartFolderInvalid : smartFolder.query"
               @click="emit('selectNav', { type: 'smart_folder', smartFolder })"
             >
-              <span class="item-icon" aria-hidden="true">{{ smartFolderErrors?.[smartFolder.id] ? '⚠️' : '⌕' }}</span>
+              <span class="item-icon" aria-hidden="true"><AppIcon :name="smartFolderErrors?.[smartFolder.id] ? 'alert' : 'filter'" :size="13" /></span>
               <span class="item-label truncate">{{ smartFolder.name }}</span>
               <span
                 v-if="!smartFolderErrors?.[smartFolder.id] && smartFolderCounts?.[smartFolder.id] !== undefined"
@@ -913,14 +913,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                 :title="t.nav.editSmartFolder"
                 :aria-label="t.nav.editSmartFolder"
                 @click="emit('editSmartFolder', smartFolder)"
-              >✎</button>
+              ><AppIcon name="edit" :size="12" /></button>
               <button
                 type="button"
                 class="icon-btn remove-btn"
                 :title="t.nav.deleteSmartFolder"
                 :aria-label="t.nav.deleteSmartFolder"
                 @click="emit('deleteSmartFolder', smartFolder)"
-              >✕</button>
+              ><AppIcon name="close" :size="12" /></button>
             </div>
           </li>
           <li v-if="!smartFolders || smartFolders.length === 0" class="empty-hint">
@@ -962,7 +962,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               :aria-label="album.name + (albumCounts?.[album.id] !== undefined ? ` (${albumCounts[album.id]})` : '')"
               @click="emit('selectNav', { type: 'album', album })"
             >
-              <span class="item-icon" aria-hidden="true">🗂️</span>
+              <span class="item-icon" aria-hidden="true"><AppIcon name="album" :size="13" /></span>
               <span class="item-label truncate">{{ album.name }}</span>
               <span class="item-badge" aria-hidden="true">{{ albumCounts?.[album.id] ?? 0 }}</span>
             </button>
@@ -1016,7 +1016,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               :aria-label="t.nav.clearTagFilter"
               @click="clearTagFilter"
             >
-              ✕
+              <AppIcon name="close" :size="11" />
             </button>
           </div>
         </div>

@@ -472,6 +472,7 @@ export const en = {
     browseFolder: "Browse Folder...",
     modelLoaded: "Model Loaded",
     unloadModel: "Unload Model",
+    notLoaded: "Not Loaded",
     modelUnloaded: "Model unloaded successfully",
     generalThreshold: "General Tag Threshold",
     characterThreshold: "Character Tag Threshold",

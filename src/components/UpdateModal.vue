@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { runBackgroundTask } from "../utils/background-tasks";
 import BrandMark from "./BrandMark.vue";
+import AppIcon from "./AppIcon.vue";
 import { computed, ref, watch, onMounted } from "vue";
 import { currentLocale, t } from "../i18n";
 import {
@@ -169,7 +170,7 @@ function handleOpenUpdatesFolder() {
           <BrandMark :size="20" class="dialog-logo" />
           <h3 class="dialog-title">{{ t.updater.title }}</h3>
         </div>
-        <button type="button" class="close-btn" :disabled="busy" @click="handleClose">✕</button>
+        <button type="button" class="close-btn" :disabled="busy" @click="handleClose"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Body -->
@@ -185,7 +186,7 @@ function handleOpenUpdatesFolder() {
 
         <!-- 2. Up to Date -->
         <div v-else-if="result?.status === 'up_to_date'" class="state-container">
-          <div class="status-icon success">✓</div>
+          <div class="status-icon success"><AppIcon name="check" :size="20" /></div>
           <h4 class="state-title">{{ t.updater.upToDateTitle }}</h4>
           <p class="state-desc">
             {{ t.updater.upToDateDesc }} (v{{ props.currentVersion }})
@@ -219,7 +220,7 @@ function handleOpenUpdatesFolder() {
 
           <!-- In-place update and data retention notice -->
           <div class="preserve-notice-box">
-            <span class="notice-icon">🛡️</span>
+            <span class="notice-icon"><AppIcon name="shield" :size="14" /></span>
             <span class="notice-text">{{ t.updater.preserveDataNotice }}</span>
           </div>
 
@@ -229,13 +230,13 @@ function handleOpenUpdatesFolder() {
           <div v-if="downloading || downloadedFilePath || downloadError" class="download-progress-card" role="status" aria-live="polite">
             <!-- If download error -->
             <div v-if="downloadError" class="download-error-line">
-              <span>⚠️ {{ downloadError }}</span>
+              <span><AppIcon name="alert" :size="13" /> {{ downloadError }}</span>
             </div>
 
             <!-- If currently downloading -->
             <div v-if="downloading" class="progress-details">
               <div class="progress-header">
-                <span class="progress-title">⚡ {{ verifying ? t.updater.verifying : t.updater.downloading }}</span>
+                <span class="progress-title"><AppIcon name="download" :size="13" /> {{ verifying ? t.updater.verifying : t.updater.downloading }}</span>
                 <span class="progress-speed">
                   {{ downloadProgress?.speed_bytes_per_sec ? `${formatBytes(downloadProgress.speed_bytes_per_sec)}/s` : '' }}
                 </span>
@@ -252,7 +253,7 @@ function handleOpenUpdatesFolder() {
             <!-- If downloaded and ready to install -->
             <div v-else-if="downloadedFilePath" class="ready-details">
               <div class="ready-title-line">
-                <span class="ready-badge">✓</span>
+                <span class="ready-badge"><AppIcon name="check" :size="11" /></span>
                 <span class="ready-text">{{ installing ? t.updater.installing : t.updater.downloadComplete }}</span>
               </div>
             </div>
@@ -263,7 +264,7 @@ function handleOpenUpdatesFolder() {
             <div class="changelog-header">
               <span>{{ t.updater.releaseNotes }}</span>
               <span v-if="result.matchedAsset" class="asset-name">
-                📦 {{ result.matchedAsset.name }} ({{ formatBytes(result.matchedAsset.size) }})
+                <AppIcon name="box" :size="12" /> {{ result.matchedAsset.name }} ({{ formatBytes(result.matchedAsset.size) }})
               </span>
             </div>
             <div class="changelog-body">
@@ -274,7 +275,7 @@ function handleOpenUpdatesFolder() {
 
         <!-- 4. Ahead of Release / Dev Build -->
         <div v-else-if="result?.status === 'ahead_of_release'" class="state-container">
-          <div class="status-icon dev">⚡</div>
+          <div class="status-icon dev"><AppIcon name="sparkles" :size="20" /></div>
           <h4 class="state-title">{{ t.updater.aheadTitle }}</h4>
           <p class="state-desc">
             {{ t.updater.aheadDesc }}
@@ -284,7 +285,7 @@ function handleOpenUpdatesFolder() {
               <span class="ver-label">{{ t.updater.currentBuild }}</span>
               <span class="ver-value current">v{{ props.currentVersion }}</span>
             </div>
-            <div class="ver-arrow">→</div>
+            <div class="ver-arrow"><AppIcon name="arrowRight" :size="14" /></div>
             <div class="ver-col">
               <span class="ver-label">{{ t.updater.publicRelease }}</span>
               <span class="ver-value public">
@@ -296,7 +297,7 @@ function handleOpenUpdatesFolder() {
 
         <!-- 5. Error State -->
         <div v-else-if="result?.status === 'error'" class="state-container">
-          <div class="status-icon error">⚠️</div>
+          <div class="status-icon error"><AppIcon name="alert" :size="20" /></div>
           <h4 class="state-title">{{ t.updater.errorTitle }}</h4>
           <p class="state-desc error-text">
             {{ result.errorMessage || t.updater.errorDesc }}
@@ -312,7 +313,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="runCheck"
         >
-          🔄 {{ t.updater.checkAgain }}
+          <AppIcon name="refresh" :size="13" /> {{ t.updater.checkAgain }}
         </button>
 
         <!-- Auto Download Action Button -->
@@ -332,7 +333,7 @@ function handleOpenUpdatesFolder() {
           class="btn primary"
           disabled
         >
-          ⏳ {{ verifying ? t.updater.verifying : t.updater.downloading }}
+          <AppIcon name="refresh" :size="13" class="is-spinning" /> {{ verifying ? t.updater.verifying : t.updater.downloading }}
         </button>
 
         <button
@@ -354,7 +355,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="handleOpenRelease"
         >
-          🌐 GitHub Releases
+          <AppIcon name="external" :size="13" /> GitHub Releases
         </button>
 
         <!-- Browser fallback download button -->
@@ -364,7 +365,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="handleDownloadAsset"
         >
-          🌐 {{ t.updater.downloadInBrowser }}
+          <AppIcon name="globe" :size="13" /> {{ t.updater.downloadInBrowser }}
         </button>
 
         <button
@@ -373,7 +374,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="handleOpenUpdatesFolder"
         >
-          📁 {{ t.settings.openFolder }}
+          <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
         </button>
 
           </div>
@@ -410,9 +411,9 @@ function handleOpenUpdatesFolder() {
   width: 600px;
   max-height: 90vh;
   max-width: 90vw;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--om-radius-md);
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 50px var(--om-scrim);
@@ -606,8 +607,9 @@ function handleOpenUpdatesFolder() {
 }
 
 .ver-arrow {
+  display: inline-flex;
+  align-items: center;
   color: var(--om-text-muted);
-  font-weight: 600;
 }
 
 /* Update Available Layout */
@@ -688,9 +690,12 @@ function handleOpenUpdatesFolder() {
 }
 
 .asset-name {
-  font-size: 0.7rem;
-  color: var(--badge-cyan-text, var(--badge-cyan-text));
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  color: var(--om-text-muted);
 }
 
 .changelog-body {
@@ -808,8 +813,9 @@ function handleOpenUpdatesFolder() {
 }
 
 .notice-icon {
-  font-size: 1.1rem;
-  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-action);
 }
 
 .notice-text {
@@ -830,10 +836,13 @@ function handleOpenUpdatesFolder() {
 }
 
 .download-error-line {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-2);
   color: var(--om-status-danger);
-  font-size: 0.76rem;
+  font-size: var(--om-fs-mono-ui);
   background: color-mix(in srgb, var(--om-status-danger) 10%, transparent);
-  padding: 6px 10px;
+  padding: var(--om-space-3) var(--om-space-5);
   border-radius: var(--om-radius-sm);
 }
 
@@ -850,9 +859,12 @@ function handleOpenUpdatesFolder() {
 }
 
 .progress-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  color: var(--om-text-primary);
 }
 
 .progress-speed {
@@ -904,12 +916,10 @@ function handleOpenUpdatesFolder() {
 
 .ready-badge {
   background: var(--om-status-success);
-  color: var(--color-on-accent);
-  font-weight: 700;
-  font-size: 0.75rem;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+  color: var(--om-text-inverse);
+  width: 18px;
+  height: 18px;
+  border-radius: var(--om-radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -935,5 +945,5 @@ function handleOpenUpdatesFolder() {
 .fallback-actions summary:focus-visible { outline: 2px solid var(--om-line-focus); }
 .fallback-menu { position: absolute; bottom: calc(100% + 8px); left: 0; display: flex;
   flex-direction: column; gap: 6px; min-width: 200px; padding: 8px; z-index: 2;
-  background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); }
+  background: var(--om-bg-raised); border: 1px solid var(--om-line-rule); border-radius: var(--om-radius-sm); }
 </style>

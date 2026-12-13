@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from "./AppIcon.vue";
 import type { FileSortField, SortDirection } from "../types";
 import { t } from "../i18n";
 
@@ -42,7 +43,7 @@ function toggleDirection() {
       :title="sortDirection === 'desc' ? t.sort.desc : t.sort.asc"
       @click="toggleDirection"
     >
-      {{ sortDirection === "desc" ? "↓" : "↑" }}
+      <AppIcon :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="14" />
     </button>
   </div>
 </template>

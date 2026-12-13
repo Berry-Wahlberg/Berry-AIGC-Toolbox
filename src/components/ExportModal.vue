@@ -5,6 +5,7 @@ import { save, open as openDialog } from "@tauri-apps/plugin-dialog";
 import { runBackgroundTask, isTaskActive } from "../utils/background-tasks";
 import { subscribeTaskEvents } from "../utils/task-events";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type {
   ExportEstimateResult,
   ExportFormat,
@@ -260,23 +261,23 @@ async function handleOpenOutputFolder() {
       <!-- Modal Header -->
       <div class="modal-header">
         <div class="header-titles">
-          <h3 class="modal-title">📤 {{ t.exportModal.title }}</h3>
+          <h3 class="modal-title"><AppIcon name="upload" :size="16" /> {{ t.exportModal.title }}</h3>
           <p class="modal-subtitle">
             {{ t.exportModal.itemsCount.replace('{count}', String(files.length)) }}
           </p>
         </div>
-        <button type="button" class="close-btn" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" @click="emit('close')" :aria-label="t.exportModal.cancel"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Error Alert -->
       <div v-if="error" class="alert-box error">
-        <span>⚠️ {{ error }}</span>
+        <AppIcon name="alert" :size="14" /><span>{{ error }}</span>
       </div>
 
       <!-- Completed Summary Banner -->
       <div v-if="summary" class="summary-box" :class="{ success: summary.success, error: !summary.success }">
         <div class="summary-header">
-          <span class="summary-icon">{{ summary.success ? '✅' : '⚠️' }}</span>
+          <AppIcon class="summary-icon" :name="summary.success ? 'check' : 'alert'" :size="16" />
           <span class="summary-text">
             {{ t.exportModal.exportSuccess.replace('{count}', String(summary.total_exported)).replace('{duration}', String(summary.duration_ms)) }}
           </span>
@@ -292,7 +293,7 @@ async function handleOpenOutputFolder() {
       <div class="modal-body">
         <!-- 1. Format & Quality -->
         <div class="section-card">
-          <h4 class="section-title">🎨 {{ t.exportModal.formatSection }}</h4>
+          <h4 class="section-title"><AppIcon name="image" :size="14" /> {{ t.exportModal.formatSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.exportModal.format }}</label>
@@ -324,7 +325,7 @@ async function handleOpenOutputFolder() {
             <div v-else-if="format === 'webp'" class="form-group">
               <label class="form-label">{{ t.exportModal.quality }}</label>
               <div class="lossless-badge">
-                <span>🛡️ {{ t.exportModal.losslessWebpNote }}</span>
+                <AppIcon name="shield" :size="13" /><span>{{ t.exportModal.losslessWebpNote }}</span>
               </div>
             </div>
           </div>
@@ -332,7 +333,7 @@ async function handleOpenOutputFolder() {
 
         <!-- 2. Resolution Constraint -->
         <div class="section-card">
-          <h4 class="section-title">📐 {{ t.exportModal.dimensionSection }}</h4>
+          <h4 class="section-title"><AppIcon name="frame" :size="14" /> {{ t.exportModal.dimensionSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.exportModal.maxEdge }}</label>
@@ -363,7 +364,7 @@ async function handleOpenOutputFolder() {
         <!-- Instant Preview & Size Comparison -->
         <div v-if="estimate" class="estimate-card">
           <div class="estimate-header">
-            <span class="estimate-title">⚡ {{ t.exportModal.previewEstimate }}</span>
+            <span class="estimate-title"><AppIcon name="chart" :size="13" /> {{ t.exportModal.previewEstimate }}</span>
             <span
               class="estimate-badge"
               :class="estimate.savings_percent >= 0 ? 'badge-save' : 'badge-grow'"
@@ -377,7 +378,7 @@ async function handleOpenOutputFolder() {
               <span class="col-value">{{ formatBytes(estimate.original_bytes) }}</span>
               <span class="col-sub">{{ estimate.original_width }} × {{ estimate.original_height }} px</span>
             </div>
-            <div class="estimate-arrow">➔</div>
+            <div class="estimate-arrow"><AppIcon name="arrowRight" :size="16" /></div>
             <div class="estimate-col">
               <span class="col-label">{{ t.exportModal.estimatedSize }}</span>
               <span class="col-value highlight">{{ formatBytes(estimate.estimated_bytes) }}</span>
@@ -385,13 +386,13 @@ async function handleOpenOutputFolder() {
             </div>
           </div>
           <div v-if="projectedBatchText" class="estimate-batch-note">
-            <span>📊 {{ projectedBatchText }}</span>
+            <AppIcon name="chart" :size="13" /><span>{{ projectedBatchText }}</span>
           </div>
         </div>
 
         <!-- 3. Privacy & Sanitization -->
         <div class="section-card">
-          <h4 class="section-title">🛡️ {{ t.exportModal.privacySection }}</h4>
+          <h4 class="section-title"><AppIcon name="shield" :size="14" /> {{ t.exportModal.privacySection }}</h4>
           <div class="form-group">
             <label class="form-label">{{ t.exportModal.privacyMode }}</label>
             <div class="radio-options">
@@ -442,7 +443,7 @@ async function handleOpenOutputFolder() {
 
         <!-- 4. Filename & Destination -->
         <div class="section-card">
-          <h4 class="section-title">📦 {{ t.exportModal.packagingSection }}</h4>
+          <h4 class="section-title"><AppIcon name="box" :size="14" /> {{ t.exportModal.packagingSection }}</h4>
 
           <div class="form-group">
             <label class="form-label">{{ t.exportModal.filenameTemplate }}</label>
@@ -492,7 +493,7 @@ async function handleOpenOutputFolder() {
 
         <!-- 5. Standalone HTML Showcase Album -->
         <div class="section-card">
-          <h4 class="section-title">🌐 {{ t.exportModal.htmlShowcaseSection }}</h4>
+          <h4 class="section-title"><AppIcon name="globe" :size="14" /> {{ t.exportModal.htmlShowcaseSection }}</h4>
           <div class="form-group">
             <label class="checkbox-label">
               <input v-model="exportHtmlShowcase" type="checkbox" :disabled="exporting" />
@@ -544,7 +545,7 @@ async function handleOpenOutputFolder() {
             class="btn-action"
             @click="handleOpenOutputFolder"
           >
-            📁 {{ t.exportModal.openOutputFolder }}
+            <AppIcon name="folderOpen" :size="14" /> {{ t.exportModal.openOutputFolder }}
           </button>
         </div>
 
@@ -560,7 +561,8 @@ async function handleOpenOutputFolder() {
             :disabled="!destinationPath.trim() || exporting || files.length === 0"
             @click="handleStartExport"
           >
-            {{ exporting ? '⏳ ...' : '🚀 ' + t.exportModal.startExport }}
+            <template v-if="exporting"><AppIcon name="refresh" :size="14" class="is-spinning" /> ...</template>
+            <template v-else>{{ t.exportModal.startExport }}</template>
           </button>
         </div>
       </div>
@@ -631,10 +633,13 @@ async function handleOpenOutputFolder() {
 }
 
 .alert-box {
-  margin: 1rem 1.5rem 0 1.5rem;
-  padding: 0.75rem 1rem;
+  margin: var(--om-space-6) var(--om-space-8) 0 var(--om-space-8);
+  padding: var(--om-space-5) var(--om-space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   border-radius: var(--om-radius-sm);
-  font-size: 0.85rem;
+  font-size: var(--om-fs-body-2);
 }
 .alert-box.error {
   background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
@@ -706,9 +711,14 @@ async function handleOpenOutputFolder() {
 
 .section-title {
   margin: 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--om-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  color: var(--om-text-secondary);
 }
 
 .grid-2-cols {

@@ -474,6 +474,7 @@ export const zhTW: typeof en = {
     browseFolder: "選擇模型資料夾...",
     modelLoaded: "模型已就緒",
     unloadModel: "卸載釋放模型",
+    notLoaded: "未載入",
     modelUnloaded: "模型已成功卸載並釋放記憶體",
     generalThreshold: "一般標籤閾值",
     characterThreshold: "角色標籤閾值",

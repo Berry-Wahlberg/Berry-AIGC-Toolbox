@@ -2,6 +2,7 @@
 import { ref, computed, watch, defineAsyncComponent } from "vue";
 import { assetUrl, getFileName } from "../utils/image";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { ImageFile } from "../types";
 
 const props = defineProps<{
@@ -78,22 +79,22 @@ function setHero(img: ImageFile) {
   <div class="compare-overlay" @click.self="close" v-dialog="close">
     <div class="compare-toolbar">
       <div class="toolbar-left">
-        <span class="toolbar-icon">⚖️</span>
+        <span class="toolbar-icon"><AppIcon name="compare" :size="16" /></span>
         <span class="toolbar-title">{{ t.compare.title }}</span>
         <span v-if="mode === 'images'" class="toolbar-hint">{{ t.compare.syncHint }}</span>
       </div>
 
       <div v-if="mode === 'images'" class="toolbar-center">
-        <button type="button" class="tool-btn" @click="zoom = Math.max(0.5, zoom - 0.2)">－</button>
+        <button type="button" class="tool-btn" @click="zoom = Math.max(0.5, zoom - 0.2)" :aria-label="t.menu.zoomOut"><AppIcon name="minus" :size="14" /></button>
         <span class="zoom-display">{{ Math.round(zoom * 100) }}%</span>
-        <button type="button" class="tool-btn" @click="zoom = Math.min(5, zoom + 0.2)">＋</button>
+        <button type="button" class="tool-btn" @click="zoom = Math.min(5, zoom + 0.2)" :aria-label="t.menu.zoomIn"><AppIcon name="plus" :size="14" /></button>
         <button type="button" class="tool-btn reset-btn" @click="zoom = 1; panX = 0; panY = 0">
           {{ t.compare.resetView }}
         </button>
       </div>
 
       <div class="toolbar-right">
-        <button type="button" class="btn-close" :aria-label="t.preview.close" @click="close">✕</button>
+        <button type="button" class="btn-close" :aria-label="t.preview.close" @click="close"><AppIcon name="close" :size="14" /></button>
       </div>
     </div>
 
@@ -128,7 +129,7 @@ function setHero(img: ImageFile) {
             <span class="pane-badge">A</span>
             <span class="pane-filename">{{ getFileName(leftImage.path) }}</span>
             <button type="button" class="btn-hero" :title="t.compare.setAsHero" @click="setHero(leftImage)">
-              ★ {{ t.compare.hero }}
+              <AppIcon name="star" :size="12" /> {{ t.compare.hero }}
             </button>
           </div>
           <div class="image-stage">
@@ -160,7 +161,7 @@ function setHero(img: ImageFile) {
             <span class="pane-badge">B</span>
             <span class="pane-filename">{{ getFileName(rightImage.path) }}</span>
             <button type="button" class="btn-hero" :title="t.compare.setAsHero" @click="setHero(rightImage)">
-              ★ {{ t.compare.hero }}
+              <AppIcon name="star" :size="12" /> {{ t.compare.hero }}
             </button>
           </div>
           <div class="image-stage">
@@ -218,7 +219,9 @@ function setHero(img: ImageFile) {
 }
 
 .toolbar-icon {
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .toolbar-title {
@@ -239,13 +242,18 @@ function setHero(img: ImageFile) {
 }
 
 .tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--om-space-2);
   background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
-  color: var(--color-on-accent);
+  color: var(--om-text-primary);
   border-radius: var(--om-radius-sm);
-  padding: 0.2rem 0.55rem;
   cursor: pointer;
-  font-size: 0.82em;
+  font: inherit;
 }
 
 .tool-btn:hover {
@@ -264,12 +272,15 @@ function setHero(img: ImageFile) {
 }
 
 .btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
-  color: var(--text-primary);
-  font-size: 1.1rem;
+  color: var(--om-text-primary);
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
   border-radius: var(--om-radius-sm);
 }
 
@@ -344,6 +355,9 @@ function setHero(img: ImageFile) {
 }
 
 .btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
   background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
   color: var(--om-signal-value);

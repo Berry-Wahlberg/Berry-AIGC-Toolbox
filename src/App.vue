@@ -1123,13 +1123,13 @@ const targetTitle = computed(() => {
       return rootName;
     }
     case "album":
-      return `📚 ${activeTarget.value.album.name}`;
+      return activeTarget.value.album.name;
     case "tag":
-      return `🏷️ #${activeTarget.value.tag.name}`;
+      return `#${activeTarget.value.tag.name}`;
     case "inbox":
       return t.value.nav.inbox;
     case "smart_folder":
-      return `⌕ ${activeTarget.value.smartFolder.name}`;
+      return activeTarget.value.smartFolder.name;
   }
 });
 
@@ -2945,7 +2945,7 @@ function onResetZoom() {
 
             <!-- Zoom Slider (Eagle style slider for grid thumbnail size) -->
             <div v-if="viewMode !== 'table'" class="zoom-slider-wrapper" :title="t.preview.zoomGrid">
-              <span class="zoom-icon small">▪</span>
+              <span class="zoom-icon small" aria-hidden="true"><AppIcon name="grid" :size="10" /></span>
               <input
                 :value="gridItemWidth"
                 type="range"
@@ -2956,7 +2956,7 @@ function onResetZoom() {
                 class="zoom-slider"
                 :aria-label="t.preview.zoomGrid"
               />
-              <span class="zoom-icon large">◼</span>
+              <span class="zoom-icon large" aria-hidden="true"><AppIcon name="grid" :size="13" /></span>
             </div>
 
             <!-- View Mode Switch -->
@@ -3063,7 +3063,7 @@ function onResetZoom() {
             :title="t.preview.similaritySearchExit"
             @click="exitSimilaritySearch"
           >
-            ✕ {{ t.preview.similaritySearchExit }}
+            <AppIcon name="close" :size="12" /> {{ t.preview.similaritySearchExit }}
           </button>
         </div>
 
@@ -3173,7 +3173,7 @@ function onResetZoom() {
           <Transition name="capture-drop">
             <div v-if="captureDropActive" class="capture-drop-overlay" aria-hidden="true">
               <div class="capture-drop-card">
-                <span class="capture-drop-icon">⬇</span>
+                <span class="capture-drop-icon" aria-hidden="true"><AppIcon name="arrowDown" :size="20" /></span>
                 <span>{{ t.capture.destination }}</span>
               </div>
             </div>
@@ -3690,12 +3690,13 @@ function onResetZoom() {
 }
 
 .zoom-icon {
-  color: var(--color-text-muted);
-  font-size: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
 }
 
 .zoom-icon.large {
-  font-size: 0.85rem;
+  color: var(--om-text-secondary);
 }
 
 .zoom-slider {

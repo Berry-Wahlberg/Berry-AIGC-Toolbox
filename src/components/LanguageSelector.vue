@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { currentLocaleSetting, setLocale, SUPPORTED_LOCALES, type LocaleSetting } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 
 const open = ref(false);
 
@@ -19,9 +20,9 @@ function select(locale: LocaleSetting) {
       title="Change Language"
       @click="open = !open"
     >
-      <span class="globe-icon">🌐</span>
+      <span class="globe-icon"><AppIcon name="globe" :size="14" /></span>
       <span class="current-lang-text">{{ SUPPORTED_LOCALES.find(l => l.key === currentLocaleSetting)?.label }}</span>
-      <span class="arrow-indicator">▾</span>
+      <span class="arrow-indicator"><AppIcon name="chevronDown" :size="12" /></span>
     </button>
 
     <div v-if="open" class="lang-menu" @mouseleave="open = false">
@@ -34,7 +35,7 @@ function select(locale: LocaleSetting) {
         @click="select(item.key)"
       >
         <span class="lang-label">{{ item.label }}</span>
-        <span v-if="item.key === currentLocaleSetting" class="check">✓</span>
+        <span v-if="item.key === currentLocaleSetting" class="check"><AppIcon name="check" :size="12" /></span>
       </button>
     </div>
   </div>
@@ -68,12 +69,14 @@ function select(locale: LocaleSetting) {
 }
 
 .globe-icon {
-  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 .arrow-indicator {
-  font-size: 0.75rem;
-  opacity: 0.7;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
 }
 
 .lang-menu {
@@ -118,7 +121,8 @@ function select(locale: LocaleSetting) {
 }
 
 .check {
-  font-size: 0.8rem;
-  color: var(--om-content-cyan-on-dark);
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-action);
 }
 </style>
