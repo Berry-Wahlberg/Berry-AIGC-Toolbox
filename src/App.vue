@@ -23,6 +23,7 @@ import type {
   ScanProgress,
   SearchCriteria,
   SimilarFileItem,
+  SimilarFilePage,
   SortDirection,
   Tag,
   StackSummary,
@@ -1992,19 +1993,26 @@ async function loadFiles() {
     const q = searchQuery.value.trim();
     if (q) {
       if (isSemanticSearch.value) {
-        // Text-to-image semantic search via active CLIP model
+        // Text-to-image semantic search via active CLIP model. The active
+        // navigation/filter scope is passed so results never widen beyond the
+        // folder, album, tag or Inbox the user is looking at.
         try {
-          const matches = await invoke<SimilarFileItem[]>("search_by_text_prompt", {
+          const page = await invoke<SimilarFilePage>("search_by_text_prompt", {
             prompt: q,
+            context: currentPagedCriteria(0),
             limit: similarityLimit.value || 50,
+            offset: 0,
           });
           if (requestVersion !== libraryRequestVersion) return;
-          semanticSearchFiles.value = matches.map((m) => ({
+          semanticSearchFiles.value = page.items.map((m) => ({
             ...m.file,
             similarity_score: m.score,
           }));
           files.value = semanticSearchFiles.value;
-          galleryTotal.value = files.value.length;
+          galleryTotal.value = page.total;
+          galleryHasMore.value = page.has_more;
+          nextGalleryOffset.value = page.items.length;
+          nextGalleryCursor.value = null;
         } catch (clipErr) {
           if (requestVersion !== libraryRequestVersion) return;
           // If no model loaded, open CLIP modal so user can load one
@@ -2093,15 +2101,45 @@ function toggleRecursiveView() {
 async function loadMoreFiles() {
   if (
     filesLoading.value || filesLoadingMore.value || !galleryHasMore.value ||
-    isSemanticSearch.value || similaritySourceFile.value
+    similaritySourceFile.value
   ) return;
 
   const requestVersion = libraryRequestVersion;
+  const q = searchQuery.value.trim();
+
+  if (isSemanticSearch.value) {
+    if (!q) return;
+    const offset = nextGalleryOffset.value;
+    filesLoadingMore.value = true;
+    try {
+      const page = await invoke<SimilarFilePage>("search_by_text_prompt", {
+        prompt: q,
+        context: currentPagedCriteria(offset),
+        limit: similarityLimit.value || 50,
+        offset,
+      });
+      if (requestVersion !== libraryRequestVersion || offset !== nextGalleryOffset.value) return;
+      const seen = new Set(files.value.map((file) => file.id ?? file.path));
+      const fresh = page.items
+        .map((m) => ({ ...m.file, similarity_score: m.score }))
+        .filter((file) => !seen.has(file.id ?? file.path));
+      semanticSearchFiles.value = [...semanticSearchFiles.value, ...fresh];
+      files.value = semanticSearchFiles.value;
+      galleryTotal.value = page.total;
+      galleryHasMore.value = page.has_more;
+      nextGalleryOffset.value = offset + page.items.length;
+    } catch (e) {
+      if (requestVersion === libraryRequestVersion) error.value = String(e);
+    } finally {
+      if (requestVersion === libraryRequestVersion) filesLoadingMore.value = false;
+    }
+    return;
+  }
+
   const cursor = nextGalleryCursor.value;
   const offset = nextGalleryOffset.value;
   filesLoadingMore.value = true;
   try {
-    const q = searchQuery.value.trim();
     const page: CursorFilePage | FilePage = cursor
       ? q
         ? await invoke<CursorFilePage>("search_files_by_query_cursor_page", {

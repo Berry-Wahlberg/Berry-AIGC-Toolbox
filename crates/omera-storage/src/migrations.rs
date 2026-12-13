@@ -375,6 +375,20 @@ pub const MIGRATIONS: &[&str] = &[
         last_used_at TEXT
     ) STRICT;
     "#,
+    // v22: embeddings are a derived cache of the decoded image. Drop them when
+    // the source revision changes so a transformed, replaced or re-scanned file
+    // cannot keep matching on a vector of its previous pixels. `get_unindexed_files`
+    // then queues the file again; no application write path can miss this.
+    r#"
+    CREATE TRIGGER IF NOT EXISTS files_invalidate_embeddings
+    AFTER UPDATE OF modified_at, size_bytes ON files
+    FOR EACH ROW
+    WHEN OLD.modified_at IS NOT NEW.modified_at
+      OR OLD.size_bytes IS NOT NEW.size_bytes
+    BEGIN
+        DELETE FROM file_embeddings WHERE file_id = NEW.id;
+    END;
+    "#,
 ];
 
 /// The schema version the current code migrates databases to.

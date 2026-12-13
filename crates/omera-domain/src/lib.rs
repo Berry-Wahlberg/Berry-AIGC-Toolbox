@@ -72,7 +72,7 @@ pub use prompt_stacking::{plan_prompt_stacks, PromptStackCandidate, PromptStackP
 pub use prompt_stat::{PromptInsights, PromptKeywordStat, PromptStat};
 pub use search::{CursorFilePage, FilePage, PageCursor, SearchCriteria};
 pub use search_parser::parse_query;
-pub use similarity::SimilarityMatch;
+pub use similarity::{SimilarFilePage, SimilarityMatch};
 pub use smart_folder::{SmartFolder, SMART_FOLDER_GRAMMAR_VERSION};
 pub use stack::StackSummary;
 pub use storage_root::{NormalizedPath, PathResolver, StorageRoot};

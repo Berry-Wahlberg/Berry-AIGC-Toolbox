@@ -2212,6 +2212,23 @@ pub struct SimilarFileItem {
     pub score: f32,
 }
 
+/// One bounded page of hydrated semantic matches.
+#[derive(Serialize, Deserialize)]
+pub struct SimilarFilePage {
+    pub items: Vec<SimilarFileItem>,
+    pub total: usize,
+    pub offset: usize,
+    pub has_more: bool,
+}
+
+/// Largest offset a semantic query may page to.
+///
+/// Ranking scans every in-scope embedding, so an unbounded offset would let a
+/// caller force a full library scan per page. Once measured (see
+/// `docs/NL_SEARCH_PLAN.md` §P3) this cap is the point where a vector index
+/// becomes worth its packaging cost.
+pub const SEMANTIC_MAX_RESULTS: usize = 2_000;
+
 /// Upsert an embedding vector for an image file.
 #[tauri::command]
 pub fn upsert_file_embedding(
@@ -3270,14 +3287,33 @@ pub async fn index_clip_images_batch(
 }
 
 /// Text-to-image semantic search: encode text prompt via active CLIP textual model and search database.
+///
+/// `context` is the active navigation/filter scope (folder, album, tag, Inbox,
+/// favorite, NSFW). It is applied as the same SQL predicate the gallery uses, so
+/// semantic ranking never widens beyond what the user is looking at.
 #[tauri::command]
 pub fn search_by_text_prompt(
     prompt: String,
-    limit: usize,
+    context: Option<SearchCriteria>,
+    limit: Option<usize>,
+    offset: Option<usize>,
     state: State<'_, AppState>,
-) -> Result<Vec<SimilarFileItem>, String> {
+) -> Result<SimilarFilePage, String> {
+    let offset = offset.unwrap_or(0);
+    let limit = limit.unwrap_or(50).clamp(1, 200);
+    if offset > SEMANTIC_MAX_RESULTS {
+        return Err(format!(
+            "Semantic search offset {offset} exceeds the {SEMANTIC_MAX_RESULTS}-result cap; narrow the scope with filters instead."
+        ));
+    }
+    let limit = limit.min(SEMANTIC_MAX_RESULTS - offset);
     if prompt.trim().is_empty() {
-        return Ok(vec![]);
+        return Ok(SimilarFilePage {
+            items: vec![],
+            total: 0,
+            offset,
+            has_more: false,
+        });
     }
 
     let guard = clip_guard(&state)?;
@@ -3289,11 +3325,22 @@ pub fn search_by_text_prompt(
     let query_vector = engine.encode_text(&prompt).map_err(|e| e.to_string())?;
 
     let database = db(&state)?;
-    let matches = database
-        .search_similar_files(&model_id, &query_vector, limit)
+    let total = database
+        .count_similar_candidates_in_scope(&model_id, context.as_ref())
         .map_err(|e| e.to_string())?;
-
-    hydrate_similarity_results(&database, matches)
+    let ranked_limit = offset.saturating_add(limit);
+    let matches = database
+        .search_similar_files_in_scope(&model_id, &query_vector, context.as_ref(), ranked_limit)
+        .map_err(|e| e.to_string())?;
+    let page_matches: Vec<SimilarityMatch> = matches.into_iter().skip(offset).take(limit).collect();
+    let items = hydrate_similarity_results(&database, page_matches)?;
+    let consumed = offset.saturating_add(items.len());
+    Ok(SimilarFilePage {
+        items,
+        total,
+        offset,
+        has_more: consumed < total,
+    })
 }
 
 fn hydrate_similarity_results(

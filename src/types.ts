@@ -552,6 +552,14 @@ export interface SimilarFileItem {
   score: number;
 }
 
+/** One bounded page of semantic matches; `total` counts in-scope indexed files. */
+export interface SimilarFilePage {
+  items: SimilarFileItem[];
+  total: number;
+  offset: number;
+  has_more: boolean;
+}
+
 export interface Album {
   id: number;
   name: string;
