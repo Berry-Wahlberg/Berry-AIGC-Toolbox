@@ -344,9 +344,9 @@ onMounted(() => {
 }
 
 .modal-container {
-  background: var(--bg-surface, var(--om-bg-raised));
-  border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 760px;
   max-height: 85vh;
@@ -389,7 +389,7 @@ onMounted(() => {
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -408,7 +408,7 @@ onMounted(() => {
 .import-card {
   background: var(--bg-card, var(--om-bg-raised));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -431,7 +431,7 @@ onMounted(() => {
   border: 1px solid var(--border-color, var(--om-line-rule));
   color: var(--color-text-primary);
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 
@@ -445,7 +445,7 @@ onMounted(() => {
   color: var(--color-on-accent);
   border: none;
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -459,7 +459,7 @@ onMounted(() => {
 
 .status-banner {
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 
@@ -487,7 +487,7 @@ onMounted(() => {
   border: 1px solid var(--border-color, var(--om-line-rule));
   color: var(--color-text-primary);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.9rem;
 }
 
@@ -525,7 +525,7 @@ onMounted(() => {
   justify-content: space-between;
   background: var(--bg-card, var(--om-bg-raised));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 10px 14px;
   gap: 12px;
 }
@@ -557,7 +557,7 @@ onMounted(() => {
   font-size: 0.75rem;
   background: var(--color-bg-hover);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -580,7 +580,7 @@ onMounted(() => {
   color: var(--om-content-cyan-on-dark);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -600,7 +600,7 @@ onMounted(() => {
   border: 1px solid var(--border-color, var(--om-line-strong));
   color: var(--color-text-primary);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s;
@@ -628,7 +628,7 @@ onMounted(() => {
   width: 64px;
   height: 64px;
   flex: 0 0 64px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   background: var(--color-bg-hover);
 }
@@ -668,7 +668,7 @@ onMounted(() => {
   color: var(--om-signal-value);
   background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 35%, transparent);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 2px 6px;
 }
 </style>

@@ -3775,7 +3775,7 @@ function onResetZoom() {
   align-items: center;
   justify-content: center;
   border: 2px dashed var(--om-signal-action);
-  border-radius: 14px;
+  border-radius: var(--om-radius-lg);
   background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   pointer-events: none;
 }
@@ -3785,7 +3785,7 @@ function onResetZoom() {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--om-radius-md);
   background: var(--color-bg-primary, var(--om-bg-panel));
   color: var(--color-text-primary, var(--om-text-primary));
   font-size: 13px;
@@ -3816,7 +3816,7 @@ function onResetZoom() {
   max-width: min(520px, calc(100vw - 32px));
   padding: 8px 14px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--color-bg-secondary) 94%, transparent);
   box-shadow: 0 10px 30px var(--om-shadow);
   color: var(--color-text-primary);
@@ -3936,7 +3936,7 @@ function onResetZoom() {
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
   color: var(--om-text-primary);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.72rem;
   padding: 2px 6px;
   cursor: pointer;
@@ -3975,7 +3975,7 @@ function onResetZoom() {
   background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 20%, transparent);
   color: var(--om-text-primary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   padding: 3px 8px;
   font-size: 0.72rem;
   font-weight: 600;

@@ -793,9 +793,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 620px;
   max-height: 88vh;
@@ -838,7 +838,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   transition: all 0.15s;
 }
 
@@ -858,7 +858,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 .section-box {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 12px 14px;
 }
 
@@ -882,7 +882,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   font-size: 0.72rem;
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
 }
 
 .model-status-pill.online {
@@ -919,7 +919,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.82rem;
   outline: none;
   transition: border-color 0.15s ease;
@@ -934,12 +934,12 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
   color: var(--om-status-danger);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .unload-btn:hover {
@@ -952,12 +952,12 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .browse-btn:hover {
@@ -970,12 +970,12 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   color: var(--om-content-cyan-on-dark);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 :root[data-theme="dark"] .download-action-btn {
@@ -999,7 +999,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   padding: 20px 18px;
   background: var(--color-bg-secondary);
   border: 1px dashed var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
 }
 
 .empty-model-icon {
@@ -1049,7 +1049,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   outline: none;
 }
@@ -1067,9 +1067,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: none;
   font-weight: 600;
   padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1088,7 +1088,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   padding: 14px 16px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
 }
 
 .download-header-row {
@@ -1123,14 +1123,14 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   width: 100%;
   height: 6px;
   background: var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--om-signal-action), var(--om-signal-action));
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.2s ease;
 }
 
@@ -1165,9 +1165,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 10px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .cancel-download-btn:hover {
@@ -1217,9 +1217,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 10px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .cancel-batch-btn:hover {
@@ -1233,14 +1233,14 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   width: 100%;
   height: 6px;
   background: var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--om-signal-action), var(--om-signal-action));
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.2s ease;
 }
 
@@ -1291,7 +1291,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   color: var(--om-content-cyan-on-dark);
   background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 :root[data-theme="dark"] .val-badge {
@@ -1347,7 +1347,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   outline: none;
 }
@@ -1373,7 +1373,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   outline: none;
 }
@@ -1409,7 +1409,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   color: var(--om-content-cyan-on-dark);
   background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   white-space: nowrap;
 }
 
@@ -1423,11 +1423,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 35%, transparent);
   color: var(--om-content-cyan-on-dark);
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .detect-btn:hover:not(:disabled) {
@@ -1466,7 +1466,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.72rem;
   border: 1px solid transparent;
 }
@@ -1529,7 +1529,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 
 .message-banner {
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -1575,10 +1575,10 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-cancel:hover {
@@ -1591,11 +1591,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   border: none;
   color: var(--color-on-accent);
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-primary:hover:not(:disabled) {

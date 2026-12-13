@@ -140,7 +140,7 @@ watch(
   max-height: 85vh;
   background: var(--color-bg-primary, var(--om-bg-raised));
   border: 1px solid var(--border-color-strong, color-mix(in srgb, var(--om-text-primary) 16%, transparent));
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   box-shadow: 0 20px 40px var(--om-scrim);
   display: flex;
   flex-direction: column;
@@ -209,7 +209,7 @@ watch(
   font-size: 0.76rem;
   font-weight: 600;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   align-self: flex-start;
 }
 
@@ -237,7 +237,7 @@ watch(
   position: relative;
   width: 54px;
   height: 54px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   border: 1.5px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   background: var(--om-bg-inset);
@@ -268,13 +268,13 @@ watch(
   background: var(--om-scrim);
   color: var(--om-signal-value);
   padding: 0 3px;
-  border-radius: 2px;
+  border-radius: var(--om-radius-xs);
 }
 
 .more-item {
   width: 54px;
   height: 54px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1.5px dashed color-mix(in srgb, var(--om-text-primary) 20%, transparent);
   display: flex;
   align-items: center;
@@ -298,7 +298,7 @@ watch(
   border: 1px solid var(--border-color-strong, color-mix(in srgb, var(--om-text-primary) 20%, transparent));
   color: var(--color-text-primary, var(--om-text-primary));
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 0.8rem;
 }
@@ -312,11 +312,11 @@ watch(
   border: 1px solid var(--om-status-danger);
   color: var(--color-on-accent);
   padding: 6px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 600;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-danger:hover:not(:disabled) {

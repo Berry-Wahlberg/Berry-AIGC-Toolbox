@@ -582,9 +582,9 @@ async function handleOpenOutputFolder() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 660px;
   max-height: 90vh;
@@ -623,7 +623,7 @@ async function handleOpenOutputFolder() {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 .close-btn:hover {
   background: var(--color-bg-hover);
@@ -633,7 +633,7 @@ async function handleOpenOutputFolder() {
 .alert-box {
   margin: 1rem 1.5rem 0 1.5rem;
   padding: 0.75rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 .alert-box.error {
@@ -645,7 +645,7 @@ async function handleOpenOutputFolder() {
 .summary-box {
   margin: 1rem 1.5rem 0 1.5rem;
   padding: 0.85rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -677,7 +677,7 @@ async function handleOpenOutputFolder() {
   background: var(--om-shadow);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   padding: 0.25rem 0.55rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   color: var(--om-text-primary);
 }
@@ -697,7 +697,7 @@ async function handleOpenOutputFolder() {
 .section-card {
   background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 7%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -745,7 +745,7 @@ async function handleOpenOutputFolder() {
 .form-input {
   background: var(--om-bg-inset);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 0.7rem;
   color: var(--om-text-primary);
   font-size: 0.85rem;
@@ -780,7 +780,7 @@ async function handleOpenOutputFolder() {
   gap: 0.65rem;
   background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 7%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.6rem 0.75rem;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -850,7 +850,7 @@ async function handleOpenOutputFolder() {
 .btn-browse {
   background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--om-text-primary);
   font-size: 0.82rem;
   padding: 0 0.85rem;
@@ -867,7 +867,7 @@ async function handleOpenOutputFolder() {
   gap: 0.4rem;
   background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.75rem 0.9rem;
 }
 
@@ -882,7 +882,7 @@ async function handleOpenOutputFolder() {
 .progress-track {
   height: 6px;
   background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   overflow: hidden;
 }
 
@@ -919,7 +919,7 @@ async function handleOpenOutputFolder() {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   cursor: pointer;
@@ -933,7 +933,7 @@ async function handleOpenOutputFolder() {
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   color: var(--om-content-cyan-on-dark);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 0.9rem;
   font-size: 0.82rem;
   font-weight: 500;
@@ -947,7 +947,7 @@ async function handleOpenOutputFolder() {
   background: var(--om-signal-action);
   border: 1px solid var(--om-signal-action);
   color: var(--color-on-accent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1.15rem;
   font-size: 0.85rem;
   font-weight: 500;
@@ -974,7 +974,7 @@ async function handleOpenOutputFolder() {
 .estimate-card {
   background: color-mix(in srgb, var(--om-signal-action) 5%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 25%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.9rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -997,7 +997,7 @@ async function handleOpenOutputFolder() {
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.15rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .badge-save {
@@ -1017,7 +1017,7 @@ async function handleOpenOutputFolder() {
   align-items: center;
   justify-content: space-around;
   background: var(--om-shadow);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.65rem 0.5rem;
 }
 

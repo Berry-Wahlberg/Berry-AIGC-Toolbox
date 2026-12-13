@@ -247,7 +247,7 @@ onMounted(() => {
 .capture-settings { display: flex; flex-direction: column; gap: 12px; }
 .capture-error {
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
   color: var(--om-status-danger);
   font-size: 13px;
@@ -273,7 +273,7 @@ onMounted(() => {
 .capture-badge {
   font-size: 11px;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   border: 1px solid currentColor;
 }
 .capture-badge.active { color: var(--om-status-success); }

@@ -856,7 +856,7 @@ function onWorkflowDragStart(e: DragEvent) {
   color: var(--om-text-muted);
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -948,11 +948,11 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 .inspector-scrollable::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .preview-card {
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
   overflow: hidden;
@@ -1009,7 +1009,7 @@ function onWorkflowDragStart(e: DragEvent) {
   background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.68rem;
   color: var(--om-text-primary);
   border: 1px solid var(--border-color);
@@ -1077,7 +1077,7 @@ function onWorkflowDragStart(e: DragEvent) {
   justify-content: space-between;
   background: var(--color-bg-secondary);
   padding: 5px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
 }
 
@@ -1171,7 +1171,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .copy-btn {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.66rem;
   color: var(--color-text-secondary);
   padding: 2px 6px;
@@ -1187,7 +1187,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .prompt-box {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 8px;
   font-size: var(--font-reading, 14px);
   color: var(--color-text-primary);
@@ -1301,7 +1301,7 @@ function onWorkflowDragStart(e: DragEvent) {
   gap: 4px;
   font-size: 0.7rem;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-hover);
   border: 1px solid;
   color: var(--color-text-primary);
@@ -1336,7 +1336,7 @@ function onWorkflowDragStart(e: DragEvent) {
   margin: 0;
   background: var(--color-bg-secondary);
   padding: 5px 7px;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
 }
 
@@ -1344,7 +1344,7 @@ function onWorkflowDragStart(e: DragEvent) {
   margin: 0;
   padding: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   font-family: monospace;
@@ -1360,7 +1360,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .lora-section {
   background: color-mix(in srgb, var(--om-content-clay) 3%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-content-clay) 15%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 10px;
 }
 
@@ -1369,7 +1369,7 @@ function onWorkflowDragStart(e: DragEvent) {
   color: var(--om-status-danger);
   font-size: 0.65rem;
   padding: 1px 5px;
-  border-radius: 10px;
+  border-radius: var(--om-radius-md);
   font-weight: 600;
 }
 
@@ -1380,7 +1380,7 @@ function onWorkflowDragStart(e: DragEvent) {
   font-size: 0.72rem;
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .text-action-btn:hover {
@@ -1398,7 +1398,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .detected-lora-item {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 8px;
   display: flex;
   flex-direction: column;
@@ -1432,7 +1432,7 @@ function onWorkflowDragStart(e: DragEvent) {
   color: var(--om-text-secondary);
   background: var(--om-line-rule);
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   font-family: monospace;
   max-width: 90px;
   overflow: hidden;
@@ -1445,7 +1445,7 @@ function onWorkflowDragStart(e: DragEvent) {
   color: var(--om-signal-value);
   background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   font-family: monospace;
 }
 
@@ -1463,10 +1463,10 @@ function onWorkflowDragStart(e: DragEvent) {
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.72rem;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .detected-trigger-chip:hover {
@@ -1507,7 +1507,7 @@ function onWorkflowDragStart(e: DragEvent) {
   border: 1px solid color-mix(in srgb, var(--om-content-clay) 30%, transparent);
   color: var(--om-status-danger);
   font-size: 0.68rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 2px 6px;
   cursor: pointer;
 }
@@ -1536,7 +1536,7 @@ function onWorkflowDragStart(e: DragEvent) {
   padding: 6px 10px;
   font-size: 0.74rem;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   user-select: none;
@@ -1580,7 +1580,7 @@ function onWorkflowDragStart(e: DragEvent) {
   margin-top: 6px;
   padding: 5px 8px;
   font-size: 0.7rem;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-hover);
   border: 1px dashed var(--border-color-strong);
   color: var(--color-text-secondary);
@@ -1607,7 +1607,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .interop-feedback {
   margin-top: 6px;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.7rem;
   background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
@@ -1624,8 +1624,8 @@ function onWorkflowDragStart(e: DragEvent) {
 .basic-details > div { display: flex; justify-content: space-between; gap: 12px; }
 .basic-details dt { color: var(--color-text-secondary); }
 .basic-details dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
-.organize-button { width: 100%; border: 1px solid var(--border-color); padding: 9px; border-radius: 6px; color: var(--color-text-primary); background: var(--color-bg-secondary); cursor: pointer; }
-button:focus-visible, summary:focus-visible, .preview-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.organize-button { width: 100%; border: 1px solid var(--border-color); padding: 9px; border-radius: var(--om-radius-sm); color: var(--color-text-primary); background: var(--color-bg-secondary); cursor: pointer; }
+button:focus-visible, summary:focus-visible, .preview-card:focus-visible { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
 button:disabled { opacity: 0.45; cursor: default; }
 .curation-error { color: var(--color-danger, var(--om-status-danger)); font-size: 0.8rem; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {

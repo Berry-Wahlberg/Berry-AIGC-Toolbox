@@ -218,7 +218,7 @@ const formattedLastReconcile = computed(() => {
   width: min(380px, calc(100vw - 24px));
   background: var(--color-bg-primary, var(--om-bg-raised));
   border: 1px solid var(--border-color-strong, color-mix(in srgb, var(--om-text-primary) 16%, transparent));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   box-shadow: 0 10px 25px var(--om-shadow);
   z-index: 1000;
   overflow: hidden;
@@ -249,7 +249,7 @@ const formattedLastReconcile = computed(() => {
   color: var(--color-text-muted, var(--om-text-secondary));
   cursor: pointer;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -269,7 +269,7 @@ const formattedLastReconcile = computed(() => {
 .activity-card {
   background: var(--color-bg-secondary, var(--om-bg-raised));
   border: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 6%, transparent));
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 8px 10px;
 }
 
@@ -311,7 +311,7 @@ const formattedLastReconcile = computed(() => {
 .badge {
   font-size: 0.68rem;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   color: var(--color-text-secondary, var(--om-text-secondary));
 }

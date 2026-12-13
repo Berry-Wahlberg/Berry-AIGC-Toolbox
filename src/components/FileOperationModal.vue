@@ -187,9 +187,9 @@ async function handleConfirm() {
 }
 
 .modal-container {
-  background: var(--bg-surface, var(--om-bg-raised));
-  border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 540px;
   max-height: 85vh;
@@ -230,7 +230,7 @@ async function handleConfirm() {
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -251,7 +251,7 @@ async function handleConfirm() {
   border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
   color: var(--om-status-danger);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 
@@ -260,7 +260,7 @@ async function handleConfirm() {
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 40%, transparent);
   color: var(--om-signal-value);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   line-height: 1.4;
 }
@@ -303,9 +303,9 @@ async function handleConfirm() {
   padding: 8px 12px;
   background: var(--bg-card, var(--om-bg-raised));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .folder-option:hover {
@@ -377,7 +377,7 @@ async function handleConfirm() {
   font-size: 0.75rem;
   background: var(--color-bg-hover);
   padding: 3px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-secondary);
   white-space: nowrap;
   max-width: 160px;
@@ -400,11 +400,11 @@ async function handleConfirm() {
 
 .btn {
   padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
 }
 

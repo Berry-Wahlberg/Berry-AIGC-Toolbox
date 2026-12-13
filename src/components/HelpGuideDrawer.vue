@@ -268,7 +268,7 @@ watch(
   color: var(--color-text-muted);
   cursor: pointer;
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   transition: all 0.12s;
 }
 
@@ -299,7 +299,7 @@ watch(
   padding: 8px 32px 8px 34px;
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font-size: 13px;
   outline: none;
@@ -354,7 +354,7 @@ watch(
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: none;
   background: transparent;
   color: var(--color-text-secondary);
@@ -389,7 +389,7 @@ watch(
 .topic-badge {
   font-size: 10px;
   padding: 2px 6px;
-  border-radius: 10px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   color: var(--accent-color, var(--om-content-cyan-on-dark));
   font-weight: 600;
@@ -445,7 +445,7 @@ watch(
   margin-top: 24px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 16px;
 }
 
@@ -477,7 +477,7 @@ watch(
   border: 1px solid var(--border-color);
   border-bottom: 2px solid var(--border-color-strong);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   min-width: 48px;
   text-align: center;
@@ -528,12 +528,12 @@ watch(
   background: var(--color-bg-tertiary);
   color: var(--color-text-primary);
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
 }
 
 .btn {
   padding: 6px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 13px;
   cursor: pointer;
   font-weight: 500;

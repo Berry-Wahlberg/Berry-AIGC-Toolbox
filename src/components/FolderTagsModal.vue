@@ -191,7 +191,7 @@ async function toggleInheritance() {
 .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tag-pill {
   display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
-  border: 1px solid; border-radius: 999px; font-size: 12px;
+  border: 1px solid; border-radius: var(--om-radius-full); font-size: 12px;
 }
 .tag-dot { width: 7px; height: 7px; border-radius: 50%; }
 .tag-del-btn {

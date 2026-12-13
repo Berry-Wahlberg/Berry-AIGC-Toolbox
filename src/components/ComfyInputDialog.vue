@@ -148,7 +148,7 @@ onMounted(() => {
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--om-radius-md);
 }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h3 { margin: 0; font-size: 15px; }
@@ -158,7 +158,7 @@ header button {
   background: var(--color-bg-secondary);
   color: inherit;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
 }
 .comfy-input-desc { margin: 0; font-size: 13px; color: var(--color-text-secondary); }
@@ -172,7 +172,7 @@ header button {
 .comfy-input-error {
   margin: 0;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
   color: var(--om-status-danger);
   font-size: 13px;
@@ -181,7 +181,7 @@ header button {
 .comfy-input-field select {
   padding: 7px 9px;
   border: 1px solid var(--border-color);
-  border-radius: 7px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-secondary);
   color: inherit;
   font: inherit;
@@ -190,7 +190,7 @@ footer { display: flex; justify-content: flex-end; gap: 8px; }
 .comfy-input-primary,
 .comfy-input-secondary {
   padding: 7px 14px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   font: inherit;
   cursor: pointer;
 }
@@ -198,5 +198,5 @@ footer { display: flex; justify-content: flex-end; gap: 8px; }
 .comfy-input-primary:disabled { opacity: 0.6; cursor: default; }
 .comfy-input-secondary { background: var(--color-bg-secondary); color: inherit; border: 1px solid var(--border-color); }
 .comfy-input-primary:focus-visible,
-.comfy-input-secondary:focus-visible { outline: 2px solid var(--color-accent); }
+.comfy-input-secondary:focus-visible { outline: 2px solid var(--om-line-focus); }
 </style>

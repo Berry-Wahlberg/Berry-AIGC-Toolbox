@@ -190,7 +190,7 @@ const thumbPercent = computed(() => {
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 25%, transparent);
   color: var(--om-content-cyan-on-dark);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .selection-stat strong {
@@ -220,7 +220,7 @@ const thumbPercent = computed(() => {
   width: 80px;
   height: 6px;
   background: var(--color-bg-tertiary);
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   overflow: hidden;
 }
 
@@ -263,11 +263,11 @@ const thumbPercent = computed(() => {
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 13px;
   font-family: inherit;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .activity-toggle-btn:hover,

@@ -52,13 +52,13 @@ function select(locale: LocaleSetting) {
   gap: 6px;
   background: var(--om-line-rule);
   border: 1px solid var(--om-line-strong);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 4px 10px;
   color: inherit;
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .lang-btn:hover,
@@ -82,7 +82,7 @@ function select(locale: LocaleSetting) {
   right: 0;
   background: var(--bg-surface, var(--om-bg-panel));
   border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   box-shadow: 0 8px 24px var(--om-shadow);
   min-width: 140px;
   z-index: 1500;

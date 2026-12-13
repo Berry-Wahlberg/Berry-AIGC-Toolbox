@@ -26,11 +26,11 @@ const choices = [
 </template>
 <style scoped>
 .theme-picker { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-.theme-choice { position: relative; display: flex; align-items: center; flex-direction: column; gap: 7px; padding: 8px; border: 1px solid var(--border-color-strong); border-radius: 8px; cursor: pointer; font-size: .73rem; color: var(--color-text-primary); min-width: 64px; }
+.theme-choice { position: relative; display: flex; align-items: center; flex-direction: column; gap: 7px; padding: 8px; border: 1px solid var(--border-color-strong); border-radius: var(--om-radius-md); cursor: pointer; font-size: .73rem; color: var(--color-text-primary); min-width: 64px; }
 .theme-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .theme-choice.selected { border-color: var(--color-accent); background: var(--color-bg-active); }
-.theme-choice:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.theme-swatch { width: 56px; height: 36px; border: 1px solid var(--om-line-strong); border-radius: 4px; display: flex; overflow: hidden; }
+.theme-choice:focus-within { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
+.theme-swatch { width: 56px; height: 36px; border: 1px solid var(--om-line-strong); border-radius: var(--om-radius-sm); display: flex; overflow: hidden; }
 .theme-swatch > span { width: 16px; }
-.theme-swatch i { width: 20px; height: 5px; margin: 9px 0 0 8px; border-radius: 2px; }
+.theme-swatch i { width: 20px; height: 5px; margin: 9px 0 0 8px; border-radius: var(--om-radius-xs); }
 </style>

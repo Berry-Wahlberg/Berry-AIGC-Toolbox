@@ -44,7 +44,7 @@ async function pickFolder() {
 button {
   font: inherit;
   padding: 0.5rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--om-line-strong);
   background: var(--om-signal-action);
   color: var(--color-on-accent);

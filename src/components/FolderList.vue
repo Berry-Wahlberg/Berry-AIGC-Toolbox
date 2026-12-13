@@ -371,7 +371,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-weight: 600;
   cursor: pointer;
   padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .section-add-btn:hover {
@@ -394,10 +394,10 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .row {
   padding: 0.45rem 0.75rem;
   border: 1px solid var(--om-line-rule);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   margin-bottom: 0.4rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .row:hover {
@@ -436,7 +436,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-size: 0.75em;
   font-weight: 600;
   padding: 0.12rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: var(--om-line-rule);
   color: var(--om-text-muted);
   margin-right: 0.25rem;
@@ -461,14 +461,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: var(--om-line-rule);
   border: 1px solid transparent;
   color: inherit;
   font: inherit;
   font-size: 0.8em;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tag-nav-chip:hover {
@@ -497,7 +497,7 @@ button.ghost {
   font-size: 0.82em;
   border: 1px solid var(--om-line-strong);
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.12rem 0.5rem;
   cursor: pointer;
 }
@@ -519,7 +519,7 @@ button.rebuild {
   position: relative;
   margin-top: 0.5rem;
   height: 1.1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   background: var(--om-line-rule);
 }

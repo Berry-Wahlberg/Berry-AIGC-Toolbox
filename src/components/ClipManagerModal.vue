@@ -351,9 +351,9 @@ onUnmounted(() => {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 580px;
   max-width: 90vw;
   display: flex;
@@ -394,7 +394,7 @@ onUnmounted(() => {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -414,7 +414,7 @@ onUnmounted(() => {
 .section-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -439,7 +439,7 @@ onUnmounted(() => {
   flex: 1;
   background: var(--om-bg-raised);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--om-text-primary);
   padding: 6px 10px;
   font-size: 0.85rem;
@@ -449,7 +449,7 @@ onUnmounted(() => {
 .form-select-sm {
   background: var(--om-bg-raised);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--om-text-primary);
   padding: 4px 8px;
   font-size: 0.82rem;
@@ -489,7 +489,7 @@ onUnmounted(() => {
 .progress-bar-wrapper {
   height: 8px;
   background: var(--om-bg-raised);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
 }
 
@@ -526,12 +526,12 @@ onUnmounted(() => {
 
 .action-btn {
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .action-btn.primary {
@@ -605,7 +605,7 @@ onUnmounted(() => {
 
 .alert-message {
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.82rem;
 }
 

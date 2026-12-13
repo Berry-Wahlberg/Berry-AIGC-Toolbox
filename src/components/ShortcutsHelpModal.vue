@@ -79,9 +79,9 @@ const shortcuts = computed(() => [
 }
 
 .modal-container {
-  background: var(--bg-surface, var(--om-bg-raised));
-  border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 580px;
   max-height: 85vh;
@@ -122,7 +122,7 @@ const shortcuts = computed(() => [
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -165,7 +165,7 @@ const shortcuts = computed(() => [
   display: inline-block;
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 2px 8px;
   font-family: inherit;
   font-size: 0.8rem;
@@ -187,11 +187,11 @@ const shortcuts = computed(() => [
 
 .btn {
   padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
 }
 

@@ -352,12 +352,12 @@ function toggleMode() {
   border: none;
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.82rem;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   line-height: 1;
 }
 
@@ -374,13 +374,13 @@ function toggleMode() {
   border: none;
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
   color: var(--om-content-cyan-on-dark);
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   line-height: 1;
 }
 
@@ -428,9 +428,9 @@ function toggleMode() {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   flex-shrink: 0;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .clear-btn:hover {
@@ -460,7 +460,7 @@ function toggleMode() {
   margin-top: 4px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   list-style: none;
   padding: 4px 0;
   z-index: 100;

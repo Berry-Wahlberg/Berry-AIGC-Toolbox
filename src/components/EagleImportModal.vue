@@ -172,7 +172,7 @@ function countOf(status: string): number {
 <style scoped>
 .eagle-import-modal { max-width: 620px; width: min(94vw, 620px); }
 .eagle-preview, .eagle-report {
-  margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+  margin-top: 14px; padding: 12px 14px; border-radius: var(--om-radius-md);
   background: color-mix(in srgb, currentColor 6%, transparent);
 }
 .eagle-preview h3, .eagle-report h3 { margin: 0 0 6px; font-size: 13px; }

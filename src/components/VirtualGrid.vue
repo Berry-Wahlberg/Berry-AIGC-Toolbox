@@ -1019,7 +1019,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   overflow-x: hidden;
   position: relative;
   outline: none;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
 }
 
 .load-more-indicator {
@@ -1029,7 +1029,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   width: max-content;
   margin: 0 auto;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
   color: var(--color-text-secondary);
   font-size: 0.72rem;
@@ -1064,7 +1064,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   padding: 6px 16px;
   font-size: 0.85rem;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
   border: 1px solid var(--border-color);
@@ -1189,7 +1189,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 8px;
   width: 22px;
   height: 22px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 60%, transparent);
   background: var(--om-shadow);
   color: var(--color-on-accent);
@@ -1201,7 +1201,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   cursor: pointer;
   z-index: 2;
   opacity: 0;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   padding: 0;
 }
 
@@ -1279,7 +1279,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
   color: var(--om-content-cyan-on-dark);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   width: 26px;
   height: 26px;
   display: flex;
@@ -1287,7 +1287,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   justify-content: center;
   cursor: pointer;
   font-size: 1rem;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .retry-thumb-btn:hover {
@@ -1312,7 +1312,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 .card-badge {
   position: absolute;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.7em;
   font-weight: 600;
   line-height: 1.2;
@@ -1455,11 +1455,11 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   font-weight: 600;
   font-size: 0.72em;
   padding: 0.15rem 0.45rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   z-index: 2;
   opacity: 0.85;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .grid-card:hover .badge-stack,
@@ -1473,7 +1473,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   width: 11px;
   height: 9px;
   border: 1.5px solid currentColor;
-  border-radius: 2px;
+  border-radius: var(--om-radius-xs);
 }
 
 .stack-badge-icon::before,
@@ -1483,7 +1483,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   width: 9px;
   height: 7px;
   border: 1px solid currentColor;
-  border-radius: 2px;
+  border-radius: var(--om-radius-xs);
   z-index: -1;
 }
 
@@ -1525,7 +1525,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   right: 64px;
   width: 22px;
   height: 22px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
   color: var(--color-on-accent);
@@ -1536,7 +1536,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   cursor: pointer;
   opacity: 0;
   z-index: 2;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .grid-card:hover .card-stack-compare-btn,
@@ -1561,7 +1561,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   right: 90px;
   width: 22px;
   height: 22px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
   color: var(--om-signal-value);
@@ -1572,7 +1572,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   cursor: pointer;
   opacity: 0;
   z-index: 2;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .grid-card:hover .card-stack-cull-btn,
@@ -1615,7 +1615,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 8px;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   backdrop-filter: blur(4px);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
@@ -1675,7 +1675,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 8px;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
   color: var(--color-on-accent);
@@ -1728,7 +1728,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   letter-spacing: 0.08em;
   background: var(--om-status-danger);
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 /* The caption states facts: filename, dimensions, format. Mono, tabular,

@@ -197,7 +197,7 @@ onUnmounted(() => {
   max-height: 85vh;
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
   box-shadow: 0 16px 40px var(--om-scrim);
@@ -233,7 +233,7 @@ onUnmounted(() => {
   color: var(--om-content-cyan-on-dark);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
   padding: 2px 8px;
-  border-radius: 9999px;
+  border-radius: var(--om-radius-full);
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -245,7 +245,7 @@ onUnmounted(() => {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -285,7 +285,7 @@ onUnmounted(() => {
 .metric-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -330,10 +330,10 @@ onUnmounted(() => {
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .action-btn:hover:not(:disabled) {

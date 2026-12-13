@@ -233,29 +233,18 @@ async function onApplyTag(tag: Tag) {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
+  background: var(--om-bg-raised);
   color: var(--color-text-primary);
   width: 90%;
   max-width: 440px;
   max-height: 80vh;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
   box-shadow: 0 16px 40px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: zoomIn 0.15s ease-out;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  animation: omera-dialog-enter var(--om-dur-overlay) var(--om-ease-enter);
 }
 
 .modal-header {
@@ -279,7 +268,7 @@ async function onApplyTag(tag: Tag) {
   font-size: 1.1em;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .btn-close:hover {
@@ -311,7 +300,7 @@ async function onApplyTag(tag: Tag) {
   background: var(--om-signal-action);
   color: var(--color-on-accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.4rem 0.85rem;
   font: inherit;
   font-size: 0.85em;
@@ -327,7 +316,7 @@ async function onApplyTag(tag: Tag) {
 .create-form {
   background: var(--om-line-rule);
   border: 1px solid var(--om-line-rule);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.8rem 1rem;
   display: flex;
   flex-direction: column;
@@ -355,7 +344,7 @@ async function onApplyTag(tag: Tag) {
 
 .form-group input {
   padding: 0.45rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--om-line-strong);
   background: var(--om-shadow);
   color: inherit;
@@ -406,7 +395,7 @@ async function onApplyTag(tag: Tag) {
 .btn-cancel,
 .btn-primary {
   padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font: inherit;
   font-size: 0.82em;
   cursor: pointer;
@@ -441,11 +430,11 @@ async function onApplyTag(tag: Tag) {
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: var(--om-line-rule);
   border: 1px solid transparent;
   font-size: 0.85em;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tag-chip.selectable {
@@ -472,7 +461,7 @@ async function onApplyTag(tag: Tag) {
   opacity: 0.65;
   background: var(--om-line-rule);
   padding: 0.1em 0.4em;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   line-height: 1.2;
 }
 
@@ -497,5 +486,16 @@ async function onApplyTag(tag: Tag) {
   color: var(--om-text-muted);
   font-size: 0.88em;
   padding: 1.5rem 0;
+}
+@keyframes omera-dialog-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes omera-dialog-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 </style>

@@ -596,9 +596,9 @@ async function handleStartTransform() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 640px;
   max-height: 90vh;
@@ -644,8 +644,8 @@ async function handleStartTransform() {
   color: var(--color-text-muted);
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  transition: all 0.15s ease;
+  border-radius: var(--om-radius-sm);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover:not(:disabled) {
@@ -666,7 +666,7 @@ async function handleStartTransform() {
   background: var(--color-accent-subtle, color-mix(in srgb, var(--om-signal-action) 15%, transparent));
   color: var(--om-signal-action);
   padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -688,7 +688,7 @@ async function handleStartTransform() {
 .section-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -738,14 +738,14 @@ async function handleStartTransform() {
   padding: 0.4rem 0.6rem;
   background: var(--color-bg-tertiary);
   border: 1px dashed var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .form-select,
 .form-input {
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 0.65rem;
   color: var(--color-text-primary);
   font-size: 0.85rem;
@@ -777,9 +777,9 @@ async function handleStartTransform() {
   padding: 0.75rem 0.85rem;
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .disposition-card:hover {
@@ -821,7 +821,7 @@ async function handleStartTransform() {
   color: var(--color-text-muted);
   background: var(--color-bg-tertiary);
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border-left: 3px solid var(--om-signal-action);
   line-height: 1.35;
 }
@@ -832,7 +832,7 @@ async function handleStartTransform() {
   gap: 0.5rem;
   padding: 0.75rem;
   background: var(--color-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--border-color);
 }
 
@@ -848,14 +848,14 @@ async function handleStartTransform() {
   width: 100%;
   height: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   background: var(--om-signal-action);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.15s ease-out;
 }
 
@@ -870,7 +870,7 @@ async function handleStartTransform() {
 .alert-box {
   margin: 0.75rem 1.5rem 0;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   font-size: 0.85rem;
 }
 
@@ -883,7 +883,7 @@ async function handleStartTransform() {
 .summary-box {
   margin: 1rem 1.5rem;
   padding: 1rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -957,13 +957,13 @@ async function handleStartTransform() {
 .btn-secondary {
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1rem;
   color: var(--color-text-primary);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -973,7 +973,7 @@ async function handleStartTransform() {
 .btn-primary {
   background: var(--om-signal-action);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1.25rem;
   color: var(--color-on-accent);
   font-size: 0.85rem;

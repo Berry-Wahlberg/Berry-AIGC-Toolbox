@@ -695,7 +695,7 @@ onUnmounted(() => {
 .badge {
   font-size: 0.7rem;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   color: var(--om-text-secondary);
 }
@@ -720,7 +720,7 @@ onUnmounted(() => {
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
   color: var(--om-text-primary);
   padding: 3px 8px;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.76rem;
   cursor: pointer;
   transition: all 0.15s;
@@ -772,7 +772,7 @@ onUnmounted(() => {
   height: 100%;
   object-fit: contain;
   box-shadow: 0 20px 50px var(--om-scrim);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .img-container img.blurred {
@@ -806,7 +806,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   backdrop-filter: blur(4px);
   transition: all 0.15s;
   z-index: 10;
@@ -842,7 +842,7 @@ onUnmounted(() => {
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
   backdrop-filter: blur(8px);
   padding: 5px 14px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   box-shadow: 0 10px 25px var(--om-scrim);
 }
 
@@ -880,7 +880,7 @@ onUnmounted(() => {
   background: color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   color: var(--om-text-primary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   padding: 3px 9px;
   font-size: 0.78rem;
   cursor: pointer;
@@ -911,7 +911,7 @@ onUnmounted(() => {
   max-height: none;
   object-fit: contain;
   box-shadow: 0 20px 50px var(--om-scrim);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .img-container video.blurred {
@@ -930,7 +930,7 @@ onUnmounted(() => {
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   backdrop-filter: blur(12px);
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   box-shadow: 0 12px 30px var(--om-scrim);
   z-index: 20;
 }
@@ -939,7 +939,7 @@ onUnmounted(() => {
   background: transparent;
   border: 1px solid transparent;
   color: var(--om-text-primary);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 4px 8px;
   font-size: 0.85rem;
   cursor: pointer;
@@ -976,7 +976,7 @@ onUnmounted(() => {
   width: 140px;
   height: 6px;
   background: color-mix(in srgb, var(--om-text-primary) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -985,7 +985,7 @@ onUnmounted(() => {
 .video-scrubber-fill {
   height: 100%;
   background: var(--om-signal-action);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.05s linear;
 }
 
@@ -994,7 +994,7 @@ onUnmounted(() => {
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 14%, transparent);
   color: var(--om-text-primary);
   font-size: 0.74rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 2px 4px;
   outline: none;
   cursor: pointer;
@@ -1008,7 +1008,7 @@ onUnmounted(() => {
 .workflow-btn {
   font-size: 0.76rem;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   border-color: color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   color: var(--om-content-cyan-on-dark);
@@ -1023,7 +1023,7 @@ onUnmounted(() => {
   max-width: calc(100vw - 36px);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 40px var(--om-scrim);
   display: flex;
@@ -1074,7 +1074,7 @@ onUnmounted(() => {
   gap: 6px;
   background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
   padding: 10px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
 }
 
@@ -1103,7 +1103,7 @@ onUnmounted(() => {
 .workflow-raw-box {
   background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -1127,7 +1127,7 @@ onUnmounted(() => {
   color: var(--om-text-primary);
   font-size: 0.7rem;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: all 0.12s;
 }
@@ -1159,7 +1159,7 @@ onUnmounted(() => {
   color: var(--om-content-cyan-on-dark);
   background: var(--om-shadow);
   padding: 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   max-height: 200px;
   overflow: auto;
   white-space: pre;
@@ -1178,7 +1178,7 @@ onUnmounted(() => {
 .img-container img, .img-container video { max-width: none; max-height: none; width: 100%; height: 100%; }
 .lightbox-footer { position: static; padding: 10px; flex-shrink: 0; height: auto; min-height: 54px; box-sizing: border-box; background: var(--color-bg-primary); }
 .footer-center-hud { flex-wrap: wrap; justify-content: center; }
-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+button:focus-visible { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
 @media (max-width: 900px) { .viewer-workspace > :deep(.inspector-eagle) { position: absolute; right: 0; top: 0; bottom: 0; z-index: 20; box-shadow: -12px 0 24px var(--om-shadow); } }
 @media (max-width: 500px) { .file-info .badge { display: none; } .header-actions { gap: 6px; } .viewer-workspace > :deep(.inspector-eagle) { width: min(320px,100%); min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

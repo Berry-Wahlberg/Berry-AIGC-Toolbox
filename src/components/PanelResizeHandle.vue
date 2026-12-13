@@ -55,7 +55,7 @@ function keydown(event: KeyboardEvent) {
 
 <style scoped>
 .panel-resize-handle { width: 6px; flex: 0 0 6px; cursor: col-resize; touch-action: none; position: relative; z-index: 5; outline: none; }
-.panel-resize-handle::after { content: ""; position: absolute; top: 0; bottom: 0; left: 2px; width: 2px; border-radius: 2px; background: transparent; }
+.panel-resize-handle::after { content: ""; position: absolute; top: 0; bottom: 0; left: 2px; width: 2px; border-radius: var(--om-radius-xs); background: transparent; }
 .panel-resize-handle:hover::after, .panel-resize-handle:focus-visible::after, .dragging::after { background: var(--color-accent); }
 .panel-resize-handle:focus-visible { box-shadow: inset 0 0 0 1px var(--color-accent); }
 </style>

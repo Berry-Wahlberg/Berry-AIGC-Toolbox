@@ -1537,7 +1537,7 @@ async function saveSettings() {
             </div>
 
             <!-- Snapshot Creation Card -->
-            <div class="settings-subsection" style="margin-top: 20px; padding: 16px; background: var(--color-bg-secondary); border-radius: 8px; border: 1px solid var(--border-color);">
+            <div class="settings-subsection" style="margin-top: 20px; padding: 16px; background: var(--om-bg-raised); border-radius: var(--om-radius-md); border: 1px solid var(--om-line-rule);">
               <h5 class="subsection-title" style="margin-bottom: 8px; font-size: 0.95rem; color: var(--color-text-primary);">
                 📦 {{ t.settings.cloudBackup.createSnapshot }}
               </h5>
@@ -1713,7 +1713,7 @@ async function saveSettings() {
               </div>
 
               <!-- Sync Action & Live Progress -->
-              <div style="margin-top: 14px; padding: 14px; background: var(--color-bg-secondary); border-radius: 8px; border: 1px solid var(--border-color);">
+              <div style="margin-top: 14px; padding: 14px; background: var(--om-bg-raised); border-radius: var(--om-radius-md); border: 1px solid var(--om-line-rule);">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <button
                     v-if="!syncProgress || syncProgress.phase === 'idle' || syncProgress.phase === 'completed' || syncProgress.phase === 'cancelled' || syncProgress.phase === 'failed'"
@@ -1755,7 +1755,7 @@ async function saveSettings() {
 
                 <!-- Progress Bar & Details -->
                 <div v-if="syncProgress && syncProgress.phase !== 'idle'" style="margin-top: 12px;">
-                  <div style="width: 100%; height: 8px; background: var(--color-bg-tertiary); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 100%; height: 6px; background: var(--om-bg-inset); border-radius: var(--om-radius-xs); overflow: hidden;">
                     <div
                       :style="{
                         width: `${syncProgress.total_files > 0 ? Math.min(100, Math.round(((syncProgress.completed_files + syncProgress.skipped_files + syncProgress.failed_files) / syncProgress.total_files) * 100)) : 0}%`,
@@ -1790,7 +1790,7 @@ async function saveSettings() {
                   </div>
 
                   <!-- Summary Box -->
-                  <div v-if="syncSummary" style="margin-top: 10px; padding: 8px 12px; background: var(--color-bg-tertiary); border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; color: var(--color-text-primary);">
+                  <div v-if="syncSummary" style="margin-top: 10px; padding: 8px 12px; background: var(--om-bg-inset); border: 1px solid var(--om-line-rule); border-radius: var(--om-radius-sm); font-size: 0.8rem; color: var(--om-text-primary);">
                     ✓ {{ syncSummary.dry_run ? '[Dry Run] ' : '' }}{{ t.settings.cloudBackup.syncCompleted }}:
                     {{ syncSummary.synced_files }} synced, {{ syncSummary.skipped_files }} skipped, {{ syncSummary.failed_files }} failed ({{ (syncSummary.transferred_bytes / (1024 * 1024)).toFixed(2) }} MB in {{ (syncSummary.duration_ms / 1000).toFixed(1) }}s).
                   </div>
@@ -1967,7 +1967,7 @@ async function saveSettings() {
   height: min(640px, 88vh);
   background: var(--color-bg-primary);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
-  border-radius: 14px;
+  border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 50px var(--om-scrim);
@@ -1994,7 +1994,7 @@ async function saveSettings() {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
   font-size: 1rem;
 }
@@ -2013,7 +2013,7 @@ async function saveSettings() {
   cursor: pointer;
   width: 32px;
   height: 32px;
-  border-radius: 7px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   display: flex;
   align-items: center;
@@ -2047,12 +2047,12 @@ async function saveSettings() {
   border: none;
   color: var(--om-text-secondary);
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   font-size: 0.8rem;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2133,7 +2133,7 @@ async function saveSettings() {
   min-height: 54px;
   padding: 12px 14px;
   background: var(--color-bg-secondary);
-  border-radius: 9px;
+  border-radius: var(--om-radius-md);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
@@ -2187,7 +2187,7 @@ async function saveSettings() {
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   min-width: 178px;
   padding: 7px 30px 7px 10px;
   font-size: 0.75rem;
@@ -2206,7 +2206,7 @@ async function saveSettings() {
   width: 38px;
   height: 22px;
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: var(--om-bg-hover);
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease;
@@ -2246,7 +2246,7 @@ async function saveSettings() {
   gap: 8px;
   padding: 6px 10px;
   background: var(--color-bg-secondary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   font-size: 0.74rem;
 }
@@ -2254,7 +2254,7 @@ async function saveSettings() {
 .parser-badge {
   font-size: 0.66rem;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
   color: var(--om-status-success);
   font-weight: 600;
@@ -2277,7 +2277,7 @@ async function saveSettings() {
   gap: 14px;
   padding: 12px;
   background: var(--color-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
@@ -2305,7 +2305,7 @@ async function saveSettings() {
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   background: transparent;
   font-family: inherit;
   font-size: 0.72rem;
@@ -2319,7 +2319,7 @@ async function saveSettings() {
 }
 
 .about-ver:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 2px;
 }
 
@@ -2342,11 +2342,11 @@ async function saveSettings() {
 .btn {
   min-height: 32px;
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.76rem;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
 }
 
@@ -2378,7 +2378,7 @@ async function saveSettings() {
   gap: 10px;
   background: var(--color-bg-primary);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 14px;
 }
 
@@ -2395,7 +2395,7 @@ async function saveSettings() {
   gap: 8px;
   background: color-mix(in srgb, var(--om-status-success) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-status-success) 20%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 8px 12px;
   font-size: 0.72rem;
   color: var(--om-status-success);
@@ -2409,7 +2409,7 @@ async function saveSettings() {
   gap: 12px;
   padding: 8px 10px;
   background: var(--color-bg-secondary);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 4%, transparent);
 }
 
@@ -2494,7 +2494,7 @@ async function saveSettings() {
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   padding: 6px 10px;
   font-size: 0.78rem;
   width: 220px;
@@ -2503,14 +2503,14 @@ async function saveSettings() {
 }
 
 .url-input:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
 }
 
 .btn-test-conn {
   padding: 6px 12px;
   font-size: 0.75rem;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
@@ -2533,7 +2533,7 @@ async function saveSettings() {
   font-size: 0.72rem;
   font-weight: 600;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2563,7 +2563,7 @@ async function saveSettings() {
   gap: 12px;
   background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
@@ -2599,7 +2599,7 @@ async function saveSettings() {
   padding: 8px 12px;
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.82rem;
 }
 
@@ -2627,7 +2627,7 @@ async function saveSettings() {
   color: var(--om-status-danger);
   border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 0.75rem;
 }
@@ -2648,7 +2648,7 @@ async function saveSettings() {
   padding: 7px 10px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font-size: 0.82rem;
 }
@@ -2658,7 +2658,7 @@ async function saveSettings() {
   padding: 7px 10px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font-size: 0.82rem;
 }
@@ -2666,7 +2666,7 @@ async function saveSettings() {
 .btn-browse-mapping {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   padding: 7px 12px;
   font-size: 0.8rem;
@@ -2681,7 +2681,7 @@ async function saveSettings() {
 .btn-add-mapping {
   background: var(--accent-color, var(--om-content-cyan-on-dark));
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 20%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-on-accent);
   padding: 7px 14px;
   font-size: 0.8rem;
@@ -2698,7 +2698,7 @@ async function saveSettings() {
 .migration-card-section {
   background: color-mix(in srgb, var(--om-signal-action) 5%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 1.1rem;
 }
 
@@ -2712,7 +2712,7 @@ async function saveSettings() {
 .btn-open-wizard {
   background: var(--om-signal-action);
   border: 1px solid var(--om-signal-action);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-on-accent);
   padding: 8px 16px;
   font-size: 0.85rem;
@@ -2738,13 +2738,13 @@ async function saveSettings() {
 }
 .settings-tabs [role="tablist"] { display: flex; flex-direction: column; gap: 3px; }
 .settings-search { position: relative; margin-bottom: 12px; }
-.settings-search input { width: 100%; box-sizing: border-box; padding: 9px 27px 9px 10px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: .8rem; }
+.settings-search input { width: 100%; box-sizing: border-box; padding: 9px 27px 9px 10px; border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: .8rem; }
 .settings-search button { position: absolute; right: 4px; top: 4px; background: none; color: var(--text-primary); border: 0; cursor: pointer; font-size: 20px; }
-.settings-search-result { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; margin: 0 0 10px; text-align: left; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; font: inherit; }
+.settings-search-result { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; margin: 0 0 10px; text-align: left; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--om-radius-md); cursor: pointer; font: inherit; }
 .settings-search-result > span { color: var(--text-secondary); font-size: .78rem; line-height: 1.5; }
 .settings-search-result .result-category { color: var(--color-accent); }
 .settings-search-result:hover { border-color: var(--color-accent); }
-.settings-search input:focus-visible, .settings-search-result:focus-visible, .search-target { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.settings-search input:focus-visible, .settings-search-result:focus-visible, .search-target { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
 .setting-row[data-setting-id="settings.theme"] { align-items: flex-start; flex-direction: column; }
 @media (prefers-reduced-motion: reduce) { .tab-btn, .setting-row, .btn { transition: none; } }
 @media (max-width: 720px) {

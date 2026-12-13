@@ -267,9 +267,9 @@ onMounted(() => {
 }
 
 .modal-container {
-  background: var(--bg-surface, var(--om-bg-raised));
-  border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 680px;
   max-height: 88vh;
@@ -310,7 +310,7 @@ onMounted(() => {
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -328,7 +328,7 @@ onMounted(() => {
 
 .status-banner {
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   line-height: 1.4;
 }
@@ -380,7 +380,7 @@ onMounted(() => {
 .stat-card {
   background: var(--bg-card, var(--om-bg-raised));
   border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -409,7 +409,7 @@ onMounted(() => {
 .action-card {
   background: var(--bg-card, var(--om-bg-raised));
   border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 14px 16px;
   display: flex;
   align-items: center;
@@ -443,11 +443,11 @@ onMounted(() => {
 
 .btn {
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
   white-space: nowrap;
 }

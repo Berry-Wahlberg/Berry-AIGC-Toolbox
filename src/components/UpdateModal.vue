@@ -412,7 +412,7 @@ function handleOpenUpdatesFolder() {
   max-width: 90vw;
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 50px var(--om-scrim);
@@ -550,7 +550,7 @@ function handleOpenUpdatesFolder() {
   font-size: 0.72rem;
   background: color-mix(in srgb, var(--om-status-danger) 8%, transparent);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .release-pill {
@@ -559,7 +559,7 @@ function handleOpenUpdatesFolder() {
   gap: 10px;
   background: var(--color-bg-secondary);
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   border: 1px solid var(--border-color);
   font-size: 0.74rem;
   color: var(--color-text-secondary);
@@ -575,7 +575,7 @@ function handleOpenUpdatesFolder() {
   gap: 16px;
   background: var(--color-bg-secondary);
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--border-color);
   margin-top: 4px;
 }
@@ -623,7 +623,7 @@ function handleOpenUpdatesFolder() {
   justify-content: space-between;
   background: linear-gradient(135deg, color-mix(in srgb, var(--om-signal-action) 15%, transparent), color-mix(in srgb, var(--om-signal-value) 10%, transparent));
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 12px 16px;
 }
 
@@ -639,7 +639,7 @@ function handleOpenUpdatesFolder() {
   background: var(--om-signal-action);
   color: var(--color-on-accent);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .banner-titles {
@@ -671,7 +671,7 @@ function handleOpenUpdatesFolder() {
   gap: 6px;
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   overflow: hidden;
 }
 
@@ -733,7 +733,7 @@ function handleOpenUpdatesFolder() {
 .changelog-text :deep(li + li) { margin-top: 0.3em; }
 .changelog-text :deep(a) { color: var(--accent-color, var(--om-content-cyan-on-dark)); text-decoration: underline; }
 .changelog-text :deep(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
-.changelog-text :deep(code) { background: var(--color-bg-secondary); padding: 0.1em 0.3em; border-radius: 3px; }
+.changelog-text :deep(code) { background: var(--color-bg-secondary); padding: 0.1em 0.3em; border-radius: var(--om-radius-xs); }
 .changelog-text :deep(pre) { overflow-x: auto; padding: 0.7em; background: var(--color-bg-secondary); }
 .changelog-text :deep(pre code) { padding: 0; }
 .changelog-text :deep(blockquote) { padding-left: 0.8em; border-left: 2px solid var(--border-color); }
@@ -757,11 +757,11 @@ function handleOpenUpdatesFolder() {
 
 .btn {
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.76rem;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: 1px solid var(--border-color);
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -803,7 +803,7 @@ function handleOpenUpdatesFolder() {
   gap: 10px;
   background: color-mix(in srgb, var(--om-status-success) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-status-success) 25%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 10px 14px;
 }
 
@@ -822,7 +822,7 @@ function handleOpenUpdatesFolder() {
 .download-progress-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -834,7 +834,7 @@ function handleOpenUpdatesFolder() {
   font-size: 0.76rem;
   background: color-mix(in srgb, var(--om-status-danger) 10%, transparent);
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .progress-details {
@@ -865,14 +865,14 @@ function handleOpenUpdatesFolder() {
   width: 100%;
   height: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--om-signal-action), var(--om-content-cyan-on-dark));
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.2s ease-out;
 }
 
@@ -931,9 +931,9 @@ function handleOpenUpdatesFolder() {
 
 <style scoped>
 .fallback-actions { position: relative; order: -1; margin-right: auto; font-size: 13px; }
-.fallback-actions summary { cursor: pointer; padding: 8px; border-radius: 6px; }
-.fallback-actions summary:focus-visible { outline: 2px solid var(--color-accent); }
+.fallback-actions summary { cursor: pointer; padding: 8px; border-radius: var(--om-radius-sm); }
+.fallback-actions summary:focus-visible { outline: 2px solid var(--om-line-focus); }
 .fallback-menu { position: absolute; bottom: calc(100% + 8px); left: 0; display: flex;
   flex-direction: column; gap: 6px; min-width: 200px; padding: 8px; z-index: 2;
-  background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: 6px; }
+  background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); }
 </style>

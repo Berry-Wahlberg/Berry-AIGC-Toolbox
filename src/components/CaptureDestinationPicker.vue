@@ -170,7 +170,7 @@ onUnmounted(() => {
   max-height: 220px;
   overflow-y: auto;
   border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 4px;
 }
 .capture-destination-option {
@@ -179,7 +179,7 @@ onUnmounted(() => {
   gap: 8px;
   padding: 6px 8px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: transparent;
   color: inherit;
   text-align: left;

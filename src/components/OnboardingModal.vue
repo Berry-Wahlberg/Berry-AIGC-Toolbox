@@ -148,7 +148,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           <div
             v-if="legacyDiscoveredSourcesCount > 0"
             class="legacy-banner"
-            style="margin-top: 16px; padding: 14px 16px; background: rgba(2, 132, 199, 0.1); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px;"
+            style="margin-top: 16px; padding: 14px 16px; background: color-mix(in srgb, var(--om-signal-action) 10%, transparent); border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent); border-radius: var(--om-radius-md); display: flex; align-items: center; justify-content: space-between; gap: 12px;"
           >
             <div>
               <strong style="color: var(--color-text-primary); font-size: 0.95rem;">
@@ -301,19 +301,19 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
+  background: var(--om-bg-raised);
   color: var(--color-text-primary);
   width: 90%;
   max-width: 640px;
   max-height: 90vh;
-  border-radius: 14px;
-  border: 1px solid var(--border-color);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
   box-shadow: 0 20px 50px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  animation: zoomIn 0.2s ease-out;
+  animation: omera-dialog-enter var(--om-dur-overlay) var(--om-ease-enter);
 }
 
 .btn-modal-close {
@@ -326,29 +326,18 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   font-size: 1.2rem;
   cursor: pointer;
   z-index: 10;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   width: 28px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-modal-close:hover {
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
 }
 
 .modal-header {
@@ -366,7 +355,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   color: var(--om-content-cyan-on-dark);
   padding: 0.2rem 0.6rem;
-  border-radius: 20px;
+  border-radius: var(--om-radius-xl);
   margin-bottom: 0.5rem;
 }
 
@@ -415,7 +404,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   font-size: 1.5rem;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   display: flex;
   align-items: center;
@@ -468,11 +457,11 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   align-items: center;
   gap: 0.8rem;
   padding: 0.6rem 0.8rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--om-line-rule);
   background: var(--om-line-rule);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .source-option.active {
@@ -511,7 +500,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   color: var(--om-content-cyan-on-dark);
   padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .source-path {
@@ -532,7 +521,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   flex: 1;
   min-width: 0;
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--om-line-strong);
   background: var(--om-shadow);
   color: inherit;
@@ -548,7 +537,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .btn-browse {
   padding: 0.5rem 0.8rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--om-line-strong);
   background: transparent;
   color: inherit;
@@ -615,7 +604,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .tip-item kbd {
   background: var(--om-line-rule);
   border: 1px solid var(--om-line-strong);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 0.2rem 0.5rem;
   font-family: inherit;
   font-size: 0.85em;
@@ -653,7 +642,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .btn-back,
 .btn-primary {
   padding: 0.5rem 1.1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -677,8 +666,19 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   cursor: not-allowed;
 }
 .setup-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.setup-field select { padding: 8px; color: var(--color-text-primary); background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; }
+.setup-field select { padding: 8px; color: var(--color-text-primary); background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); }
 @media (max-width: 600px) { .legacy-banner, .path-group { flex-wrap: wrap; } .modal-header, .modal-body, .modal-footer { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .setup-field .path-group input { background: var(--color-bg-secondary); color: var(--color-text-primary); }
+@keyframes omera-dialog-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes omera-dialog-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
 </style>

@@ -203,7 +203,7 @@ async function onClose() {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: var(--badge-cyan-bg);
   color: var(--badge-cyan-text);
   border: 1px solid var(--badge-cyan-border);

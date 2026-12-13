@@ -210,7 +210,7 @@ function onSubfolderKeydown(e: KeyboardEvent) {
   justify-content: center;
   cursor: pointer;
   border-radius: var(--nav-radius, 6px);
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   flex-shrink: 0;
 }
 
@@ -276,7 +276,7 @@ function onSubfolderKeydown(e: KeyboardEvent) {
 .item-badge {
   font-size: 0.68rem;
   padding: 1px 6px;
-  border-radius: 9999px;
+  border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   color: var(--om-text-secondary);
   font-weight: 500;

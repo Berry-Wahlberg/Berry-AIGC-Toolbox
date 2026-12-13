@@ -478,7 +478,7 @@ function onTrash() {
   background: var(--color-bg-secondary, var(--om-bg-raised));
   color: var(--om-text-primary);
   border: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 15%, transparent));
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   box-shadow: 0 8px 24px var(--om-shadow);
   max-width: 100%;
 }
@@ -535,7 +535,7 @@ function onTrash() {
   background: var(--color-bg-secondary, var(--om-bg-raised));
   color: var(--color-text-primary, var(--om-text-primary));
   border: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 15%, transparent));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 4px;
   box-shadow: 0 8px 20px var(--om-shadow);
   display: flex;
@@ -560,7 +560,7 @@ function onTrash() {
   color: inherit;
   background: transparent;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   text-align: left;
   white-space: nowrap;
@@ -582,7 +582,7 @@ function onTrash() {
   background: var(--om-signal-action);
   color: var(--color-on-accent);
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   white-space: nowrap;
 }
 
@@ -607,8 +607,8 @@ function onTrash() {
   font-size: 0.82em;
   cursor: pointer;
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  transition: all 0.15s ease;
+  border-radius: var(--om-radius-sm);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   white-space: nowrap;
 }
 
@@ -641,9 +641,9 @@ function onTrash() {
   font-size: 0.84em;
   font-weight: 500;
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   white-space: nowrap;
 }
 
@@ -672,7 +672,7 @@ function onTrash() {
   background: var(--om-bg-raised);
   color: var(--om-text-primary);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.4rem;
   box-shadow: 0 6px 20px var(--om-shadow);
   display: grid;
@@ -703,7 +703,7 @@ function onTrash() {
   border: none;
   color: inherit;
   padding: 0.3rem 0.2rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.82em;
   cursor: pointer;
   text-align: center;

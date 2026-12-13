@@ -198,7 +198,7 @@ async function close() {
   background: var(--color-bg-primary, var(--om-bg-panel));
   color: var(--color-text-primary, var(--om-text-primary));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 680px;
   max-height: 85vh;
@@ -235,7 +235,7 @@ async function close() {
   color: var(--color-text-secondary, var(--om-text-secondary));
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   transition: all 0.2s ease;
 }
 
@@ -281,7 +281,7 @@ async function close() {
   padding: 14px 16px;
   background: var(--color-bg-secondary, var(--om-bg-panel));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -326,7 +326,7 @@ async function close() {
 .card-lock-badge {
   font-size: 0.75rem;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   font-weight: 500;
 }
 
@@ -378,7 +378,7 @@ async function close() {
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   color: var(--om-content-cyan-on-dark);
   padding: 3px 10px;
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -393,7 +393,7 @@ async function close() {
   padding: 12px;
   background: var(--color-bg-secondary, var(--om-bg-panel));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -416,7 +416,7 @@ async function close() {
 
 .alert-box {
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   font-size: 0.85rem;
   display: flex;
   align-items: center;
@@ -447,7 +447,7 @@ async function close() {
   padding: 12px 14px;
   background: var(--color-bg-secondary, var(--om-bg-panel));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
 }
 
 .conflict-title,
@@ -489,7 +489,7 @@ async function close() {
   max-width: 440px;
   height: 8px;
   background: var(--color-bg-secondary, var(--om-bg-panel));
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   margin: 12px 0 4px 0;
 }
@@ -524,7 +524,7 @@ async function close() {
   padding: 16px;
   background: var(--color-bg-secondary, var(--om-bg-panel));
   border: 1px solid var(--border-color, var(--om-line-rule));
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -563,7 +563,7 @@ async function close() {
   border: none;
   font-weight: 600;
   padding: 8px 18px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
@@ -582,7 +582,7 @@ async function close() {
   color: var(--color-text-primary, var(--om-text-primary));
   border: 1px solid var(--border-color, var(--om-line-rule));
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: all 0.2s ease;
 }

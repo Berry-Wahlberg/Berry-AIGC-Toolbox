@@ -1378,7 +1378,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   position: absolute;
   right: 4px;
   background: var(--color-bg-primary);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding-left: 4px;
 }
 
@@ -1413,7 +1413,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   justify-content: center;
   cursor: pointer;
   border-radius: var(--nav-radius);
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   flex-shrink: 0;
 }
 

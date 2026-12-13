@@ -307,28 +307,17 @@ function close() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
+  background: var(--om-bg-raised);
   color: var(--color-text-primary);
   width: 90%;
   max-width: 580px;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
   box-shadow: 0 16px 40px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: zoomIn 0.15s ease-out;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.96);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  animation: omera-dialog-enter var(--om-dur-overlay) var(--om-ease-enter);
 }
 
 .modal-header {
@@ -362,7 +351,7 @@ function close() {
   font-size: 1.1em;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .btn-close:hover {
@@ -397,11 +386,11 @@ function close() {
   align-items: flex-start;
   gap: 0.8rem;
   padding: 0.8rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--om-line-rule);
   background: var(--om-line-rule);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .mode-card:hover {
@@ -453,7 +442,7 @@ function close() {
   background: var(--om-signal-action);
   color: var(--color-on-accent);
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-weight: bold;
 }
 
@@ -495,7 +484,7 @@ function close() {
 .select-field {
   flex: 1;
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--om-line-strong);
   background: var(--om-shadow);
   color: inherit;
@@ -524,14 +513,14 @@ function close() {
 
 .btn-browse {
   padding: 0.5rem 0.9rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--om-line-strong);
   background: transparent;
   color: inherit;
   font: inherit;
   font-size: 0.85em;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-browse:hover {
@@ -541,7 +530,7 @@ function close() {
 .detected-box {
   background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
   border: 1px dashed color-mix(in srgb, var(--om-signal-action) 30%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.65rem 0.8rem;
   display: flex;
   flex-direction: column;
@@ -575,7 +564,7 @@ function close() {
 
 .detected-chip {
   padding: 0.3rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
   color: inherit;
@@ -585,7 +574,7 @@ function close() {
   display: flex;
   gap: 0.3rem;
   align-items: center;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .detected-chip:hover {
@@ -637,7 +626,7 @@ function close() {
 .btn-cancel,
 .btn-submit {
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font: inherit;
   font-size: 0.88em;
   cursor: pointer;
@@ -659,5 +648,16 @@ function close() {
 .btn-submit:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+@keyframes omera-dialog-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes omera-dialog-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 </style>

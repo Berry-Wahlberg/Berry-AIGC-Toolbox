@@ -67,7 +67,7 @@ function toggleDirection() {
   color: var(--om-text-secondary);
   cursor: pointer;
   outline: none;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .sort-select:hover {
@@ -93,12 +93,12 @@ function toggleDirection() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
   background: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .direction-btn:hover {
@@ -107,7 +107,7 @@ function toggleDirection() {
 }
 
 .direction-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
 }
 </style>

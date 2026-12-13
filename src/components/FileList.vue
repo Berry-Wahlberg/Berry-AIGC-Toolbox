@@ -663,7 +663,7 @@ onUnmounted(() => {
   padding: 6px 16px;
   font-size: 0.85rem;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
   border: 1px solid var(--border-color);
@@ -680,7 +680,7 @@ onUnmounted(() => {
 .column-menu { position: relative; font-size: 0.82em; }
 .column-menu summary { cursor: pointer; padding: 4px 8px; }
 .column-panel { position: absolute; right: 0; top: 100%; z-index: 20; width: min(320px, calc(100vw - 40px));
-  padding: 12px; background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: 6px; }
+  padding: 12px; background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); }
 .column-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .column-option label { min-width: 0; }
 .column-option input[type="number"] { width: 72px; background: var(--color-bg-secondary); color: var(--color-text-primary); }
@@ -690,7 +690,7 @@ onUnmounted(() => {
   margin-right: 6px;
   padding: 2px 5px;
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   background: var(--color-bg-secondary);
   cursor: pointer;
@@ -782,7 +782,7 @@ onUnmounted(() => {
   width: max-content;
   margin: 0 auto;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
   color: var(--color-text-secondary);
   font-size: 0.72rem;
@@ -811,14 +811,14 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .thumb {
   width: 36px;
   height: 36px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-shadow);
   display: block;
 }
@@ -841,7 +841,7 @@ onUnmounted(() => {
   cursor: pointer;
   z-index: 2;
   transition: background var(--transition-fast, 0.15s ease);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .table-nsfw-overlay:hover,
@@ -863,7 +863,7 @@ onUnmounted(() => {
   right: 1px;
   width: 18px;
   height: 18px;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 35%, transparent);
   color: var(--color-on-accent);
@@ -912,7 +912,7 @@ onUnmounted(() => {
   font-weight: 600;
   color: var(--om-text-muted);
   background: var(--om-shadow);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .thumb-failed {
@@ -926,7 +926,7 @@ onUnmounted(() => {
 .table-retry-btn {
   width: 22px;
   height: 22px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
   color: var(--color-on-accent);
@@ -997,7 +997,7 @@ onUnmounted(() => {
 .format {
   display: inline-block;
   padding: 0.05rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   font-size: 0.75em;
   font-weight: 600;
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);

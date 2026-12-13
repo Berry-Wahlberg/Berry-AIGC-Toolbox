@@ -344,9 +344,9 @@ async function copyCliCommand() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 680px;
   max-height: 90vh;
@@ -385,7 +385,7 @@ async function copyCliCommand() {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 .close-btn:hover {
   background: var(--color-bg-hover);
@@ -448,7 +448,7 @@ async function copyCliCommand() {
 .alert-box {
   margin: 1rem 1.5rem 0 1.5rem;
   padding: 0.75rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 .alert-box.error {
@@ -493,7 +493,7 @@ async function copyCliCommand() {
   gap: 1rem;
   background: color-mix(in srgb, var(--om-text-primary) 3%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 1rem;
 }
 
@@ -553,7 +553,7 @@ async function copyCliCommand() {
 .form-input {
   background: var(--om-bg-inset);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.55rem 0.75rem;
   color: var(--om-text-primary);
   font-size: 0.88rem;
@@ -587,7 +587,7 @@ async function copyCliCommand() {
 .btn-browse {
   background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--om-text-primary);
   font-size: 0.82rem;
   padding: 0 0.85rem;
@@ -629,7 +629,7 @@ async function copyCliCommand() {
   gap: 0.6rem;
   background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.85rem 1rem;
   color: var(--om-status-success);
   font-size: 0.9rem;
@@ -647,7 +647,7 @@ async function copyCliCommand() {
 .summary-pill {
   background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.4rem 0.65rem;
   font-size: 0.8rem;
   color: var(--om-text-primary);
@@ -669,7 +669,7 @@ async function copyCliCommand() {
   align-items: center;
   background: var(--om-bg-inset);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.45rem 0.75rem;
   gap: 0.75rem;
 }
@@ -687,7 +687,7 @@ async function copyCliCommand() {
   background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   color: var(--om-content-cyan-on-dark);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 0.35rem 0.75rem;
   font-size: 0.78rem;
   cursor: pointer;
@@ -715,7 +715,7 @@ async function copyCliCommand() {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   cursor: pointer;
@@ -729,7 +729,7 @@ async function copyCliCommand() {
   background: var(--om-signal-action);
   border: 1px solid var(--om-signal-action);
   color: var(--color-on-accent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1.1rem;
   font-size: 0.85rem;
   font-weight: 500;

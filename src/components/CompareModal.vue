@@ -242,7 +242,7 @@ function setHero(img: ImageFile) {
   background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   color: var(--color-on-accent);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 0.2rem 0.55rem;
   cursor: pointer;
   font-size: 0.82em;
@@ -270,7 +270,7 @@ function setHero(img: ImageFile) {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .btn-close:hover {
@@ -321,7 +321,7 @@ function setHero(img: ImageFile) {
   background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 0.35rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
 }
 
@@ -331,7 +331,7 @@ function setHero(img: ImageFile) {
   font-size: 0.72em;
   font-weight: bold;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .pane-filename {
@@ -347,7 +347,7 @@ function setHero(img: ImageFile) {
   background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
   color: var(--om-signal-value);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.75em;
   padding: 0.15rem 0.45rem;
   cursor: pointer;
@@ -381,7 +381,7 @@ function setHero(img: ImageFile) {
   background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 0.35rem 0.65rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   display: flex;
   gap: 1rem;
@@ -401,7 +401,7 @@ function setHero(img: ImageFile) {
 }
 .comparison-options { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--border-color); }
 .mode-switch { display:flex; gap:6px; } .comparison-options label { display:flex; gap:8px; align-items:center; min-width:0; font-size:12px; }
-.comparison-options button,.comparison-options select { min-height:32px; border:1px solid var(--border-color); border-radius:6px; background:var(--color-bg-secondary); color:inherit; padding:5px 10px; }
+.comparison-options button,.comparison-options select { min-height:32px; border:1px solid var(--border-color); border-radius: var(--om-radius-sm); background:var(--color-bg-secondary); color:inherit; padding:5px 10px; }
 .comparison-options select { max-width:220px; } .comparison-options button[aria-pressed=true] { border-color:var(--color-accent); color:var(--color-accent); }
 .selection-limit { font-size:12px; } .split-pane { min-width:0; } .compare-viewport { min-height:0; }
 @media(max-width:900px) { .toolbar-hint { display:none; } .comparison-options select { max-width:150px; } }

@@ -325,7 +325,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   height: 85vh;
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
@@ -374,9 +374,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
   font: inherit;
   font-size: 0.82em;
   padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .refresh-btn:hover:not(:disabled) {
@@ -391,7 +391,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   font-size: 1.1em;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -412,7 +412,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 .kpi-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.75rem 1rem;
   display: flex;
   flex-direction: column;
@@ -471,9 +471,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
   font-size: 0.82em;
   font-weight: 500;
   padding: 0.4rem 0.85rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tab-btn:hover {
@@ -492,7 +492,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   background: var(--color-bg-tertiary);
   font-size: 0.8em;
   padding: 0.1rem 0.4rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
 }
 
 .stats-content {
@@ -514,9 +514,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
   padding: 0.45rem 0.75rem;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .stat-row:hover {
@@ -548,13 +548,13 @@ function onSelectKeyword(item: PromptKeywordStat) {
   flex: 1;
   height: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .stat-bar-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.3s ease-out;
 }
 
@@ -580,7 +580,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
   padding: 0.15rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -591,7 +591,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   color: var(--color-text-secondary);
   background: var(--color-bg-tertiary);
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   white-space: nowrap;
   flex-shrink: 0;
   min-width: 36px;
@@ -666,7 +666,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   font-size: 0.85em;
   font-weight: 600;
   padding: 0.4rem 1.2rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: opacity 0.15s ease;
 }

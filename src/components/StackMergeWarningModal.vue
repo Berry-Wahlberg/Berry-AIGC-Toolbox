@@ -96,7 +96,7 @@ watch(
   width: min(480px, 100%);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 38%, transparent);
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   box-shadow: 0 24px 70px var(--om-shadow);
@@ -143,7 +143,7 @@ watch(
 .invariant-note {
   padding: 9px 10px;
   border-left: 3px solid var(--om-signal-value);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   background: color-mix(in srgb, var(--om-signal-value) 8%, transparent);
   color: var(--om-signal-value);
 }
@@ -173,7 +173,7 @@ watch(
 .btn {
   padding: 7px 13px;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font: inherit;
   cursor: pointer;

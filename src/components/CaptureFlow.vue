@@ -141,7 +141,7 @@ const samplePrompts = computed(() =>
   z-index: 120;
   width: min(380px, calc(100% - 32px));
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   border: 1px solid var(--border-color, var(--om-line-strong));
   background: var(--color-bg-primary, var(--om-bg-panel));
   color: var(--color-text-primary, var(--om-text-primary));
@@ -160,7 +160,7 @@ const samplePrompts = computed(() =>
   color: inherit;
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 .capture-flow-close:disabled { opacity: 0.4; cursor: default; }
 .capture-flow-hint {
@@ -190,7 +190,7 @@ const samplePrompts = computed(() =>
 }
 .capture-progress {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: var(--om-line-strong);
   overflow: hidden;
 }

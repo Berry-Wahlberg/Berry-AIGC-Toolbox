@@ -614,9 +614,9 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .modal-container {
-  background: var(--bg-surface, var(--om-bg-raised));
-  border: 1px solid var(--border-color, var(--om-line-strong));
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 820px;
   max-height: 85vh;
@@ -656,7 +656,7 @@ function injectPrompt(lora: LoraModel) {
 .badge-triggers {
   font-size: 0.75rem;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   font-weight: 500;
 }
 
@@ -679,7 +679,7 @@ function injectPrompt(lora: LoraModel) {
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -697,7 +697,7 @@ function injectPrompt(lora: LoraModel) {
 
 .alert-msg {
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 
@@ -717,7 +717,7 @@ function injectPrompt(lora: LoraModel) {
   background: var(--om-status-danger);
   color: var(--color-on-accent);
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 500;
   text-align: center;
@@ -759,7 +759,7 @@ function injectPrompt(lora: LoraModel) {
   box-sizing: border-box;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 7px 10px 7px 32px;
   font-size: 0.85rem;
   color: var(--color-text-primary);
@@ -782,12 +782,12 @@ function injectPrompt(lora: LoraModel) {
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .primary-btn {
@@ -824,7 +824,7 @@ function injectPrompt(lora: LoraModel) {
 .edit-card {
   background: var(--om-bg-raised);
   border: 1px solid var(--om-line-rule);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -883,7 +883,7 @@ function injectPrompt(lora: LoraModel) {
 .textarea-field {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 7px 10px;
   font-size: 0.85rem;
   color: var(--color-text-primary);
@@ -917,7 +917,7 @@ function injectPrompt(lora: LoraModel) {
 .lora-card {
   background: var(--om-bg-raised);
   border: 1px solid var(--om-line-rule);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -948,7 +948,7 @@ function injectPrompt(lora: LoraModel) {
   font-size: 0.7rem;
   font-weight: 700;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-content-clay) 40%, transparent);
 }
 
@@ -963,7 +963,7 @@ function injectPrompt(lora: LoraModel) {
   color: var(--om-signal-value);
   background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .card-menu {
@@ -977,7 +977,7 @@ function injectPrompt(lora: LoraModel) {
   color: var(--om-text-muted);
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .icon-btn svg {
@@ -1007,7 +1007,7 @@ function injectPrompt(lora: LoraModel) {
   border: 1px solid var(--om-line-rule);
   color: var(--om-text-muted);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-family: monospace;
 }
 
@@ -1053,10 +1053,10 @@ function injectPrompt(lora: LoraModel) {
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 3px 8px;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .trigger-chip:hover {
@@ -1091,7 +1091,7 @@ function injectPrompt(lora: LoraModel) {
 .lora-preview {
   width: 100%;
   max-height: 160px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   background: var(--color-bg-secondary);
 }
@@ -1109,7 +1109,7 @@ function injectPrompt(lora: LoraModel) {
   gap: 4px;
   padding: 8px 10px;
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 25%, transparent);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
 }
 
@@ -1131,7 +1131,7 @@ function injectPrompt(lora: LoraModel) {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 1px 5px;
 }
 
@@ -1149,7 +1149,7 @@ function injectPrompt(lora: LoraModel) {
   color: var(--om-signal-value);
   background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--om-signal-value) 35%, transparent);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 2px 6px;
 }
 
@@ -1158,10 +1158,10 @@ function injectPrompt(lora: LoraModel) {
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .footer-action-btn:hover {

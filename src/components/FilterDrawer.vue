@@ -705,7 +705,7 @@ function reset() {
   color: var(--om-text-muted);
   cursor: pointer;
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -741,7 +741,7 @@ function reset() {
   width: 100%;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--om-line-strong);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--om-line-rule);
   color: inherit;
   font: inherit;
@@ -807,10 +807,10 @@ function reset() {
   border: 1px solid var(--om-line-rule);
   color: inherit;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78em;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .quick-chip:hover {
@@ -833,7 +833,7 @@ function reset() {
   border: 1px solid var(--om-line-strong);
   color: inherit;
   padding: 0.45rem 0.9rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85em;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -848,7 +848,7 @@ function reset() {
   color: var(--color-on-accent);
   border: none;
   padding: 0.45rem 1.2rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85em;
   font-weight: 600;
   cursor: pointer;
@@ -862,7 +862,7 @@ function reset() {
 .segmented-control {
   display: flex;
   background: var(--om-line-rule);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.2rem;
   gap: 0.2rem;
 }
@@ -876,9 +876,9 @@ function reset() {
   font-size: 0.8em;
   font-weight: 500;
   padding: 0.35rem 0.6rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   white-space: nowrap;
   text-align: center;
 }

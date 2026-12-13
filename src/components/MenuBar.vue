@@ -1119,11 +1119,11 @@ onUnmounted(() => {
   border: none;
   color: var(--color-text-secondary);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 0.74rem;
   font-family: inherit;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   white-space: nowrap;
   outline: none;
 }
@@ -1141,49 +1141,52 @@ onUnmounted(() => {
   color: var(--color-text-primary);
 }
 
+/* Menus float: raised depth, one hairline, the sanctioned floating shadow,
+ * 32 px items, shortcuts right-aligned in mono. */
 .dropdown-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + var(--om-space-1));
   left: 0;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  box-shadow: 0 10px 25px var(--om-shadow);
-  min-width: 190px;
-  padding: 4px 0;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
+  box-shadow: 0 12px 32px var(--om-shadow), 0 0 0 1px var(--om-line-rule);
+  min-width: 220px;
+  padding: var(--om-space-1) 0;
   z-index: 1001;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(8px);
 }
 
 .dropdown-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: var(--om-space-4);
+  min-height: 32px;
+  padding: 0 var(--om-space-5);
   background: transparent;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 0.74rem;
-  font-family: inherit;
+  color: var(--om-text-secondary);
+  font-size: var(--om-fs-label);
+  font-family: var(--om-font-sans);
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.1s, color 0.1s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
   width: 100%;
   outline: none;
 }
 
 .dropdown-item:hover {
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
 .dropdown-item:focus-visible {
-  outline: 2px solid var(--om-signal-action);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: -2px;
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
 .dropdown-item:disabled {
@@ -1219,9 +1222,11 @@ onUnmounted(() => {
 }
 
 .item-key {
-  font-size: 0.68rem;
-  color: var(--color-text-muted);
-  margin-left: 12px;
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  letter-spacing: var(--om-tracking-mono-ui);
+  color: var(--om-text-muted);
+  margin-left: var(--om-space-5);
   flex-shrink: 0;
 }
 
@@ -1252,7 +1257,7 @@ onUnmounted(() => {
   left: 100%;
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   box-shadow: 0 10px 25px var(--om-shadow);
   min-width: 175px;
   padding: 4px 0;

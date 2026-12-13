@@ -120,24 +120,24 @@ onUnmounted(() => { observer?.disconnect(); endPan(); });
 .workflow-graph { display: flex; flex-direction: column; min-height: 0; height: 100%; gap: 8px; color: var(--color-text-primary); }
 .graph-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
 .graph-tools input { flex: 1; min-width: 130px; }
-.graph-tools button,.graph-tools input { min-height: 32px; border: 1px solid var(--border-color); border-radius: 6px; color: inherit; background: var(--color-bg-secondary); padding: 4px 10px; font: inherit; }
+.graph-tools button,.graph-tools input { min-height: 32px; border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); color: inherit; background: var(--color-bg-secondary); padding: 4px 10px; font: inherit; }
 button { cursor: pointer; }
-button:focus-visible,input:focus-visible,.graph-viewport:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+button:focus-visible,input:focus-visible,.graph-viewport:focus-visible { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
 .graph-message,.graph-hint { font-size: 13px; margin: 0; color: var(--color-text-secondary); }
 .graph-layout { display: flex; flex: 1; min-height: 0; gap: 12px; }
-.graph-viewport { flex: 1; min-width: 0; overflow: auto; cursor: grab; background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; touch-action: none; }
+.graph-viewport { flex: 1; min-width: 0; overflow: auto; cursor: grab; background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); touch-action: none; }
 .graph-scene { position: relative; transform-origin: 0 0; }
 .graph-edges { position: absolute; left: 0; top: 0; pointer-events: none; }
 .graph-edges path { fill: none; stroke: var(--color-text-muted); stroke-width: 2; }
 .graph-edges .connected { stroke: var(--color-accent); stroke-width: 4; }
-.graph-node { position: absolute; display: flex; flex-direction: column; text-align: left; justify-content: center; gap: 8px; width: 220px; height: 72px; padding: 8px 12px; border: 1px solid var(--border-color-strong); border-left: 4px solid var(--color-text-muted); border-radius: 6px; background: var(--color-bg-primary); color: inherit; font: inherit; font-size: 13px; }
+.graph-node { position: absolute; display: flex; flex-direction: column; text-align: left; justify-content: center; gap: 8px; width: 220px; height: 72px; padding: 8px 12px; border: 1px solid var(--border-color-strong); border-left: 4px solid var(--color-text-muted); border-radius: var(--om-radius-sm); background: var(--color-bg-primary); color: inherit; font: inherit; font-size: 13px; }
 .graph-node strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .graph-node span { color: var(--color-text-secondary); }
 .graph-node.prompt { border-left-color: var(--om-status-success); }.graph-node.sampler { border-left-color: var(--om-signal-action); }
 .graph-node.controlnet { border-left-color: var(--om-signal-action); }.graph-node.lora { border-left-color: var(--om-signal-value); }
-.graph-node.selected { outline: 2px solid var(--color-accent); }.graph-node.executing { box-shadow: 0 0 0 3px var(--om-status-success); }
+.graph-node.selected { outline: 2px solid var(--om-line-focus); }.graph-node.executing { box-shadow: 0 0 0 3px var(--om-status-success); }
 .graph-node.dim { opacity: .35; }
-.node-details { width: 260px; overflow: auto; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; }
+.node-details { width: 260px; overflow: auto; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); font-size: 13px; }
 .node-details h4 { margin: 0; }.node-details p { color: var(--color-text-secondary); }
 .node-details dt { font-weight: 600; margin-top: 12px; }.node-details dd { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 @media(max-width: 800px) { .graph-layout { flex-direction: column; }.graph-viewport { min-height: 200px; }.node-details { width: auto; max-height: 170px; } }
