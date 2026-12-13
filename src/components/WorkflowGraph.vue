@@ -133,9 +133,9 @@ button:focus-visible,input:focus-visible,.graph-viewport:focus-visible { outline
 .graph-node { position: absolute; display: flex; flex-direction: column; text-align: left; justify-content: center; gap: 8px; width: 220px; height: 72px; padding: 8px 12px; border: 1px solid var(--border-color-strong); border-left: 4px solid var(--color-text-muted); border-radius: 6px; background: var(--color-bg-primary); color: inherit; font: inherit; font-size: 13px; }
 .graph-node strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .graph-node span { color: var(--color-text-secondary); }
-.graph-node.prompt { border-left-color: #10b981; }.graph-node.sampler { border-left-color: #a855f7; }
-.graph-node.controlnet { border-left-color: #0ea5e9; }.graph-node.lora { border-left-color: #eab308; }
-.graph-node.selected { outline: 2px solid var(--color-accent); }.graph-node.executing { box-shadow: 0 0 0 3px #10b981; }
+.graph-node.prompt { border-left-color: var(--om-status-success); }.graph-node.sampler { border-left-color: var(--om-signal-action); }
+.graph-node.controlnet { border-left-color: var(--om-signal-action); }.graph-node.lora { border-left-color: var(--om-signal-value); }
+.graph-node.selected { outline: 2px solid var(--color-accent); }.graph-node.executing { box-shadow: 0 0 0 3px var(--om-status-success); }
 .graph-node.dim { opacity: .35; }
 .node-details { width: 260px; overflow: auto; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; }
 .node-details h4 { margin: 0; }.node-details p { color: var(--color-text-secondary); }

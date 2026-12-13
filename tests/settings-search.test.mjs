@@ -24,10 +24,11 @@ test('search ignores case and accents while requiring every query token', () => 
   assert.deepEqual(searchSettings([entry], 'PREFERENCES locales'), [entry]);
   assert.deepEqual(searchSettings([entry], 'preferences missing'), []);
 });
-test('production theme choices expose five radio options without applying a draft', async () => {
+test('production theme choices expose the four brand themes without applying a draft', async () => {
   await setLocale('en');
   await withProductionComponent('ThemePicker', { modelValue: 'graphite' }, async () => null, async ({ render, props }) => {
-    let html = await render(); assert.equal((html.match(/type="radio"/g) || []).length, 5);
+    let html = await render(); assert.equal((html.match(/type="radio"/g) || []).length, 4);
+    assert.doesNotMatch(html, /value="violet"/);
     assert.match(html, /value="graphite" checked/);
     props.modelValue = 'light'; html = await render(); assert.match(html, /value="light" checked/);
   });

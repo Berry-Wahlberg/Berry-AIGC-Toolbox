@@ -258,7 +258,7 @@ onMounted(() => {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -267,15 +267,15 @@ onMounted(() => {
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
+  background: var(--bg-surface, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
   border-radius: 12px;
   width: 90%;
   max-width: 680px;
   max-height: 88vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px var(--om-shadow);
   color: var(--color-text-primary);
 }
 
@@ -284,7 +284,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .header-left {
@@ -334,15 +334,15 @@ onMounted(() => {
 }
 
 .status-banner.success {
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #4ade80;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 40%, transparent);
+  color: var(--om-status-success);
 }
 
 .status-banner.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
 }
 
 .section {
@@ -378,8 +378,8 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #333);
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
   border-radius: 8px;
   padding: 12px;
   display: flex;
@@ -407,8 +407,8 @@ onMounted(() => {
 }
 
 .action-card {
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #333);
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
   border-radius: 8px;
   padding: 14px 16px;
   display: flex;
@@ -438,7 +438,7 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   padding: 14px 20px;
-  border-top: 1px solid var(--border-color, #333);
+  border-top: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .btn {
@@ -463,23 +463,23 @@ onMounted(() => {
 }
 
 .btn-primary {
-  background: #3b82f6;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--om-signal-action);
 }
 
 .btn-danger {
-  background: rgba(239, 68, 68, 0.2);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: color-mix(in srgb, var(--om-status-danger) 20%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #ef4444;
-  color: #fff;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
 }
 
 .btn:disabled {

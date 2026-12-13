@@ -180,9 +180,9 @@ function countOf(status: string): number {
 .eagle-status { display: flex; align-items: center; gap: 8px; font-size: 12px; }
 .eagle-status .status-count { margin-left: auto; font-variant-numeric: tabular-nums; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .45; }
-.eagle-status.imported .status-dot { background: #22c55e; opacity: 1; }
-.eagle-status.duplicate .status-dot { background: #3b82f6; opacity: 1; }
-.eagle-status.trashed .status-dot { background: #f59e0b; opacity: 1; }
-.eagle-status.unsupported .status-dot { background: #a855f7; opacity: 1; }
-.eagle-status.broken .status-dot { background: #ef4444; opacity: 1; }
+.eagle-status.imported .status-dot { background: var(--om-status-success); opacity: 1; }
+.eagle-status.duplicate .status-dot { background: var(--om-signal-action); opacity: 1; }
+.eagle-status.trashed .status-dot { background: var(--om-signal-value); opacity: 1; }
+.eagle-status.unsupported .status-dot { background: var(--om-signal-action); opacity: 1; }
+.eagle-status.broken .status-dot { background: var(--om-status-danger); opacity: 1; }
 </style>

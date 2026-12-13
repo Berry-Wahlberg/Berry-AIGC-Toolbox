@@ -223,7 +223,7 @@ async function onApplyTag(tag: Tag) {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 200;
   display: flex;
@@ -239,7 +239,7 @@ async function onApplyTag(tag: Tag) {
   max-height: 80vh;
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -262,7 +262,7 @@ async function onApplyTag(tag: Tag) {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.2rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .modal-header h2 {
@@ -282,15 +282,15 @@ async function onApplyTag(tag: Tag) {
 }
 
 .btn-close:hover {
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
   padding: 0.5rem 1rem;
   font-size: 0.85em;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -307,8 +307,8 @@ async function onApplyTag(tag: Tag) {
 }
 
 .btn-create {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   border-radius: 6px;
   padding: 0.4rem 0.85rem;
@@ -324,8 +324,8 @@ async function onApplyTag(tag: Tag) {
 }
 
 .create-form {
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-rule);
   border-radius: 8px;
   padding: 0.8rem 1rem;
   display: flex;
@@ -347,7 +347,7 @@ async function onApplyTag(tag: Tag) {
 
 .form-group label {
   font-size: 0.78em;
-  color: #888;
+  color: var(--om-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -355,8 +355,8 @@ async function onApplyTag(tag: Tag) {
 .form-group input {
   padding: 0.45rem 0.6rem;
   border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.88em;
@@ -364,7 +364,7 @@ async function onApplyTag(tag: Tag) {
 
 @media (prefers-color-scheme: light) {
   .form-group input {
-    background: #fff;
+    background: var(--om-paper-50);
   }
 }
 
@@ -390,9 +390,9 @@ async function onApplyTag(tag: Tag) {
 }
 
 .color-dot.active {
-  border-color: #fff;
+  border-color: var(--color-on-accent);
   transform: scale(1.2);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 6px var(--om-scrim);
 }
 
 .form-actions {
@@ -413,13 +413,13 @@ async function onApplyTag(tag: Tag) {
 
 .btn-cancel {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 500;
 }
@@ -441,7 +441,7 @@ async function onApplyTag(tag: Tag) {
   gap: 0.4rem;
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
-  background: rgba(128, 128, 128, 0.1);
+  background: var(--om-line-rule);
   border: 1px solid transparent;
   font-size: 0.85em;
   transition: all 0.15s ease;
@@ -452,7 +452,7 @@ async function onApplyTag(tag: Tag) {
 }
 
 .tag-chip.selectable:hover {
-  background: rgba(128, 128, 128, 0.25);
+  background: var(--om-line-strong);
   transform: translateY(-1px);
 }
 
@@ -469,7 +469,7 @@ async function onApplyTag(tag: Tag) {
 .tag-count-badge {
   font-size: 0.75em;
   opacity: 0.65;
-  background: rgba(128, 128, 128, 0.18);
+  background: var(--om-line-rule);
   padding: 0.1em 0.4em;
   border-radius: 999px;
   line-height: 1.2;
@@ -478,7 +478,7 @@ async function onApplyTag(tag: Tag) {
 .tag-delete-btn {
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.8em;
   padding: 0 0.15rem;
   cursor: pointer;
@@ -487,13 +487,13 @@ async function onApplyTag(tag: Tag) {
 }
 
 .tag-delete-btn:hover {
-  color: #ef4444;
+  color: var(--om-status-danger);
 }
 
 .tag-empty,
 .tag-loading {
   text-align: center;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.88em;
   padding: 1.5rem 0;
 }

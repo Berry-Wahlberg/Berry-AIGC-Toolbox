@@ -78,7 +78,8 @@ test("Core components and modals use semantic theme variables instead of hardcod
   assert.match(statusBar, /background:\s*var\(--color-bg-primary\)/);
 
   const virtualGrid = read("src", "components", "VirtualGrid.vue");
-  assert.match(virtualGrid, /background:\s*var\(--color-bg-primary\)/);
+  assert.match(virtualGrid, /background:\s*var\(--om-bg-raised\)/);
+  assert.match(virtualGrid, /box-shadow:\s*0 0 0 2px var\(--om-bg-canvas\), 0 0 0 3\.5px var\(--om-signal-action\)/);
 
   const updateModal = read("src", "components", "UpdateModal.vue");
   assert.match(updateModal, /background:\s*var\(--color-bg-primary\)/);

@@ -45,9 +45,9 @@ button {
   font: inherit;
   padding: 0.5rem 1rem;
   border-radius: 8px;
-  border: 1px solid rgba(128, 128, 128, 0.35);
-  background: #2f6fed;
-  color: #fff;
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   cursor: pointer;
 }
 
@@ -57,7 +57,7 @@ button:disabled {
 }
 
 .error {
-  color: #d33;
+  color: var(--om-status-danger);
   font-size: 0.85em;
   margin: 0.5rem 0 0;
 }

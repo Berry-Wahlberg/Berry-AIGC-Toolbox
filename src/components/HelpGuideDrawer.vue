@@ -191,7 +191,7 @@ watch(
 .help-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 1000;
   display: flex;
@@ -208,12 +208,12 @@ watch(
   width: 780px;
   max-width: 90vw;
   height: 100%;
-  background: var(--bg-surface, #1e1e24);
-  color: var(--text-main, #e0e0e0);
+  background: var(--bg-surface, var(--om-bg-raised));
+  color: var(--text-main, var(--om-text-primary));
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
-  border-left: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  box-shadow: -8px 0 32px var(--om-scrim);
+  border-left: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 10%, transparent));
   animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -234,8 +234,8 @@ watch(
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  background: var(--bg-header, rgba(255, 255, 255, 0.02));
+  border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
+  background: var(--bg-header, color-mix(in srgb, var(--om-text-primary) 2%, transparent));
 }
 
 .header-branding {
@@ -307,7 +307,7 @@ watch(
 }
 
 .drawer-search-input:focus {
-  border-color: var(--accent-color, #4f80ff);
+  border-color: var(--accent-color, var(--om-signal-action));
 }
 
 .clear-search-btn {
@@ -315,7 +315,7 @@ watch(
   right: 28px;
   background: none;
   border: none;
-  color: var(--text-muted, #8e8e93);
+  color: var(--text-muted, var(--om-text-secondary));
   cursor: pointer;
 }
 
@@ -327,10 +327,10 @@ watch(
 
 .drawer-nav {
   width: 260px;
-  border-right: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-right: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
   overflow-y: auto;
   padding: 12px 8px;
-  background: var(--bg-sidebar, rgba(0, 0, 0, 0.1));
+  background: var(--bg-sidebar, var(--om-shadow));
 }
 
 .category-header {
@@ -338,7 +338,7 @@ watch(
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--text-muted, #8e8e93);
+  color: var(--text-muted, var(--om-text-secondary));
   margin: 12px 10px 6px;
 }
 
@@ -370,8 +370,8 @@ watch(
 }
 
 .topic-button.active {
-  background: var(--accent-subtle, rgba(79, 128, 255, 0.2));
-  color: var(--accent-color, #4f80ff);
+  background: var(--accent-subtle, color-mix(in srgb, var(--om-signal-action) 20%, transparent));
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   font-weight: 500;
 }
 
@@ -390,8 +390,8 @@ watch(
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 10px;
-  background: rgba(79, 128, 255, 0.15);
-  color: var(--accent-color, #4f80ff);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   font-weight: 600;
 }
 
@@ -414,7 +414,7 @@ watch(
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--accent-color, #4f80ff);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   margin-bottom: 6px;
 }
 
@@ -489,8 +489,8 @@ watch(
 
 .pro-tips-card {
   margin-top: 20px;
-  background: rgba(79, 128, 255, 0.08);
-  border-left: 3px solid var(--accent-color, #4f80ff);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
+  border-left: 3px solid var(--accent-color, var(--om-signal-action));
   padding: 14px 16px;
   border-radius: 0 8px 8px 0;
 }
@@ -498,7 +498,7 @@ watch(
 .tip-badge {
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent-color, #4f80ff);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   margin-bottom: 6px;
 }
 

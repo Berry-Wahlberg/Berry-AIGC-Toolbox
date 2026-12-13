@@ -572,7 +572,7 @@ async function handleOpenOutputFolder() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -590,7 +590,7 @@ async function handleOpenOutputFolder() {
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -637,9 +637,9 @@ async function handleOpenOutputFolder() {
   font-size: 0.85rem;
 }
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
+  color: var(--om-status-danger);
 }
 
 .summary-box {
@@ -651,12 +651,12 @@ async function handleOpenOutputFolder() {
   gap: 0.6rem;
 }
 .summary-box.success {
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
 }
 .summary-box.error {
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
 }
 
 .summary-header {
@@ -665,7 +665,7 @@ async function handleOpenOutputFolder() {
   gap: 0.6rem;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #6ee7b7;
+  color: var(--om-status-success);
 }
 
 .summary-pills {
@@ -674,16 +674,16 @@ async function handleOpenOutputFolder() {
 }
 
 .summary-pill {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--om-shadow);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   padding: 0.25rem 0.55rem;
   border-radius: 4px;
   font-size: 0.78rem;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 .summary-pill.danger {
-  color: #f87171;
-  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--om-status-danger);
+  border-color: color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -695,8 +695,8 @@ async function handleOpenOutputFolder() {
 }
 
 .section-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 7%, transparent);
   border-radius: 8px;
   padding: 1rem 1.15rem;
   display: flex;
@@ -708,7 +708,7 @@ async function handleOpenOutputFolder() {
   margin: 0;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .grid-2-cols {
@@ -732,29 +732,29 @@ async function handleOpenOutputFolder() {
 .form-label {
   font-size: 0.82rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .value-badge {
   font-size: 0.78rem;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-weight: 600;
 }
 
 .form-select,
 .form-input {
-  background: #121317;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
   border-radius: 6px;
   padding: 0.5rem 0.7rem;
-  color: #f8fafc;
+  color: var(--om-text-primary);
   font-size: 0.85rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .form-select:focus,
 .form-input:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .form-input.mono {
@@ -763,7 +763,7 @@ async function handleOpenOutputFolder() {
 }
 
 .form-range {
-  accent-color: #6366f1;
+  accent-color: var(--om-content-cyan-on-dark);
   height: 6px;
   cursor: pointer;
 }
@@ -778,19 +778,19 @@ async function handleOpenOutputFolder() {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 7%, transparent);
   border-radius: 6px;
   padding: 0.6rem 0.75rem;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .radio-card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
 }
 .radio-card.selected {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
 }
 
 .radio-content {
@@ -802,12 +802,12 @@ async function handleOpenOutputFolder() {
 .radio-title {
   font-size: 0.82rem;
   font-weight: 500;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .radio-desc {
   font-size: 0.74rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   line-height: 1.35;
 }
 
@@ -820,13 +820,13 @@ async function handleOpenOutputFolder() {
 
 .template-hint {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--om-text-muted);
 }
 
 .template-preview {
   font-size: 0.75rem;
   font-family: monospace;
-  color: #a5b4fc;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .checkbox-label {
@@ -834,7 +834,7 @@ async function handleOpenOutputFolder() {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  color: #e2e8f0;
+  color: var(--om-text-primary);
   cursor: pointer;
 }
 
@@ -848,25 +848,25 @@ async function handleOpenOutputFolder() {
 }
 
 .btn-browse {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   border-radius: 6px;
-  color: #e2e8f0;
+  color: var(--om-text-primary);
   font-size: 0.82rem;
   padding: 0 0.85rem;
   cursor: pointer;
   white-space: nowrap;
 }
 .btn-browse:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--om-text-primary) 14%, transparent);
 }
 
 .progress-section {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   border-radius: 6px;
   padding: 0.75rem 0.9rem;
 }
@@ -876,25 +876,25 @@ async function handleOpenOutputFolder() {
   justify-content: space-between;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .progress-track {
   height: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border-radius: 3px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: #6366f1;
+  background: var(--om-signal-action);
   transition: width 0.15s ease;
 }
 
 .progress-filename {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   font-family: monospace;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -930,9 +930,9 @@ async function handleOpenOutputFolder() {
 }
 
 .btn-action {
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #c7d2fe;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  color: var(--om-content-cyan-on-dark);
   border-radius: 6px;
   padding: 0.5rem 0.9rem;
   font-size: 0.82rem;
@@ -940,13 +940,13 @@ async function handleOpenOutputFolder() {
   cursor: pointer;
 }
 .btn-action:hover {
-  background: rgba(99, 102, 241, 0.28);
+  background: color-mix(in srgb, var(--om-signal-action) 28%, transparent);
 }
 
 .btn-primary {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
+  color: var(--color-on-accent);
   border-radius: 6px;
   padding: 0.5rem 1.15rem;
   font-size: 0.85rem;
@@ -955,7 +955,7 @@ async function handleOpenOutputFolder() {
   transition: background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--om-signal-action);
 }
 .btn-primary:disabled {
   opacity: 0.5;
@@ -966,14 +966,14 @@ async function handleOpenOutputFolder() {
   display: flex;
   align-items: center;
   height: 36px;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-size: 0.82rem;
   font-weight: 500;
 }
 
 .estimate-card {
-  background: rgba(99, 102, 241, 0.05);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: color-mix(in srgb, var(--om-signal-action) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 25%, transparent);
   border-radius: 8px;
   padding: 0.9rem 1.15rem;
   display: flex;
@@ -990,7 +990,7 @@ async function handleOpenOutputFolder() {
 .estimate-title {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #e0e7ff;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .estimate-badge {
@@ -1001,22 +1001,22 @@ async function handleOpenOutputFolder() {
 }
 
 .badge-save {
-  background: rgba(16, 185, 129, 0.2);
-  color: #6ee7b7;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: color-mix(in srgb, var(--om-status-success) 20%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
 }
 
 .badge-grow {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: color-mix(in srgb, var(--om-signal-value) 20%, transparent);
+  color: var(--om-signal-value);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 35%, transparent);
 }
 
 .estimate-grid {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--om-shadow);
   border-radius: 6px;
   padding: 0.65rem 0.5rem;
 }
@@ -1030,33 +1030,33 @@ async function handleOpenOutputFolder() {
 
 .col-label {
   font-size: 0.74rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .col-value {
   font-size: 1rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .col-value.highlight {
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .col-sub {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--om-text-muted);
 }
 
 .estimate-arrow {
-  color: #6366f1;
+  color: var(--om-content-cyan-on-dark);
   font-size: 1.1rem;
 }
 
 .estimate-batch-note {
   font-size: 0.78rem;
-  color: #cbd5e1;
-  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  color: var(--om-text-primary);
+  border-top: 1px dashed color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   padding-top: 0.5rem;
 }
 </style>

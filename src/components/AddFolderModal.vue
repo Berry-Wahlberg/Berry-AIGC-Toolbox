@@ -298,7 +298,7 @@ function close() {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--om-scrim);
   backdrop-filter: blur(5px);
   z-index: 300;
   display: flex;
@@ -313,7 +313,7 @@ function close() {
   max-width: 580px;
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -336,7 +336,7 @@ function close() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.4rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .header-title-wrap {
@@ -366,15 +366,15 @@ function close() {
 }
 
 .btn-close:hover {
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
   padding: 0.6rem 1.2rem;
   font-size: 0.85em;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -398,20 +398,20 @@ function close() {
   gap: 0.8rem;
   padding: 0.8rem 1rem;
   border-radius: 8px;
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  background: rgba(128, 128, 128, 0.05);
+  border: 1px solid var(--om-line-rule);
+  background: var(--om-line-rule);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .mode-card:hover {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.05);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 5%, transparent);
 }
 
 .mode-card.active {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.12);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
 }
 
 .card-radio {
@@ -423,14 +423,14 @@ function close() {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 2px solid rgba(128, 128, 128, 0.6);
+  border: 2px solid var(--om-line-strong);
   position: relative;
 }
 
 .radio-circle.selected {
-  border-color: #2f6fed;
-  background: #2f6fed;
-  box-shadow: inset 0 0 0 2px #fff;
+  border-color: var(--om-signal-action);
+  background: var(--om-signal-action);
+  box-shadow: inset 0 0 0 2px var(--om-paper-50);
 }
 
 .card-content {
@@ -450,8 +450,8 @@ function close() {
 
 .badge-tag {
   font-size: 0.7em;
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   font-weight: bold;
@@ -460,7 +460,7 @@ function close() {
 .mode-desc {
   margin: 0.3rem 0 0;
   font-size: 0.82em;
-  color: #888;
+  color: var(--om-text-muted);
   line-height: 1.35;
 }
 
@@ -469,7 +469,7 @@ function close() {
   flex-direction: column;
   gap: 0.9rem;
   padding-top: 0.5rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.15);
+  border-top: 1px solid var(--om-line-rule);
 }
 
 .form-group {
@@ -480,7 +480,7 @@ function close() {
 
 .form-group label {
   font-size: 0.8em;
-  color: #999;
+  color: var(--om-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 600;
@@ -496,8 +496,8 @@ function close() {
   flex: 1;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.88em;
@@ -505,15 +505,15 @@ function close() {
 
 :root[data-theme="light"] .path-input-group input,
 :root[data-theme="light"] .select-field {
-  background: #fff;
-  color: #111827;
+  background: var(--om-paper-50);
+  color: var(--om-text-primary);
 }
 
 @media (prefers-color-scheme: light) {
   .path-input-group input,
   .select-field {
-    background: #fff;
-    color: #111827;
+    background: var(--om-paper-50);
+    color: var(--om-text-primary);
   }
 }
 
@@ -525,7 +525,7 @@ function close() {
 .btn-browse {
   padding: 0.5rem 0.9rem;
   border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -535,12 +535,12 @@ function close() {
 }
 
 .btn-browse:hover {
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .detected-box {
-  background: rgba(47, 111, 237, 0.08);
-  border: 1px dashed rgba(47, 111, 237, 0.3);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   border-radius: 8px;
   padding: 0.65rem 0.8rem;
   display: flex;
@@ -554,7 +554,7 @@ function close() {
   justify-content: space-between;
   font-size: 0.82em;
   font-weight: 600;
-  color: #2f6fed;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .btn-rescan {
@@ -576,8 +576,8 @@ function close() {
 .detected-chip {
   padding: 0.3rem 0.6rem;
   border-radius: 6px;
-  border: 1px solid rgba(47, 111, 237, 0.3);
-  background: rgba(47, 111, 237, 0.1);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
   color: inherit;
   font: inherit;
   font-size: 0.8em;
@@ -589,13 +589,13 @@ function close() {
 }
 
 .detected-chip:hover {
-  background: rgba(47, 111, 237, 0.25);
+  background: color-mix(in srgb, var(--om-signal-action) 25%, transparent);
 }
 
 .detected-chip.active {
-  background: #2f6fed;
-  color: #fff;
-  border-color: #2f6fed;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
+  border-color: var(--om-signal-action);
 }
 
 .pipeline-grid {
@@ -621,7 +621,7 @@ function close() {
 
 .toggle-hint {
   font-size: 0.78em;
-  color: #888;
+  color: var(--om-text-muted);
   margin-left: 1.5rem;
 }
 
@@ -631,7 +631,7 @@ function close() {
   justify-content: flex-end;
   gap: 0.6rem;
   padding: 1rem 1.4rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  border-top: 1px solid var(--om-line-rule);
 }
 
 .btn-cancel,
@@ -645,13 +645,13 @@ function close() {
 
 .btn-cancel {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
 }
 
 .btn-submit {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 500;
 }

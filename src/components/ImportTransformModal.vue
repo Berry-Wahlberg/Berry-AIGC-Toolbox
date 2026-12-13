@@ -438,7 +438,7 @@ async function handleStartImport() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -456,7 +456,7 @@ async function handleStartImport() {
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -503,9 +503,9 @@ async function handleStartImport() {
   font-size: 0.85rem;
 }
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
+  color: var(--om-status-danger);
 }
 
 .summary-box {
@@ -517,8 +517,8 @@ async function handleStartImport() {
   gap: 0.6rem;
 }
 .summary-box.success {
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
 }
 
 .summary-header {
@@ -527,7 +527,7 @@ async function handleStartImport() {
   gap: 0.6rem;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #6ee7b7;
+  color: var(--om-status-success);
 }
 
 .modal-body {
@@ -539,8 +539,8 @@ async function handleStartImport() {
 }
 
 .section-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 7%, transparent);
   border-radius: 8px;
   padding: 1rem 1.15rem;
   display: flex;
@@ -552,7 +552,7 @@ async function handleStartImport() {
   margin: 0;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .grid-2-cols {
@@ -576,33 +576,33 @@ async function handleStartImport() {
 .form-label {
   font-size: 0.82rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .value-badge {
   font-size: 0.78rem;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-weight: 600;
 }
 
 .form-select,
 .form-input {
-  background: #121317;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
   border-radius: 6px;
   padding: 0.5rem 0.7rem;
-  color: #f8fafc;
+  color: var(--om-text-primary);
   font-size: 0.85rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .form-select:focus,
 .form-input:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .form-range {
-  accent-color: #6366f1;
+  accent-color: var(--om-content-cyan-on-dark);
   height: 6px;
   cursor: pointer;
 }
@@ -611,18 +611,18 @@ async function handleStartImport() {
   display: flex;
   align-items: center;
   height: 36px;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-size: 0.82rem;
   font-weight: 500;
 }
 
 .safety-notice {
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   border-radius: 6px;
   padding: 0.6rem 0.8rem;
   font-size: 0.76rem;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
   line-height: 1.4;
 }
 
@@ -630,8 +630,8 @@ async function handleStartImport() {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   border-radius: 6px;
   padding: 0.75rem 0.9rem;
 }
@@ -641,12 +641,12 @@ async function handleStartImport() {
   justify-content: space-between;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .progress-track.indeterminate {
   height: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border-radius: 3px;
   overflow: hidden;
   position: relative;
@@ -657,7 +657,7 @@ async function handleStartImport() {
   top: 0;
   left: 0;
   bottom: 0;
-  background: #6366f1;
+  background: var(--om-signal-action);
   width: 40%;
   animation: indeterminate 1.5s infinite ease-in-out;
 }
@@ -700,9 +700,9 @@ async function handleStartImport() {
 }
 
 .btn-primary {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
+  color: var(--color-on-accent);
   border-radius: 6px;
   padding: 0.5rem 1.15rem;
   font-size: 0.85rem;
@@ -711,7 +711,7 @@ async function handleStartImport() {
   transition: background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--om-signal-action);
 }
 .btn-primary:disabled {
   opacity: 0.5;

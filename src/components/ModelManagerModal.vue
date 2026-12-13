@@ -335,7 +335,7 @@ onMounted(() => {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -344,15 +344,15 @@ onMounted(() => {
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
+  background: var(--bg-surface, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
   border-radius: 12px;
   width: 90%;
   max-width: 760px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 36px var(--om-shadow);
   color: var(--color-text-primary);
 }
 
@@ -361,7 +361,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .modal-title-wrap {
@@ -373,7 +373,7 @@ onMounted(() => {
 .modal-icon {
   width: 22px;
   height: 22px;
-  color: #3b82f6;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .modal-header h2 {
@@ -406,8 +406,8 @@ onMounted(() => {
 }
 
 .import-card {
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #3a3a46);
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-rule));
   border-radius: 8px;
   padding: 12px 14px;
   display: flex;
@@ -427,8 +427,8 @@ onMounted(() => {
 
 .import-input {
   flex: 1;
-  background: var(--bg-input, #16161a);
-  border: 1px solid var(--border-color, #3a3a46);
+  background: var(--bg-input, var(--om-bg-panel));
+  border: 1px solid var(--border-color, var(--om-line-rule));
   color: var(--color-text-primary);
   padding: 6px 10px;
   border-radius: 6px;
@@ -437,12 +437,12 @@ onMounted(() => {
 
 .import-input:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: var(--om-signal-action);
 }
 
 .import-btn {
-  background: #3b82f6;
-  color: white;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   padding: 6px 14px;
   border-radius: 6px;
@@ -464,15 +464,15 @@ onMounted(() => {
 }
 
 .status-banner.success {
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #4ade80;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 40%, transparent);
+  color: var(--om-status-success);
 }
 
 .status-banner.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
 }
 
 .search-bar-row {
@@ -483,8 +483,8 @@ onMounted(() => {
 
 .filter-input {
   flex: 1;
-  background: var(--bg-input, #16161a);
-  border: 1px solid var(--border-color, #3a3a46);
+  background: var(--bg-input, var(--om-bg-panel));
+  border: 1px solid var(--border-color, var(--om-line-rule));
   color: var(--color-text-primary);
   padding: 8px 12px;
   border-radius: 6px;
@@ -493,7 +493,7 @@ onMounted(() => {
 
 .filter-input:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: var(--om-signal-action);
 }
 
 .model-count-tag {
@@ -523,8 +523,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #3a3a46);
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-rule));
   border-radius: 8px;
   padding: 10px 14px;
   gap: 12px;
@@ -564,7 +564,7 @@ onMounted(() => {
 
 .model-title {
   font-size: 0.85rem;
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .model-meta-row {
@@ -576,9 +576,9 @@ onMounted(() => {
 .hash-badge {
   font-family: monospace;
   font-size: 0.78rem;
-  background: rgba(59, 130, 246, 0.15);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--om-content-cyan-on-dark);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   padding: 2px 6px;
   border-radius: 4px;
   cursor: pointer;
@@ -586,8 +586,8 @@ onMounted(() => {
 }
 
 .hash-badge:hover {
-  background: rgba(59, 130, 246, 0.3);
-  color: #bfdbfe;
+  background: color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .no-hash-badge {
@@ -597,7 +597,7 @@ onMounted(() => {
 
 .action-btn {
   background: var(--color-bg-hover);
-  border: 1px solid var(--border-color, #444);
+  border: 1px solid var(--border-color, var(--om-line-strong));
   color: var(--color-text-primary);
   padding: 6px 12px;
   border-radius: 6px;
@@ -607,9 +607,9 @@ onMounted(() => {
 }
 
 .action-btn:hover {
-  background: #3b82f6;
-  border-color: #3b82f6;
-  color: #fff;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .action-btn:disabled {
@@ -648,7 +648,7 @@ onMounted(() => {
 
 .civitai-title {
   font-size: 0.82rem;
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -665,9 +665,9 @@ onMounted(() => {
 .update-badge {
   align-self: flex-start;
   font-size: 0.72rem;
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: var(--om-signal-value);
+  background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 35%, transparent);
   border-radius: 4px;
   padding: 2px 6px;
 }

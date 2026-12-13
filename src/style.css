@@ -84,6 +84,12 @@
   --scrollbar-thumb: var(--om-line-strong);
   --scrollbar-thumb-hover: var(--om-graphite-500);
 
+  /* Overlays. A scrim sits over arbitrary artwork, so it must stay a neutral
+   * translucent black that works on any picture; it is scrim, not palette.
+   * The floating shadow is the one sanctioned elevation (menus, dialogs). */
+  --om-scrim: rgba(11, 11, 14, 0.62);
+  --om-shadow: rgba(11, 11, 14, 0.55);
+
   /* Surface & compatibility aliases */
   --bg-surface: var(--color-bg-primary);
   --bg-card: var(--color-bg-secondary);
@@ -108,11 +114,19 @@
 }
 
 /* Graphite: identical neutrals, neutral accent, for users who want colour out
- * of the way. The accent is a text step, not a fifth hue. */
+ * of the way. The accent is a text step, not a fifth hue. The semantic action
+ * tokens move with it, so the legacy alias and every token-driven rule agree;
+ * text on a fill is chosen by the theme so contrast holds either way. */
 :root[data-theme="graphite"] {
   color-scheme: dark;
   --color-accent: var(--om-text-secondary);
   --color-accent-hover: var(--om-text-primary);
+  --color-on-accent: var(--om-text-inverse);
+  --om-signal-action: var(--om-text-secondary);
+  --om-signal-action-hover: var(--om-text-primary);
+  --om-signal-action-press: var(--om-text-muted);
+  --om-signal-on-action: var(--om-text-inverse);
+  --om-line-focus: var(--om-text-primary);
   --badge-cyan-bg: color-mix(in srgb, var(--om-text-secondary) 15%, transparent);
   --badge-cyan-text: var(--om-text-primary);
   --badge-cyan-border: color-mix(in srgb, var(--om-text-secondary) 30%, transparent);

@@ -142,10 +142,10 @@ const samplePrompts = computed(() =>
   width: min(380px, calc(100% - 32px));
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.3));
-  background: var(--color-bg-primary, #14141a);
-  color: var(--color-text-primary, #e5e7eb);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-color, var(--om-line-strong));
+  background: var(--color-bg-primary, var(--om-bg-panel));
+  color: var(--color-text-primary, var(--om-text-primary));
+  box-shadow: 0 12px 32px var(--om-shadow);
 }
 .capture-flow-header {
   display: flex;
@@ -166,7 +166,7 @@ const samplePrompts = computed(() =>
 .capture-flow-hint {
   margin: 6px 0 0;
   font-size: 12px;
-  color: var(--color-text-secondary, #9ca3af);
+  color: var(--color-text-secondary, var(--om-text-secondary));
 }
 .capture-flow-actions {
   display: flex;
@@ -185,18 +185,18 @@ const samplePrompts = computed(() =>
 }
 .capture-duplicate-name { font-weight: 500; margin-right: 6px; }
 .capture-duplicate-path {
-  color: var(--color-text-secondary, #9ca3af);
+  color: var(--color-text-secondary, var(--om-text-secondary));
   word-break: break-all;
 }
 .capture-progress {
   height: 6px;
   border-radius: 999px;
-  background: rgba(128, 128, 128, 0.25);
+  background: var(--om-line-strong);
   overflow: hidden;
 }
 .capture-progress-fill {
   height: 100%;
-  background: var(--color-accent, #8b5cf6);
+  background: var(--om-signal-action);
   transition: width 0.15s ease-out;
 }
 </style>

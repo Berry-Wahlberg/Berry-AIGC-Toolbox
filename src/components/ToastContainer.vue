@@ -64,25 +64,25 @@ const { toasts, dismissToast } = useNotification();
   border-radius: 8px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px var(--om-shadow);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .toast-error {
-  border-left: 4px solid var(--color-danger, #ef4444);
+  border-left: 4px solid var(--color-danger, var(--om-status-danger));
   background: var(--color-bg-secondary);
 }
 
 .toast-warning {
-  border-left: 4px solid var(--color-warning, #f59e0b);
+  border-left: 4px solid var(--color-warning, var(--om-signal-value));
 }
 
 .toast-success {
-  border-left: 4px solid var(--color-success, #10b981);
+  border-left: 4px solid var(--color-success, var(--om-status-success));
 }
 
 .toast-info {
-  border-left: 4px solid var(--color-primary, #a855f7);
+  border-left: 4px solid var(--color-primary, var(--om-signal-action));
 }
 
 .toast-icon {

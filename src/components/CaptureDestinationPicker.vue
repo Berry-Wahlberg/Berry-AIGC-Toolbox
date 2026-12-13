@@ -160,7 +160,7 @@ onUnmounted(() => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--color-text-secondary, #888);
+  color: var(--color-text-secondary, var(--om-text-muted));
   margin-bottom: 6px;
 }
 .capture-destination-list {
@@ -169,7 +169,7 @@ onUnmounted(() => {
   gap: 2px;
   max-height: 220px;
   overflow-y: auto;
-  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.3));
+  border: 1px solid var(--border-color, var(--om-line-strong));
   border-radius: 8px;
   padding: 4px;
 }
@@ -187,28 +187,28 @@ onUnmounted(() => {
   font-size: 13px;
 }
 .capture-destination-option:hover:not(:disabled) {
-  background: var(--color-bg-secondary, rgba(128, 128, 128, 0.12));
+  background: var(--color-bg-secondary, var(--om-line-rule));
 }
 .capture-destination-option.active {
-  border-color: var(--color-accent, #8b5cf6);
-  background: color-mix(in srgb, var(--color-accent, #8b5cf6) 14%, transparent);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
 }
 .capture-destination-option:focus-visible {
-  outline: 2px solid var(--color-accent, #8b5cf6);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 1px;
 }
 .capture-destination-option:disabled { opacity: 0.6; cursor: default; }
-.option-check { width: 14px; color: var(--color-accent, #8b5cf6); }
+.option-check { width: 14px; color: var(--om-signal-action); }
 .option-text { display: flex; flex-direction: column; min-width: 0; }
 .option-label { font-weight: 500; }
 .option-hint {
   font-size: 11px;
-  color: var(--color-text-secondary, #888);
+  color: var(--color-text-secondary, var(--om-text-muted));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   direction: rtl;
   text-align: left;
 }
-.capture-destination-hint { font-size: 12px; color: var(--color-text-secondary, #888); margin-top: 6px; }
+.capture-destination-hint { font-size: 12px; color: var(--color-text-secondary, var(--om-text-muted)); margin-top: 6px; }
 </style>

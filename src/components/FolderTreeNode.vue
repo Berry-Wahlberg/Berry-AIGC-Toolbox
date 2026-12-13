@@ -165,7 +165,7 @@ function onSubfolderKeydown(e: KeyboardEvent) {
   padding-right: 8px;
   border-radius: var(--nav-radius, 6px);
   font-size: var(--nav-font-size, 14px);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   cursor: pointer;
   transition: background-color 0.12s, color 0.12s;
   box-sizing: border-box;
@@ -179,28 +179,28 @@ function onSubfolderKeydown(e: KeyboardEvent) {
 
 
 .subfolder-header:hover {
-  background: var(--color-bg-hover, rgba(255, 255, 255, 0.05));
-  color: var(--color-text-primary, #f8fafc);
+  background: var(--color-bg-hover, color-mix(in srgb, var(--om-text-primary) 5%, transparent));
+  color: var(--color-text-primary, var(--om-text-primary));
 }
 
 .subfolder-header.active,
 .subfolder-node.active > .subfolder-row > .subfolder-header {
-  background: var(--color-bg-active, rgba(139, 92, 246, 0.2));
-  color: var(--color-text-primary, #f8fafc);
+  background: var(--color-bg-active, color-mix(in srgb, var(--om-signal-action) 20%, transparent));
+  color: var(--color-text-primary, var(--om-text-primary));
   font-weight: 600;
 }
 
 .subfolder-header:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: -1px;
-  background: var(--color-bg-hover, rgba(255, 255, 255, 0.05));
-  color: var(--color-text-primary, #f8fafc);
+  background: var(--color-bg-hover, color-mix(in srgb, var(--om-text-primary) 5%, transparent));
+  color: var(--color-text-primary, var(--om-text-primary));
 }
 
 .tree-arrow-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: 0.65rem;
   width: var(--nav-control-size, 28px);
   height: var(--nav-control-size, 28px);
@@ -215,15 +215,15 @@ function onSubfolderKeydown(e: KeyboardEvent) {
 }
 
 .tree-arrow-btn:hover {
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--om-text-primary);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .tree-arrow-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 1px;
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--om-text-primary);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .tree-arrow-spacer {
@@ -277,8 +277,8 @@ function onSubfolderKeydown(e: KeyboardEvent) {
   font-size: 0.68rem;
   padding: 1px 6px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  color: var(--om-text-secondary);
   font-weight: 500;
   flex-shrink: 0;
 }

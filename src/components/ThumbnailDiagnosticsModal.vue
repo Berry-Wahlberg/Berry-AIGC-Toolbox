@@ -183,7 +183,7 @@ onUnmounted(() => {
 .diag-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -200,7 +200,7 @@ onUnmounted(() => {
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px var(--om-scrim);
   color: var(--color-text-primary);
   font-family: inherit;
   overflow: hidden;
@@ -229,9 +229,9 @@ onUnmounted(() => {
 
 .diag-badge {
   font-size: 0.72rem;
-  background: rgba(99, 102, 241, 0.2);
-  color: #a5b4fc;
-  border: 1px solid rgba(99, 102, 241, 0.4);
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  color: var(--om-content-cyan-on-dark);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
   padding: 2px 8px;
   border-radius: 9999px;
   text-transform: uppercase;
@@ -303,12 +303,12 @@ onUnmounted(() => {
   color: var(--color-text-primary);
 }
 
-.metric-val.running { color: #38bdf8; }
-.metric-val.success { color: #4ade80; }
-.metric-val.warning { color: #fbbf24; }
-.metric-val.danger { color: #f87171; }
-.metric-val.info { color: #818cf8; }
-.metric-val.highlight { color: #f43f5e; }
+.metric-val.running { color: var(--om-content-cyan-on-dark); }
+.metric-val.success { color: var(--om-status-success); }
+.metric-val.warning { color: var(--om-signal-value); }
+.metric-val.danger { color: var(--om-status-danger); }
+.metric-val.info { color: var(--om-content-cyan-on-dark); }
+.metric-val.highlight { color: var(--om-status-danger); }
 
 .diag-footer {
   padding: 12px 20px;
@@ -346,23 +346,23 @@ onUnmounted(() => {
 }
 
 .action-btn.primary {
-  background: #4f46e5;
-  border-color: #6366f1;
-  color: #fff;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .action-btn.primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--om-signal-action);
 }
 
 .action-btn.danger-btn:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: #ef4444;
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 20%, transparent);
+  border-color: var(--om-status-danger);
+  color: var(--om-status-danger);
 }
 
 .action-btn.auto-btn.active {
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--om-content-cyan-on-dark);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
 }
 </style>

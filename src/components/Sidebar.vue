@@ -1337,14 +1337,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-size: 0.7rem;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   color: var(--om-text-muted);
   font-weight: 500;
 }
 
 .nav-item.active .item-badge,
 .folder-item-btn.active .item-badge {
-  background: rgba(168, 85, 247, 0.2);
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   color: var(--om-content-cyan-on-dark);
 }
 
@@ -1396,20 +1396,20 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .tree-arrow-btn:hover {
   color: var(--om-text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .tree-arrow-btn:focus-visible {
   outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   color: var(--om-text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .group-action-btn:focus-visible {
   outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   color: var(--om-text-primary);
 }
 
@@ -1471,8 +1471,8 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
-  background: var(--color-bg-secondary, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+  background: var(--color-bg-secondary, color-mix(in srgb, var(--om-text-primary) 4%, transparent));
+  border: 1px solid var(--color-border, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
   border-radius: var(--nav-radius);
   padding: 8px;
   transition: border-color 0.12s, box-shadow 0.12s;
@@ -1529,7 +1529,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-search-clear-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   color: var(--om-text-primary);
 }
 
@@ -1573,7 +1573,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-chip-eagle.active {
-  background: rgba(139, 92, 246, 0.2);
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   color: var(--om-content-cyan-on-dark);
   font-weight: 600;
 }
@@ -1607,7 +1607,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .sidebar-footer {
   padding: 12px var(--nav-inset);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
   background: var(--color-bg-app);
   display: flex;
   flex-direction: column;
@@ -1625,8 +1625,8 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   gap: 8px;
   padding: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--om-text-primary) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   border-radius: var(--nav-radius);
   color: var(--om-text-secondary);
   font-size: 13px;
@@ -1637,14 +1637,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
   color: var(--om-text-primary);
 }
 
 .tool-btn:focus-visible {
   outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  background: rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
   color: var(--om-text-primary);
 }
 

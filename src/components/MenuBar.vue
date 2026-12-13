@@ -1135,7 +1135,7 @@ onUnmounted(() => {
 }
 
 .menu-trigger:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1148,7 +1148,7 @@ onUnmounted(() => {
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 25px var(--om-shadow);
   min-width: 190px;
   padding: 4px 0;
   z-index: 1001;
@@ -1180,7 +1180,7 @@ onUnmounted(() => {
 }
 
 .dropdown-item:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: -2px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1194,14 +1194,14 @@ onUnmounted(() => {
 }
 
 .dropdown-item.danger:hover {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 20%, transparent);
+  color: var(--om-status-danger);
 }
 
 .dropdown-item.danger:focus-visible {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
-  outline: 2px solid rgba(239, 68, 68, 0.8);
+  background: color-mix(in srgb, var(--om-status-danger) 20%, transparent);
+  color: var(--om-status-danger);
+  outline: 2px solid color-mix(in srgb, var(--om-status-danger) 80%, transparent);
 }
 
 .item-icon {
@@ -1253,7 +1253,7 @@ onUnmounted(() => {
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 25px var(--om-shadow);
   min-width: 175px;
   padding: 4px 0;
   z-index: 1002;
@@ -1268,7 +1268,7 @@ onUnmounted(() => {
 .check-icon {
   width: 14px;
   font-size: 0.72rem;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -1276,7 +1276,7 @@ onUnmounted(() => {
 }
 
 .dropdown-item.selected {
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 600;
 }
 

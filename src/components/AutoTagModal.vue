@@ -783,7 +783,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -801,7 +801,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   max-height: 88vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 40px var(--om-shadow);
   overflow: hidden;
 }
 
@@ -886,25 +886,25 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .model-status-pill.online {
-  background: rgba(16, 185, 129, 0.12);
-  color: #047857;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
 }
 
 :root[data-theme="dark"] .model-status-pill.online {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
 }
 
 .model-status-pill.offline {
-  background: rgba(239, 68, 68, 0.12);
-  color: #b91c1c;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 :root[data-theme="dark"] .model-status-pill.offline {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
 }
 
 .model-select-row {
@@ -926,13 +926,13 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .model-dropdown:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .unload-btn {
   background: var(--color-bg-primary);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -943,8 +943,8 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .unload-btn:hover {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: #ef4444;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border-color: var(--om-status-danger);
 }
 
 .browse-btn {
@@ -966,9 +966,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .download-action-btn {
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #4338ca;
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -979,15 +979,15 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 :root[data-theme="dark"] .download-action-btn {
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: #c7d2fe;
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .download-action-btn:hover {
-  background: #6366f1;
-  color: #ffffff;
-  border-color: #6366f1;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
+  border-color: var(--om-signal-action);
 }
 
 /* Empty Model Box */
@@ -1062,8 +1062,8 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .auto-download-btn {
-  background: #6366f1;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 600;
   padding: 7px 16px;
@@ -1076,7 +1076,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .auto-download-btn:hover {
-  background: #4f46e5;
+  background: var(--om-signal-action);
   transform: translateY(-1px);
 }
 
@@ -1116,7 +1116,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 .download-pct {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #6366f1;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .progress-track {
@@ -1129,7 +1129,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: linear-gradient(90deg, var(--om-signal-action), var(--om-signal-action));
   border-radius: 999px;
   transition: width 0.2s ease;
 }
@@ -1149,12 +1149,12 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .download-speed {
-  color: #059669;
+  color: var(--om-status-success);
   font-weight: 600;
 }
 
 :root[data-theme="dark"] .download-speed {
-  color: #34d399;
+  color: var(--om-status-success);
 }
 
 .cancel-download-btn {
@@ -1171,9 +1171,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .cancel-download-btn:hover {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
   opacity: 1;
 }
 
@@ -1181,8 +1181,8 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: rgba(99, 102, 241, 0.04);
-  border-color: rgba(99, 102, 241, 0.25);
+  background: color-mix(in srgb, var(--om-signal-action) 4%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 25%, transparent);
 }
 
 .progress-header {
@@ -1206,7 +1206,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 .progress-ratio {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6366f1;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .cancel-batch-btn {
@@ -1223,9 +1223,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .cancel-batch-btn:hover {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
   opacity: 1;
 }
 
@@ -1239,7 +1239,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: linear-gradient(90deg, var(--om-signal-action), var(--om-signal-action));
   border-radius: 999px;
   transition: width 0.2s ease;
 }
@@ -1260,7 +1260,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .failed-badge {
-  color: #ef4444;
+  color: var(--om-status-danger);
   font-weight: 600;
 }
 
@@ -1288,30 +1288,30 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 .val-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.12);
+  color: var(--om-content-cyan-on-dark);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   padding: 2px 7px;
   border-radius: 4px;
 }
 
 :root[data-theme="dark"] .val-badge {
-  color: #93c5fd;
-  background: rgba(96, 165, 250, 0.18);
+  color: var(--om-content-cyan-on-dark);
+  background: color-mix(in srgb, var(--om-signal-action) 18%, transparent);
 }
 
 .val-badge.green {
-  color: #047857;
-  background: rgba(5, 150, 105, 0.12);
+  color: var(--om-status-success);
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
 }
 
 :root[data-theme="dark"] .val-badge.green {
-  color: #6ee7b7;
-  background: rgba(52, 211, 153, 0.18);
+  color: var(--om-status-success);
+  background: color-mix(in srgb, var(--om-status-success) 18%, transparent);
 }
 
 .range-slider {
   width: 100%;
-  accent-color: #6366f1;
+  accent-color: var(--om-content-cyan-on-dark);
   height: 4px;
   cursor: pointer;
 }
@@ -1406,22 +1406,22 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 .count-badge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #4338ca;
-  background: rgba(99, 102, 241, 0.12);
+  color: var(--om-content-cyan-on-dark);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   padding: 2px 7px;
   border-radius: 4px;
   white-space: nowrap;
 }
 
 :root[data-theme="dark"] .count-badge {
-  color: #c7d2fe;
-  background: rgba(99, 102, 241, 0.25);
+  color: var(--om-content-cyan-on-dark);
+  background: color-mix(in srgb, var(--om-signal-action) 25%, transparent);
 }
 
 .detect-btn {
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.35);
-  color: #4338ca;
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 35%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 5px 12px;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -1431,20 +1431,20 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .detect-btn:hover:not(:disabled) {
-  background: #6366f1;
-  color: #ffffff;
-  border-color: #6366f1;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
+  border-color: var(--om-signal-action);
 }
 
 :root[data-theme="dark"] .detect-btn {
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: #c7d2fe;
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 :root[data-theme="dark"] .detect-btn:hover:not(:disabled) {
-  background: #6366f1;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .detect-btn:disabled {
@@ -1472,39 +1472,39 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .tag-badge-general {
-  background: #eef2ff;
-  border-color: #c7d2fe;
-  color: #3730a3;
+  background: var(--om-content-cyan-on-dark);
+  border-color: var(--om-signal-action);
+  color: var(--om-content-cyan-on-dark);
 }
 
 :root[data-theme="dark"] .tag-badge-general {
-  background: rgba(99, 102, 241, 0.18);
-  border-color: rgba(99, 102, 241, 0.35);
-  color: #e0e7ff;
+  background: color-mix(in srgb, var(--om-signal-action) 18%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 35%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .tag-badge-character {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
-  color: #065f46;
+  background: var(--om-status-success);
+  border-color: var(--om-status-success);
+  color: var(--om-status-success);
 }
 
 :root[data-theme="dark"] .tag-badge-character {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(16, 185, 129, 0.35);
-  color: #a7f3d0;
+  background: color-mix(in srgb, var(--om-status-success) 18%, transparent);
+  border-color: color-mix(in srgb, var(--om-status-success) 35%, transparent);
+  color: var(--om-status-success);
 }
 
 .tag-badge-rating {
-  background: #faf5ff;
-  border-color: #e9d5ff;
-  color: #6b21a8;
+  background: var(--om-content-cyan-on-dark);
+  border-color: var(--om-signal-action);
+  color: var(--om-content-cyan-on-dark);
 }
 
 :root[data-theme="dark"] .tag-badge-rating {
-  background: rgba(168, 85, 247, 0.18);
-  border-color: rgba(168, 85, 247, 0.35);
-  color: #f3e8ff;
+  background: color-mix(in srgb, var(--om-signal-action) 18%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 35%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .tag-score {
@@ -1535,25 +1535,25 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .message-banner.success {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #047857;
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
+  color: var(--om-status-success);
 }
 
 :root[data-theme="dark"] .message-banner.success {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
 }
 
 .message-banner.error {
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
+  color: var(--om-status-danger);
 }
 
 :root[data-theme="dark"] .message-banner.error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
 }
 
 .modal-footer {
@@ -1587,9 +1587,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .btn-primary {
-  background: #6366f1;
+  background: var(--om-signal-action);
   border: none;
-  color: #fff;
+  color: var(--color-on-accent);
   padding: 6px 14px;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -1599,7 +1599,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #4f46e5;
+  background: var(--om-signal-action);
 }
 
 .btn-primary:disabled {
@@ -1608,10 +1608,10 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 }
 
 .batch-btn {
-  background: #8b5cf6;
+  background: var(--om-signal-action);
 }
 
 .batch-btn:hover:not(:disabled) {
-  background: #7c3aed;
+  background: var(--om-signal-action);
 }
 </style>

@@ -1954,7 +1954,7 @@ async function saveSettings() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -1967,11 +1967,11 @@ async function saveSettings() {
   width: min(840px, 92vw);
   height: min(640px, 88vh);
   background: var(--color-bg-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 50px var(--om-scrim);
   overflow: hidden;
 }
 
@@ -1981,7 +1981,7 @@ async function saveSettings() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .header-left {
@@ -1996,7 +1996,7 @@ async function saveSettings() {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: rgba(18, 181, 203, 0.14);
+  background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
   font-size: 1rem;
 }
 
@@ -2004,13 +2004,13 @@ async function saveSettings() {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #71717a;
+  color: var(--om-text-muted);
   cursor: pointer;
   width: 32px;
   height: 32px;
@@ -2023,8 +2023,8 @@ async function saveSettings() {
 }
 
 .close-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-on-accent);
+  background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
 }
 
 .dialog-body {
@@ -2036,7 +2036,7 @@ async function saveSettings() {
 .settings-tabs {
   width: 205px;
   background: var(--color-bg-app);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -2046,7 +2046,7 @@ async function saveSettings() {
 .tab-btn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 0.8rem;
@@ -2061,24 +2061,24 @@ async function saveSettings() {
 
 .tab-btn > span:first-child {
   width: 18px;
-  color: #64748b;
+  color: var(--om-text-muted);
   text-align: center;
   font-size: 0.9rem;
 }
 
 .tab-btn:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: #f1f5f9;
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
+  color: var(--om-text-primary);
 }
 
 .tab-btn.active {
-  background: var(--badge-cyan-bg, rgba(18, 181, 203, 0.18));
-  color: var(--badge-cyan-text, #155e75);
+  background: var(--badge-cyan-bg, color-mix(in srgb, var(--om-signal-action) 18%, transparent));
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 600;
 }
 
 .tab-btn.active > span:first-child {
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
 }
 
 .tab-btn:focus-visible,
@@ -2087,7 +2087,7 @@ async function saveSettings() {
 .select-input:focus-visible,
 .toggle-checkbox:focus-visible,
 .range-input:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 2px;
 }
 
@@ -2116,14 +2116,14 @@ async function saveSettings() {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .panel-subtitle {
   margin: 0;
   font-size: 0.76rem;
   line-height: 1.45;
-  color: #8b95a7;
+  color: var(--om-text-secondary);
 }
 
 .setting-row {
@@ -2135,16 +2135,16 @@ async function saveSettings() {
   padding: 12px 14px;
   background: var(--color-bg-secondary);
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
 .setting-row:hover {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
 }
 
 .setting-row.immediate-action-row {
   margin-top: 6px;
-  background: rgba(18, 181, 203, 0.045);
+  background: color-mix(in srgb, var(--om-signal-action) 4%, transparent);
   border-style: dashed;
 }
 
@@ -2159,19 +2159,19 @@ async function saveSettings() {
 .row-label {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .row-desc {
   font-size: 0.71rem;
   line-height: 1.35;
-  color: #8b95a7;
+  color: var(--om-text-secondary);
 }
 
 .setting-feedback {
   margin-top: 3px;
   font-size: 0.68rem;
-  color: #4ade80;
+  color: var(--om-status-success);
 }
 
 .btn:disabled {
@@ -2206,9 +2206,9 @@ async function saveSettings() {
   flex: 0 0 auto;
   width: 38px;
   height: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   border-radius: 999px;
-  background: #34343b;
+  background: var(--om-bg-hover);
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease;
 }
@@ -2221,17 +2221,17 @@ async function saveSettings() {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: var(--om-bg-panel);
   transition: transform 0.16s ease;
 }
 
 .toggle-checkbox:checked {
-  background: #0891a5;
-  border-color: #22d3ee;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
 }
 
 .toggle-checkbox:checked::after {
-  background: #fff;
+  background: var(--om-paper-50);
   transform: translateX(16px);
 }
 
@@ -2248,7 +2248,7 @@ async function saveSettings() {
   padding: 6px 10px;
   background: var(--color-bg-secondary);
   border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   font-size: 0.74rem;
 }
 
@@ -2256,18 +2256,18 @@ async function saveSettings() {
   font-size: 0.66rem;
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
   font-weight: 600;
 }
 
 .parser-name {
   font-weight: 500;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .parser-desc {
-  color: #71717a;
+  color: var(--om-text-muted);
   margin-left: auto;
   font-size: 0.68rem;
 }
@@ -2279,7 +2279,7 @@ async function saveSettings() {
   padding: 12px;
   background: var(--color-bg-secondary);
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
 .about-logo {
@@ -2298,7 +2298,7 @@ async function saveSettings() {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .about-ver {
@@ -2310,7 +2310,7 @@ async function saveSettings() {
   background: transparent;
   font-family: inherit;
   font-size: 0.72rem;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 600;
   cursor: pointer;
 }
@@ -2327,7 +2327,7 @@ async function saveSettings() {
 .about-desc {
   margin: 2px 0 0;
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .dialog-footer {
@@ -2337,7 +2337,7 @@ async function saveSettings() {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   background: var(--color-bg-app);
 }
 
@@ -2353,24 +2353,24 @@ async function saveSettings() {
 }
 
 .btn.secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  background: color-mix(in srgb, var(--om-text-primary) 5%, transparent);
+  color: var(--om-text-primary);
 }
 
 .btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  color: var(--color-on-accent);
 }
 
 .btn.primary {
-  background: #12b5cb;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 500;
   min-width: 88px;
 }
 
 .btn.primary:hover {
-  background: #0e9aa7;
+  background: var(--om-signal-action);
 }
 
 /* Storage Section in Settings */
@@ -2379,7 +2379,7 @@ async function saveSettings() {
   flex-direction: column;
   gap: 10px;
   background: var(--color-bg-primary);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
   border-radius: 8px;
   padding: 14px;
 }
@@ -2388,19 +2388,19 @@ async function saveSettings() {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .storage-notice-box {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: color-mix(in srgb, var(--om-status-success) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 20%, transparent);
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 0.72rem;
-  color: #a7f3d0;
+  color: var(--om-status-success);
   line-height: 1.4;
 }
 
@@ -2412,7 +2412,7 @@ async function saveSettings() {
   padding: 8px 10px;
   background: var(--color-bg-secondary);
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 4%, transparent);
 }
 
 .storage-item-info {
@@ -2426,13 +2426,13 @@ async function saveSettings() {
 .storage-item-label {
   font-size: 0.74rem;
   font-weight: 500;
-  color: #e2e8f0;
+  color: var(--om-text-primary);
 }
 
 .storage-item-path {
   font-size: 0.68rem;
   font-family: monospace;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2462,7 +2462,7 @@ async function saveSettings() {
     overflow-x: auto;
     padding: 9px 12px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
   }
 
   .tab-btn {
@@ -2542,31 +2542,31 @@ async function saveSettings() {
 }
 
 .status-pill.online {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
 }
 
 .status-pill.offline {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .status-pill.checking {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  color: var(--om-signal-value);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
 }
 
 .ping-result-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
   padding: 8px 12px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
 .ping-message {
@@ -2608,7 +2608,7 @@ async function saveSettings() {
 .mapping-uuid {
   font-family: monospace;
   font-weight: 600;
-  color: var(--accent-color, #38bdf8);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
 }
 
 .mapping-arrow {
@@ -2625,9 +2625,9 @@ async function saveSettings() {
 }
 
 .btn-remove-mapping {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
   padding: 3px 8px;
   border-radius: 4px;
   cursor: pointer;
@@ -2635,7 +2635,7 @@ async function saveSettings() {
 }
 
 .btn-remove-mapping:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: color-mix(in srgb, var(--om-status-danger) 25%, transparent);
 }
 
 .add-mapping-row {
@@ -2677,14 +2677,14 @@ async function saveSettings() {
 }
 
 .btn-browse-mapping:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--om-text-primary) 12%, transparent);
 }
 
 .btn-add-mapping {
-  background: var(--accent-color, #0284c7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--accent-color, var(--om-content-cyan-on-dark));
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 20%, transparent);
   border-radius: 6px;
-  color: #ffffff;
+  color: var(--color-on-accent);
   padding: 7px 14px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -2698,8 +2698,8 @@ async function saveSettings() {
 }
 
 .migration-card-section {
-  background: rgba(99, 102, 241, 0.05);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: color-mix(in srgb, var(--om-signal-action) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
   border-radius: 8px;
   padding: 1.1rem;
 }
@@ -2712,10 +2712,10 @@ async function saveSettings() {
 }
 
 .btn-open-wizard {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
   border-radius: 6px;
-  color: #ffffff;
+  color: var(--color-on-accent);
   padding: 8px 16px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -2725,7 +2725,7 @@ async function saveSettings() {
 }
 
 .btn-open-wizard:hover {
-  background: #4338ca;
+  background: var(--om-signal-action);
   transform: translateY(-1px);
 }
 

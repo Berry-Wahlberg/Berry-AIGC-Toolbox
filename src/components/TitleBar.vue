@@ -261,7 +261,7 @@ async function onClose() {
 .control-btn.close:hover {
   background: var(--om-status-danger);
   /* Paper on a status fill is the sanctioned pair; danger is not cyan/amber. */
-  color: var(--om-paper-50);
+  color: var(--color-on-accent);
 }
 
 .control-btn:active {

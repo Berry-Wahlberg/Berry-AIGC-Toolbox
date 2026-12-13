@@ -182,19 +182,19 @@ const thumbPercent = computed(() => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--om-status-success);
 }
 
 .selection-stat {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  color: #93c5fd;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 25%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 1px 6px;
   border-radius: 4px;
 }
 
 .selection-stat strong {
-  color: #bfdbfe;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .db-indicator {
@@ -212,7 +212,7 @@ const thumbPercent = computed(() => {
 }
 
 .scan-label {
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 500;
 }
 
@@ -226,12 +226,12 @@ const thumbPercent = computed(() => {
 
 .mini-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  background: linear-gradient(90deg, var(--om-content-cyan-on-dark), var(--om-content-cyan-on-dark));
   transition: width 0.2s ease;
 }
 
 .mini-progress-fill.cyan {
-  background: linear-gradient(90deg, #12b5cb, #fab82b);
+  background: linear-gradient(90deg, var(--om-signal-action), var(--om-signal-value));
 }
 
 .mini-progress-fill.indeterminate {
@@ -272,9 +272,9 @@ const thumbPercent = computed(() => {
 
 .activity-toggle-btn:hover,
 .activity-toggle-btn.active {
-  background: var(--badge-cyan-bg, rgba(56, 189, 248, 0.15));
-  border-color: var(--badge-cyan-border, rgba(56, 189, 248, 0.4));
-  color: var(--badge-cyan-text, #155e75);
+  background: var(--badge-cyan-bg, color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  border-color: var(--badge-cyan-border, color-mix(in srgb, var(--om-signal-action) 40%, transparent));
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
 }
 
 .comfy-status { max-width: 340px; white-space: nowrap; }
@@ -284,6 +284,6 @@ const thumbPercent = computed(() => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--om-status-success);
 }
 </style>

@@ -59,5 +59,5 @@ function closeWithKeyboard(event: KeyboardEvent) {
 .compact .display-controls { position: absolute; right: 0; top: calc(100% + 6px); z-index: 100;
   flex-direction: column; align-items: stretch; gap: 12px; padding: 12px; min-width: 200px;
   max-width: min(280px, 80vw); border: 1px solid var(--border-color); border-radius: 6px;
-  background: var(--color-bg-primary); box-shadow: 0 8px 24px #0004; }
+  background: var(--color-bg-primary); box-shadow: 0 12px 32px var(--om-shadow), 0 0 0 1px var(--om-line-rule); }
 </style>

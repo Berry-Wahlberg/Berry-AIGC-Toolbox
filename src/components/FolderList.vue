@@ -356,13 +356,13 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .section-add-btn {
   background: transparent;
   border: none;
-  color: #2f6fed;
+  color: var(--om-content-cyan-on-dark);
   font: inherit;
   font-size: 0.78em;
   font-weight: 600;
@@ -372,11 +372,11 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .section-add-btn:hover {
-  background: rgba(47, 111, 237, 0.1);
+  background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
 }
 
 .empty {
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.82em;
   margin: 0.2rem 0 0.4rem 0.4rem;
   font-style: italic;
@@ -390,7 +390,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .row {
   padding: 0.45rem 0.75rem;
-  border: 1px solid rgba(128, 128, 128, 0.2);
+  border: 1px solid var(--om-line-rule);
   border-radius: 8px;
   margin-bottom: 0.4rem;
   cursor: pointer;
@@ -398,12 +398,12 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .row:hover {
-  border-color: rgba(128, 128, 128, 0.4);
+  border-color: var(--om-line-strong);
 }
 
 .row.active {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.08);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
   font-weight: 500;
 }
 
@@ -434,15 +434,15 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-weight: 600;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
-  background: rgba(128, 128, 128, 0.15);
-  color: #666;
+  background: var(--om-line-rule);
+  color: var(--om-text-muted);
   margin-right: 0.25rem;
 }
 
 @media (prefers-color-scheme: dark) {
   .count-badge {
-    background: rgba(255, 255, 255, 0.12);
-    color: #bbb;
+    background: color-mix(in srgb, var(--om-text-primary) 12%, transparent);
+    color: var(--om-text-secondary);
   }
 }
 
@@ -459,7 +459,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  background: rgba(128, 128, 128, 0.1);
+  background: var(--om-line-rule);
   border: 1px solid transparent;
   color: inherit;
   font: inherit;
@@ -469,13 +469,13 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-nav-chip:hover {
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
   transform: translateY(-1px);
 }
 
 .tag-nav-chip.active {
-  background: rgba(47, 111, 237, 0.15);
-  border-color: #2f6fed !important;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border-color: var(--om-signal-action) !important;
   font-weight: 600;
 }
 
@@ -492,7 +492,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 button.ghost {
   font: inherit;
   font-size: 0.82em;
-  border: 1px solid rgba(128, 128, 128, 0.35);
+  border: 1px solid var(--om-line-strong);
   background: transparent;
   border-radius: 6px;
   padding: 0.12rem 0.5rem;
@@ -505,11 +505,11 @@ button.ghost:disabled {
 }
 
 button.remove {
-  color: #d33;
+  color: var(--om-status-danger);
 }
 
 button.rebuild {
-  color: #2f6fed;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .bar {
@@ -518,12 +518,12 @@ button.rebuild {
   height: 1.1rem;
   border-radius: 6px;
   overflow: hidden;
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .fill {
   height: 100%;
-  background: #2f6fed;
+  background: var(--om-signal-action);
   transition: width 0.15s ease-out;
 }
 
@@ -559,11 +559,11 @@ button.rebuild {
 .stats {
   margin: 0.4rem 0 0;
   font-size: 0.8em;
-  color: #666;
+  color: var(--om-text-muted);
 }
 
 .error {
-  color: #d33;
+  color: var(--om-status-danger);
   font-size: 0.85em;
 }
 </style>

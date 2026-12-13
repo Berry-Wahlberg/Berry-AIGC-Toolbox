@@ -216,14 +216,14 @@ const formattedLastReconcile = computed(() => {
   bottom: 32px;
   right: 12px;
   width: min(380px, calc(100vw - 24px));
-  background: var(--color-bg-primary, #1e2025);
-  border: 1px solid var(--border-color-strong, rgba(255, 255, 255, 0.16));
+  background: var(--color-bg-primary, var(--om-bg-raised));
+  border: 1px solid var(--border-color-strong, color-mix(in srgb, var(--om-text-primary) 16%, transparent));
   border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 25px var(--om-shadow);
   z-index: 1000;
   overflow: hidden;
   font-family: inherit;
-  color: var(--color-text-primary, #e2e8f0);
+  color: var(--color-text-primary, var(--om-text-primary));
 }
 
 .popover-header {
@@ -231,8 +231,8 @@ const formattedLastReconcile = computed(() => {
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: var(--color-bg-secondary, #282b30);
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--color-bg-secondary, var(--om-bg-raised));
+  border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -246,15 +246,15 @@ const formattedLastReconcile = computed(() => {
 .close-btn {
   background: transparent;
   border: none;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--om-text-secondary));
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 .close-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--color-text-primary, #fff);
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  color: var(--om-text-primary);
 }
 
 .popover-body {
@@ -267,8 +267,8 @@ const formattedLastReconcile = computed(() => {
 }
 
 .activity-card {
-  background: var(--color-bg-secondary, #25282e);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  background: var(--color-bg-secondary, var(--om-bg-raised));
+  border: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 6%, transparent));
   border-radius: 6px;
   padding: 8px 10px;
 }
@@ -291,35 +291,35 @@ const formattedLastReconcile = computed(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #64748b;
+  background: var(--om-bg-hover);
 }
 
 .health-dot.healthy {
-  background: #22c55e;
-  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  background: var(--om-status-success);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--om-status-success) 60%, transparent);
 }
 
 .health-dot.degraded {
-  background: #f59e0b;
-  box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+  background: var(--om-signal-value);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--om-signal-value) 60%, transparent);
 }
 
 .health-dot.inactive {
-  background: #94a3b8;
+  background: var(--om-bg-raised);
 }
 
 .badge {
   font-size: 0.68rem;
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-text-secondary, #94a3b8);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  color: var(--color-text-secondary, var(--om-text-secondary));
 }
 
 .action-link {
   background: transparent;
   border: none;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-size: 0.72rem;
   cursor: pointer;
   padding: 0;
@@ -342,16 +342,16 @@ const formattedLastReconcile = computed(() => {
 }
 
 .label {
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--om-text-secondary));
 }
 
 .value {
   font-weight: 500;
-  color: var(--color-text-primary, #f1f5f9);
+  color: var(--color-text-primary, var(--om-text-primary));
 }
 
 .error-msg {
-  color: #f87171;
+  color: var(--om-status-danger);
   max-width: 170px;
   white-space: nowrap;
   overflow: hidden;
@@ -364,8 +364,8 @@ const formattedLastReconcile = computed(() => {
 .task-list h3 { margin: 0; font-size: 14px; }
 .task-list p { margin: 6px 0; overflow-wrap: anywhere; }
 .task-list progress { width: 100%; accent-color: var(--color-accent); }
-.task-failed { border-color: var(--color-danger, #ef4444); }
-.task-error { color: var(--color-danger, #ef4444); white-space: pre-wrap; }
+.task-failed { border-color: var(--color-danger, var(--om-status-danger)); }
+.task-error { color: var(--color-danger, var(--om-status-danger)); white-space: pre-wrap; }
 .task-actions { display: flex; gap: 12px; justify-content: flex-end; }
 .task-actions button { min-height: 32px; }
 </style>

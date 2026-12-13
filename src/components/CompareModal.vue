@@ -203,7 +203,7 @@ function setHero(img: ImageFile) {
   flex-wrap: wrap;
   gap: 8px;
   background: var(--color-bg-secondary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -229,7 +229,7 @@ function setHero(img: ImageFile) {
 
 .toolbar-hint {
   font-size: 0.78em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .toolbar-center {
@@ -239,9 +239,9 @@ function setHero(img: ImageFile) {
 }
 
 .tool-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
+  color: var(--color-on-accent);
   border-radius: 4px;
   padding: 0.2rem 0.55rem;
   cursor: pointer;
@@ -249,7 +249,7 @@ function setHero(img: ImageFile) {
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--om-text-primary) 20%, transparent);
 }
 
 .reset-btn {
@@ -258,7 +258,7 @@ function setHero(img: ImageFile) {
 
 .zoom-display {
   font-size: 0.82em;
-  color: #ccc;
+  color: var(--om-text-primary);
   min-width: 42px;
   text-align: center;
 }
@@ -274,7 +274,7 @@ function setHero(img: ImageFile) {
 }
 
 .btn-close:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--om-text-primary) 15%, transparent);
 }
 
 .compare-viewport {
@@ -293,12 +293,12 @@ function setHero(img: ImageFile) {
   flex: 1;
   position: relative;
   overflow: hidden;
-  background: #0a0a0a;
+  background: var(--om-bg-inset);
 }
 
 .split-divider {
   width: 2px;
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   z-index: 10;
 }
 
@@ -318,16 +318,16 @@ function setHero(img: ImageFile) {
   align-items: center;
   gap: 0.5rem;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
 }
 
 .pane-badge {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-size: 0.72em;
   font-weight: bold;
   padding: 0.1rem 0.4rem;
@@ -336,7 +336,7 @@ function setHero(img: ImageFile) {
 
 .pane-filename {
   font-size: 0.82em;
-  color: #ddd;
+  color: var(--om-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -344,9 +344,9 @@ function setHero(img: ImageFile) {
 }
 
 .btn-hero {
-  background: rgba(255, 215, 0, 0.15);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  color: #ffd700;
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
+  color: var(--om-signal-value);
   border-radius: 4px;
   font-size: 0.75em;
   padding: 0.15rem 0.45rem;
@@ -354,7 +354,7 @@ function setHero(img: ImageFile) {
 }
 
 .btn-hero:hover {
-  background: rgba(255, 215, 0, 0.3);
+  background: color-mix(in srgb, var(--om-signal-value) 30%, transparent);
 }
 
 .image-stage {
@@ -378,15 +378,15 @@ function setHero(img: ImageFile) {
   bottom: 10px;
   left: 10px;
   right: 10px;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 0.35rem 0.65rem;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   display: flex;
   gap: 1rem;
   font-size: 0.76em;
-  color: #aaa;
+  color: var(--om-text-secondary);
   z-index: 10;
 }
 
@@ -396,7 +396,7 @@ function setHero(img: ImageFile) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #666;
+  color: var(--om-text-muted);
   font-size: 0.9em;
 }
 .comparison-options { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--border-color); }

@@ -334,7 +334,7 @@ async function copyCliCommand() {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -352,7 +352,7 @@ async function copyCliCommand() {
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -397,8 +397,8 @@ async function copyCliCommand() {
   align-items: center;
   justify-content: space-between;
   padding: 0.9rem 2.5rem;
-  background: rgba(0, 0, 0, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--om-shadow);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
 }
 
 .step-badge {
@@ -410,11 +410,11 @@ async function copyCliCommand() {
 }
 .step-badge.active {
   opacity: 1;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
 }
 .step-badge.completed {
   opacity: 0.85;
-  color: #34d399;
+  color: var(--om-status-success);
 }
 
 .step-num {
@@ -437,12 +437,12 @@ async function copyCliCommand() {
 .step-line {
   flex: 1;
   height: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   margin: 0 0.75rem;
   transition: background 0.2s ease;
 }
 .step-line.filled {
-  background: #34d399;
+  background: var(--om-status-success);
 }
 
 .alert-box {
@@ -452,9 +452,9 @@ async function copyCliCommand() {
   font-size: 0.85rem;
 }
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
+  color: var(--om-status-danger);
 }
 
 .modal-body {
@@ -471,13 +471,13 @@ async function copyCliCommand() {
   margin: 0 0 0.3rem 0;
   font-size: 1.02rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .step-desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   line-height: 1.45;
 }
 
@@ -491,8 +491,8 @@ async function copyCliCommand() {
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   border-radius: 8px;
   padding: 1rem;
 }
@@ -509,12 +509,12 @@ async function copyCliCommand() {
 .stat-val {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .stat-name {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   margin-top: 2px;
 }
 
@@ -534,13 +534,13 @@ async function copyCliCommand() {
 .form-label {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .btn-text-action {
   background: none;
   border: none;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-size: 0.78rem;
   cursor: pointer;
   padding: 0;
@@ -551,18 +551,18 @@ async function copyCliCommand() {
 
 .form-select,
 .form-input {
-  background: #121317;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
   border-radius: 6px;
   padding: 0.55rem 0.75rem;
-  color: #f8fafc;
+  color: var(--om-text-primary);
   font-size: 0.88rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .form-select:focus,
 .form-input:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .form-input.mono {
@@ -572,7 +572,7 @@ async function copyCliCommand() {
 
 .input-hint {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--om-text-muted);
 }
 
 .path-input-group {
@@ -585,17 +585,17 @@ async function copyCliCommand() {
 }
 
 .btn-browse {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   border-radius: 6px;
-  color: #e2e8f0;
+  color: var(--om-text-primary);
   font-size: 0.82rem;
   padding: 0 0.85rem;
   cursor: pointer;
   white-space: nowrap;
 }
 .btn-browse:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--om-text-primary) 14%, transparent);
 }
 
 .centered {
@@ -610,8 +610,8 @@ async function copyCliCommand() {
 .loading-spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid rgba(99, 102, 241, 0.2);
-  border-top-color: #6366f1;
+  border: 3px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-top-color: var(--om-signal-action);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 1.25rem;
@@ -627,11 +627,11 @@ async function copyCliCommand() {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
   border-radius: 8px;
   padding: 0.85rem 1rem;
-  color: #6ee7b7;
+  color: var(--om-status-success);
   font-size: 0.9rem;
   font-weight: 500;
   margin-bottom: 1.25rem;
@@ -645,12 +645,12 @@ async function copyCliCommand() {
 }
 
 .summary-pill {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
   border-radius: 6px;
   padding: 0.4rem 0.65rem;
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .cli-section {
@@ -661,14 +661,14 @@ async function copyCliCommand() {
 
 .cli-label {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .cli-code-container {
   display: flex;
   align-items: center;
-  background: #0f1013;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border-radius: 6px;
   padding: 0.45rem 0.75rem;
   gap: 0.75rem;
@@ -678,15 +678,15 @@ async function copyCliCommand() {
   flex: 1;
   font-family: monospace;
   font-size: 0.82rem;
-  color: #a5b4fc;
+  color: var(--om-content-cyan-on-dark);
   overflow-x: auto;
   white-space: nowrap;
 }
 
 .btn-copy {
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #c7d2fe;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  color: var(--om-content-cyan-on-dark);
   border-radius: 4px;
   padding: 0.35rem 0.75rem;
   font-size: 0.78rem;
@@ -694,7 +694,7 @@ async function copyCliCommand() {
   white-space: nowrap;
 }
 .btn-copy:hover {
-  background: rgba(99, 102, 241, 0.28);
+  background: color-mix(in srgb, var(--om-signal-action) 28%, transparent);
 }
 
 .modal-footer {
@@ -726,9 +726,9 @@ async function copyCliCommand() {
 }
 
 .btn-primary {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
+  color: var(--color-on-accent);
   border-radius: 6px;
   padding: 0.5rem 1.1rem;
   font-size: 0.85rem;
@@ -737,7 +737,7 @@ async function copyCliCommand() {
   transition: background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--om-signal-action);
 }
 .btn-primary:disabled {
   opacity: 0.5;

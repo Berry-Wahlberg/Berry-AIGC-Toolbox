@@ -311,7 +311,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 .stats-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 1050;
   display: flex;
@@ -329,7 +329,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 48px var(--om-scrim);
   overflow: hidden;
 }
 
@@ -436,19 +436,19 @@ function onSelectKeyword(item: PromptKeywordStat) {
 
 .kpi-sub {
   font-size: 0.72em;
-  color: #666;
+  color: var(--om-text-muted);
 }
 
 .highlight-blue {
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .highlight-red {
-  color: #f87171;
+  color: var(--om-status-danger);
 }
 
 .highlight-green {
-  color: #34d399;
+  color: var(--om-status-success);
 }
 
 .tab-bar {
@@ -482,9 +482,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .tab-btn.active {
-  background: #2f6fed;
-  border-color: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 
@@ -521,7 +521,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 
 .stat-row:hover {
   background: var(--color-bg-hover);
-  border-color: rgba(47, 111, 237, 0.4);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
   transform: translateX(2px);
 }
 
@@ -559,26 +559,26 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .stat-bar-fill.positive {
-  background: #3b82f6;
+  background: var(--om-signal-action);
 }
 
 .stat-bar-fill.negative {
-  background: #ef4444;
+  background: var(--om-status-danger);
 }
 
 .stat-bar-fill.models {
-  background: #10b981;
+  background: var(--om-status-success);
 }
 
 .stat-bar-fill.samplers {
-  background: #8b5cf6;
+  background: var(--om-signal-action);
 }
 
 .stat-rating {
   font-size: 0.76em;
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--om-signal-value);
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
   padding: 0.15rem 0.45rem;
   border-radius: 999px;
   white-space: nowrap;
@@ -611,7 +611,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 
 .stat-row:hover .stat-search-hint {
   opacity: 1;
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .loading-state,
@@ -629,8 +629,8 @@ function onSelectKeyword(item: PromptKeywordStat) {
 .spinner {
   width: 28px;
   height: 28px;
-  border: 3px solid rgba(128, 128, 128, 0.2);
-  border-top-color: #2f6fed;
+  border: 3px solid var(--om-line-rule);
+  border-top-color: var(--om-signal-action);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 1rem;
@@ -659,8 +659,8 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .btn-done {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font: inherit;
   font-size: 0.85em;

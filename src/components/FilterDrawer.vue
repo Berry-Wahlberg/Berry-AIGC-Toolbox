@@ -635,7 +635,7 @@ function reset() {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--om-shadow);
   backdrop-filter: blur(2px);
   z-index: 1000;
   display: flex;
@@ -659,7 +659,7 @@ function reset() {
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   border-left: 1px solid var(--border-color);
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.25);
+  box-shadow: -4px 0 20px var(--om-shadow);
   display: flex;
   flex-direction: column;
   animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -679,7 +679,7 @@ function reset() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .header-title {
@@ -702,7 +702,7 @@ function reset() {
   background: transparent;
   border: none;
   font-size: 1.1em;
-  color: #888;
+  color: var(--om-text-muted);
   cursor: pointer;
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
@@ -710,7 +710,7 @@ function reset() {
 
 .close-btn:hover {
   color: inherit;
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .drawer-body {
@@ -740,9 +740,9 @@ function reset() {
 .form-input {
   width: 100%;
   padding: 0.45rem 0.65rem;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   border-radius: 6px;
-  background: rgba(128, 128, 128, 0.06);
+  background: var(--om-line-rule);
   color: inherit;
   font: inherit;
   font-size: 0.9em;
@@ -752,8 +752,8 @@ function reset() {
 
 .form-select:focus,
 .form-input:focus {
-  border-color: #2f6fed;
-  background: rgba(128, 128, 128, 0.12);
+  border-color: var(--om-signal-action);
+  background: var(--om-line-rule);
 }
 
 .form-select option {
@@ -799,12 +799,12 @@ function reset() {
   margin: 0.35rem 0 0;
   font-size: 0.72em;
   line-height: 1.35;
-  color: rgba(128, 128, 128, 0.9);
+  color: var(--om-line-strong);
 }
 
 .quick-chip {
-  background: rgba(128, 128, 128, 0.1);
-  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-rule);
   color: inherit;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
@@ -814,9 +814,9 @@ function reset() {
 }
 
 .quick-chip:hover {
-  background: #2f6fed;
-  color: #fff;
-  border-color: #2f6fed;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
+  border-color: var(--om-signal-action);
 }
 
 .drawer-footer {
@@ -824,13 +824,13 @@ function reset() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.2);
-  background: rgba(128, 128, 128, 0.04);
+  border-top: 1px solid var(--om-line-rule);
+  background: var(--om-line-rule);
 }
 
 .btn-reset {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
   padding: 0.45rem 0.9rem;
   border-radius: 6px;
@@ -840,12 +840,12 @@ function reset() {
 }
 
 .btn-reset:hover {
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .btn-apply {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   padding: 0.45rem 1.2rem;
   border-radius: 6px;
@@ -861,7 +861,7 @@ function reset() {
 
 .segmented-control {
   display: flex;
-  background: rgba(128, 128, 128, 0.12);
+  background: var(--om-line-rule);
   border-radius: 6px;
   padding: 0.2rem;
   gap: 0.2rem;
@@ -871,7 +871,7 @@ function reset() {
   flex: 1;
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font: inherit;
   font-size: 0.8em;
   font-weight: 500;
@@ -888,9 +888,9 @@ function reset() {
 }
 
 .seg-btn.active {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 3px var(--om-shadow);
 }
 </style>

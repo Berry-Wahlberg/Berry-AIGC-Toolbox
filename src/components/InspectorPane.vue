@@ -836,15 +836,15 @@ function onWorkflowDragStart(e: DragEvent) {
   font-size: 0.68rem;
   padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  color: var(--om-content-cyan-on-dark);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
@@ -878,13 +878,13 @@ function onWorkflowDragStart(e: DragEvent) {
 .empty-text {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   margin: 0;
 }
 
 .empty-sub {
   font-size: 0.74rem;
-  color: #475569;
+  color: var(--om-text-muted);
   line-height: 1.4;
 }
 
@@ -952,7 +952,7 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .preview-card:hover {
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
 }
 
 .img-wrapper {
@@ -984,11 +984,11 @@ function onWorkflowDragStart(e: DragEvent) {
 .nsfw-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #f87171;
+  color: var(--om-status-danger);
   font-size: 0.74rem;
   font-weight: 600;
 }
@@ -997,12 +997,12 @@ function onWorkflowDragStart(e: DragEvent) {
   position: absolute;
   bottom: 6px;
   right: 6px;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 2px 7px;
   border-radius: 4px;
   font-size: 0.68rem;
-  color: #e2e8f0;
+  color: var(--om-text-primary);
   border: 1px solid var(--border-color);
   opacity: 0;
   transition: opacity 0.15s;
@@ -1070,7 +1070,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .star-btn {
   background: transparent;
   border: none;
-  color: #475569;
+  color: var(--om-text-muted);
   font-size: 1rem;
   cursor: pointer;
   padding: 0 1px;
@@ -1079,11 +1079,11 @@ function onWorkflowDragStart(e: DragEvent) {
 
 .star-btn:hover {
   transform: scale(1.15);
-  color: #fbbf24;
+  color: var(--om-signal-value);
 }
 
 .star-btn.active {
-  color: #f59e0b;
+  color: var(--om-signal-value);
 }
 
 .action-btn-group {
@@ -1111,8 +1111,8 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .action-btn.active {
-  background: rgba(236, 72, 153, 0.2);
-  border-color: rgba(236, 72, 153, 0.4);
+  background: color-mix(in srgb, var(--om-content-clay) 20%, transparent);
+  border-color: color-mix(in srgb, var(--om-content-clay) 40%, transparent);
 }
 
 .section {
@@ -1164,7 +1164,7 @@ function onWorkflowDragStart(e: DragEvent) {
 
 .prompt-box.negative {
   color: var(--color-danger);
-  border-color: rgba(239, 68, 68, 0.2);
+  border-color: color-mix(in srgb, var(--om-status-danger) 20%, transparent);
 }
 
 .prompt-text {
@@ -1273,7 +1273,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .tag-del-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   cursor: pointer;
   font-size: 0.75rem;
   padding: 0;
@@ -1282,7 +1282,7 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .tag-del-btn:hover {
-  color: #ef4444;
+  color: var(--om-status-danger);
 }
 
 .file-path-text {
@@ -1315,15 +1315,15 @@ function onWorkflowDragStart(e: DragEvent) {
 
 /* LoRA Section in Inspector */
 .lora-section {
-  background: rgba(236, 72, 153, 0.03);
-  border: 1px solid rgba(236, 72, 153, 0.15);
+  background: color-mix(in srgb, var(--om-content-clay) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-content-clay) 15%, transparent);
   border-radius: 8px;
   padding: 10px;
 }
 
 .badge-count-sm {
-  background: rgba(236, 72, 153, 0.2);
-  color: #f472b6;
+  background: color-mix(in srgb, var(--om-content-clay) 20%, transparent);
+  color: var(--om-status-danger);
   font-size: 0.65rem;
   padding: 1px 5px;
   border-radius: 10px;
@@ -1333,7 +1333,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .text-action-btn {
   background: none;
   border: none;
-  color: #ec4899;
+  color: var(--om-status-danger);
   font-size: 0.72rem;
   cursor: pointer;
   padding: 2px 4px;
@@ -1341,7 +1341,7 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .text-action-btn:hover {
-  background: rgba(236, 72, 153, 0.1);
+  background: color-mix(in srgb, var(--om-content-clay) 10%, transparent);
   text-decoration: underline;
 }
 
@@ -1386,8 +1386,8 @@ function onWorkflowDragStart(e: DragEvent) {
 
 .detected-hash {
   font-size: 0.7rem;
-  color: #94a3b8;
-  background: rgba(148, 163, 184, 0.12);
+  color: var(--om-text-secondary);
+  background: var(--om-line-rule);
   padding: 1px 4px;
   border-radius: 3px;
   font-family: monospace;
@@ -1399,8 +1399,8 @@ function onWorkflowDragStart(e: DragEvent) {
 
 .detected-weight {
   font-size: 0.72rem;
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
+  color: var(--om-signal-value);
+  background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
   padding: 1px 5px;
   border-radius: 3px;
   font-family: monospace;
@@ -1427,15 +1427,15 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .detected-trigger-chip:hover {
-  background: #272738;
-  border-color: #ec4899;
-  color: #f472b6;
+  background: var(--om-bg-raised);
+  border-color: var(--om-status-danger);
+  color: var(--om-status-danger);
 }
 
 .detected-trigger-chip.active {
-  background: #ec4899;
-  color: #fff;
-  border-color: #ec4899;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
+  border-color: var(--om-status-danger);
 }
 
 .copy-hint {
@@ -1455,14 +1455,14 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .unregistered-text {
-  color: #71717a;
+  color: var(--om-text-muted);
   font-style: italic;
 }
 
 .quick-register-btn {
-  background: rgba(236, 72, 153, 0.12);
-  border: 1px solid rgba(236, 72, 153, 0.3);
-  color: #f472b6;
+  background: color-mix(in srgb, var(--om-content-clay) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-content-clay) 30%, transparent);
+  color: var(--om-status-danger);
   font-size: 0.68rem;
   border-radius: 4px;
   padding: 2px 6px;
@@ -1470,7 +1470,7 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .quick-register-btn:hover {
-  background: rgba(236, 72, 153, 0.25);
+  background: color-mix(in srgb, var(--om-content-clay) 25%, transparent);
 }
 
 .generation-summary {
@@ -1509,25 +1509,25 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .comfy-style {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 35%, transparent);
   color: var(--color-text-primary);
 }
 
 .comfy-style:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.25);
-  border-color: rgba(59, 130, 246, 0.5);
+  background: color-mix(in srgb, var(--om-signal-action) 25%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 50%, transparent);
 }
 
 .webui-style {
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 35%, transparent);
   color: var(--color-text-primary);
 }
 
 .webui-style:hover:not(:disabled) {
-  background: rgba(168, 85, 247, 0.25);
-  border-color: rgba(168, 85, 247, 0.5);
+  background: color-mix(in srgb, var(--om-signal-action) 25%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 50%, transparent);
 }
 
 .workflow-drag-pill {
@@ -1566,15 +1566,15 @@ function onWorkflowDragStart(e: DragEvent) {
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 0.7rem;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #6ee7b7;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
+  color: var(--om-status-success);
 }
 
 .interop-feedback.error {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border-color: color-mix(in srgb, var(--om-status-danger) 30%, transparent);
+  color: var(--om-status-danger);
 }
 .inspector-eagle.embedded { width: 320px; min-width: 320px; max-width: 320px; }
 .basic-details { margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.76rem; }
@@ -1584,7 +1584,7 @@ function onWorkflowDragStart(e: DragEvent) {
 .organize-button { width: 100%; border: 1px solid var(--border-color); padding: 9px; border-radius: 6px; color: var(--color-text-primary); background: var(--color-bg-secondary); cursor: pointer; }
 button:focus-visible, summary:focus-visible, .preview-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 button:disabled { opacity: 0.45; cursor: default; }
-.curation-error { color: var(--color-danger, #ef4444); font-size: 0.8rem; overflow-wrap: anywhere; }
+.curation-error { color: var(--color-danger, var(--om-status-danger)); font-size: 0.8rem; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

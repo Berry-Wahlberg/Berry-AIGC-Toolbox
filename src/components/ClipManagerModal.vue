@@ -342,7 +342,7 @@ onUnmounted(() => {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -358,7 +358,7 @@ onUnmounted(() => {
   max-width: 90vw;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 40px var(--om-shadow);
   overflow: hidden;
 }
 
@@ -437,20 +437,20 @@ onUnmounted(() => {
 
 .form-select {
   flex: 1;
-  background: #27272a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--om-bg-raised);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border-radius: 6px;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
   padding: 6px 10px;
   font-size: 0.85rem;
   outline: none;
 }
 
 .form-select-sm {
-  background: #27272a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--om-bg-raised);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   border-radius: 6px;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
   padding: 4px 8px;
   font-size: 0.82rem;
   outline: none;
@@ -461,7 +461,7 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 8px;
   font-size: 0.82rem;
-  color: #a1a1aa;
+  color: var(--om-text-secondary);
 }
 
 .active-badge {
@@ -469,15 +469,15 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   font-size: 0.8rem;
-  color: #10b981;
+  color: var(--om-status-success);
 }
 
 .dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 6px #10b981;
+  background: var(--om-status-success);
+  box-shadow: 0 0 6px var(--om-status-success);
 }
 
 .progress-container {
@@ -488,20 +488,20 @@ onUnmounted(() => {
 
 .progress-bar-wrapper {
   height: 8px;
-  background: #27272a;
+  background: var(--om-bg-raised);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+  background: linear-gradient(90deg, var(--om-signal-action), var(--om-signal-action));
   transition: width 0.3s ease;
 }
 
 .progress-text {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .batch-controls {
@@ -516,7 +516,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .buttons-group {
@@ -535,12 +535,12 @@ onUnmounted(() => {
 }
 
 .action-btn.primary {
-  background: #6366f1;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .action-btn.primary:hover:not(:disabled) {
-  background: #4f46e5;
+  background: var(--om-signal-action);
 }
 
 .action-btn.primary:disabled {
@@ -549,34 +549,34 @@ onUnmounted(() => {
 }
 
 .action-btn.secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #cbd5e1;
-  border-color: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  color: var(--om-text-primary);
+  border-color: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
 }
 
 .action-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--om-text-primary) 12%, transparent);
+  color: var(--color-on-accent);
 }
 
 .action-btn.danger {
-  background: #ef4444;
-  color: #ffffff;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
 }
 
 .action-btn.danger:hover {
-  background: #dc2626;
+  background: var(--om-status-danger);
 }
 
 .action-btn.danger-outline {
   background: transparent;
-  color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--om-status-danger);
+  border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent);
 }
 
 .action-btn.danger-outline:hover {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: #ef4444;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border-color: var(--om-status-danger);
 }
 
 .indexing-indicator {
@@ -584,21 +584,21 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: #a855f7;
+  color: var(--om-content-cyan-on-dark);
   font-weight: 500;
 }
 
 .search-tip {
   font-size: 0.78rem;
-  color: #94a3b8;
-  background: rgba(139, 92, 246, 0.08);
-  border-left: 3px solid #8b5cf6;
+  color: var(--om-text-secondary);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
+  border-left: 3px solid var(--om-signal-action);
   padding: 6px 10px;
   border-radius: 0 4px 4px 0;
 }
 
 .failure-stat {
-  color: #f87171;
+  color: var(--om-status-danger);
   margin-left: 6px;
   font-weight: 500;
 }
@@ -610,33 +610,33 @@ onUnmounted(() => {
 }
 
 .alert-message.success {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
+  color: var(--om-status-success);
 }
 
 .alert-message.warning {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
+  color: var(--om-signal-value);
 }
 
 .alert-message.info {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #60a5fa;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .alert-message.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
+  color: var(--om-status-danger);
 }
 
 .modal-footer {
   padding: 12px 20px;
   display: flex;
   justify-content: flex-end;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 </style>

@@ -137,7 +137,7 @@ onMounted(() => {
   z-index: 2200;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--om-scrim);
 }
 .comfy-input-dialog {
   display: flex;
@@ -173,8 +173,8 @@ header button {
   margin: 0;
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  color: var(--om-status-danger);
   font-size: 13px;
 }
 .comfy-input-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
@@ -194,7 +194,7 @@ footer { display: flex; justify-content: flex-end; gap: 8px; }
   font: inherit;
   cursor: pointer;
 }
-.comfy-input-primary { border: none; background: var(--color-accent); color: #fff; font-weight: 600; }
+.comfy-input-primary { border: none; background: var(--color-accent); color: var(--color-on-accent); font-weight: 600; }
 .comfy-input-primary:disabled { opacity: 0.6; cursor: default; }
 .comfy-input-secondary { background: var(--color-bg-secondary); color: inherit; border: 1px solid var(--border-color); }
 .comfy-input-primary:focus-visible,

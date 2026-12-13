@@ -79,6 +79,9 @@ import {
 } from "./utils/config";
 import { checkForUpdates, openUrl } from "./utils/updater";
 import { applyTheme, normalizeTheme, type AppTheme } from "./utils/theme";
+import { clampThumb, grid as gridTokens } from "./utils/design";
+
+const DEFAULT_THUMB_WIDTH = gridTokens.thumbDefault;
 import ToastContainer from "./components/ToastContainer.vue";
 import { useNotification } from "./utils/notification";
 import { normalizeTableColumns, type TableColumnPreference } from "./utils/table-columns";
@@ -154,7 +157,11 @@ const searchQuery = ref("");
 const isSemanticSearch = ref(false);
 const clipModalOpen = ref(false);
 const loraModalOpen = ref(false);
-const gridItemWidth = ref(200);
+// Thumbnails reflow inside 96–320 px; the gutter never changes. Remembering
+// the width lets a user keep the density they chose.
+const THUMB_STORAGE_KEY = "thumbnail_width";
+const savedThumbWidth = Number(getStorageItem(THUMB_STORAGE_KEY));
+const gridItemWidth = ref(clampThumb(savedThumbWidth));
 const similaritySourceFile = ref<ImageFile | null>(null);
 const rawSimilarityFiles = shallowRef<ImageFile[]>([]);
 const semanticSearchFiles = shallowRef<ImageFile[]>([]);
@@ -2714,16 +2721,21 @@ async function onOrganizeLibrary(scope: "current" | "all") {
   }
 }
 
+function setThumbWidth(next: number) {
+  gridItemWidth.value = clampThumb(next);
+  setStorageItem(THUMB_STORAGE_KEY, String(gridItemWidth.value));
+}
+
 function onZoomIn() {
-  gridItemWidth.value = Math.min(360, gridItemWidth.value + 20);
+  setThumbWidth(gridItemWidth.value + 20);
 }
 
 function onZoomOut() {
-  gridItemWidth.value = Math.max(130, gridItemWidth.value - 20);
+  setThumbWidth(gridItemWidth.value - 20);
 }
 
 function onResetZoom() {
-  gridItemWidth.value = 200;
+  setThumbWidth(DEFAULT_THUMB_WIDTH);
 }
 </script>
 
@@ -2935,11 +2947,12 @@ function onResetZoom() {
             <div v-if="viewMode !== 'table'" class="zoom-slider-wrapper" :title="t.preview.zoomGrid">
               <span class="zoom-icon small">▪</span>
               <input
-                v-model.number="gridItemWidth"
+                :value="gridItemWidth"
                 type="range"
-                min="130"
-                max="360"
-                step="10"
+                :min="gridTokens.thumbMin"
+                :max="gridTokens.thumbMax"
+                step="8"
+                @input="setThumbWidth(Number(($event.target as HTMLInputElement).value))"
                 class="zoom-slider"
                 :aria-label="t.preview.zoomGrid"
               />
@@ -3753,9 +3766,9 @@ function onResetZoom() {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px dashed var(--color-accent, #8b5cf6);
+  border: 2px dashed var(--om-signal-action);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--color-accent, #8b5cf6) 12%, transparent);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   pointer-events: none;
 }
 
@@ -3765,11 +3778,11 @@ function onResetZoom() {
   gap: 8px;
   padding: 10px 16px;
   border-radius: 10px;
-  background: var(--color-bg-primary, #14141a);
-  color: var(--color-text-primary, #e5e7eb);
+  background: var(--color-bg-primary, var(--om-bg-panel));
+  color: var(--color-text-primary, var(--om-text-primary));
   font-size: 13px;
   font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px var(--om-shadow);
 }
 
 .capture-drop-icon { font-size: 16px; }
@@ -3797,7 +3810,7 @@ function onResetZoom() {
   border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
   border-radius: 8px;
   background: color-mix(in srgb, var(--color-bg-secondary) 94%, transparent);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 30px var(--om-shadow);
   color: var(--color-text-primary);
   font-size: 0.78rem;
   transform: translateX(-50%);
@@ -3859,8 +3872,8 @@ function onResetZoom() {
   align-items: center;
   justify-content: space-between;
   padding: 6px 14px;
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
-  border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--om-signal-action) 15%, transparent), color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  border-bottom: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   gap: 12px;
   animation: fadeIn 0.2s ease;
   flex-shrink: 0;
@@ -3890,7 +3903,7 @@ function onResetZoom() {
 
 .similarity-control-label {
   font-size: 0.74rem;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
   user-select: none;
   display: flex;
@@ -3900,21 +3913,21 @@ function onResetZoom() {
 
 .similarity-threshold-val {
   font-weight: 700;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   min-width: 40px;
 }
 
 .similarity-slider {
-  accent-color: #6366f1;
+  accent-color: var(--om-content-cyan-on-dark);
   width: 90px;
   height: 4px;
   cursor: pointer;
 }
 
 .similarity-limit-select {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(99, 102, 241, 0.4);
-  color: #e2e8f0;
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
+  color: var(--om-text-primary);
   border-radius: 4px;
   font-size: 0.72rem;
   padding: 2px 6px;
@@ -3924,20 +3937,20 @@ function onResetZoom() {
 }
 
 .similarity-limit-select:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .similarity-badge {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #a5b4fc;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
 }
 
 .similarity-file-name {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-on-accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3946,14 +3959,14 @@ function onResetZoom() {
 
 .similarity-count {
   font-size: 0.74rem;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
 }
 
 .similarity-exit-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #f1f5f9;
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 20%, transparent);
+  color: var(--om-text-primary);
   border-radius: 5px;
   padding: 3px 8px;
   font-size: 0.72rem;
@@ -3965,8 +3978,8 @@ function onResetZoom() {
 }
 
 .similarity-exit-btn:hover {
-  background: rgba(239, 68, 68, 0.85);
-  border-color: rgba(239, 68, 68, 0.9);
-  color: #fff;
+  background: color-mix(in srgb, var(--om-status-danger) 85%, transparent);
+  border-color: color-mix(in srgb, var(--om-status-danger) 90%, transparent);
+  color: var(--color-on-accent);
 }
 </style>

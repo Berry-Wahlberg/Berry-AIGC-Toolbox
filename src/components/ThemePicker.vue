@@ -6,11 +6,13 @@ defineProps<{ modelValue: AppTheme }>();
 const emit = defineEmits<{ "update:modelValue": [theme: AppTheme] }>();
 const name = useId();
 const choices = [
-  { theme: "system", label: "themeSystem", colors: ["#f1f5f9", "#18181c", "#6366f1"] },
-  { theme: "midnight", label: "themeMidnight", colors: ["#0d0d10", "#222228", "#6366f1"] },
-  { theme: "graphite", label: "themeGraphite", colors: ["#1b1c1f", "#383c42", "#12b5cb"] },
-  { theme: "violet", label: "themeViolet", colors: ["#21172d", "#3c2b52", "#a78bfa"] },
-  { theme: "light", label: "themeLight", colors: ["#f8fafc", "#e2e8f0", "#4f46e5"] },
+  // Swatches name the depth and the accent each theme resolves to. Violet is
+  // retired: a stored preference degrades to the brand default, so it is not
+  // offered as a choice.
+  { theme: "system", label: "themeSystem", colors: ["#F0F2F5", "#18181D", "#12B5CB"] },
+  { theme: "midnight", label: "themeMidnight", colors: ["#0B0B0E", "#1E1E24", "#12B5CB"] },
+  { theme: "graphite", label: "themeGraphite", colors: ["#1E1E24", "#33333D", "#94A3B8"] },
+  { theme: "light", label: "themeLight", colors: ["#FAFBFC", "#E8EAEF", "#0C6F7C"] },
 ] as const;
 </script>
 <template>
@@ -28,7 +30,7 @@ const choices = [
 .theme-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .theme-choice.selected { border-color: var(--color-accent); background: var(--color-bg-active); }
 .theme-choice:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.theme-swatch { width: 56px; height: 36px; border: 1px solid #94a3b855; border-radius: 4px; display: flex; overflow: hidden; }
+.theme-swatch { width: 56px; height: 36px; border: 1px solid var(--om-line-strong); border-radius: 4px; display: flex; overflow: hidden; }
 .theme-swatch > span { width: 16px; }
 .theme-swatch i { width: 20px; height: 5px; margin: 9px 0 0 8px; border-radius: 2px; }
 </style>

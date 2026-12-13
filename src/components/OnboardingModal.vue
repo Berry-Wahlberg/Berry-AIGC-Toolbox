@@ -292,7 +292,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   z-index: 400;
   display: flex;
@@ -308,7 +308,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   max-height: 90vh;
   border-radius: 14px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -353,7 +353,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .modal-header {
   padding: 1.5rem 1.8rem 1rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+  border-bottom: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -363,8 +363,8 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .header-badge {
   font-size: 0.75em;
   font-weight: 600;
-  background: rgba(47, 111, 237, 0.15);
-  color: #2f6fed;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 0.2rem 0.6rem;
   border-radius: 20px;
   margin-bottom: 0.5rem;
@@ -379,15 +379,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .header-subtitle {
   margin: 0.4rem 0 0;
   font-size: 0.88em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
   padding: 0.6rem 1.2rem;
   font-size: 0.85em;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -416,7 +416,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(47, 111, 237, 0.12);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -431,7 +431,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .feature-info p {
   margin: 0.2rem 0 0;
   font-size: 0.82em;
-  color: #888;
+  color: var(--om-text-muted);
   line-height: 1.35;
 }
 
@@ -443,13 +443,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .step-intro p {
   margin: 0 0 1rem;
   font-size: 0.82em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .section-label {
   font-size: 0.78em;
   text-transform: uppercase;
-  color: #888;
+  color: var(--om-text-muted);
   letter-spacing: 0.04em;
   font-weight: 600;
   display: block;
@@ -469,15 +469,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   gap: 0.8rem;
   padding: 0.6rem 0.8rem;
   border-radius: 8px;
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  background: rgba(128, 128, 128, 0.05);
+  border: 1px solid var(--om-line-rule);
+  background: var(--om-line-rule);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .source-option.active {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.1);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
 }
 
 .radio-indicator .dot {
@@ -485,13 +485,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 2px solid rgba(128, 128, 128, 0.6);
+  border: 2px solid var(--om-line-strong);
 }
 
 .radio-indicator .dot.on {
-  border-color: #2f6fed;
-  background: #2f6fed;
-  box-shadow: inset 0 0 0 2px #fff;
+  border-color: var(--om-signal-action);
+  background: var(--om-signal-action);
+  box-shadow: inset 0 0 0 2px var(--om-paper-50);
 }
 
 .source-text {
@@ -508,15 +508,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .source-title .badge {
   font-size: 0.7em;
-  background: rgba(47, 111, 237, 0.2);
-  color: #2f6fed;
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
 }
 
 .source-path {
   font-size: 0.75em;
-  color: #777;
+  color: var(--om-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -533,8 +533,8 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   min-width: 0;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.85em;
@@ -542,14 +542,14 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 @media (prefers-color-scheme: light) {
   .path-group input {
-    background: #fff;
+    background: var(--om-paper-50);
   }
 }
 
 .btn-browse {
   padding: 0.5rem 0.8rem;
   border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -559,7 +559,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .hint {
   font-size: 0.75em;
-  color: #888;
+  color: var(--om-text-muted);
   margin-top: 0.25rem;
   display: block;
 }
@@ -567,7 +567,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .empty-detected {
   text-align: center;
   padding: 1.5rem 0;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .empty-icon {
@@ -593,7 +593,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .ready-pane p {
   margin: 0.4rem 0 1.2rem;
   font-size: 0.85em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .ready-tips {
@@ -613,8 +613,8 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .tip-item kbd {
-  background: rgba(128, 128, 128, 0.2);
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-strong);
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
   font-family: inherit;
@@ -629,13 +629,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.8rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.15);
+  border-top: 1px solid var(--om-line-rule);
 }
 
 .btn-skip {
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -661,13 +661,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .btn-back {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 500;
 }

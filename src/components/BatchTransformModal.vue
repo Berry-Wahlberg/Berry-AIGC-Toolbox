@@ -586,7 +586,7 @@ async function handleStartTransform() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -604,7 +604,7 @@ async function handleStartTransform() {
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -663,8 +663,8 @@ async function handleStartTransform() {
 }
 
 .managed-badge {
-  background: var(--color-accent-subtle, rgba(99, 102, 241, 0.15));
-  color: var(--color-accent, #6366f1);
+  background: var(--color-accent-subtle, color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  color: var(--om-signal-action);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -729,7 +729,7 @@ async function handleStartTransform() {
 .value-badge {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-accent, #6366f1);
+  color: var(--om-signal-action);
 }
 
 .lossless-badge {
@@ -755,11 +755,11 @@ async function handleStartTransform() {
 
 .form-select:focus,
 .form-input:focus {
-  border-color: var(--color-accent, #6366f1);
+  border-color: var(--om-signal-action);
 }
 
 .form-range {
-  accent-color: var(--color-accent, #6366f1);
+  accent-color: var(--om-signal-action);
   cursor: pointer;
   height: 20px;
 }
@@ -787,13 +787,13 @@ async function handleStartTransform() {
 }
 
 .disposition-card.selected {
-  border-color: var(--color-accent, #6366f1);
-  background: var(--color-accent-subtle, rgba(99, 102, 241, 0.08));
+  border-color: var(--om-signal-action);
+  background: var(--color-accent-subtle, color-mix(in srgb, var(--om-signal-action) 8%, transparent));
 }
 
 .radio-input {
   margin-top: 0.2rem;
-  accent-color: var(--color-accent, #6366f1);
+  accent-color: var(--om-signal-action);
   cursor: pointer;
 }
 
@@ -822,7 +822,7 @@ async function handleStartTransform() {
   background: var(--color-bg-tertiary);
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border-left: 3px solid var(--color-accent, #6366f1);
+  border-left: 3px solid var(--om-signal-action);
   line-height: 1.35;
 }
 
@@ -854,7 +854,7 @@ async function handleStartTransform() {
 
 .progress-fill {
   height: 100%;
-  background: var(--color-accent, #6366f1);
+  background: var(--om-signal-action);
   border-radius: 999px;
   transition: width 0.15s ease-out;
 }
@@ -875,9 +875,9 @@ async function handleStartTransform() {
 }
 
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #ef4444;
+  background: color-mix(in srgb, var(--om-status-danger) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
+  color: var(--om-status-danger);
 }
 
 .summary-box {
@@ -890,8 +890,8 @@ async function handleStartTransform() {
 }
 
 .summary-box.success {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: color-mix(in srgb, var(--om-status-success) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 25%, transparent);
   color: var(--color-text-primary);
 }
 
@@ -929,11 +929,11 @@ async function handleStartTransform() {
 }
 
 .text-success {
-  color: #22c55e;
+  color: var(--om-status-success);
 }
 
 .text-danger {
-  color: #ef4444;
+  color: var(--om-status-danger);
 }
 
 .text-muted {
@@ -971,11 +971,11 @@ async function handleStartTransform() {
 }
 
 .btn-primary {
-  background: var(--color-accent, #6366f1);
+  background: var(--om-signal-action);
   border: none;
   border-radius: 6px;
   padding: 0.5rem 1.25rem;
-  color: #ffffff;
+  color: var(--color-on-accent);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;

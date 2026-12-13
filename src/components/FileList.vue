@@ -819,7 +819,7 @@ onUnmounted(() => {
   height: 36px;
   object-fit: cover;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--om-shadow);
   display: block;
 }
 
@@ -835,7 +835,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--om-scrim);
   border: none;
   padding: 0;
   cursor: pointer;
@@ -846,7 +846,7 @@ onUnmounted(() => {
 
 .table-nsfw-overlay:hover,
 .table-nsfw-overlay:focus-visible {
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   outline: 2px solid var(--color-primary);
   outline-offset: -2px;
 }
@@ -864,9 +864,9 @@ onUnmounted(() => {
   width: 18px;
   height: 18px;
   border-radius: 3px;
-  background: rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #fff;
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 35%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.65rem;
   display: flex;
   align-items: center;
@@ -886,8 +886,8 @@ onUnmounted(() => {
 
 .table-nsfw-remask-btn:hover,
 .table-nsfw-remask-btn:focus-visible {
-  background: rgba(220, 38, 38, 0.9);
-  border-color: rgba(255, 255, 255, 0.8);
+  background: color-mix(in srgb, var(--om-status-danger) 90%, transparent);
+  border-color: color-mix(in srgb, var(--om-text-primary) 80%, transparent);
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
@@ -898,7 +898,7 @@ onUnmounted(() => {
 }
 
 .thumb-video {
-  background: #000;
+  background: var(--om-bg-inset);
   pointer-events: none;
 }
 
@@ -910,8 +910,8 @@ onUnmounted(() => {
   justify-content: center;
   font-size: 0.7em;
   font-weight: 600;
-  color: #999;
-  background: rgba(0, 0, 0, 0.04);
+  color: var(--om-text-muted);
+  background: var(--om-shadow);
   border-radius: 4px;
 }
 
@@ -919,17 +919,17 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px dashed rgba(239, 68, 68, 0.4);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--om-status-danger) 40%, transparent);
 }
 
 .table-retry-btn {
   width: 22px;
   height: 22px;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.75rem;
   display: flex;
   align-items: center;
@@ -946,9 +946,9 @@ onUnmounted(() => {
 .thumb-pending {
   background: linear-gradient(
     110deg,
-    rgba(255, 255, 255, 0.02) 25%,
-    rgba(255, 255, 255, 0.1) 45%,
-    rgba(255, 255, 255, 0.02) 65%
+    color-mix(in srgb, var(--om-text-primary) 2%, transparent) 25%,
+    color-mix(in srgb, var(--om-text-primary) 10%, transparent) 45%,
+    color-mix(in srgb, var(--om-text-primary) 2%, transparent) 65%
   );
   background-size: 220% 100%;
   animation: table-thumbnail-queue-pulse 1.2s ease-in-out infinite;
@@ -962,7 +962,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .thumb-pending {
     animation: none;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
   }
   .thumb.nsfw-blurred,
   .table-nsfw-overlay,
@@ -980,7 +980,7 @@ onUnmounted(() => {
 
 .date {
   font-size: 0.85em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .prompt {
@@ -1000,12 +1000,12 @@ onUnmounted(() => {
   border-radius: 999px;
   font-size: 0.75em;
   font-weight: 600;
-  background: rgba(47, 111, 237, 0.15);
-  color: #2f6fed;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .none {
-  color: #999;
+  color: var(--om-text-muted);
 }
 
 tbody tr.data-row {
@@ -1014,15 +1014,15 @@ tbody tr.data-row {
 }
 
 tbody tr.data-row:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
 }
 
 tbody tr.row-selected {
-  background: rgba(47, 111, 237, 0.18) !important;
+  background: color-mix(in srgb, var(--om-signal-action) 18%, transparent) !important;
 }
 
 tbody tr.row-multi-selected {
-  background: rgba(47, 111, 237, 0.08);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
 }
 
 .th-checkbox,
@@ -1035,6 +1035,6 @@ tbody tr.row-multi-selected {
 .th-checkbox input,
 .td-checkbox input {
   cursor: pointer;
-  accent-color: #2f6fed;
+  accent-color: var(--om-content-cyan-on-dark);
 }
 </style>

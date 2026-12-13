@@ -70,7 +70,7 @@ const shortcuts = computed(() => [
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -79,15 +79,15 @@ const shortcuts = computed(() => [
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
+  background: var(--bg-surface, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
   border-radius: 12px;
   width: 90%;
   max-width: 580px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px var(--om-shadow);
   color: var(--color-text-primary);
 }
 
@@ -96,7 +96,7 @@ const shortcuts = computed(() => [
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .header-left {
@@ -145,14 +145,14 @@ const shortcuts = computed(() => [
   padding: 8px 12px;
   font-size: 0.8rem;
   color: var(--color-text-secondary);
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .shortcuts-table td {
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
+  border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 5%, transparent));
   font-size: 0.88rem;
 }
 
@@ -170,8 +170,8 @@ const shortcuts = computed(() => [
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #60a5fa;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: var(--om-content-cyan-on-dark);
+  box-shadow: 0 1px 2px var(--om-shadow);
 }
 
 .desc-cell {
@@ -182,7 +182,7 @@ const shortcuts = computed(() => [
   display: flex;
   justify-content: flex-end;
   padding: 14px 20px;
-  border-top: 1px solid var(--border-color, #333);
+  border-top: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .btn {

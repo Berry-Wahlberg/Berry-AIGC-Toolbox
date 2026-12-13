@@ -397,7 +397,7 @@ function handleOpenUpdatesFolder() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -415,7 +415,7 @@ function handleOpenUpdatesFolder() {
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px var(--om-scrim);
   overflow: hidden;
 }
 
@@ -512,21 +512,21 @@ function handleOpenUpdatesFolder() {
 }
 
 .status-icon.success {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
 }
 
 .status-icon.dev {
-  background: var(--badge-cyan-bg, rgba(18, 181, 203, 0.15));
-  color: var(--badge-cyan-text, #155e75);
-  border: 1px solid var(--badge-cyan-border, rgba(18, 181, 203, 0.3));
+  background: var(--badge-cyan-bg, color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
+  border: 1px solid var(--badge-cyan-border, color-mix(in srgb, var(--om-signal-action) 30%, transparent));
 }
 
 .status-icon.error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .state-title {
@@ -545,10 +545,10 @@ function handleOpenUpdatesFolder() {
 }
 
 .error-text {
-  color: #fca5a5;
+  color: var(--om-status-danger);
   font-family: monospace;
   font-size: 0.72rem;
-  background: rgba(239, 68, 68, 0.08);
+  background: color-mix(in srgb, var(--om-status-danger) 8%, transparent);
   padding: 6px 12px;
   border-radius: 6px;
 }
@@ -588,7 +588,7 @@ function handleOpenUpdatesFolder() {
 
 .ver-label {
   font-size: 0.68rem;
-  color: #64748b;
+  color: var(--om-text-muted);
 }
 
 .ver-value {
@@ -598,15 +598,15 @@ function handleOpenUpdatesFolder() {
 }
 
 .ver-value.current {
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
 }
 
 .ver-value.public {
-  color: #a1a1aa;
+  color: var(--om-text-secondary);
 }
 
 .ver-arrow {
-  color: #64748b;
+  color: var(--om-text-muted);
   font-weight: 600;
 }
 
@@ -621,8 +621,8 @@ function handleOpenUpdatesFolder() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, rgba(18, 181, 203, 0.15), rgba(250, 184, 43, 0.1));
-  border: 1px solid rgba(18, 181, 203, 0.3);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--om-signal-action) 15%, transparent), color-mix(in srgb, var(--om-signal-value) 10%, transparent));
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   border-radius: 8px;
   padding: 12px 16px;
 }
@@ -636,8 +636,8 @@ function handleOpenUpdatesFolder() {
 .update-pill {
   font-size: 0.65rem;
   font-weight: 700;
-  background: #12b5cb;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -689,7 +689,7 @@ function handleOpenUpdatesFolder() {
 
 .asset-name {
   font-size: 0.7rem;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 500;
 }
 
@@ -731,7 +731,7 @@ function handleOpenUpdatesFolder() {
 }
 
 .changelog-text :deep(li + li) { margin-top: 0.3em; }
-.changelog-text :deep(a) { color: var(--accent-color, #12b5cb); text-decoration: underline; }
+.changelog-text :deep(a) { color: var(--accent-color, var(--om-content-cyan-on-dark)); text-decoration: underline; }
 .changelog-text :deep(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
 .changelog-text :deep(code) { background: var(--color-bg-secondary); padding: 0.1em 0.3em; border-radius: 3px; }
 .changelog-text :deep(pre) { overflow-x: auto; padding: 0.7em; background: var(--color-bg-secondary); }
@@ -773,22 +773,22 @@ function handleOpenUpdatesFolder() {
 }
 
 .btn.primary {
-  background: #12b5cb;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 500;
 }
 
 .btn.primary:hover {
-  background: #0e9aa7;
+  background: var(--om-signal-action);
 }
 
 .btn.install-btn {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--om-status-success), var(--om-status-success));
   font-weight: 600;
 }
 
 .btn.install-btn:hover {
-  background: linear-gradient(135deg, #059669, #047857);
+  background: linear-gradient(135deg, var(--om-status-success), var(--om-status-success));
 }
 
 .btn:disabled {
@@ -801,8 +801,8 @@ function handleOpenUpdatesFolder() {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: color-mix(in srgb, var(--om-status-success) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 25%, transparent);
   border-radius: 8px;
   padding: 10px 14px;
 }
@@ -815,7 +815,7 @@ function handleOpenUpdatesFolder() {
 .notice-text {
   font-size: 0.76rem;
   line-height: 1.45;
-  color: var(--color-success, #10b981);
+  color: var(--color-success, var(--om-status-success));
 }
 
 /* Download Progress Card */
@@ -830,9 +830,9 @@ function handleOpenUpdatesFolder() {
 }
 
 .download-error-line {
-  color: #f87171;
+  color: var(--om-status-danger);
   font-size: 0.76rem;
-  background: rgba(239, 68, 68, 0.1);
+  background: color-mix(in srgb, var(--om-status-danger) 10%, transparent);
   padding: 6px 10px;
   border-radius: 6px;
 }
@@ -858,7 +858,7 @@ function handleOpenUpdatesFolder() {
 .progress-speed {
   font-size: 0.74rem;
   font-family: monospace;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
 }
 
 .progress-bar-track {
@@ -871,7 +871,7 @@ function handleOpenUpdatesFolder() {
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #12b5cb, #38bdf8);
+  background: linear-gradient(90deg, var(--om-signal-action), var(--om-content-cyan-on-dark));
   border-radius: 999px;
   transition: width 0.2s ease-out;
 }
@@ -903,8 +903,8 @@ function handleOpenUpdatesFolder() {
 }
 
 .ready-badge {
-  background: #10b981;
-  color: #ffffff;
+  background: var(--om-status-success);
+  color: var(--color-on-accent);
   font-weight: 700;
   font-size: 0.75rem;
   width: 20px;
@@ -918,7 +918,7 @@ function handleOpenUpdatesFolder() {
 .ready-text {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #10b981;
+  color: var(--om-status-success);
 }
 
 .install-mode-notice {

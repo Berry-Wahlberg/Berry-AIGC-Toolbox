@@ -80,5 +80,5 @@ input[type="number"] { width: 80px; padding: 6px; color: var(--color-text); back
 dl { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr); gap: 8px 16px; font-size: .85rem; }
 dt { color: var(--color-text-muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
-.automatic-error { color: var(--color-danger, #f87171); overflow-wrap: anywhere; }
+.automatic-error { color: var(--color-danger, var(--om-status-danger)); overflow-wrap: anywhere; }
 </style>
