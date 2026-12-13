@@ -243,7 +243,7 @@ Output: `src-tauri/target/release/bundle/`
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera roadmap status at v0.7.1: milestones 1–17 complete or in progress, and milestones 21–23 carrying the 1.0 release" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera roadmap status at v0.8.0: milestones 1–13 and 20–21 complete, milestone 15 and 17 partial, and milestone 23 carrying the 1.0 release" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
 **1.0 is the next package.** Its scope is frozen in [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md): importing an existing **Eagle `.library`**, one Inbox for unfiled references, Smart Folders, folder-level tags, clipboard and drag ingest, a loopback capture endpoint with a Chrome/Edge extension, and sending a reference straight to ComfyUI. It ships as 0.8.0 → 0.9.0 → 1.0.0.

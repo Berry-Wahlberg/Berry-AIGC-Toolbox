@@ -5,67 +5,125 @@ All notable changes to the Omera project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.8.0] - 2026-12-13
+
+The first release on the 1.0 train, and the largest feature release since 0.6.0:
+Eagle `.library` import, an Inbox for unfiled items, Smart Folders, folder-level
+tags, clipboard and drag ingest, the loopback capture endpoint with its browser
+extension, and a reference-to-ComfyUI handoff. Release notes call this a beta; it
+is published as a normal release, never a GitHub prerelease, because the updater
+resolves `releases/latest`.
+
+Milestones 21 and 22 were planned as 0.8.0 and 0.9.0. Their implementation landed
+in one cycle, so this release carries both sets of features: the organization
+layer (Eagle import, Inbox, Smart Folders, folder tags, clipboard and drag
+ingest) and the reference-capture layer (loopback endpoint, browser extension,
+macOS listener entitlement, reference-to-ComfyUI). 0.9.0 therefore carries what
+remains of the 1.0 scope, chiefly the reference-to-generation handoff.
 
 ### Added
 
+- **Eagle `.library` import** ([#457](https://github.com/BerryUIKI/Omera/issues/457)).
+  A read-only `omera-eagle` crate parses Eagle 4's on-disk format — the
+  `metadata.json` folder tree, each item's `<id>.info/metadata.json` and
+  `tags.json` — and copies media into a managed vault before writing any record.
+  A preview classifies every item as imported, duplicate, trashed, unsupported or
+  broken before a single write; re-runs are idempotent on the Eagle item id;
+  drawings and other unsupported containers are reported rather than skipped
+  silently; and the source library is fingerprinted before and after so a write
+  into someone else's data is caught. Eagle `star` 0–5 maps to Omera `rating`
+  1–10, multi-folder items become folder tags, and notes, source URL, tags and
+  palettes are carried across. Covered by a 10,000-item fixture and a
+  byte-identical re-run test.
+- **Inbox for unfiled items** ([#458](https://github.com/BerryUIKI/Omera/issues/458)).
+  An imported, captured or dropped item without a destination is unfiled rather
+  than refused, and the sidebar offers a single triage queue with a bounded
+  count. Removing a folder now files its items into the Inbox instead of
+  deleting them.
+- **Smart Folders** ([#459](https://github.com/BerryUIKI/Omera/issues/459)).
+  Persisted rule-based collections over the existing query grammar, with create,
+  update, duplicate and delete, live sidebar counts, and a per-folder error state
+  instead of a silently empty result when a rule stops parsing.
+- **Folder-level tags** ([#460](https://github.com/BerryUIKI/Omera/issues/460)).
+  Tags attach to folders with opt-in inheritance, so every tag on a nested path
+  applies exactly once. The Inspector separates direct from inherited tags, and
+  the `tag:` token matches both through one grammar. Linked folders on disk are
+  never written.
+- **Clipboard and drag ingest**
+  ([#461](https://github.com/BerryUIKI/Omera/issues/461)). Pasting an image with
+  no text field focused imports it, while pasting into the search bar, a rename
+  field, the prompt editor or any textarea still pastes text. Dropping files
+  opens a keyboard-operable destination list that remembers the last choice and
+  defaults to the Inbox. A drop whose content already exists asks whether to
+  reuse the existing item or keep another copy, and a long batch shows progress
+  with a cancel button instead of blocking the gallery. Content is hashed once on
+  the way in, so the duplicate check costs no second read.
+- **Loopback capture endpoint**
+  ([#462](https://github.com/BerryUIKI/Omera/issues/462),
+  [#465](https://github.com/BerryUIKI/Omera/issues/465)). An `axum` listener on
+  `127.0.0.1` (default port 8724), started only when the user turns capture on.
+  The pairing token is 32 random bytes held in the OS credential store; SQLite
+  keeps only a `keyring:` reference, so a configuration export or cloud snapshot
+  cannot leak it. Requests need the bearer token and an `X-Omera-Version`
+  handshake, bodies are capped at 64 MiB before and during the read, and the
+  declared type must agree with the magic bytes. The URL path refuses loopback,
+  private, link-local, CGNAT, multicast and documentation ranges and re-validates
+  every redirect. Settings → Capture shows the listener state, port, minimum
+  extension version and every pairing with its last-used time; a token can be
+  revoked, which stops it working immediately.
 - **The Omera Capture browser extension**
   ([#463](https://github.com/BerryUIKI/Omera/issues/463)). A Manifest V3
   extension for Chrome and Edge: right-click an image to save it to the library,
   with a destination submenu built from the app's managed vaults. It talks to
   `127.0.0.1` only, falls back to fetching through the page when a host blocks
-  hotlinking, and honours the `srcset` candidate you actually right-clicked. It
-  ships as `omera-capture.zip` with a versioned copy and SHA-256 sums, separate
-  from the signed installers.
+  hotlinking, and honours the `srcset` candidate you actually right-clicked.
+  Permissions are narrow on purpose: `host_permissions` names `127.0.0.1`, there
+  is no `<all_urls>` and no persistent content script, and a fixed manifest `key`
+  keeps the extension id stable so re-packing never needs re-pairing. It ships as
+  `omera-capture.zip` with a versioned copy and SHA-256 sums, uploaded by its own
+  publish step outside the installer signing path.
 - **Send a library image to ComfyUI as a workflow input**
   ([#464](https://github.com/BerryUIKI/Omera/issues/464)). The inspector gains
   *Send as ComfyUI input*: the image is uploaded to ComfyUI's `input/` folder and
   the name is written into the `LoadImage` or ControlNet node you choose, then
   the workflow is queued. The node is never guessed, a workflow without one says
-  so before anything is uploaded, and the library copy is never modified.
-- The Inbox, Smart Folders, folder-level tags, clipboard and drag ingest, and the
-  loopback capture endpoint with pairing tokens (issues
-  [#457](https://github.com/BerryUIKI/Omera/issues/457)–[#462](https://github.com/BerryUIKI/Omera/issues/462),
-  [#465](https://github.com/BerryUIKI/Omera/issues/465)); see
-  [API_CONTRACTS.md](docs/API_CONTRACTS.md) for the capture contract.
-- Freeze the 1.0 scope in
-  [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)
-  and the milestone impact in
-  [docs/OMERA_1.0_MILESTONE_IMPACT.md](docs/OMERA_1.0_MILESTONE_IMPACT.md).
-  1.0 is Eagle `.library` import, one Inbox for unfiled items, Smart Folders,
-  folder-level tags, clipboard and drag ingest, a loopback capture endpoint with
-  a Chrome/Edge extension, and a reference-to-ComfyUI handoff, shipping as
-  0.8.0 → 0.9.0 → 1.0.0.
-- The 1.0 workstreams are tracked as nine issues: Eagle import
-  ([#457](https://github.com/BerryUIKI/Omera/issues/457)), Inbox
-  ([#458](https://github.com/BerryUIKI/Omera/issues/458)), Smart Folders
-  ([#459](https://github.com/BerryUIKI/Omera/issues/459)), folder tags
-  ([#460](https://github.com/BerryUIKI/Omera/issues/460)), clipboard and drag
-  ([#461](https://github.com/BerryUIKI/Omera/issues/461)), the capture endpoint
-  ([#462](https://github.com/BerryUIKI/Omera/issues/462)), the extension
-  ([#463](https://github.com/BerryUIKI/Omera/issues/463)),
-  reference-to-ComfyUI ([#464](https://github.com/BerryUIKI/Omera/issues/464)),
-  and the macOS `network.server` entitlement
-  ([#465](https://github.com/BerryUIKI/Omera/issues/465)).
-- Document the Eagle 4 on-disk format and its field mapping in the 1.0 plan,
-  including the `star` (0–5) to `rating` (1–10) scale change and the
-  multi-folder item mapping.
-- Document Eagle import as a fourth ingress path in
-  [docs/INGESTION_AND_STACKING.md](docs/INGESTION_AND_STACKING.md).
+  so before anything is uploaded, and the library copy is never modified. A
+  regression test runs the whole path against a local ComfyUI-shaped fixture.
+- **Organization schema, v20 and v21.** v20 rebuilds `files` with a nullable,
+  `ON DELETE SET NULL` `folder_id` and adds `folders.parent_id`,
+  `folders.inherit_tags`, `folder_tags`, `smart_folders`, `files.notes`,
+  `files.source_url` and an indexed `files.content_hash`. The rebuild suspends
+  foreign keys and verifies `foreign_key_check` afterwards, so the table swap
+  cannot cascade child rows away. v21 adds `files.source_title`,
+  `files.captured_at`, `files.capture_channel` and the `capture_pairings` table,
+  which stores only a keyring reference to each token.
 
 ### Changed
 
-- `docs/ROADMAP.md` now declares 1.0 as the next package, adds Milestones
-  21–23, and moves Milestones 18–19 behind it, with color analytics first.
+- The IPC inventory generator now reads commands from the focused modules beside
+  `commands.rs`, so moving a command out of that file no longer drops it from the
+  generated documentation. The registry reads 198 commands.
+- `docs/ROADMAP.md` declares 1.0 as the next package, adds Milestones 21–23, and
+  moves Milestones 18–19 behind it, with color analytics first.
 - The English, Japanese, Simplified Chinese and Traditional Chinese READMEs
   describe the 1.0 scope instead of the retired "Milestones 18–19 are next"
   caption, and no longer cite v0.5.0 as the roadmap state.
 - `docs/DELIVERY_ROADMAP.md` gains Phase 7 for the 1.0 train;
   `docs/SIGNED_UPDATES.md` and `docs/RELEASING.md` record the per-release
-  acceptance rule, the no-prerelease rule for 0.8.0/0.9.0, and the separation
-  of the extension zip from the installer signing path.
+  acceptance rule, the no-prerelease rule for 0.8.0/0.9.0, and the separation of
+  the extension zip from the installer signing path.
 - `site/privacy.html` discloses the optional loopback listener, the browser
   extension's data handling, and the `network.server` entitlement.
+- The 1.0 scope is frozen in
+  [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)
+  with its milestone impact in
+  [docs/OMERA_1.0_MILESTONE_IMPACT.md](docs/OMERA_1.0_MILESTONE_IMPACT.md), and
+  the nine workstreams are tracked as issues
+  [#457](https://github.com/BerryUIKI/Omera/issues/457)–[#465](https://github.com/BerryUIKI/Omera/issues/465).
+  The Eagle 4 on-disk format and its `star` (0–5) to `rating` (1–10) mapping are
+  documented there, and Eagle import joins
+  [docs/INGESTION_AND_STACKING.md](docs/INGESTION_AND_STACKING.md) as a fourth
+  ingress path.
 
 ### Fixed
 
@@ -78,6 +136,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   credential-store preservation and a per-platform restart-and-reopen check were
   not itemised in that report and remain unrecorded. See
   [docs/SIGNED_UPDATES.md](docs/SIGNED_UPDATES.md).
+
+### Compatibility
+
+- Database schema moves from v19 to v21. Both migrations apply automatically on
+  first launch; the v20 rebuild keeps existing folders, files and child rows, and
+  an item that loses its folder becomes unfiled rather than deleted.
+- Application identity, signing trust and the Windows runtime floor are
+  unchanged. Pre-1.0 legacy "Berry" discovery/import and separately confirmed
+  legacy cleanup remain supported.
+- The capture listener is off by default: no socket is opened and no credential
+  is created until the user enables it in Settings → Capture. The macOS builds
+  carry `com.apple.security.network.server` so the listener can bind under the App
+  Sandbox.
+- Validation limits: the 10,000-item Eagle fixture is synthetic, and the three
+  sampled real libraries were used to derive the field mapping rather than
+  re-imported in CI. The extension was exercised against local fixtures; its
+  manual matrix (Chrome and Edge, a hotlink-protected image, `srcset` selection,
+  duplicate, revoked token, a 70 MiB file, the app closed mid-save) has not been
+  recorded. The installed-update matrix restarts for this train: 0.7.1 → 0.8.0
+  has not yet been accepted on any platform, and the motion-score real-media
+  measurements and the measured storage-evolution work remain open.
 
 ## [0.7.1] - 2026-12-13
 

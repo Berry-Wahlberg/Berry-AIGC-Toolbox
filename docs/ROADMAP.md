@@ -199,25 +199,25 @@ Flux.1 / SD3.5 parsing and Civitai integration shipped in v0.5.0. The interactiv
   - Still pending: remote output transfer, reconnect history replay (outputs missed while disconnected), video/custom-node output descriptors, move pipelines and cleanup, and queue-worker isolation.
 - [x] **Prompt Diff & Matrix Workbench**: Select A/B images in comparison mode; compare positive/negative and optional dual text-encoder prompts, explicit weights `(keyword:1.2)`, seeds, models, samplers and other generation parameters. Full details load on demand; long text has bounded section fallback and display limits.
 
-### 🚧 Milestone 21: Library Continuity — Eagle import and organization (1.0, ships as 0.8.0)
+### ✅ Milestone 21: Library Continuity — Eagle import and organization (shipped as v0.8.0)
 
 Scope, field mapping and acceptance: [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) §6 and [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md).
 
-- [ ] **Eagle `.library` import**: Read-only parsing of the Eagle 4 on-disk format (`metadata.json` folder tree, per-item `<id>.info/metadata.json`, `tags.json`), preview before write, idempotent re-runs keyed on the Eagle item id, rollback, and a byte-identical source library afterwards. Unfiled items land in Inbox; encrypted folders, trashed items and unsupported containers are reported rather than skipped silently. Rating scale maps Eagle `star` 0–5 to Omera's 1–10.
-- [ ] **Inbox**: A single triage queue for imported unfiled items, web captures, ComfyUI outputs and dropped files.
-- [ ] **Smart Folders**: Persisted rule-based collections over the existing query grammar, with sidebar counts and live refresh.
-- [ ] **Folder-level tags**: Folder tags, opt-in inheritance, bulk rename/merge/delete, with no writes to linked folders on disk.
-- [ ] **Clipboard and drag ingest**: Paste an image or a file list, drop onto the gallery, destination picker, and duplicate detection through a stored content hash.
-- [ ] **Schema v20**: `folders.parent_id`, `folders.inherit_tags`, `folder_tags`, `smart_folders`, `files.notes`, `files.source_url`, `files.content_hash`.
+- [x] **Eagle `.library` import**: Read-only parsing of the Eagle 4 on-disk format (`metadata.json` folder tree, per-item `<id>.info/metadata.json`, `tags.json`), preview before write, idempotent re-runs keyed on the Eagle item id, an `eagle_import_reset` that clears the import markers so a re-run reclassifies every item, and a byte-identical source library afterwards. Unfiled items land in Inbox; encrypted folders, trashed items and unsupported containers are reported rather than skipped silently. Rating scale maps Eagle `star` 0–5 to Omera's 1–10.
+- [x] **Inbox**: A single triage queue for imported unfiled items, web captures, ComfyUI outputs and dropped files.
+- [x] **Smart Folders**: Persisted rule-based collections over the existing query grammar, with sidebar counts and live refresh.
+- [x] **Folder-level tags**: Folder tags with opt-in inheritance and a direct-versus-inherited split in the Inspector, with no writes to linked folders on disk. Bulk tag rename/merge was not part of the shipped scope and remains under tag management.
+- [x] **Clipboard and drag ingest**: Paste an image or a file list, drop onto the gallery, destination picker, and duplicate detection through a stored content hash.
+- [x] **Schema v20**: `folders.parent_id`, `folders.inherit_tags`, `folder_tags`, `smart_folders`, `files.notes`, `files.source_url`, `files.content_hash`.
 
-### 🚧 Milestone 22: Reference Capture (1.0, ships as 0.9.0)
+### 🟡 Milestone 22: Reference Capture (shipped as v0.8.0, except reference to generation)
 
-- [ ] **Loopback capture endpoint**: `127.0.0.1`-only service with a per-install pairing token stored in the OS credential store, `/v1/capture`, a 64 MiB cap, content-type sniffing, an SSRF guard for URL fallback, a version handshake, and managed-vault-only writes.
-- [ ] **Chrome/Edge MV3 extension**: Right-click image save, destination submenu, page toast, source metadata, a fixed manifest `key`, and a packaged zip published as a separate release asset with SHA-256.
-- [ ] **macOS `network.server` entitlement**: Required for the listener to bind under the App Sandbox on the notarized DMG; added behind a Settings toggle that defaults to off.
-- [ ] **Schema v21**: `files.source_title`, `files.captured_at`, `files.capture_channel`.
-- [ ] **Reference to ComfyUI**: Upload a captured, imported or selected reference to the ComfyUI input directory and inject it into the selected workflow as an input or ControlNet image. This needs a new image-upload path; `send_to_comfyui` only submits workflow JSON to `/prompt`.
-- [ ] **Reference to generation** is the piece that makes 1.0 more than parity: without it the release is import plus capture plus organizing.
+- [x] **Loopback capture endpoint**: `127.0.0.1`-only service with a per-install pairing token stored in the OS credential store, `/v1/capture`, a 64 MiB cap, content-type sniffing, an SSRF guard for URL fallback, a version handshake, and managed-vault-only writes.
+- [x] **Chrome/Edge MV3 extension**: Right-click image save, destination submenu, page toast, source metadata, a fixed manifest `key`, and a packaged zip published as a separate release asset with SHA-256.
+- [x] **macOS `network.server` entitlement**: Required for the listener to bind under the App Sandbox on the notarized DMG; added behind a Settings toggle that defaults to off.
+- [x] **Schema v21**: `files.source_title`, `files.captured_at`, `files.capture_channel`.
+- [x] **Reference to ComfyUI**: Upload a captured, imported or selected reference to the ComfyUI input directory and inject it into the selected workflow as an input or ControlNet image. This needs a new image-upload path; `send_to_comfyui` only submits workflow JSON to `/prompt`.
+- [ ] **Reference to generation** (carried into 0.9.0) is the piece that makes 1.0 more than parity: without it the release is import plus capture plus organizing.
 
 ### 🚧 Milestone 23: 1.0 Qualification (no new features, ships as 1.0.0)
 
