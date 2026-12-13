@@ -213,4 +213,21 @@ test("Semantic search and find_similar consumers guard against stale responses i
     /if \(isSemanticSearch\.value\) \{\s*if \(!q\) return;\s*const offset = nextGalleryOffset\.value;/s,
     "loadMoreFiles must page semantic results with the semantic offset",
   );
+
+  // The semantic scope carries the drawer's filters but not the query text.
+  assert.match(
+    appSource,
+    /return semanticScope\(\{\s*\.\.\.targetCriteria\(activeTarget\.value, folders\.value, \{/s,
+    "currentPagedCriteria must merge the active drawer criteria into the scope",
+  );
+  assert.match(
+    appSource,
+    /if \(!isSemanticSearch\.value\) return criteria;\s*return \{ \.\.\.criteria, text: null, prompt: null, negative_prompt: null \};/s,
+    "semanticScope must drop the structured text terms parsed from the semantic query",
+  );
+  assert.match(
+    appSource,
+    /activeCriteria\.value = criteria;\s*if \(isSemanticSearch\.value\) \{/s,
+    "applying drawer filters in semantic mode must not overwrite the semantic query",
+  );
 });
