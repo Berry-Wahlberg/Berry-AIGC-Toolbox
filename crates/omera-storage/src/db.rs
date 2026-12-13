@@ -124,6 +124,13 @@ impl PartialOrd for RankedMatch {
     }
 }
 
+/// Containers the CLIP/SigLIP indexer can decode and embed.
+///
+/// Used by both the unindexed selection and the index statistics so the
+/// progress ratio cannot exceed 100% on libraries that also hold video or
+/// AVIF rows, which are intentionally outside the image embedding population.
+const EMBEDDABLE_CONTAINERS_SQL: &str = "container IN ('png', 'jpg', 'webp')";
+
 /// SQL that inserts or updates a file row keyed by its unique path.
 const UPSERT_FILE_SQL: &str =
     "INSERT INTO files (folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel)
@@ -3486,6 +3493,67 @@ impl Database {
         query: &[f32],
         limit: usize,
     ) -> Result<Vec<SimilarityMatch>, DatabaseError> {
+        self.search_similar_files_in_scope(model_id, query, None, limit)
+    }
+
+    /// Count embeddings for `model_id` that fall inside an optional scope.
+    ///
+    /// This is the exact size of the ranked candidate set, used to report a real
+    /// total and `has_more` for semantic pages without a second full scan.
+    pub fn count_similar_candidates_in_scope(
+        &self,
+        model_id: &str,
+        scope: Option<&SearchCriteria>,
+    ) -> Result<usize, DatabaseError> {
+        if model_id.trim().is_empty() {
+            return Err(DatabaseError::BlankModelId);
+        }
+
+        let mut scope_params: Vec<rusqlite::types::Value> = Vec::new();
+        let scope_clause = match scope {
+            Some(criteria) => {
+                let (conditions, params) = Self::build_search_filter_conditions(criteria);
+                scope_params = params;
+                if conditions.is_empty() {
+                    String::new()
+                } else {
+                    format!(
+                        " AND file_id IN (SELECT id FROM files WHERE {})",
+                        conditions.join(" AND ")
+                    )
+                }
+            }
+            None => String::new(),
+        };
+
+        let sql = format!(
+            "SELECT COUNT(*) FROM file_embeddings WHERE model_id = ?1{scope_clause}"
+        );
+        let mut bind: Vec<rusqlite::types::Value> =
+            vec![rusqlite::types::Value::Text(model_id.to_string())];
+        bind.extend(scope_params);
+        let count: i64 = self
+            .conn
+            .query_row(&sql, rusqlite::params_from_iter(bind), |row| row.get(0))?;
+        Ok(count as usize)
+    }
+
+    /// Search for files similar to `query` inside an optional `SearchCriteria` scope.
+    ///
+    /// `scope` is compiled with the same predicate builder the gallery uses, so a
+    /// semantic query inside a folder, album, tag or the Inbox ranks only rows
+    /// that the structured search would return. `limit` is the number of ranked
+    /// matches requested; the caller pages over them by slicing the result.
+    ///
+    /// The scan stays exact (no vector index): every embedding for `model_id` in
+    /// scope is scored, so recall is unaffected by the scope predicate.
+    pub fn search_similar_files_in_scope(
+        &self,
+        model_id: &str,
+        query: &[f32],
+        scope: Option<&SearchCriteria>,
+        limit: usize,
+    ) -> Result<Vec<SimilarityMatch>, DatabaseError> {
         if model_id.trim().is_empty() {
             return Err(DatabaseError::BlankModelId);
         }
@@ -3510,10 +3578,31 @@ impl Database {
             return Err(DatabaseError::ZeroVectorNorm);
         }
 
-        let mut stmt = self.conn.prepare_cached(
-            "SELECT file_id, dimensions, embedding FROM file_embeddings WHERE model_id = ?1",
-        )?;
-        let mut rows = stmt.query([model_id])?;
+        let mut scope_params: Vec<rusqlite::types::Value> = Vec::new();
+        let scope_clause = match scope {
+            Some(criteria) => {
+                let (conditions, params) = Self::build_search_filter_conditions(criteria);
+                scope_params = params;
+                if conditions.is_empty() {
+                    String::new()
+                } else {
+                    format!(
+                        " AND file_id IN (SELECT id FROM files WHERE {})",
+                        conditions.join(" AND ")
+                    )
+                }
+            }
+            None => String::new(),
+        };
+
+        let sql = format!(
+            "SELECT file_id, dimensions, embedding FROM file_embeddings WHERE model_id = ?1{scope_clause}"
+        );
+        let mut stmt = self.conn.prepare_cached(&sql)?;
+        let mut bind: Vec<rusqlite::types::Value> =
+            vec![rusqlite::types::Value::Text(model_id.to_string())];
+        bind.extend(scope_params);
+        let mut rows = stmt.query(rusqlite::params_from_iter(bind))?;
         let mut matches = BinaryHeap::new();
 
         while let Some(row) = rows.next()? {
@@ -3766,9 +3855,11 @@ impl Database {
             return Err(DatabaseError::BlankModelId);
         }
 
-        let total_count: i64 = self
-            .conn
-            .query_row("SELECT COUNT(*) FROM files", [], |row| row.get(0))?;
+        let total_count: i64 = self.conn.query_row(
+            &format!("SELECT COUNT(*) FROM files WHERE {EMBEDDABLE_CONTAINERS_SQL}"),
+            [],
+            |row| row.get(0),
+        )?;
 
         let indexed_count: i64 = self.conn.query_row(
             "SELECT COUNT(*) FROM file_embeddings WHERE model_id = ?1",
@@ -3811,15 +3902,15 @@ impl Database {
             return Err(DatabaseError::ZeroResultLimit);
         }
 
-        let mut stmt = self.conn.prepare_cached(
+        let mut stmt = self.conn.prepare_cached(&format!(
             "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
              FROM files
-             WHERE container IN ('png', 'jpg', 'webp')
+             WHERE {EMBEDDABLE_CONTAINERS_SQL}
              AND id NOT IN (SELECT file_id FROM file_embeddings WHERE model_id = ?1)
              AND NOT EXISTS (SELECT 1 FROM embedding_failures e WHERE e.file_id = files.id AND e.model_id = ?1 AND e.modified_at = files.modified_at)
              ORDER BY id ASC
-             LIMIT ?2",
-        )?;
+             LIMIT ?2"
+        ))?;
 
         let rows = stmt.query_and_then(rusqlite::params![model_id, limit as i64], Self::map_row)?;
 
@@ -6874,8 +6965,95 @@ mod tests {
     }
 
     #[test]
-    fn independent_embeddings_for_different_models() {
+    fn scoped_similarity_search_ranks_only_rows_in_scope() {
         let db = Database::connect_in_memory().unwrap();
+        let inside = db.add_folder("/scope/inside").unwrap();
+        let outside = db.add_folder("/scope/outside").unwrap();
+        let in_id = db.upsert_file(&image(inside.id, "/scope/inside/a.png")).unwrap();
+        let out_id = db
+            .upsert_file(&image(outside.id, "/scope/outside/b.png"))
+            .unwrap();
+
+        // Identical vectors: only the scope predicate can separate them.
+        db.upsert_file_embedding(in_id, "clip", &[1.0, 0.0]).unwrap();
+        db.upsert_file_embedding(out_id, "clip", &[1.0, 0.0]).unwrap();
+
+        let unscoped = db.search_similar_files("clip", &[1.0, 0.0], 10).unwrap();
+        assert_eq!(unscoped.len(), 2);
+
+        let scope = SearchCriteria {
+            folder_id: Some(inside.id),
+            ..SearchCriteria::default()
+        };
+        let scoped = db
+            .search_similar_files_in_scope("clip", &[1.0, 0.0], Some(&scope), 10)
+            .unwrap();
+        assert_eq!(scoped.len(), 1);
+        assert_eq!(scoped[0].file_id, in_id);
+        assert_eq!(
+            db.count_similar_candidates_in_scope("clip", Some(&scope))
+                .unwrap(),
+            1
+        );
+        assert_eq!(
+            db.count_similar_candidates_in_scope("clip", None).unwrap(),
+            2
+        );
+    }
+
+    #[test]
+    fn source_revision_change_drops_embeddings_for_reindexing() {
+        let db = Database::connect_in_memory().unwrap();
+        let folder = db.add_folder("/revision").unwrap();
+        let file_id = db
+            .upsert_file(&image(folder.id, "/revision/a.png"))
+            .unwrap();
+        db.upsert_file_embedding(file_id, "clip", &[1.0, 0.0]).unwrap();
+        assert_eq!(
+            db.search_similar_files("clip", &[1.0, 0.0], 10)
+                .unwrap()
+                .len(),
+            1
+        );
+
+        // A rescan or transform rewrites size/mtime through the upsert path.
+        let mut changed = image(folder.id, "/revision/a.png");
+        changed.size_bytes = 2;
+        changed.modified_at = 99;
+        db.upsert_file(&changed).unwrap();
+
+        assert!(
+            db.search_similar_files("clip", &[1.0, 0.0], 10)
+                .unwrap()
+                .is_empty(),
+            "the stale vector must not survive a source revision change"
+        );
+        assert_eq!(
+            db.get_unindexed_files("clip", 10).unwrap().len(),
+            1,
+            "the file must be queued for re-embedding"
+        );
+    }
+
+    #[test]
+    fn index_stats_ignore_non_embeddable_containers() {
+        let db = Database::connect_in_memory().unwrap();
+        let folder = db.add_folder("/stats").unwrap();
+        db.upsert_file(&image(folder.id, "/stats/a.png")).unwrap();
+        let mut video = image(folder.id, "/stats/b.mp4");
+        video.container = Container::Mp4;
+        db.upsert_file(&video).unwrap();
+
+        let (indexed, total) = db.get_embedding_index_stats("clip").unwrap();
+        assert_eq!(indexed, 0);
+        assert_eq!(
+            total, 1,
+            "video rows are outside the embedding population and must not inflate the total"
+        );
+    }
+
+    #[test]
+    fn independent_embeddings_for_different_models() {        let db = Database::connect_in_memory().unwrap();
         let folder = db.add_folder("/test_folder").unwrap();
         let file_id = db
             .upsert_file(&image(folder.id, "/test_folder/img.png"))
