@@ -127,3 +127,48 @@ export async function sendPromptToWebUI(
     payload,
   });
 }
+
+/** A node in a workflow that can receive an uploaded reference image. */
+export interface ComfyImageNode {
+  id: string;
+  class_type: string;
+  input_key: string;
+  role: "load" | "reference";
+  current?: string;
+}
+
+/** What `send_image_to_comfyui_input` answers, beyond ComfyUI's own body. */
+export interface ComfyInputResponse extends ComfyResponse {
+  /** Name ComfyUI stored the uploaded image under. */
+  omera_input?: string;
+  /** Node the name was written into. */
+  omera_node?: string;
+}
+
+/**
+ * List the nodes in a workflow that can take an uploaded image.
+ *
+ * Throws with a user-facing message when the workflow has none, so the caller
+ * can show the reason instead of opening an empty picker.
+ */
+export async function listComfyImageNodes(workflowJson: string): Promise<ComfyImageNode[]> {
+  return await invoke<ComfyImageNode[]>("comfyui_image_nodes", { workflowJson });
+}
+
+/**
+ * Upload a library image to ComfyUI and queue the workflow with that node
+ * pointing at it. The library file is not modified.
+ */
+export async function sendImageToComfyInput(
+  endpoint: string,
+  fileId: number,
+  workflowJson: string,
+  nodeId: string,
+): Promise<ComfyInputResponse> {
+  return await invoke<ComfyInputResponse>("send_image_to_comfyui_input", {
+    endpoint: endpoint.trim(),
+    fileId,
+    workflowJson,
+    nodeId,
+  });
+}

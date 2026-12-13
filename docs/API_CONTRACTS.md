@@ -607,3 +607,40 @@ are served by an `axum` listener bound to `127.0.0.1` only, started only when
 - **macOS.** The listener requires `com.apple.security.network.server` in
   `src-tauri/Entitlements.plist`; without it the App Sandbox refuses to bind
   even on loopback. See [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
+
+## Sending an image to ComfyUI as a workflow input (#464) — IMPLEMENTED
+
+`comfyui_image_nodes({ workflowJson })` lists the nodes in the workflow that can
+receive an uploaded image: `LoadImage` and image-loader variants in the `load`
+role, ControlNet apply/loader variants in the `reference` role. Each entry is
+`{ id, class_type, input_key, role, current? }`. A graph with none of them is an
+error whose message names the missing node type; the UI shows it instead of an
+empty picker. The node is never guessed — the user picks it.
+
+`send_image_to_comfyui_input({ endpoint, fileId, workflowJson, nodeId })` reads
+the library row's path, uploads the bytes to `{endpoint}/upload/image` (multipart
+field `image`, plus `type=input`), writes the returned name into the chosen
+node's `image` input on a copy of the graph, and submits the result to
+`{endpoint}/prompt`. The answer carries ComfyUI's own body plus
+`omera_input` (the stored name) and `omera_node`.
+
+Contract details:
+
+- **The reference is read-only.** The file and its row are never written, moved
+  or copied; `tests/reference-input.rs` asserts unchanged bytes and mtime.
+- **The image never enters the workflow JSON.** ComfyUI's stored name is the only
+  value that crosses into the graph, so submission size is unaffected by image
+  size. The upload cap is 64 MiB.
+- **The upload name is unique per send** (`omera-<fileId>-<uuid>.<ext>`), so two
+  sends cannot overwrite each other in ComfyUI's `input/` folder.
+- **The chosen node is validated before the upload**, so a workflow that cannot
+  take an image leaves no stray file behind on the ComfyUI side.
+- **The upload answer is constrained**: the name must be a plain file name (no
+  separators, no `..`, no leading dot, no control characters) and any subfolder
+  must stay inside `input/`. A hostile or confused server cannot point the
+  workflow outside its input directory.
+- **Failures name the cause and the endpoint**: unreachable, a rejected upload,
+  a rejected workflow (ComfyUI's 4xx JSON body is read, not discarded as a
+  transport error), or a node that vanished or cannot take an image.
+- No schema change, and no new stored setting: the endpoint is the existing
+  `comfyui_url`.

@@ -323,6 +323,8 @@ pub fn run() {
             commands::auto_stack_images,
             commands::check_generation_service,
             commands::send_to_comfyui,
+            commands::comfyui_image_nodes,
+            commands::send_image_to_comfyui_input,
             commands::start_comfyui_monitor,
             commands::stop_comfyui_monitor,
             commands::send_to_webui,

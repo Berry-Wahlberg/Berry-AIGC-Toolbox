@@ -3651,6 +3651,7 @@ dependencies = [
  "mockito",
  "serde",
  "serde_json",
+ "tempfile",
  "tungstenite",
  "ureq 2.12.1",
  "url",
