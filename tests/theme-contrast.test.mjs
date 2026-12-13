@@ -60,8 +60,8 @@ test("SortBar.vue uses theme variables instead of hardcoded dark colors", () => 
   const vue = read("src", "components", "SortBar.vue");
   const sortSelectMatch = vue.match(/\.sort-select\s*\{([^}]+)\}/);
   assert.ok(sortSelectMatch, ".sort-select rule should exist");
-  assert.match(sortSelectMatch[1], /background:\s*var\(--color-bg-secondary\)/);
-  assert.match(sortSelectMatch[1], /color:\s*var\(--color-text-primary\)/);
+  assert.match(sortSelectMatch[1], /border:\s*1px solid var\(--om-line-rule\)/);
+  assert.match(sortSelectMatch[1], /color:\s*var\(--om-text-secondary\)/);
 });
 
 test("TitleBar.vue draws the brand mark, not a bitmap logo", () => {

@@ -56,27 +56,28 @@ function toggleDirection() {
 }
 
 .sort-select {
-  font: inherit;
-  font-size: 0.76rem;
-  height: 28px;
-  padding: 0 6px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  background: var(--color-bg-secondary);
-  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  height: 26px;
+  padding: 0 var(--om-space-3);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-rule);
+  background: transparent;
+  color: var(--om-text-secondary);
   cursor: pointer;
   outline: none;
   transition: all 0.12s ease;
 }
 
 .sort-select:hover {
-  background: var(--color-bg-tertiary);
-  border-color: var(--border-color-strong);
+  border-color: var(--om-line-strong);
+  color: var(--om-text-primary);
 }
 
 .sort-select:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
+  outline: 2px solid var(--om-line-focus);
+  outline-offset: 2px;
 }
 
 .sort-select option {

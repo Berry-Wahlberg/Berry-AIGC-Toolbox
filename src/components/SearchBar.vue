@@ -318,34 +318,33 @@ function toggleMode() {
   min-width: 120px;
 }
 
+/* Recessed field: inset fill, hairline; focus adds the ring without changing
+ * the border (a width change would shift the text a pixel). */
 .search-box {
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 0 8px;
+  gap: var(--om-space-3);
+  background: var(--om-bg-inset);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
+  padding: 0 var(--om-space-4);
   height: 30px;
   width: 100%;
-  transition: all 0.15s ease;
+  transition: border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .search-box:focus-within {
-  border-color: color-mix(in srgb, var(--om-signal-action) 50%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--om-signal-action) 15%, transparent);
-  background: var(--color-bg-tertiary);
+  border-color: var(--om-line-strong);
+  outline: 2px solid var(--om-line-focus);
+  outline-offset: 2px;
 }
 
 .search-box.semantic-mode {
   border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
-  background: var(--color-bg-secondary);
 }
 
 .search-box.semantic-mode:focus-within {
   border-color: var(--om-signal-action);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--om-signal-action) 25%, transparent);
-  background: var(--color-bg-tertiary);
 }
 
 .mode-toggle-btn {
@@ -363,8 +362,7 @@ function toggleMode() {
 }
 
 .mode-toggle-btn:hover {
-  background: var(--color-bg-hover);
-  transform: scale(1.05);
+  background: var(--om-bg-hover);
 }
 
 .mode-toggle-btn.active {
