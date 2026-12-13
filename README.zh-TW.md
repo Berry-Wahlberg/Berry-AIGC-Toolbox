@@ -1,14 +1,12 @@
 <div align="center">
 
-# 🍇 Omera
+<img src="docs/brand/assets/logos/omera-primary-on-dark.svg" alt="Omera" width="320">
 
-**專為 AI 圖像創作者與 Prompt 工程師打造的開源資產管理與提示詞工作台**
+**面向 AI 生成影像的本機資產管理與提示詞工作台。**
 
-毫秒級檢索、智慧整理、雙圖對比與批次匯出數以萬計的 AIGC 藝術作品 —— 一切都在極致流暢的本機桌面端完成。
+Omera 為自己硬碟上的十萬張以上生成影像建立索引，讀出每個檔案裡的提示詞與參數，並把工作流交還給 ComfyUI 或 WebUI。預設離線運作，Apache-2.0。
 
-<br/>
-
-**[English](README.md)** | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)** | **[日本語](README.ja.md)**
+**[English](README.md)** | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)** | **[日本語](README.ja.md)** | **[官方網站](https://berryuiki.github.io/Omera/)**
 
 <br/>
 
@@ -18,293 +16,293 @@
 
 <br/>
 
-[![Release](https://img.shields.io/github/v/release/BerryUIKI/Omera?display_name=tag&style=flat-square&color=blue)](https://github.com/BerryUIKI/Omera/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/BerryUIKI/Omera/total?style=flat-square&color=green)](https://github.com/BerryUIKI/Omera/releases)
-[![License](https://img.shields.io/badge/授權-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Website](https://img.shields.io/badge/官方網站-GitHub%20Pages-12b5cb?style=flat-square)](https://berryuiki.github.io/Omera/)
+[![Release](https://img.shields.io/github/v/release/BerryUIKI/Omera?display_name=tag&style=flat-square&labelColor=18181D&color=33333D&label=release)](https://github.com/BerryUIKI/Omera/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/BerryUIKI/Omera/total?style=flat-square&labelColor=18181D&color=33333D&label=downloads)](https://github.com/BerryUIKI/Omera/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-33333D?style=flat-square&labelColor=18181D)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-33333D?style=flat-square&labelColor=18181D)](#downloads)
 
-[![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
-[![Rust](https://img.shields.io/badge/Rust-1.75+-f74c00?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Vue 3](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vue.js&logoColor=white)](https://vuejs.org)
-[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](#-下載安裝)
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gui_preview_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gui_preview_light.svg">
-  <img alt="Omera — 三欄現代工作台" src="docs/screenshots/gui_preview_dark.svg" width="100%">
-</picture>
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-33333D?style=flat-square&labelColor=18181D)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-1.75%2B-33333D?style=flat-square&labelColor=18181D)](https://www.rust-lang.org)
+[![Vue 3](https://img.shields.io/badge/Vue-3-33333D?style=flat-square&labelColor=18181D)](https://vuejs.org)
+[![SQLite](https://img.shields.io/badge/SQLite-WAL-33333D?style=flat-square&labelColor=18181D)](https://sqlite.org)
 
 </div>
 
-<br/>
-
-## 🚀 快速上手
-
-1. **下載安裝** — 前往 **[GitHub Releases 官方發佈頁面](https://github.com/BerryUIKI/Omera/releases/latest)** 下載相應作業系統的安裝檔。
-2. **首次設定** — 選擇應用程式語言和資料庫目錄。檢查找到的 Berry 媒體庫後再匯入，重新啟動後啟用已驗證的快照。清理為選用，並需另行確認。
-3. **加入目錄** — 將 Omera 指向您的 WebUI、ComfyUI 或 NovelAI 輸出目錄。選擇 *外鏈模式*（零拷貝就地引用）或 *AIGC 管線模式*（背景防抖自動收割）。
-4. **瀏覽與創作** — 您的海量圖庫已即時完成索引。打星評分、打標管理、多圖對比、分詞提取與無損匯出皆在指尖。
-
----
-
-## 🆕 v0.5.0 重大更新
-
-> **Flux.1 / SD3.5 參數解析、Civitai 直連整合與 0.5.0 簽章安裝檔** — [閱讀完整更新日誌 →](CHANGELOG.md)
-
-- 🧬 **Flux.1 / SD3.5 參數解析** — 從 A1111/Forge 與 ComfyUI 元數據中提取 Guidance、Distilled CFG Scale、Shift、排程類型以及 CLIP-L / T5-XXL 雙文字編碼器提示詞。
-- 🔎 **Civitai 直連查詢** — 透過 AutoV2/SHA256 反查 Checkpoint 與 LoRA、本機快取預覽卡、標記新版本，並將訓練觸發詞合併到本機 LoRA 詞庫。
-- 🛡️ **簽章發佈** — v0.5.0 提供 Windows、macOS 與 Linux 簽章安裝檔及對應 `.minisig` 檔案。
-- 🎨 **更清晰的生成參數** — 檢查器在全部 7 種語言中展示新增的 Flux/SD3.5 欄位與雙文字編碼器提示詞。
-
----
-
-## ✨ 核心特色
-
-### 🎨 沉浸式三欄現代工作台
-
-- **原生質感無邊框視窗** — 精緻自訂標題列，整合桌面原生選單列（`檔案`、`編輯`、`檢視`、`工具`、`說明`）、視窗拖曳區與精緻控制按鈕。
-- **左側階層導覽列** — 媒體庫快捷入口（全部圖片、我的最愛、敏感內容 18+ 分級）、即時掃描狀態回饋的資料夾目錄樹、彩色標籤庫與智慧相簿。
-- **中央畫廊 — 網格 · 瀑布流 · 清單** — 支援毫秒級渲染數萬張圖像的虛擬捲動體系，Masonry 瀑布流自適應版面配置、平滑縮圖縮放滑桿（130 px – 360 px），以及 ⊞ / ▦ / ☰ 一鍵切換。
-- **自適應穩定欄寬** — 視窗縮放時不拉伸變形卡片，透過動態增減欄數保持視覺密度一致。
-- **右側屬性檢查器** — 大圖預覽卡片、`0~5` 星級盲打評分、收藏切換、分詞高亮標籤與一鍵複製、辨識 LoRA 標籤、生成參數展台及原始 JSON 工作流程折疊檢視器。
-- **全螢幕沉浸燈箱 (Quick Look)** — 按空白鍵（`Space`）或 Enter 瞬間呼叫，支援滾輪平滑縮放、拖曳平移與鍵盤切圖。
-
-### 🔍 全平台 AIGC 元數據無損解析
-
-自動提取並索引正向提示詞、反向提示詞、模型名稱、雜湊、取樣器、步數、CFG、Seed、解析度與完整工作流程 JSON：
-
-| 生成平台 | 解析來源 |
-|:---|:---|
-| **AUTOMATIC1111 / SD.Next** | PNG `tEXt`/`iTXt` parameters 區塊、WebP EXIF |
-| **ComfyUI** | 完整 Prompt 與 Workflow 節點圖 JSON、LoRA 載入器辨識 |
-| **NovelAI** | Comment 與 Description 簽名格式解碼 |
-| **Fooocus / Fooocus-MRE** | 專有參數解析與基底模型提取 |
-| **InvokeAI & EasyDiffusion** | 內嵌元數據與 JSON Sidecar 伴生檔案 |
-| **Flux.1 / SD3.5** | A1111/Forge Guidance 欄位、ComfyUI 雙文字編碼器提示詞 |
-| **Sidecar 伴生文字** | `.txt` 伴生同名元數據文字檔 |
-
-**支援的檔案容器：** PNG · JPG/JPEG · WebP · AVIF · MP4 影片 · WebM 影片
-
-### 🎬 影片與動畫支援
-
-- **AIGC 影片元數據** — 解析 MP4/WebM 容器中的 ComfyUI AnimateDiff、Wan2.1、HunyuanVideo、CogVideoX、LTX-Video 與 SVD 工作流程。
-- **懸浮擦洗** — 在網格與瀑布流卡片上直接拖曳瀏覽影片畫格。
-- **全螢幕播放器** — 循環、0.25x–2x 倍速、逐畫格步進（`.` / `,`）、靜音，並重用共享檢查器。
-- **影片篩選** — 依時長、影格率（FPS）、像素寬高、影片編碼與媒體類型篩選；motion score 篩選仍在規劃中。
-
-### 🗃️ 多模式匯入與智慧連拍堆疊
-
-- **外鏈模式 (External Link)** — 就地索引，零磁碟拷貝佔用。
-- **託管保險庫模式 (Managed Vault)** — 專用應用程式內部儲存空間。
-- **AIGC 管線模式 (Pipeline)** — 自動監聽 WebUI/ComfyUI 輸出目錄並防抖收割入庫。
-- **智慧連拍堆疊** — 基於提示詞相似度與時間窗口，自動聚合相似迭代版本。
-- **互動疊放卡片** — 撲克牌疊放視覺卡片，具數量徽章、行內展開/折疊、設定封面圖（`Alt+S`）、雙圖並排對比（`C`）以及安全交易性合併展開。
-
-### 🧠 本機 AI 智慧引擎
-
-- **本機 CLIP / SigLIP 語意搜尋** — 純本機 ONNX 模型驅動，無需連網即可用自然語言搜尋圖像。
-- **WD14 / Danbooru 動漫自動標註** — 自動反推動漫及寫實風格標籤，支援信賴度閾值調整。
-- **以圖搜圖視覺相似度檢索** — 快速尋找風格、構圖相似的畫面。
-- **LoRA 觸發詞庫與 Civitai 同步** — 掃描 LoRA 模型目錄、合併 Civitai 訓練觸發詞/描述/預覽，並一鍵複製注入觸發詞。
-- **提示詞詞頻與表現洞察** — 正負提示詞關鍵字頻率統計，關聯平均評分表現。
-- **模型庫管理與雜湊反查** — 透過 AutoV2/SHA256 直連 Civitai 查詢、快取預覽卡、顯示版本更新徽章，並支援一鍵模型篩選。
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gui_model_manager_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gui_model_manager_light.svg">
-  <img alt="Omera 模型管理器：Civitai 查詢、預覽快取與版本更新徽章" src="docs/screenshots/gui_model_manager_dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/studio_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/studio_light.png">
+  <img alt="Omera 視窗：左側圖庫導覽，中間虛擬畫廊中一張卡片帶有青色選取環，右側檢查器顯示該影像的提示詞、模型、取樣器、步數、CFG 與種子。" src="docs/screenshots/studio_dark.png" width="100%">
 </picture>
 
-<sub>示意介面 · Civitai 查詢、預覽快取與版本更新徽章</sub>
-
-### ☁️ 雲端同步與匯出工具
-
-- **S3 / WebDAV 快照備份** — 熱 `VACUUM INTO` 備份至 AWS S3、Cloudflare R2、MinIO、Backblaze B2 與各類 WebDAV 伺服器，具備結構驗證與安全復原保障。
-- **增量式遠端媒體鏡像（單向上傳）** — 支援單向媒體上傳至 S3、WebDAV 及本機/NAS 目錄，具備檔案大小與 SHA-256 異動偵測、權杖桶頻寬限制、Dry-Run 模擬與不可部分完成取消；遠端拉取對齊、ETag 快取核驗與雙向同步規劃中。
-- **多執行緒批次格式轉碼** — 快速將圖片平行轉碼為 WebP/JPEG/PNG，提供 4 級隱私去識別化與自訂檔案命名範本。
-- **單一 HTML Showcase 產生器** — 匯出獨立運行的 `index.html`，無需任何 Web 服務即可向客戶展示具深色主題、燈箱與提示詞面板的作品集。
-
-### 👥 多資料庫團隊協作工作室（規劃中）
-
-- **目前執行階段：SQLite** — 快速本機資料庫，採用 WAL 模式支援單一使用者及網路檔案系統情境。
-- **儲存引擎抽象層** — `StorageEngine` 特性與方言系統設計為支援多後端。MySQL 8.0+ 與 PostgreSQL 14+ 後端為實驗性/規劃中功能。
-- **跨平台儲存根路徑映射** — 針對 Windows、macOS 與 Linux 異構網路掛載點自動規範化相對路徑。
-- **SQL 匯出與連線測試** — 匯出 SQLite 資料用於移轉；測試遠端連線字串（即時查詢後端的實作為規劃中功能）。
-
-### 🌐 國際化與自動檢查更新
-
-- **7 種原生語言** — 繁體中文 · 簡體中文 · English · 日本語 · Deutsch · Français · Español
-- **作業系統語言自適應** — 預設跟隨系統語言（`Auto`）。
-- **內建檢查更新** — 在 **說明 > 檢查更新…** 中即刻取得最新版本說明與官方下載連結。
+<sub>執行中應用程式的真實截圖，由 `node scripts/capture-site-shots.mjs` 產生。選取一張卡片，開啟一條提示詞。</sub>
 
 ---
 
-## ⚡ 卓越效能
+## 快速上手
 
-Omera 為十萬級海量圖庫專門設計。應用程式啟動時直接渲染 SQLite 本機索引庫，絕不讓檔案目錄走訪阻塞首屏渲染：
+1. **下載安裝** — 從 [GitHub Releases](https://github.com/BerryUIKI/Omera/releases/latest) 取得對應平台的簽章安裝包並執行。
+2. **選擇圖庫** — 把 Omera 指向你的 WebUI、ComfyUI 或 NovelAI 輸出目錄，作為 *外部連結*（就地引用、零複製）或 *AIGC 管線*（背景自動收割新產出）。
+3. **開始瀏覽** — 首次掃描後數秒內圖庫即可索引與檢索。評分、標註、堆疊、對比與匯出都保留原始中繼資料。
 
-| 評估指標 | 1,000 張圖像 | 10,000 張圖像 | 50,000 張圖像 |
+如果 Omera 發現舊的 Berry 媒體庫，會先顯示預覽，等你確認後才匯入任何內容。清理舊資料是獨立的、需要明確確認的步驟。
+
+---
+
+## 1.0.0 意味著什麼
+
+Omera 1.0 是介面改由 1.0 視覺規範構建的版本；匯入、擷取與組織能力已在緊接其前的 0.8.0 發布。
+
+- **唯一的 token 層。** 顏色、字型、間距、圓角與動效都寫在 `src/design-tokens/tokens.css`，它是唯一允許出現顏色字面值的檔案。官網與本 README 都從同一個檔案取色。
+- **唯一一套手繪圖示。** 24 個 1.75 px 描邊圖示，繼承 `currentColor`。2×2 網格屬於標誌本身，因此網格檢視使用瀑布流圖示而不是網格圖示。
+- **青色代表動作，琥珀色代表留存。** 青色是唯一的操作色，琥珀色只標記你保留的內容。主題為 midnight、graphite 與 light —— 舊的 violet 設定會以 midnight 開啟。
+- **簽章安裝包。** Windows x64、macOS Apple Silicon 與 Linux x64，每個安裝包旁都有對應的 `.minisig` 簽章。
+
+1.0 系列從 0.8.0 直接到 1.0.0。留給 0.9.0 的唯一一項 *reference to generation* 並未實作，已順延到 1.0 之後的路線圖，而不是暗示已經發布。[完整更新日誌 →](CHANGELOG.md)
+
+---
+
+## 核心特性
+
+### 面向大圖庫的畫廊
+
+- **基於 SQLite 的虛擬網格。** 五萬張影像 143.55 毫秒即可操作，快速拖曳捲軸期間主執行緒沒有長任務。
+- **穩定的密度。** 調整視窗時卡片寬度保持不變，網格增加或減少欄數而不是拉伸影像。
+- **網格、瀑布流、表格。** 混合比例的瀑布流、縮圖式的方陣，以及帶中繼資料欄的表格檢視。縮圖可在 130–360 px 之間縮放。
+- **燈箱。** 按 `Space` 或 `Enter` 開啟全螢幕檢視器，滾輪縮放、平移與鍵盤導覽。
+- **分面篩選。** 按評分、彩色標籤、畫冊、資料夾、媒體類型、時長、影格率與運動評分篩選。
+
+### 提示詞與參數還原
+
+正向與負向提示詞、模型、雜湊、取樣器、步數、CFG、種子、尺寸與完整工作流 JSON 都從檔案本身讀取。
+
+| 平台 | 來源 |
+|:---|:---|
+| **AUTOMATIC1111 / SD.Next / Forge** | PNG `tEXt`/`iTXt` parameters、WebP EXIF |
+| **ComfyUI** | Prompt 與 Workflow 圖 JSON、LoRA Loader 識別 |
+| **NovelAI** | Comment 與 Description 簽章 |
+| **Fooocus / Fooocus-MRE** | 參數解析與基礎模型識別 |
+| **InvokeAI / EasyDiffusion** | 內嵌中繼資料與 JSON 附屬檔案 |
+| **Flux.1 / SD3.5** | A1111/Forge guidance 欄位、ComfyUI 雙文字編碼器提示詞 |
+| **附屬檔案** | `.txt` 伴隨中繼資料 |
+
+容器格式：PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM。
+
+### 把工作流送回 ComfyUI
+
+- **拖到 ComfyUI。** 將卡片拖到 ComfyUI 畫布上，節點圖由該影像自身的中繼資料重建。
+- **拖到 WebUI。** 拖進 PNG Info，所有生成參數以同樣方式還原。
+- **從檢查器傳送。** 開啟的影像上有一個按鈕，無需離開鍵盤即可完成同樣的事。
+
+### 堆疊、標籤與智慧資料夾
+
+- **連拍堆疊。** 提示詞相近的連續生成會摺疊為撲克牌式堆疊，可指定封面、區間選取與一鍵平鋪。
+- **對比。** 多張影像同步平移與縮放，並給出像素級的參數差異。
+- **資料夾標籤。** 標籤可以掛在資料夾上並按需繼承，巢狀路徑上的標籤只會套用一次。
+- **智慧資料夾。** 儲存下來的查詢，側邊欄即時顯示數量；規則失效時該資料夾會顯示錯誤狀態，而不是悄悄變空。
+- **收件匣。** 匯入、拖入或擷取時沒有指定目標的項目會收進收件匣，而不是被拒絕。
+
+### 在本機執行的搜尋
+
+- **CLIP 與 SigLIP。** 透過本機 ONNX 向量做語意搜尋，中間沒有伺服器。
+- **WD14 自動標註。** Danbooru 風格標籤，帶信賴度門檻，全部在端側完成。
+- **相似度搜尋。** 從任意一張圖出發，找到構圖相近的作品。
+- **LoRA 詞庫。** 掃描本機權重、讀取訓練標籤與觸發詞、合併 Civitai 訓練詞，並按正確的權重語法插入。
+- **提示詞洞察。** 統計詞條頻次並與平均評分關聯。
+- **模型管理。** 按雜湊進行 Civitai 查詢、本機快取預覽卡與版本更新標記。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
+  <img alt="覆蓋在工作室之上的模型管理對話框：Checkpoint 列帶有雜湊、快取下來的 Civitai 標題與一個更新標記。" src="docs/screenshots/models_dark.png" width="100%">
+</picture>
+
+<sub>Checkpoint 目錄。雜湊標記是唯讀事實；已發布新版本是這一幕上唯一的琥珀色標記。</sub>
+
+### 備份與匯出
+
+- **S3 / WebDAV 快照備份。** 透過熱 `VACUUM INTO` 將快照傳到 AWS S3、Cloudflare R2、MinIO、Backblaze B2 與 WebDAV，帶 schema 驗證與回滾保護。
+- **增量媒體鏡像（單向媒體上傳）。** 把圖庫媒體以單向上傳方式鏡像到 S3、WebDAV 與網路路徑，支援檔案大小與 SHA-256 變更偵測、權杖桶限速、試跑模擬與可取消的多執行緒。遠端拉回本機、ETag 差異核對與雙向同步規劃中，本版本保持單向上傳。
+- **批次匯出。** 多執行緒 WebP/JPEG/PNG 轉換，四段隱私中繼資料剝離與檔名樣板。
+- **HTML 作品集。** 匯出零依賴的獨立 `index.html`，內建響應式畫廊、燈箱、提示詞檢查器與即時篩選。
+
+### 國際化與更新
+
+- **七種語言。** English · 简体中文 · 繁體中文 · 日本語 · Deutsch · Français · Español，預設跟隨系統語言。
+- **簽章更新器。** `說明 → 檢查更新…` 下載的安裝包會在執行前驗證簽章。
+
+---
+
+## 效能
+
+畫廊在檔案系統核對開始之前就從已索引的資料庫算繪。
+
+| 指標 | 1 千張 | 1 萬張 | 5 萬張 |
 |:---|:---:|:---:|:---:|
-| 首屏可用畫廊渲染時間（熱資料庫） | **4.48 ms** | **23.65 ms** | **143.55 ms** |
-| 極速拖曳捲軸時主執行緒長任務 (> 50 ms) | **0 次** | **0 次** | **0 次** |
-| 縮圖持久化資訊清單載入耗時 | — | — | **3.26 s** (15,300 檔案/秒) |
+| 首次可用畫廊時間（資料庫已熱） | **4.48 毫秒** | **23.65 毫秒** | **143.55 毫秒** |
+| 快速拖曳捲軸期間主執行緒長任務（> 50 毫秒） | **0** | **0** | **0** |
+| 縮圖清單匯入 | — | — | **3.26 秒**（每秒 15,300 個檔案） |
 
-**底層架構保障：**
+- **O(1) 鍵集游標分頁。** 五十萬筆以上資產每頁不到 1 毫秒，比 `OFFSET` 快 84 倍。
+- **影格合併捲動。** 每個 `requestAnimationFrame` 最多一次響應式更新。
+- **逐欄二分搜尋。** 瀑布流可見性由二分搜尋計算，而不是全庫掃描。
+- **按需產生縮圖。** 可見影像優先解碼；預讀只在捲動停止後開始。
+- **目錄指紋校驗。** 父目錄 `mtime` 檢查在重新掃描時帶來本機 2.5 倍、網路 5.6 倍的加速。
 
-- **O(1) 鍵集游標分頁** — 50 萬張圖片深度換頁僅需 < 1ms（較傳統 `OFFSET` 提速 84 倍）。
-- **畫面合併渲染排程** — 每次 `requestAnimationFrame` 最多只觸發一次響應式重繪。
-- **按欄二分搜尋瀑布流** — 毫秒級計算視埠內可見項目，避免全量資料集走訪。
-- **按需驅動縮圖管線** — 僅優先解碼視埠可見卡片，捲動靜止後才啟動預先載入。
-- **目錄指紋攔截機制** — 父目錄 `mtime` 比對機制在二次掃描時本機提速 2.5 倍，網路儲存提速 5.6 倍。
-
-📖 詳見 [效能架構設計與基準測試報告](docs/PERFORMANCE.md)。
+[效能架構與基準 →](docs/PERFORMANCE.md)
 
 ---
 
-## 🏗️ 架構分層
+## 架構分層
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture_light.svg">
-  <img alt="Omera 架構：Vue 3 前端經 Tauri IPC 連接 omera 應用外殼、6 個 omera-* Rust crate，以及 SQLite、資源協定、檔案監聽、Civitai、更新與雲端備份等外部服務" src="docs/screenshots/architecture_dark.svg" width="100%">
+  <img alt="Omera 架構：Vue 3 前端經 Tauri IPC 連接只做轉接的 omera 應用外殼、六個 Rust crate，以及 SQLite、資源協定、檔案監看、Civitai、發布與雲端備份等外部服務。" src="docs/screenshots/architecture_dark.svg" width="100%">
 </picture>
 
-**核心技術棧：** Tauri 2 · Rust (2021 edition) · Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite (WAL) · Rayon · ONNX Runtime
+Tauri 2 · Rust（2021）· Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite（WAL）· Rayon · ONNX Runtime。
+
+外殼只做轉接：驗證輸入、按需加鎖、呼叫 crate、回傳 Serde 值。業務邏輯在六個 crate 裡；網路、解碼與推論工作期間不會持有共享鎖。
 
 ---
 
-## ⌨️ 常用快速鍵
+## 常用快速鍵
 
-| 快速鍵 | 功能說明 | 快速鍵 | 功能說明 |
+| 快速鍵 | 動作 | 快速鍵 | 動作 |
 |:---|:---|:---|:---|
-| `Space` / `Enter` | 開啟 / 關閉全螢幕燈箱 | `0` – `5` | 設定星級評分 (0 為清除) |
-| `F` | 切換我的最愛 | `B` | 顯示 / 隱藏左側導覽列 |
-| `I` | 顯示 / 隱藏屬性檢查器 | `/` 或 `Ctrl+F` | 聚焦頂部搜尋列 |
-| `Ctrl+A` | 全選目前全部圖像 | `Esc` | 取消選取 / 關閉彈跳視窗或燈箱 |
-| `Ctrl+O` | 開啟資料夾建立精靈 | `Ctrl+,` | 偏好設定與設定 |
-| `Ctrl+G` | 手動疊放 / 合併成堆 | `Ctrl+Shift+G` | 解除疊放 / 展開全部圖像 |
-| `Alt+S` | 設定目前圖像為封面 | `C` | 雙圖並排對比模式 |
-| `Delete` | 將選取圖片移至資源回收筒 | `?` | 呼出快速鍵指南 |
+| `Space` / `Enter` | 開啟或關閉燈箱 | `0` – `5` | 設定星級（0 為清除） |
+| `F` | 切換收藏 | `B` | 顯示/隱藏側邊欄 |
+| `I` | 顯示/隱藏檢查器 | `/` 或 `Ctrl+F` | 聚焦搜尋框 |
+| `Ctrl+A` | 選取已載入項目 | `Esc` | 清除選取或關閉彈窗 |
+| `Ctrl+O` | 資料夾精靈 | `Ctrl+,` | 設定 |
+| `Ctrl+G` | 合併堆疊 | `Ctrl+Shift+G` | 解散堆疊 |
+| `Alt+S` | 設定堆疊封面 | `C` | 並排對比 |
+| `Delete` | 移至回收筒 | `?` | 快速鍵說明 |
+
+所有操作都能只用鍵盤完成，沒有只能拖曳的步驟。
 
 ---
 
-## 📥 下載安裝
+<a id="downloads"></a>
 
-前往 **[GitHub Releases 官方發佈頁面](https://github.com/BerryUIKI/Omera/releases/latest)** 下載最新預先編譯安裝檔：
+## 下載安裝
 
-| 作業系統平台 | 處理器架構 | 格式類型 | 安裝檔檔案名稱 |
+前往 **[GitHub Releases](https://github.com/BerryUIKI/Omera/releases/latest)** 取得。每個安裝包旁都有對應的 `.minisig` 簽章。
+
+| 平台 | 架構 | 格式 | 檔名 |
 |:---|:---|:---|:---|
-| **Windows** | x86_64 | NSIS 安裝檔 | `Omera_<version>_x64-setup.exe` |
 | **Windows** | x86_64 | MSI | `Omera_<version>_x64_en-US.msi` |
-| **macOS** | Apple Silicon (arm64) | DMG 磁碟映像 | `Omera_<version>_aarch64.dmg` |
+| **Windows** | x86_64 | NSIS 安裝包 | `Omera_<version>_x64-setup.exe` |
+| **macOS** | Apple Silicon (arm64) | DMG | `Omera_<version>_aarch64.dmg` |
+| **macOS** | Apple Silicon (arm64) | 應用程式包 | `Omera_aarch64.app.tar.gz` |
 | **Linux** | x86_64 | AppImage | `Omera_<version>_amd64.AppImage` |
-| **Linux** | x86_64 | Debian 套件 | `Omera_<version>_amd64.deb` |
+| **Linux** | x86_64 | Debian | `Omera_<version>_amd64.deb` |
 | **Linux** | x86_64 | RPM | `Omera-<version>-1.x86_64.rpm` |
+| **瀏覽器** | Chrome / Edge | 擴充功能 | `omera-capture-<version>.zip` |
 
-目前發佈矩陣涵蓋 Windows x64、macOS Apple Silicon 與 Linux x64；不發佈 Intel macOS 與可攜 ZIP。
+目前矩陣涵蓋 Windows x64、macOS Apple Silicon 與 Linux x64。不提供 Intel macOS 版本與可攜 ZIP。擷取擴充功能與安裝包分開打包，並保留自己的 manifest 版本號。
 
 ---
 
-## 🛠️ 原始碼建置指南
+## 原始碼建置指南
 
-### 環境準備
-
-- **Node.js** v18+ 與 **pnpm** — `npm install -g pnpm`
-- **Rust** 1.75+ — 推薦透過 [rustup.rs](https://rustup.rs/) 安裝
-- **編譯工具鏈** — Windows 為 MSVC Build Tools，macOS 為 Xcode CLI，Linux 為 `libwebkit2gtk-4.1`
-
-### 建置步驟
+**環境準備：** Node.js 18+ 與 pnpm、透過 [rustup](https://rustup.rs/) 安裝的 Rust 1.75+，以及平台工具鏈 —— Windows 上的 MSVC Build Tools、macOS 上的 Xcode 命令列工具、Linux 上的 `libwebkit2gtk-4.1-dev`。
 
 ```bash
-# 1. 複製程式碼倉庫
 git clone https://github.com/BerryUIKI/Omera.git
 cd Omera
 
-# 2. 安裝前端相依套件
-pnpm install
-
-# 3. 執行本機開發模式（支援熱重載）
-pnpm dev:desktop
-
-# 4. 打包正式版安裝程式
-pnpm tauri build
+pnpm install          # 安裝前端相依套件
+pnpm dev:desktop      # 開發模式，支援熱重載
+pnpm tauri build      # 打包正式版 → src-tauri/target/release/bundle/
 ```
 
-編譯輸出目錄：`src-tauri/target/release/bundle/`
+編譯 `src-tauri` 之前 `dist/` 必須存在：`tauri::generate_context!` 會在編譯期嵌入 `frontendDist`。
+
+<details>
+<summary>官網與截圖工具</summary>
+
+```bash
+pnpm dev                                  # Vite 執行於 http://localhost:1420
+node scripts/capture-site-shots.mjs       # 產生官網與本 README 使用的截圖
+node scripts/generate-readme-diagrams.mjs # 產生上面兩張示意圖
+```
+
+`site/` 下的官網是與應用程式共用 token 層的純 HTML 與 CSS：`site/assets/tokens.css` 是 `src/design-tokens/tokens.css` 的逐位元組副本，`site/assets/site.css` 裡的每條規則都只透過 `--om-*` 變數取值。字型為自架 WOFF2 —— 沒有任何 CDN 請求，否則會與離線承諾自相矛盾。
+
+</details>
 
 ---
 
-## 🗺️ 開發路線圖
+## 開發路線圖
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera v0.8.0 路線圖狀態：里程碑 1–13 與 20–21 已完成，15 和 17 仍在進行，里程碑 23 承載 1.0 版本" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="1.0.0 時的 Omera 路線圖：十八個里程碑已完成，兩個進行中。里程碑 23 交付了 1.0 視覺規範；reference to generation 順延到 1.0 之後。" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
-**1.0 是下一個交付包。** 範圍已凍結於 [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)：匯入既有的 **Eagle `.library`**、以統一 Inbox 收納未分類參考、Smart Folders、資料夾層級標籤、剪貼簿與拖曳入庫、本機擷取端點與 Chrome/Edge 擴充功能，以及把參考圖直送 ComfyUI。發布節奏為 0.8.0 → 0.9.0 → 1.0.0。
+**已發布。** 1.0.0，2026-12-13。十八個里程碑已完成。
 
-Milestone 15（影片）與 Milestone 17（ComfyUI 工作台）其餘部分已完成；Milestone 17 剩餘的處理鏈路深化屬於 1.0 之後。Milestone 18–19（區域網路 Web 伴侶、色彩分析）後移至 1.0 之後，其中 **色彩分析優先**——匯入時已一併記錄 Eagle 調色盤，緊接 1.0 做的成本最低。
+**仍在進行。** 里程碑 15（影片）程式碼已完成，等待真實素材驗證；里程碑 17（ComfyUI 工作室）還有管線深度待補。
 
-📖 查閱完整開發計畫：[docs/ROADMAP.md](docs/ROADMAP.md)。
+**接下來。** 里程碑 18 與 19 在 1.0 之後 —— 區域網路 Web 夥伴與色彩分析，其中色彩分析優先，因為匯入時已經擷取了 Eagle 調色盤。*Reference to generation* 一併順延到這裡。
+
+[完整清單 →](docs/ROADMAP.md)
 
 ---
 
-## 🤝 參與貢獻
+## 參與貢獻
 
-我們熱烈歡迎各類 Issue 回報、功能建議、新元數據解析器適配以及多語言翻譯！
+歡迎提交缺陷回報、功能請求、新的中繼資料解析器與翻譯。
 
-1. Fork 本倉庫並從 `main` 分支建立您的特性分支，然後向 `main` 提交拉取請求（請勿直接向 `main` 提交）。
-2. 請閱讀 [貢獻指南](CONTRIBUTING.md) 與 [代碼規範指引](AGENTS.md)。
-3. 在提交 Pull Request 前請確保以下驗證指令全部通過：
+1. 從最新的 `main` 拉出分支，並向 `main` 提交 PR。
+2. 閱讀 [CONTRIBUTING.md](CONTRIBUTING.md) 與 [AGENTS.md](AGENTS.md)。
+3. 交付前對齊 CI：
 
 ```bash
-pnpm run build          # 前端 TypeScript 校驗與建置
-pnpm run test:stack     # 堆疊與畫廊邏輯測試
-cargo clippy --workspace -- -D warnings
-cargo test --workspace  # Rust 後端單元測試
+pnpm run build
+pnpm run test:stack
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
 ```
 
 ---
 
-## 📄 開源授權
+## 開源授權
 
-本專案基於 **[Apache-2.0 開源協議](LICENSE)** 發布。
+**[Apache-2.0](LICENSE)**，版權 © 2026 BerryUIKI。
 
-Copyright © 2026 [BerryUIKI](https://github.com/BerryUIKI).
+Omera 與它所讀取的任何生成工具都沒有隸屬關係。「Works with ComfyUI」描述的是一個檔案格式讀取器，而非合作關係。
 
 ---
 
-## 🙏 特別致謝
+## 特別致謝
 
-Omera 的誕生離不開以下優秀的開源專案：
+Omera 建立在這些專案之上：
 
-- [Tauri](https://tauri.app) — 超輕量跨平台桌面應用程式開發框架
-- [Vue.js](https://vuejs.org) — 漸進式前端 JavaScript 框架
-- [Rust](https://www.rust-lang.org) & [Rayon](https://github.com/rayon-rs/rayon) — 兼具高效能與並發安全的原生語言
-- [rusqlite](https://github.com/rusqlite/rusqlite) — 優雅好用的 SQLite 綁定
-- [ONNX Runtime](https://onnxruntime.ai) — 跨平台機器學習高效能推論引擎
-- [CLIP](https://github.com/openai/CLIP) & [SigLIP](https://arxiv.org/abs/2303.15343) — 多模態視覺-語言大模型
-- [WD14 Tagger](https://huggingface.co/SmilingWolf) — 動漫領域高品質反推打標模型
+- [Tauri](https://tauri.app) — 輕量跨平台應用外殼
+- [Vue.js](https://vuejs.org) — 漸進式 JavaScript 框架
+- [Rust](https://www.rust-lang.org) 與 [Rayon](https://github.com/rayon-rs/rayon) — 安全併發
+- [rusqlite](https://github.com/rusqlite/rusqlite) — SQLite 綁定
+- [ONNX Runtime](https://onnxruntime.ai) — 跨平台推論
+- [CLIP](https://github.com/openai/CLIP) 與 [SigLIP](https://arxiv.org/abs/2303.15343) — 視覺語言模型
+- [WD14 Tagger](https://huggingface.co/SmilingWolf) — 動漫影像分類
+- [Inter](https://rsms.me/inter/) 與 [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — 介面字型，SIL OFL 1.1
 
 ---
 
 <div align="center">
 
-**[⬆ 返回頂部](#-omera)**
-
-如果您覺得 Omera 對您的創作有所幫助，請為我們點亮一顆 ⭐，這能讓更多創作者發現這個專案！
+**[回到頂端](#omera)**
 
 <a href="https://star-history.com/#BerryUIKI/Omera&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
+    <img alt="Star 歷史" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
   </picture>
 </a>
 
-<sub>Made with ❤️ by the Omera community</sub>
+<sub>本機優先 · 無損中繼資料 · Apache-2.0。</sub>
 
 </div>

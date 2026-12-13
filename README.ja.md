@@ -1,14 +1,12 @@
 <div align="center">
 
-# 🍇 Omera
+<img src="docs/brand/assets/logos/omera-primary-on-dark.svg" alt="Omera" width="320">
 
-**AI画像クリエイターとプロンプトエンジニアのための、オープンソース画像アセット管理＆スタジオ環境**
+**AI 生成画像のためのローカル資産管理とプロンプトスタジオ。**
 
-数万枚規模のAIGCアートワークをミリ秒単位で高速検索、スマート整理、並列比較、一括エクスポート —— すべてがローカルデスクトップ上で快適に動作します。
+Omera は自分のディスクにある 10 万点以上の生成画像を索引化し、ファイルごとのプロンプトとパラメータを読み取り、ワークフローを ComfyUI や WebUI へ返します。既定でオフライン、Apache-2.0。
 
-<br/>
-
-**[English](README.md)** | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)** | **[日本語](README.ja.md)**
+**[English](README.md)** | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)** | **[日本語](README.ja.md)** | **[公式サイト](https://berryuiki.github.io/Omera/)**
 
 <br/>
 
@@ -18,293 +16,293 @@
 
 <br/>
 
-[![Release](https://img.shields.io/github/v/release/BerryUIKI/Omera?display_name=tag&style=flat-square&color=blue)](https://github.com/BerryUIKI/Omera/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/BerryUIKI/Omera/total?style=flat-square&color=green)](https://github.com/BerryUIKI/Omera/releases)
-[![License](https://img.shields.io/badge/ライセンス-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Website](https://img.shields.io/badge/公式HP-GitHub%20Pages-12b5cb?style=flat-square)](https://berryuiki.github.io/Omera/)
+[![Release](https://img.shields.io/github/v/release/BerryUIKI/Omera?display_name=tag&style=flat-square&labelColor=18181D&color=33333D&label=release)](https://github.com/BerryUIKI/Omera/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/BerryUIKI/Omera/total?style=flat-square&labelColor=18181D&color=33333D&label=downloads)](https://github.com/BerryUIKI/Omera/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-33333D?style=flat-square&labelColor=18181D)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-33333D?style=flat-square&labelColor=18181D)](#downloads)
 
-[![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
-[![Rust](https://img.shields.io/badge/Rust-1.75+-f74c00?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Vue 3](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vue.js&logoColor=white)](https://vuejs.org)
-[![Platform](https://img.shields.io/badge/対応OS-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](#-ダウンロード)
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gui_preview_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gui_preview_light.svg">
-  <img alt="Omera — 3ペインスタジオワークスペース" src="docs/screenshots/gui_preview_dark.svg" width="100%">
-</picture>
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-33333D?style=flat-square&labelColor=18181D)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-1.75%2B-33333D?style=flat-square&labelColor=18181D)](https://www.rust-lang.org)
+[![Vue 3](https://img.shields.io/badge/Vue-3-33333D?style=flat-square&labelColor=18181D)](https://vuejs.org)
+[![SQLite](https://img.shields.io/badge/SQLite-WAL-33333D?style=flat-square&labelColor=18181D)](https://sqlite.org)
 
 </div>
 
-<br/>
-
-## 🚀 クイックスタート
-
-1. **ダウンロード** — **[GitHub Releases 公式リリース](https://github.com/BerryUIKI/Omera/releases/latest)** からお使いのOS向けインストーラーを入手します。
-2. **初回設定** — アプリの言語とデータベースの保存先を選択します。検出された Berry ライブラリを確認してからインポートし、再起動して検証済みスナップショットを有効にします。任意のクリーンアップには別途確認が必要です。
-3. **フォルダ追加** — WebUI、ComfyUI、または NovelAI の出力先フォルダを指定します。*外部リンクモード*（コピー不要のインプレース参照）または *AIGCパイプラインモード*（バックグラウンド自動収集）を選択できます。
-4. **ブラウズ＆制作** — ライブラリは一瞬で検索可能になります。評価、タグ付け、並列比較、メタデータを保持したエクスポートをストレスフリーに行えます。
-
----
-
-## 🆕 v0.5.0 の新機能
-
-> **Flux.1 / SD3.5 パラメータ解析、Civitai 直接連携、0.5.0 署名済みインストーラー** — [変更履歴の全文を見る →](CHANGELOG.md)
-
-- 🧬 **Flux.1 / SD3.5 パラメータ解析** — A1111/Forge と ComfyUI のメタデータから Guidance、Distilled CFG Scale、Shift、スケジュールタイプ、CLIP-L / T5-XXL デュアルテキストエンコーダープロンプトを抽出。
-- 🔎 **Civitai 直接検索** — AutoV2/SHA256 で Checkpoint と LoRA を逆引きし、プレビューカードをローカルキャッシュ、新バージョンを表示し、学習済みトリガーワードをローカル LoRA カタログへ統合。
-- 🛡️ **署名済みリリース** — v0.5.0 は Windows、macOS、Linux の署名済みインストーラーと対応する `.minisig` を提供。
-- 🎨 **より明確な生成パラメータ** — インスペクターが 7 言語すべてで新しい Flux/SD3.5 フィールドとデュアルテキストエンコーダープロンプトを表示。
-
----
-
-## ✨ 主な機能
-
-### 🎨 3ペインスタジオ UI
-
-- **ネイティブ品質のフレームレスウィンドウ** — 統合メニューバー（`ファイル`、`編集`、`表示`、`ツール`、`ヘルプ`）、ドラッグ領域、ウィンドウコントロールを備えたタイトルバー。
-- **左側ナビゲーションサイドバー** — メディアライブラリ（すべての画像、お気に入り、センシティブ 18+）、リアルタイムスキャン表示付きフォルダ階層ツリー、カラータグ、スマートアルバム。
-- **中央ギャラリー — グリッド · ウォーターフォール · リスト** — 数万枚の画像を滑らかに描画する仮想スクロール、Masonry ウォーターフォールレイアウト、スムーズなサムネイル拡大スライダー（130 px – 360 px）、⊞ / ▦ / ☰ ワンクリック切り替え。
-- **レスポンシブな固定幅カラム** — ウィンドウリサイズ時にカードを横に引き伸ばさず、カラム数を動的に増減させて最適な密度を維持。
-- **右側プロパティインスペクター** — 大画面プレビューカード、`0〜5` スター評価、お気に入り切り替え、トークン化プロンプトチップ＆ワンクリックコピー、LoRA タグ、生成パラメータ表示、折りたたみ式ワークフローJSONビューア。
-- **全画面クイックルック (ライトボックス)** — スペースキー（`Space`）または Enter で即座に全画面表示。マウスホイール拡大縮小、パン移動、キーボード送り対応。
-
-### 🔍 ロスレスな AIGC メタデータ解析エンジン
-
-プロンプト、ネガティブプロンプト、モデル名、ハッシュ、サンプラー、ステップ数、CFG、シード値、サイズ、完全なワークフローJSONを自動抽出：
-
-| 生成ツール | 解析対象 |
-|:---|:---|
-| **AUTOMATIC1111 / SD.Next** | PNG `tEXt`/`iTXt` parameters チャンク、WebP EXIF |
-| **ComfyUI** | 完全な Prompt および Workflow JSON グラフ構文解析、LoRA ローダーの自動検出 |
-| **NovelAI** | Comment および Description 署名解析 |
-| **Fooocus / Fooocus-MRE** | パラメータおよびベースモデル解析 |
-| **InvokeAI & EasyDiffusion** | 埋め込みメタデータおよび JSON サイドカーファイル |
-| **Flux.1 / SD3.5** | A1111/Forge Guidance フィールド、ComfyUI デュアルエンコーダープロンプト |
-| **サイドカーファイル** | `.txt` 同名テキストファイル |
-
-**対応フォーマット：** PNG · JPG/JPEG · WebP · AVIF · MP4 動画 · WebM 動画
-
-### 🎬 動画・アニメーション対応
-
-- **AIGC 動画メタデータ** — MP4/WebM コンテナ内の ComfyUI AnimateDiff、Wan2.1、HunyuanVideo、CogVideoX、LTX-Video、SVD ワークフローを解析。
-- **ホバースクラブ** — グリッドとウォーターフォールのカード上で動画フレームを直接スクラブ。
-- **全画面プレーヤー** — ループ、0.25x–2x 再生速度、コマ送り（`.` / `,`）、ミュート、共有インスペクター。
-- **動画ファセット** — 再生時間、フレームレート（FPS）、ピクセル幅・高さ、動画コーデック、メディアタイプで絞り込み。motion score は計画中。
-
-### 🗃️ マルチモード取り込み＆スマートスタッキング
-
-- **外部リンクモード (External Link)** — ファイルを移動せずインプレース参照、ディスク容量ゼロ消費。
-- **管理ボルトモード (Managed Vault)** — アプリ専用のストレージ領域。
-- **AIGC パイプラインモード (Pipeline)** — WebUI/ComfyUI の出力フォルダを自動監視し、デバウンス収集。
-- **インテリジェント連写スタック** — 類似プロンプトと生成時刻から連写画像を自動グルーピング。
-- **インタラクティブなスタックカード** — トランプデッキ風カード表示、枚数バッジ、インライン展開/折りたたみ、カバー指定（`Alt+S`）、左右並列比較モード（`C`）、安全なスタック統合。
-
-### 🧠 ローカル AI インテリジェンス
-
-- **ローカル CLIP / SigLIP セマンティック検索** — ローカル ONNX モデルにより、自然言語の文章で画像を直感検索。クラウド不要。
-- **WD14 / Danbooru アニメ自動タグ付け** — アニメ・リアル系画像のタグ自動抽出、信頼度閾値の調整に対応。
-- **類似画像逆引き検索** — 構図や色合いが似ている画像を素早くピックアップ。
-- **LoRA トリガーワードライブラリ** — LoRA ディレクトリをスキャンし、Civitai の学習済みトリガーワード・説明・プレビューを統合、ワンクリックで注入。
-- **プロンプト頻度分析** — プロンプト内のキーワード出現頻度と平均評価を統計分析。
-- **モデルマネージャー** — AutoV2/SHA256 による Civitai 直接検索、プレビューカードのキャッシュ、バージョン更新バッジ、ワンクリックモデル絞り込み。
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gui_model_manager_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gui_model_manager_light.svg">
-  <img alt="Omera モデルマネージャー：Civitai 検索、プレビューキャッシュ、更新バッジ" src="docs/screenshots/gui_model_manager_dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/studio_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/studio_light.png">
+  <img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_dark.png" width="100%">
 </picture>
 
-<sub>イメージ図 · Civitai 検索、プレビューキャッシュ、更新バッジ</sub>
-
-### ☁️ クラウド同期＆エクスポート
-
-- **S3 / WebDAV スナップショットバックアップ** — AWS S3、Cloudflare R2、MinIO、Backblaze B2、WebDAV サーバへのホット `VACUUM INTO` バックアップ。スキーマ検証とロールバック保護付き。
-- **差分リモートメディアミラーリング（単方向アップロード）** — S3、WebDAV、NAS への単方向メディアアップロード。ファイルサイズと SHA-256 差分検知、トークンバケット帯域制限、Dry-Run シミュレーション、アトミックキャンセルに対応。リモートからのプル、ETag キャッシュ検証、双方向同期は計画中です。
-- **マルチスレッド一括トランスコード** — WebP/JPEG/PNG への並列変換、4段階のメタデータ消去ポリシー、カスタムファイル命名テンプレート。
-- **スタンドアロン HTML Showcase 生成** — 単体で動く `index.html` を出力。Webサーバーを立てずにダークテーマギャラリー、ライトボックス、プロンプト表示付きポートフォリオを共有可能。
-
-### 👥 マルチデータベースチームスタジオ（計画中）
-
-- **現在のランタイム：SQLite** — 高速なローカルデータベース、WAL モードでシングルユーザーおよびネットワークファイルシステムシナリオに対応。
-- **ストレージエンジン抽象化** — マルチバックエンドサポート向けに設計された `StorageEngine` トレイトと方言システム。MySQL 8.0+ と PostgreSQL 14+ バックエンドは実験的/計画中の機能です。
-- **クロスプラットフォームストレージルート** — Windows、macOS、Linux 間のネットワークマウントパスを自動正規化。
-- **SQL エクスポートと接続テスト** — SQLite データを移行用にエクスポート；リモート接続文字列のテスト（ライブクエリバックエンドの実装は計画中の機能）。
-
-### 🌐 多言語＆自動アップデート
-
-- **7言語ネイティブ対応** — 日本語 · 英語 · 簡体字中国語 · 繁体字中国語 · ドイツ語 · フランス語 · スペイン語
-- **OS言語の自動検出** — システムの言語設定に自動追従（`Auto`）。
-- **ビルトインアップデート確認** — **ヘルプ > アップデートを確認…** からワンクリックで最新リリースノート確認とインストーラー入手が可能。
+<sub>実行中のアプリケーションの実際のスクリーンショット。`node scripts/capture-site-shots.mjs` で生成。1 枚を選択し、1 つのプロンプトを開いた状態。</sub>
 
 ---
 
-## ⚡ 圧倒的なパフォーマンス
+## クイックスタート
 
-Omera は大規模ライブラリ向けに設計されています。起動時はインデックス済みローカル SQLite から即座に描画し、ファイル走査による起動の引っかかりを完全に排除しています：
+1. **ダウンロード** — [最新リリース](https://github.com/BerryUIKI/Omera/releases/latest)から自分のプラットフォームの署名済みインストーラを取得して実行します。
+2. **ライブラリを選ぶ** — WebUI、ComfyUI、NovelAI の出力フォルダを *外部リンク*（その場で参照、コピーなし）または *AIGC パイプライン*（バックグラウンドで新しい出力を取り込む）として指定します。
+3. **閲覧する** — 最初のスキャンから数秒でギャラリーは索引化され検索可能になります。評価、タグ、スタック、比較、書き出しはメタデータを保ったまま行えます。
 
-| 計測指標 | 1,000 枚 | 10,000 枚 | 50,000 枚 |
+旧 Berry ライブラリが見つかった場合、Omera はプレビューを表示し、何かを取り込む前にあなたの確認を待ちます。旧データの削除は、別途明確な確認を必要とする独立した手順です。
+
+---
+
+## 1.0.0 とは
+
+Omera 1.0 は、インターフェースが 1.0 のアイデンティティに基づいて作られたリリースです。取り込み、キャプチャ、整理はその直前の 0.8.0 で出荷されました。
+
+- **単一のトークン層。** 色、書体、余白、角丸、モーションは `src/design-tokens/tokens.css` にあり、色のリテラルを含んでよい唯一のファイルです。サイトとこの README は同じファイルから色を取ります。
+- **単一の描画済みアイコンセット。** 1.75 px ストロークの 24 グリフで、`currentColor` を継承します。2×2 グリッドはマークのものなので、グリッド表示にはメイソンリーのグリフを使います。
+- **シアンは行為、アンバーは保持。** シアンが唯一の操作色で、アンバーは残したものを示します。テーマは midnight、graphite、light —— 保存された violet 設定は midnight として開きます。
+- **署名済みインストーラ。** Windows x64、macOS Apple Silicon、Linux x64。それぞれに `.minisig` 署名が併置されます。
+
+1.0 の列車は 0.8.0 → 1.0.0 です。0.9.0 に残された唯一の項目 *reference to generation* は実装されず、出荷済みであるかのような示唆を避けて 1.0 後のロードマップへ延期されました。[変更履歴 →](CHANGELOG.md)
+
+---
+
+## 主な機能
+
+### 大規模ライブラリのためのギャラリー
+
+- **SQLite 上の仮想グリッド。** 5 万点で 143.55 ミリ秒で操作可能になり、スクロールバーを速く動かしている間もメインスレッドの長いタスクはありません。
+- **安定した密度。** ウィンドウを変えてもカード幅は一定で、グリッドが列を増減します。
+- **グリッド、メイソンリー、テーブル。** 縦横比が混在するならウォーターフォール、一覧性なら正方形グリッド、メタデータ列ならテーブル。サムネイルは 130〜360 px で拡縮できます。
+- **ライトボックス。** `Space` または `Enter` で全画面ビューア。ホイール拡大、パン、キーボード移動に対応します。
+- **ファセット絞り込み。** 評価、カラータグ、アルバム、フォルダ、メディア種別、長さ、フレームレート、モーションスコアで絞り込めます。
+
+### プロンプトとパラメータの復元
+
+ポジティブ／ネガティブプロンプト、モデル、ハッシュ、サンプラー、ステップ数、CFG、シード、寸法、完全なワークフロー JSON をファイル自身から読み取ります。
+
+| プラットフォーム | 取得元 |
+|:---|:---|
+| **AUTOMATIC1111 / SD.Next / Forge** | PNG `tEXt`/`iTXt` parameters、WebP EXIF |
+| **ComfyUI** | prompt と workflow のグラフ JSON、LoRA Loader 検出 |
+| **NovelAI** | Comment と Description の署名 |
+| **Fooocus / Fooocus-MRE** | パラメータ解析とベースモデル解決 |
+| **InvokeAI / EasyDiffusion** | 埋め込みメタデータと JSON サイドカー |
+| **Flux.1 / SD3.5** | A1111/Forge の guidance フィールド、ComfyUI の二重テキストエンコーダ |
+| **サイドカーファイル** | `.txt` の併置メタデータ |
+
+コンテナ：PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM。
+
+### ComfyUI へワークフローを返す
+
+- **ComfyUI へドラッグ。** カードを ComfyUI のキャンバスへドロップすると、その画像自身のメタデータからノードグラフが再構築されます。
+- **WebUI へドラッグ。** PNG Info へドロップすれば、すべての生成パラメータが同じように戻ります。
+- **インスペクターから送信。** 開いている画像のボタンひとつで、キーボードから離れずに同じことができます。
+
+### スタック、タグ、スマートフォルダ
+
+- **連続生成のスタック化。** プロンプトの近い連続生成は表紙を選べるポーカーカード風のスタックにまとまり、範囲選択と 1 クリックの平坦化に対応します。
+- **比較。** 複数画像のパンとズームを同期し、パラメータの差分をピクセル単位で示します。
+- **フォルダタグ。** タグはフォルダに付き、継承は任意です。ネストしたパス上のタグはちょうど 1 回だけ適用されます。
+- **スマートフォルダ。** 保存されたクエリで、サイドバーに件数が表示されます。ルールが解析できなくなると、黙って空になる代わりにエラー状態を示します。
+- **インボックス。** 取り込み・ドロップ・キャプチャの際に行き先がない項目は、拒否されずインボックスに入ります。
+
+### 端末上で動く検索
+
+- **CLIP と SigLIP。** ローカルの ONNX 埋め込みによる意味検索。間にサービスはありません。
+- **WD14 自動タグ付け。** Danbooru 形式のタグを信頼度しきい値付きで端末内で生成します。
+- **類似検索。** 任意の 1 枚から構図の近い作品を探せます。
+- **LoRA カタログ。** ローカルの重みを走査し、学習タグとトリガーワードを読み、Civitai の学習済み語を取り込み、正しい重み構文で挿入します。
+- **プロンプト分析。** 語の頻度と平均評価の相関を表示します。
+- **モデル管理。** ハッシュによる Civitai 照会、プレビューカードのローカルキャッシュ、更新バッジ。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
+  <img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_dark.png" width="100%">
+</picture>
+
+<sub>チェックポイントのカタログ。ハッシュのバッジは読み取り専用の事実で、新しい版の公開だけが画面上で唯一のアンバーの印です。</sub>
+
+### バックアップと書き出し
+
+- **S3 / WebDAV スナップショットバックアップ。** ホットな `VACUUM INTO` スナップショットを AWS S3、Cloudflare R2、MinIO、Backblaze B2、WebDAV へ送り、スキーマ検証とロールバック保護を伴います。
+- **増分メディアミラーリング（単方向メディアアップロード）。** ライブラリのメディアを S3、WebDAV、ネットワークパスへ単方向アップロードでミラーリングします。ファイルサイズと SHA-256 の変更検出、トークンバケットの帯域制御、ドライラン、キャンセル可能なマルチスレッドに対応します。リモートからローカルへの取得、ETag 差分照合、双方向同期は計画中で、このリリースは単方向アップロードのままです。
+- **一括書き出し。** マルチスレッドの WebP/JPEG/PNG 変換と、4 段階のプライバシーメタデータ除去、ファイル名テンプレート。
+- **HTML ショーケース。** 依存ゼロの単一 `index.html` に、レスポンシブなギャラリー、ライトボックス、プロンプトインスペクター、即時絞り込みを含めます。
+
+### 多言語化とアップデート
+
+- **7 言語。** English · 简体中文 · 繁體中文 · 日本語 · Deutsch · Français · Español。既定ではシステム言語に従います。
+- **署名済みアップデータ。** `ヘルプ → アップデートを確認…` で取得したインストーラは、実行前に署名が検証されます。
+
+---
+
+## パフォーマンス
+
+ギャラリーはファイルシステムの照合より前に、索引化されたデータベースから描画されます。
+
+| 指標 | 1 千点 | 1 万点 | 5 万点 |
 |:---|:---:|:---:|:---:|
-| 初回描画時間（ウォームキャッシュDB） | **4.48 ms** | **23.65 ms** | **143.55 ms** |
-| スクロール急激操作時のメインスレッド長時間ブロック (> 50 ms) | **0 回** | **0 回** | **0 回** |
-| サムネイルマニフェスト読み込み完了時間 | — | — | **3.26 秒** (15,300 件/秒) |
+| 使えるギャラリーまでの時間（DB が暖まった状態） | **4.48 ミリ秒** | **23.65 ミリ秒** | **143.55 ミリ秒** |
+| スクロールバーの高速移動中のメインスレッド長タスク（> 50 ミリ秒） | **0** | **0** | **0** |
+| サムネイルマニフェストの取り込み | — | — | **3.26 秒**（毎秒 15,300 ファイル） |
 
-**設計アーキテクチャの強み：**
+- **O(1) キーセットページネーション。** 50 万点以上で 1 ページ 1 ミリ秒未満、`OFFSET` より 84 倍高速。
+- **フレーム単位で合流するスクロール。** `requestAnimationFrame` あたり最大 1 回のリアクティブ更新。
+- **列ごとの二分探索。** ウォーターフォールの可視性は全件走査ではなく二分探索で算出します。
+- **必要な分だけサムネイル生成。** 可視画像を先にデコードし、先読みはスクロールが落ち着いてから始まります。
+- **ディレクトリ指紋による間引き。** 親 `mtime` の確認で、再スキャンがローカル 2.5 倍、ネットワーク 5.6 倍速くなります。
 
-- **O(1) キーセットカーソルページネーション** — 50万件規模でも 1ms 未満でページ送り（従来の `OFFSET` より84倍高速）。
-- **フレーム統合レンダリング** — `requestAnimationFrame` あたり最大1回のリアクティブ更新に制限。
-- **カラム別二分探索ウォーターフォール** — 画面内表示アイテムを二分探索で瞬時に計算し、全データ走査を回避。
-- **需要駆動型サムネイルパイプライン** — 画面内カードを最優先でデコードし、スクロール停止後に投機的先読みを開始。
-- **ディレクトリフィンガープリント** — 親ディレクトリの `mtime` 検証により、再スキャン時にローカルで 2.5倍、ネットワークドライブで 5.6倍の高速化。
-
-📖 詳細は [パフォーマンス設計とベンチマーク報告書](docs/PERFORMANCE.md) をご覧ください。
+[パフォーマンスの設計とベンチマーク →](docs/PERFORMANCE.md)
 
 ---
 
-## 🏗️ アーキテクチャ
+## アーキテクチャ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture_light.svg">
-  <img alt="Omera アーキテクチャ：Vue 3 フロントエンドが Tauri IPC を介して omera アプリシェル、6 つの omera-* Rust クレート、SQLite・アセットプロトコル・ファイル監視・Civitai・更新・クラウドバックアップに接続" src="docs/screenshots/architecture_dark.svg" width="100%">
+  <img alt="Omera の構成：Tauri IPC を介した Vue 3 フロントエンド、アダプタのみの omera シェル、6 つの Rust クレート、および SQLite・アセットプロトコル・ファイル監視・Civitai・リリース・クラウドなどの外部サービス。" src="docs/screenshots/architecture_dark.svg" width="100%">
 </picture>
 
-**使用技術スタック：** Tauri 2 · Rust (2021 edition) · Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite (WAL) · Rayon · ONNX Runtime
+Tauri 2 · Rust（2021）· Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite（WAL）· Rayon · ONNX Runtime。
+
+シェルはアダプタのみです。入力を検証し、必要な状態だけをロックし、クレートを呼び、Serde の値を返します。業務ロジックは 6 つのクレートにあり、ネットワーク・デコード・推論の作業中に共有ロックを保持しません。
 
 ---
 
-## ⌨️ 主なショートカットキー
+## 主なショートカットキー
 
-| ショートカット | 機能 | ショートカット | 機能 |
+| ショートカット | 動作 | ショートカット | 動作 |
 |:---|:---|:---|:---|
-| `Space` / `Enter` | 全画面ライトボックスの開閉 | `0` – `5` | スター評価を設定 (0 で解除) |
-| `F` | お気に入りの切り替え | `B` | 左側サイドバーの表示/非表示 |
-| `I` | 右側インスペクターの表示/非表示 | `/` または `Ctrl+F` | 検索バーにフォーカス |
-| `Ctrl+A` | すべての画像を選択 | `Esc` | 選択解除 / ダイアログを閉じる |
-| `Ctrl+O` | フォルダ作成ウィザード | `Ctrl+,` | 設定画面を開く |
-| `Ctrl+G` | 手動スタック / スタック統合 | `Ctrl+Shift+G` | スタック解除 / 全画像展開 |
-| `Alt+S` | 現在の画像をスタックカバーに設定 | `C` | 左右並列比較モード |
-| `Delete` | 選択した画像をゴミ箱へ移動 | `?` | ショートカット一覧を表示 |
+| `Space` / `Enter` | ライトボックスの開閉 | `0` – `5` | 星評価（0 で解除） |
+| `F` | お気に入りの切替 | `B` | サイドバーの表示切替 |
+| `I` | インスペクターの表示切替 | `/` または `Ctrl+F` | 検索欄へフォーカス |
+| `Ctrl+A` | 読み込み済み項目を選択 | `Esc` | 選択解除またはモーダルを閉じる |
+| `Ctrl+O` | フォルダウィザード | `Ctrl+,` | 設定 |
+| `Ctrl+G` | スタックを統合 | `Ctrl+Shift+G` | スタックを解除 |
+| `Alt+S` | スタックの表紙を設定 | `C` | 並べて比較 |
+| `Delete` | ゴミ箱へ移動 | `?` | ショートカット一覧 |
+
+すべての操作はキーボードだけで完結し、ドラッグ専用の手順はありません。
 
 ---
 
-## 📥 ダウンロード
+<a id="downloads"></a>
 
-最新のビルド済みバイナリは **[GitHub Releases 公式ページ](https://github.com/BerryUIKI/Omera/releases/latest)** より入手可能です：
+## ダウンロード
 
-| OS プラットフォーム | アーキテクチャ | 形式 | 配布ファイル名 |
+**[GitHub Releases](https://github.com/BerryUIKI/Omera/releases/latest)** から取得してください。各インストーラには `.minisig` 署名が併置されます。
+
+| プラットフォーム | アーキテクチャ | 形式 | ファイル名 |
 |:---|:---|:---|:---|
-| **Windows** | x86_64 | NSIS インストーラー | `Omera_<version>_x64-setup.exe` |
 | **Windows** | x86_64 | MSI | `Omera_<version>_x64_en-US.msi` |
-| **macOS** | Apple Silicon (arm64) | DMG ディスクイメージ | `Omera_<version>_aarch64.dmg` |
+| **Windows** | x86_64 | NSIS インストーラ | `Omera_<version>_x64-setup.exe` |
+| **macOS** | Apple Silicon (arm64) | DMG | `Omera_<version>_aarch64.dmg` |
+| **macOS** | Apple Silicon (arm64) | アプリバンドル | `Omera_aarch64.app.tar.gz` |
 | **Linux** | x86_64 | AppImage | `Omera_<version>_amd64.AppImage` |
-| **Linux** | x86_64 | Debian パッケージ | `Omera_<version>_amd64.deb` |
+| **Linux** | x86_64 | Debian | `Omera_<version>_amd64.deb` |
 | **Linux** | x86_64 | RPM | `Omera-<version>-1.x86_64.rpm` |
+| **ブラウザ** | Chrome / Edge | 拡張機能 | `omera-capture-<version>.zip` |
 
-現在のリリースマトリクスは Windows x64、macOS Apple Silicon、Linux x64 を対象としています。Intel macOS とポータブル ZIP は配布していません。
+現在のマトリクスは Windows x64、macOS Apple Silicon、Linux x64 です。Intel Mac 版とポータブル ZIP は配布していません。キャプチャ拡張はインストーラとは別にパッケージされ、独自の manifest バージョンを持ちます。
 
 ---
 
-## 🛠️ ソースコードからのビルド
+## ソースからのビルド
 
-### 必要環境
-
-- **Node.js** v18+ および **pnpm** — `npm install -g pnpm`
-- **Rust** 1.75+ — [rustup.rs](https://rustup.rs/) からインストール
-- **ビルドツール** — Windows (MSVC Build Tools), macOS (Xcode CLI), Linux (`libwebkit2gtk-4.1`)
-
-### ビルド手順
+**前提：** Node.js 18+ と pnpm、[rustup](https://rustup.rs/) による Rust 1.75+、そしてプラットフォームのツールチェーン —— Windows は MSVC Build Tools、macOS は Xcode のコマンドラインツール、Linux は `libwebkit2gtk-4.1-dev`。
 
 ```bash
-# 1. リポジトリをクローン
 git clone https://github.com/BerryUIKI/Omera.git
 cd Omera
 
-# 2. フロントエンド依存関係のインストール
-pnpm install
-
-# 3. 開発モードの起動 (ホットリロード)
-pnpm dev:desktop
-
-# 4. リリース用バイナリのビルド
-pnpm tauri build
+pnpm install          # フロントエンドの依存関係
+pnpm dev:desktop      # 開発モード（ホットリロード）
+pnpm tauri build      # リリースビルド → src-tauri/target/release/bundle/
 ```
 
-出力バイナリ：`src-tauri/target/release/bundle/`
+`src-tauri` をコンパイルするコマンドの前に `dist/` が必要です。`tauri::generate_context!` が `frontendDist` をコンパイル時に埋め込むためです。
+
+<details>
+<summary>サイトとスクリーンショットのツール</summary>
+
+```bash
+pnpm dev                                  # Vite は http://localhost:1420
+node scripts/capture-site-shots.mjs       # サイトとこの README 用のスクリーンショット
+node scripts/generate-readme-diagrams.mjs # 上の 2 つの図
+```
+
+`site/` のサイトはアプリケーションと同じトークン層の素の HTML と CSS です。`site/assets/tokens.css` は `src/design-tokens/tokens.css` の逐字节（バイト単位）のコピーで、`site/assets/site.css` のすべての規則は `--om-*` 変数だけで値を取ります。フォントは自前で配信する WOFF2 です —— CDN へのリクエストはオフラインの約束と矛盾するため、一切ありません。
+
+</details>
 
 ---
 
-## 🗺️ ロードマップ
+## ロードマップ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera v0.8.0 ロードマップ状況：マイルストーン 1–13・20–21 は完了、15 と 17 は進行中、マイルストーン 23 が 1.0 を担います" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="1.0.0 時点の Omera ロードマップ：18 個のマイルストーンが完了し 2 個が進行中。マイルストーン 23 が 1.0 のアイデンティティを出荷し、reference to generation は 1.0 後に延期された。" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
-**次に提供するのは 1.0 です。** スコープは [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) で凍結されています：既存の **Eagle `.library`** のインポート、未分類の参考資料をまとめる単一の Inbox、スマートフォルダ、フォルダ単位のタグ、クリップボードとドラッグによる取り込み、ループバック取り込みエンドポイントと Chrome/Edge 拡張、そして参考画像を ComfyUI へ直接送る機能です。リリースは 0.8.0 → 0.9.0 → 1.0.0 の順で行います。
+**出荷済み。** 2026-12-13 に 1.0.0。18 個のマイルストーンが完了しています。
 
-Milestone 15（動画）と Milestone 17（ComfyUI スタジオ）の残りは完了しています。Milestone 17 の残るパイプライン拡張は 1.0 の後です。Milestone 18–19（LAN Web コンパニオン、カラー分析）は 1.0 の後ろに移動し、**カラー分析を先**に行います。インポート時に Eagle のパレットを併せて記録しているため、1.0 直後が最も低コストです。
+**進行中。** マイルストーン 15（動画）はコードが完成し、実メディアでの検証を待っています。マイルストーン 17（ComfyUI スタジオ）にはパイプラインの深さが残っています。
 
-📖 詳細は [docs/ROADMAP.md](docs/ROADMAP.md) をご覧ください。
+**次。** マイルストーン 18 と 19 が 1.0 の後に続きます —— LAN の Web コンパニオンとカラー分析で、カラー分析が先です。Eagle のパレットは取り込み時に既に取得しているため、費用がいちばん低く済みます。*reference to generation* もここに加わります。
+
+[完全なチェックリスト →](docs/ROADMAP.md)
 
 ---
 
-## 🤝 コントリビューション
+## コントリビュート
 
-バグ報告、機能要望、新しいメタデータ抽出器の追加、翻訳の改善など、あらゆる貢献を歓迎します！
+バグ報告、機能要望、新しいメタデータパーサー、翻訳を歓迎します。
 
-1. リポジトリをフォークし、`main` ブランチから作業用ブランチを作成して、`main` 宛てにプルリクエストを送ってください（`main` への直接コミットはお控えください）。
-2. [コントリビューションガイド](CONTRIBUTING.md) と [コーディング規約](AGENTS.md) をご確認ください。
-3. プルリクエストを送信する前に、以下のコマンドがすべてパスすることを確認してください：
+1. 最新の `main` からブランチを切り、`main` へプルリクエストを送ります。
+2. [CONTRIBUTING.md](CONTRIBUTING.md) と [AGENTS.md](AGENTS.md) を読んでください。
+3. 引き渡す前に CI と揃えます：
 
 ```bash
-pnpm run build          # フロントエンドビルド
-pnpm run test:stack     # スタック動作テスト
-cargo clippy --workspace -- -D warnings
-cargo test --workspace  # Rust バックエンドテスト
+pnpm run build
+pnpm run test:stack
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
 ```
 
 ---
 
-## 📄 ライセンス
+## ライセンス
 
-本プロジェクトは **[Apache-2.0 ライセンス](LICENSE)** のもとで公開されています。
+**[Apache-2.0](LICENSE)**、著作権 © 2026 BerryUIKI。
 
-Copyright © 2026 [BerryUIKI](https://github.com/BerryUIKI).
+Omera は、読み取る生成ツールのいずれとも提携していません。「Works with ComfyUI」はファイル形式のリーダーであることを述べており、パートナーシップではありません。
 
 ---
 
-## 🙏 謝辞
+## 謝辞
 
-Omera は、以下の優れたオープンソースプロジェクトの恩恵を受けて開発されています：
+Omera はこれらのプロジェクトの上に成り立っています：
 
-- [Tauri](https://tauri.app) — 超軽量クロスプラットフォームデスクトップアプリフレームワーク
-- [Vue.js](https://vuejs.org) — プログレッシブ JavaScript フレームワーク
-- [Rust](https://www.rust-lang.org) & [Rayon](https://github.com/rayon-rs/rayon) — 高性能かつ安全な並行処理言語
-- [rusqlite](https://github.com/rusqlite/rusqlite) — エルゴノミックな SQLite バインディング
-- [ONNX Runtime](https://onnxruntime.ai) — クロスプラットフォーム機械学習推論エンジン
-- [CLIP](https://github.com/openai/CLIP) & [SigLIP](https://arxiv.org/abs/2303.15343) — マルチモーダルビジョン・ランゲージモデル
-- [WD14 Tagger](https://huggingface.co/SmilingWolf) — 高精度アニメ画像自動分類モデル
+- [Tauri](https://tauri.app) — 軽量なクロスプラットフォームのアプリシェル
+- [Vue.js](https://vuejs.org) — 漸進的な JavaScript フレームワーク
+- [Rust](https://www.rust-lang.org) と [Rayon](https://github.com/rayon-rs/rayon) — 安全な並行性
+- [rusqlite](https://github.com/rusqlite/rusqlite) — SQLite バインディング
+- [ONNX Runtime](https://onnxruntime.ai) — クロスプラットフォーム推論
+- [CLIP](https://github.com/openai/CLIP) と [SigLIP](https://arxiv.org/abs/2303.15343) — 視覚言語モデル
+- [WD14 Tagger](https://huggingface.co/SmilingWolf) — アニメ画像の分類
+- [Inter](https://rsms.me/inter/) と [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — インターフェースの書体、SIL OFL 1.1
 
 ---
 
 <div align="center">
 
-**[⬆ トップへ戻る](#-omera)**
-
-Omera がお役に立ちましたら、ぜひ ⭐ をお願いします！プロジェクトの認知向上につながります。
+**[トップへ戻る](#omera)**
 
 <a href="https://star-history.com/#BerryUIKI/Omera&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
+    <img alt="Star 履歴" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
   </picture>
 </a>
 
-<sub>Made with ❤️ by the Omera community</sub>
+<sub>ローカル優先 · 可逆メタデータ · Apache-2.0。</sub>
 
 </div>
