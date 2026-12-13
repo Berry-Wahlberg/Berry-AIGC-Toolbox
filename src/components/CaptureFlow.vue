@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { CaptureDuplicatePrompt, Folder } from "../types";
 import CaptureDestinationPicker from "./CaptureDestinationPicker.vue";
 
@@ -72,7 +73,7 @@ const samplePrompts = computed(() =>
         :disabled="state.phase === 'busy'"
         @click="emit('close')"
       >
-        ✕
+        <AppIcon name="close" :size="14" />
       </button>
     </div>
 
@@ -141,11 +142,11 @@ const samplePrompts = computed(() =>
   z-index: 120;
   width: min(380px, calc(100% - 32px));
   padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.3));
-  background: var(--color-bg-primary, #14141a);
-  color: var(--color-text-primary, #e5e7eb);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--border-color, var(--om-line-strong));
+  background: var(--color-bg-primary, var(--om-bg-panel));
+  color: var(--color-text-primary, var(--om-text-primary));
+  box-shadow: 0 12px 32px var(--om-shadow);
 }
 .capture-flow-header {
   display: flex;
@@ -160,13 +161,13 @@ const samplePrompts = computed(() =>
   color: inherit;
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 .capture-flow-close:disabled { opacity: 0.4; cursor: default; }
 .capture-flow-hint {
   margin: 6px 0 0;
   font-size: 12px;
-  color: var(--color-text-secondary, #9ca3af);
+  color: var(--color-text-secondary, var(--om-text-secondary));
 }
 .capture-flow-actions {
   display: flex;
@@ -185,18 +186,18 @@ const samplePrompts = computed(() =>
 }
 .capture-duplicate-name { font-weight: 500; margin-right: 6px; }
 .capture-duplicate-path {
-  color: var(--color-text-secondary, #9ca3af);
+  color: var(--color-text-secondary, var(--om-text-secondary));
   word-break: break-all;
 }
 .capture-progress {
   height: 6px;
-  border-radius: 999px;
-  background: rgba(128, 128, 128, 0.25);
+  border-radius: var(--om-radius-full);
+  background: var(--om-line-strong);
   overflow: hidden;
 }
 .capture-progress-fill {
   height: 100%;
-  background: var(--color-accent, #8b5cf6);
+  background: var(--om-signal-action);
   transition: width 0.15s ease-out;
 }
 </style>

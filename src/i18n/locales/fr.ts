@@ -474,6 +474,7 @@ export const fr: typeof en = {
     browseFolder: "Parcourir le dossier...",
     modelLoaded: "Modèle chargé",
     unloadModel: "Décharger le modèle",
+    notLoaded: "Non chargé",
     modelUnloaded: "Modèle déchargé avec succès",
     generalThreshold: "Seuil des tags généraux",
     characterThreshold: "Seuil des personnages",

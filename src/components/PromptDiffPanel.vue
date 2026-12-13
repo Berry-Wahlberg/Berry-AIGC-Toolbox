@@ -5,6 +5,7 @@ import { t } from '../i18n';
 import type { ImageFile, ExtractedMetadata } from '../types';
 import { useComparisonDetails } from '../utils/comparison-details';
 import { diffPrompts, visibleDiff } from '../utils/prompt-diff';
+import AppIcon from './AppIcon.vue';
 const props = defineProps<{left: ImageFile | null; right: ImageFile | null}>();
 const {files, partial, loading} = useComparisonDetails(() => [props.left, props.right],
   fileId => invoke<ImageFile | null>('get_file_details', {fileId}));
@@ -53,7 +54,7 @@ async function copy(side: number) {
       <div class="prompt-tabs" :aria-label="t.compare.promptDiff">
         <button v-for="tab in tabs" :key="tab.key" type="button" :aria-pressed="active === tab.key" @click="active = tab.key">{{ tab.label }}</button>
       </div>
-      <div class="diff-legend"><ins>+ {{ t.compare.added }}</ins><del>− {{ t.compare.removed }}</del><mark>↔ {{ t.compare.weightChanged }}</mark></div>
+      <div class="diff-legend"><ins>+ {{ t.compare.added }}</ins><del>− {{ t.compare.removed }}</del><mark><AppIcon name="arrowLeftRight" :size="12" /> {{ t.compare.weightChanged }}</mark></div>
       <p v-if="diff.coarse" class="notice">{{ t.compare.longDiff }}</p>
       <p v-if="originals.some(text => text.length > 20000)" class="notice">{{ t.compare.truncated }}</p>
       <p v-if="!diff.changed && originals[0] && !partial.some(Boolean)" role="status">{{ t.compare.noChanges }}</p>
@@ -75,11 +76,11 @@ table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px
 th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--border-color); overflow-wrap:anywhere; }
 th { font-weight:600; } .changed td { background:var(--color-bg-tertiary); font-weight:600; }
 .prompt-tabs,.diff-legend { display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0; }
-button { min-height:32px; padding:5px 10px; border:1px solid var(--border-color); border-radius:6px; color:inherit; background:var(--color-bg-secondary); cursor:pointer; }
+button { min-height:32px; padding:5px 10px; border:1px solid var(--border-color); border-radius: var(--om-radius-sm); color:inherit; background:var(--color-bg-secondary); cursor:pointer; }
 button[aria-pressed=true] { border-color:var(--color-accent); color:var(--color-accent); } button:disabled { opacity:.5; cursor:default; }
-.diff-legend { font-size:12px; } ins { background:#14784244; color:inherit; text-decoration:underline; } del { background:#b5304244; color:inherit; } mark { background:#b5821c55; color:inherit; text-decoration:underline dotted; }
+.diff-legend { font-size:12px; } ins { background: color-mix(in srgb, var(--om-status-success) 18%, transparent); color: inherit; text-decoration: underline; } del { background: color-mix(in srgb, var(--om-status-danger) 18%, transparent); color: inherit; } mark { background: color-mix(in srgb, var(--om-signal-value) 22%, transparent); color: inherit; text-decoration: underline dotted; }
 .diff-panes { display:flex; flex:1; min-height:100px; gap:12px; overflow:hidden; }
-article { flex:1; min-width:0; display:flex; flex-direction:column; border:1px solid var(--border-color); border-radius:8px; overflow:hidden; }
+article { flex:1; min-width:0; display:flex; flex-direction:column; border:1px solid var(--border-color); border-radius: var(--om-radius-md); overflow:hidden; }
 header { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--color-bg-secondary); }
 .diff-text { flex:1; min-height:0; overflow:auto; padding:14px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; font-size:13px; }
 @media(max-width:600px) { .prompt-diff-panel { padding:8px; gap:6px; } .diff-panes { gap:6px; } th,td { padding:5px; } }

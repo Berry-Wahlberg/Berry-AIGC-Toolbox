@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from "./AppIcon.vue";
 import type { FileSortField, SortDirection } from "../types";
 import { t } from "../i18n";
 
@@ -42,7 +43,7 @@ function toggleDirection() {
       :title="sortDirection === 'desc' ? t.sort.desc : t.sort.asc"
       @click="toggleDirection"
     >
-      {{ sortDirection === "desc" ? "↓" : "↑" }}
+      <AppIcon :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="14" />
     </button>
   </div>
 </template>
@@ -56,27 +57,28 @@ function toggleDirection() {
 }
 
 .sort-select {
-  font: inherit;
-  font-size: 0.76rem;
-  height: 28px;
-  padding: 0 6px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  background: var(--color-bg-secondary);
-  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  height: 26px;
+  padding: 0 var(--om-space-3);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-rule);
+  background: transparent;
+  color: var(--om-text-secondary);
   cursor: pointer;
   outline: none;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .sort-select:hover {
-  background: var(--color-bg-tertiary);
-  border-color: var(--border-color-strong);
+  border-color: var(--om-line-strong);
+  color: var(--om-text-primary);
 }
 
 .sort-select:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
+  outline: 2px solid var(--om-line-focus);
+  outline-offset: 2px;
 }
 
 .sort-select option {
@@ -92,12 +94,12 @@ function toggleDirection() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
   background: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .direction-btn:hover {
@@ -106,7 +108,7 @@ function toggleDirection() {
 }
 
 .direction-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
 }
 </style>

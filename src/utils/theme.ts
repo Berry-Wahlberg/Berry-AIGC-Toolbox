@@ -20,6 +20,8 @@ export function applyTheme(theme: AppTheme): void {
   const resolved = systemThemeQuery?.matches ? "light" : theme === "system" ? "midnight" : theme;
   root.dataset.themeSetting = theme;
   root.dataset.theme = resolved;
+  // The generated token layer keys its light overrides on data-om-theme.
+  root.dataset.omTheme = resolved === "light" ? "light" : "dark";
   root.style.colorScheme = resolved === "light" ? "light" : "dark";
 
   if (systemThemeQuery) {

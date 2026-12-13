@@ -2,6 +2,7 @@
 import { ref, computed, watch, defineAsyncComponent } from "vue";
 import { assetUrl, getFileName } from "../utils/image";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { ImageFile } from "../types";
 
 const props = defineProps<{
@@ -78,22 +79,22 @@ function setHero(img: ImageFile) {
   <div class="compare-overlay" @click.self="close" v-dialog="close">
     <div class="compare-toolbar">
       <div class="toolbar-left">
-        <span class="toolbar-icon">⚖️</span>
+        <span class="toolbar-icon"><AppIcon name="compare" :size="16" /></span>
         <span class="toolbar-title">{{ t.compare.title }}</span>
         <span v-if="mode === 'images'" class="toolbar-hint">{{ t.compare.syncHint }}</span>
       </div>
 
       <div v-if="mode === 'images'" class="toolbar-center">
-        <button type="button" class="tool-btn" @click="zoom = Math.max(0.5, zoom - 0.2)">－</button>
+        <button type="button" class="tool-btn" @click="zoom = Math.max(0.5, zoom - 0.2)" :aria-label="t.menu.zoomOut"><AppIcon name="minus" :size="14" /></button>
         <span class="zoom-display">{{ Math.round(zoom * 100) }}%</span>
-        <button type="button" class="tool-btn" @click="zoom = Math.min(5, zoom + 0.2)">＋</button>
+        <button type="button" class="tool-btn" @click="zoom = Math.min(5, zoom + 0.2)" :aria-label="t.menu.zoomIn"><AppIcon name="plus" :size="14" /></button>
         <button type="button" class="tool-btn reset-btn" @click="zoom = 1; panX = 0; panY = 0">
           {{ t.compare.resetView }}
         </button>
       </div>
 
       <div class="toolbar-right">
-        <button type="button" class="btn-close" :aria-label="t.preview.close" @click="close">✕</button>
+        <button type="button" class="btn-close" :aria-label="t.preview.close" @click="close"><AppIcon name="close" :size="14" /></button>
       </div>
     </div>
 
@@ -128,7 +129,7 @@ function setHero(img: ImageFile) {
             <span class="pane-badge">A</span>
             <span class="pane-filename">{{ getFileName(leftImage.path) }}</span>
             <button type="button" class="btn-hero" :title="t.compare.setAsHero" @click="setHero(leftImage)">
-              ★ {{ t.compare.hero }}
+              <AppIcon name="star" :size="12" /> {{ t.compare.hero }}
             </button>
           </div>
           <div class="image-stage">
@@ -160,7 +161,7 @@ function setHero(img: ImageFile) {
             <span class="pane-badge">B</span>
             <span class="pane-filename">{{ getFileName(rightImage.path) }}</span>
             <button type="button" class="btn-hero" :title="t.compare.setAsHero" @click="setHero(rightImage)">
-              ★ {{ t.compare.hero }}
+              <AppIcon name="star" :size="12" /> {{ t.compare.hero }}
             </button>
           </div>
           <div class="image-stage">
@@ -203,7 +204,7 @@ function setHero(img: ImageFile) {
   flex-wrap: wrap;
   gap: 8px;
   background: var(--color-bg-secondary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -218,7 +219,9 @@ function setHero(img: ImageFile) {
 }
 
 .toolbar-icon {
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .toolbar-title {
@@ -229,7 +232,7 @@ function setHero(img: ImageFile) {
 
 .toolbar-hint {
   font-size: 0.78em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .toolbar-center {
@@ -239,17 +242,22 @@ function setHero(img: ImageFile) {
 }
 
 .tool-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border-radius: 4px;
-  padding: 0.2rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--om-space-2);
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
+  color: var(--om-text-primary);
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  font-size: 0.82em;
+  font: inherit;
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--om-text-primary) 20%, transparent);
 }
 
 .reset-btn {
@@ -258,23 +266,26 @@ function setHero(img: ImageFile) {
 
 .zoom-display {
   font-size: 0.82em;
-  color: #ccc;
+  color: var(--om-text-primary);
   min-width: 42px;
   text-align: center;
 }
 
 .btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
-  color: var(--text-primary);
-  font-size: 1.1rem;
+  color: var(--om-text-primary);
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .btn-close:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--om-text-primary) 15%, transparent);
 }
 
 .compare-viewport {
@@ -293,12 +304,12 @@ function setHero(img: ImageFile) {
   flex: 1;
   position: relative;
   overflow: hidden;
-  background: #0a0a0a;
+  background: var(--om-bg-inset);
 }
 
 .split-divider {
   width: 2px;
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--om-text-primary) 15%, transparent);
   z-index: 10;
 }
 
@@ -318,25 +329,25 @@ function setHero(img: ImageFile) {
   align-items: center;
   gap: 0.5rem;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
 }
 
 .pane-badge {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-size: 0.72em;
   font-weight: bold;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .pane-filename {
   font-size: 0.82em;
-  color: #ddd;
+  color: var(--om-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -344,17 +355,20 @@ function setHero(img: ImageFile) {
 }
 
 .btn-hero {
-  background: rgba(255, 215, 0, 0.15);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  color: #ffd700;
-  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
+  color: var(--om-signal-value);
+  border-radius: var(--om-radius-sm);
   font-size: 0.75em;
   padding: 0.15rem 0.45rem;
   cursor: pointer;
 }
 
 .btn-hero:hover {
-  background: rgba(255, 215, 0, 0.3);
+  background: color-mix(in srgb, var(--om-signal-value) 30%, transparent);
 }
 
 .image-stage {
@@ -378,15 +392,15 @@ function setHero(img: ImageFile) {
   bottom: 10px;
   left: 10px;
   right: 10px;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   display: flex;
   gap: 1rem;
   font-size: 0.76em;
-  color: #aaa;
+  color: var(--om-text-secondary);
   z-index: 10;
 }
 
@@ -396,12 +410,12 @@ function setHero(img: ImageFile) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #666;
+  color: var(--om-text-muted);
   font-size: 0.9em;
 }
 .comparison-options { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--border-color); }
 .mode-switch { display:flex; gap:6px; } .comparison-options label { display:flex; gap:8px; align-items:center; min-width:0; font-size:12px; }
-.comparison-options button,.comparison-options select { min-height:32px; border:1px solid var(--border-color); border-radius:6px; background:var(--color-bg-secondary); color:inherit; padding:5px 10px; }
+.comparison-options button,.comparison-options select { min-height:32px; border:1px solid var(--border-color); border-radius: var(--om-radius-sm); background:var(--color-bg-secondary); color:inherit; padding:5px 10px; }
 .comparison-options select { max-width:220px; } .comparison-options button[aria-pressed=true] { border-color:var(--color-accent); color:var(--color-accent); }
 .selection-limit { font-size:12px; } .split-pane { min-width:0; } .compare-viewport { min-height:0; }
 @media(max-width:900px) { .toolbar-hint { display:none; } .comparison-options select { max-width:150px; } }

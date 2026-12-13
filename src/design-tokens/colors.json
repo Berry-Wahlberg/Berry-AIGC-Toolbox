@@ -1,0 +1,185 @@
+{
+  "name": "Omera colour system",
+  "version": "1.0.0",
+  "updated": "2026-12-13",
+  "note": "The single source of colour. tokens.css is generated from this file and tokens.json. Every hex in a first-party CSS or SVG file must resolve to a value here, except approved logo artwork which uses named primitives.",
+
+  "primitive": {
+    "graphite": {
+      "950": "#0B0B0E",
+      "900": "#0F0F13",
+      "850": "#141418",
+      "800": "#18181D",
+      "750": "#1E1E24",
+      "700": "#26262E",
+      "600": "#33333D",
+      "500": "#4A4A56"
+    },
+    "paper": {
+      "50": "#FFFFFF",
+      "100": "#FAFBFC",
+      "200": "#F0F2F5",
+      "300": "#E8EAEF",
+      "400": "#D5D9E0"
+    },
+    "ink": {
+      "900": "#101014",
+      "700": "#33333D",
+      "600": "#4B4B57",
+      "500": "#5F6070"
+    },
+    "cyan": {
+      "300": "#7FE3EF",
+      "400": "#35C9DC",
+      "500": "#12B5CB",
+      "600": "#0E97A9",
+      "700": "#0C6F7C",
+      "900": "#06323A"
+    },
+    "amber": {
+      "300": "#FFD979",
+      "400": "#FFC64A",
+      "500": "#FAB82B",
+      "600": "#D9990F",
+      "700": "#8A5F00",
+      "900": "#3A2900"
+    }
+  },
+
+  "semantic": {
+    "dark": {
+      "bg": {
+        "canvas": "#0F0F13",
+        "panel": "#18181D",
+        "raised": "#1E1E24",
+        "hover": "#26262E",
+        "inset": "#0B0B0E"
+      },
+      "line": {
+        "rule": "#26262E",
+        "strong": "#33333D",
+        "focus": "#12B5CB"
+      },
+      "text": {
+        "primary": "#F2F4F7",
+        "secondary": "#94A3B8",
+        "muted": "#7C8899",
+        "disabled": "#5A6474",
+        "inverse": "#101014"
+      },
+      "signal": {
+        "action": "#12B5CB",
+        "action-hover": "#35C9DC",
+        "action-press": "#0E97A9",
+        "on-action": "#101014",
+        "value": "#D9990F",
+        "value-hover": "#FAB82B",
+        "on-value": "#101014"
+      },
+      "status": {
+        "success": "#3FB27F",
+        "warning": "#C77E4F",
+        "danger": "#E5484D",
+        "info": "#6E9BD1"
+      }
+    },
+    "light": {
+      "bg": {
+        "canvas": "#F0F2F5",
+        "panel": "#FFFFFF",
+        "raised": "#FAFBFC",
+        "hover": "#E8EAEF",
+        "inset": "#FAFBFC"
+      },
+      "line": {
+        "rule": "#E8EAEF",
+        "strong": "#D5D9E0",
+        "focus": "#0C6F7C"
+      },
+      "text": {
+        "primary": "#101014",
+        "secondary": "#4B4B57",
+        "muted": "#5F6070",
+        "disabled": "#8A8C97",
+        "inverse": "#F2F4F7"
+      },
+      "signal": {
+        "action": "#0C6F7C",
+        "action-hover": "#0E97A9",
+        "action-press": "#06323A",
+        "on-action": "#FFFFFF",
+        "value": "#8A5F00",
+        "value-hover": "#D9990F",
+        "on-value": "#FFFFFF"
+      },
+      "status": {
+        "success": "#22694C",
+        "warning": "#7A4A2C",
+        "danger": "#8E2226",
+        "info": "#3B5C84"
+      }
+    }
+  },
+
+  "content": {
+    "note": "Tag colours, avatars, and chart series. Never chrome, never a call to action.",
+    "hues": [
+      { "name": "cyan", "value": "#12B5CB", "on-dark": "#7FE3EF", "on-light": "#0C6F7C" },
+      { "name": "amber", "value": "#FAB82B", "on-dark": "#FFD979", "on-light": "#8A5F00" },
+      { "name": "sage", "value": "#8FAE8B", "on-dark": "#B7CFB4", "on-light": "#4C6648" },
+      { "name": "teal", "value": "#4E9E9B", "on-dark": "#8CCECA", "on-light": "#2C6664" },
+      { "name": "clay", "value": "#B25F52", "on-dark": "#DDAA9E", "on-light": "#6F362C" },
+      { "name": "slate", "value": "#7C93B0", "on-dark": "#BDCBDB", "on-light": "#42566F" },
+      { "name": "mauve", "value": "#A98BB5", "on-dark": "#D6C2DD", "on-light": "#654A70" },
+      { "name": "sand", "value": "#C2A87E", "on-dark": "#E5D3B4", "on-light": "#6B5535" }
+    ]
+  },
+
+  "pairs": [
+    { "name": "text.primary on canvas (dark)", "fg": "#F2F4F7", "bg": "#0F0F13", "role": "text" },
+    { "name": "text.secondary on canvas (dark)", "fg": "#94A3B8", "bg": "#0F0F13", "role": "text" },
+    { "name": "text.muted on canvas (dark)", "fg": "#7C8899", "bg": "#0F0F13", "role": "text" },
+    { "name": "text.secondary on panel (dark)", "fg": "#94A3B8", "bg": "#18181D", "role": "text" },
+    { "name": "text.muted on panel (dark)", "fg": "#7C8899", "bg": "#18181D", "role": "text" },
+    { "name": "signal.action on canvas (dark)", "fg": "#12B5CB", "bg": "#0F0F13", "role": "text" },
+    { "name": "signal.action on panel (dark)", "fg": "#12B5CB", "bg": "#18181D", "role": "text" },
+    { "name": "signal.value on canvas (dark)", "fg": "#D9990F", "bg": "#0F0F13", "role": "text" },
+    { "name": "signal.value on panel (dark)", "fg": "#D9990F", "bg": "#18181D", "role": "text" },
+    { "name": "status.success on canvas (dark)", "fg": "#3FB27F", "bg": "#0F0F13", "role": "text" },
+    { "name": "status.warning on canvas (dark)", "fg": "#C77E4F", "bg": "#0F0F13", "role": "text" },
+    { "name": "status.danger on canvas (dark)", "fg": "#E5484D", "bg": "#0F0F13", "role": "text" },
+    { "name": "status.info on canvas (dark)", "fg": "#6E9BD1", "bg": "#0F0F13", "role": "text" },
+    { "name": "text.on-action (dark)", "fg": "#101014", "bg": "#12B5CB", "role": "text" },
+    { "name": "text.on-value (dark)", "fg": "#101014", "bg": "#D9990F", "role": "text" },
+    { "name": "focus ring on canvas (dark)", "fg": "#12B5CB", "bg": "#0F0F13", "role": "ui" },
+
+    { "name": "text.primary on canvas (light)", "fg": "#101014", "bg": "#F0F2F5", "role": "text" },
+    { "name": "text.secondary on canvas (light)", "fg": "#4B4B57", "bg": "#F0F2F5", "role": "text" },
+    { "name": "text.muted on canvas (light)", "fg": "#5F6070", "bg": "#F0F2F5", "role": "text" },
+    { "name": "text.primary on panel (light)", "fg": "#101014", "bg": "#FFFFFF", "role": "text" },
+    { "name": "text.secondary on panel (light)", "fg": "#4B4B57", "bg": "#FFFFFF", "role": "text" },
+    { "name": "text.muted on panel (light)", "fg": "#5F6070", "bg": "#FFFFFF", "role": "text" },
+    { "name": "signal.action on canvas (light)", "fg": "#0C6F7C", "bg": "#F0F2F5", "role": "text" },
+    { "name": "signal.action on panel (light)", "fg": "#0C6F7C", "bg": "#FFFFFF", "role": "text" },
+    { "name": "signal.value on canvas (light)", "fg": "#8A5F00", "bg": "#F0F2F5", "role": "text" },
+    { "name": "signal.value on panel (light)", "fg": "#8A5F00", "bg": "#FFFFFF", "role": "text" },
+    { "name": "status.success on canvas (light)", "fg": "#22694C", "bg": "#F0F2F5", "role": "text" },
+    { "name": "status.warning on canvas (light)", "fg": "#7A4A2C", "bg": "#F0F2F5", "role": "text" },
+    { "name": "status.danger on canvas (light)", "fg": "#8E2226", "bg": "#F0F2F5", "role": "text" },
+    { "name": "status.info on canvas (light)", "fg": "#3B5C84", "bg": "#F0F2F5", "role": "text" },
+    { "name": "text.on-action (light)", "fg": "#FFFFFF", "bg": "#0C6F7C", "role": "text" },
+    { "name": "text.on-value (light)", "fg": "#FFFFFF", "bg": "#8A5F00", "role": "text" },
+    { "name": "focus ring on canvas (light)", "fg": "#0C6F7C", "bg": "#F0F2F5", "role": "ui" },
+    { "name": "panel edge on canvas (light)", "fg": "#D5D9E0", "bg": "#F0F2F5", "role": "rule" },
+    { "name": "panel edge on canvas (dark)", "fg": "#33333D", "bg": "#0F0F13", "role": "rule" },
+
+    { "name": "content.cyan on its chip (dark)", "fg": "#7FE3EF", "bg": "#172E35", "role": "text" },
+    { "name": "content.amber on its chip (dark)", "fg": "#FFD979", "bg": "#382E1F", "role": "text" },
+    { "name": "content.sage on its chip (dark)", "fg": "#B7CFB4", "bg": "#292D2C", "role": "text" },
+    { "name": "content.teal on its chip (dark)", "fg": "#8CCECA", "bg": "#202B2F", "role": "text" },
+    { "name": "content.clay on its chip (dark)", "fg": "#DDAA9E", "bg": "#2E2224", "role": "text" },
+    { "name": "content.slate on its chip (dark)", "fg": "#BDCBDB", "bg": "#262932", "role": "text" },
+    { "name": "content.mauve on its chip (dark)", "fg": "#D6C2DD", "bg": "#2C2832", "role": "text" },
+    { "name": "content.sand on its chip (dark)", "fg": "#E5D3B4", "bg": "#302C2B", "role": "text" }
+  ]
+}

@@ -2,12 +2,16 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder, FolderTagView, Tag } from "../types";
 
 const props = defineProps<{
   folder: Folder;
   tags: Tag[];
 }>();
+
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
 
 const emit = defineEmits<{
   close: [];
@@ -124,13 +128,13 @@ async function toggleInheritance() {
     <div class="modal-dialog folder-tags-modal" role="dialog" aria-modal="true" :aria-label="t.folderTags.title">
       <div class="modal-header">
         <div class="header-title-wrap">
-          <span class="header-icon">🏷️</span>
+          <span class="header-icon"><AppIcon name="tag" :size="16" /></span>
           <h2>{{ t.folderTags.title }}</h2>
         </div>
-        <button type="button" class="btn-close" :disabled="saving" @click="emit('close')">✕</button>
+        <button type="button" class="btn-close" :disabled="saving" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
-      <div v-if="error" class="modal-error" role="alert">⚠️ {{ error }}</div>
+      <div v-if="error" class="modal-error" role="alert"><AppIcon name="alert" :size="14" /> {{ error }}</div>
 
       <div class="modal-body">
         <p class="modal-desc">{{ folder.path }}</p>
@@ -138,8 +142,8 @@ async function toggleInheritance() {
         <div v-if="loading" class="form-hint">{{ t.folderTags.loading }}</div>
         <template v-else>
           <div v-if="view?.tags.length" class="tag-chips">
-            <span v-for="tag in view.tags" :key="tag.id" class="tag-pill" :style="{ borderColor: tag.color || '#8b5cf6' }">
-              <span class="tag-dot" :style="{ backgroundColor: tag.color || '#8b5cf6' }"></span>
+            <span v-for="tag in view.tags" :key="tag.id" class="tag-pill" :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }">
+              <span class="tag-dot" :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"></span>
               {{ tag.name }}
               <button type="button" class="tag-del-btn" :disabled="saving" :aria-label="`${t.nav.remove} ${tag.name}`" @click="detachTag(tag.id)">×</button>
             </span>
@@ -184,11 +188,20 @@ async function toggleInheritance() {
 </template>
 
 <style scoped>
+.header-title-wrap { display: flex; align-items: center; gap: var(--om-space-4); }
+.header-icon { display: inline-flex; align-items: center; color: var(--om-text-secondary); }
+.modal-error {
+  display: flex; align-items: center; gap: var(--om-space-3);
+  padding: var(--om-space-4) var(--om-space-8);
+  color: var(--om-status-danger);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  font-size: var(--om-fs-body-2);
+}
 .folder-tags-modal { max-width: 520px; width: min(92vw, 520px); }
 .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tag-pill {
   display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
-  border: 1px solid; border-radius: 999px; font-size: 12px;
+  border: 1px solid; border-radius: var(--om-radius-full); font-size: 12px;
 }
 .tag-dot { width: 7px; height: 7px; border-radius: 50%; }
 .tag-del-btn {

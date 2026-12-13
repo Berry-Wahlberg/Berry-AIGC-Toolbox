@@ -2,6 +2,7 @@
 import { ref, computed } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder, ImageFile } from "../types";
 
 const props = defineProps<{
@@ -87,10 +88,12 @@ async function handleConfirm() {
     <div class="modal-container">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <span class="modal-icon">{{ mode === 'trash' ? '🗑' : mode === 'move' ? '📂' : '📄' }}</span>
+          <span class="modal-icon">
+            <AppIcon :name="mode === 'trash' ? 'trash' : mode === 'move' ? 'folderOpen' : 'file'" :size="18" />
+          </span>
           <h2>{{ modalTitle }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" :title="t.fileOpModal.cancel">✕</button>
+        <button class="close-btn" @click="emit('close')" :title="t.fileOpModal.cancel"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -99,7 +102,7 @@ async function handleConfirm() {
         </div>
 
         <div v-if="isMoveBlocked" class="warning-banner">
-          ⚠️ {{ t.fileOpModal.linkedReadOnlyWarning }}
+          <AppIcon name="alert" :size="14" /> {{ t.fileOpModal.linkedReadOnlyWarning }}
         </div>
 
         <div v-if="mode === 'trash'" class="trash-warning">
@@ -178,7 +181,7 @@ async function handleConfirm() {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -187,15 +190,15 @@ async function handleConfirm() {
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 540px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 36px var(--om-shadow);
   color: var(--color-text-primary);
 }
 
@@ -204,7 +207,7 @@ async function handleConfirm() {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .modal-title-wrap {
@@ -214,7 +217,9 @@ async function handleConfirm() {
 }
 
 .modal-icon {
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .modal-header h2 {
@@ -224,13 +229,16 @@ async function handleConfirm() {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -247,22 +255,22 @@ async function handleConfirm() {
 }
 
 .error-banner {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 
 .warning-banner {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #fbbf24;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 40%, transparent);
+  color: var(--om-signal-value);
+  padding: var(--om-space-4) var(--om-space-5);
 }
 
 .trash-warning p {
@@ -301,36 +309,36 @@ async function handleConfirm() {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #3a3a46);
-  border-radius: 8px;
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-rule));
+  border-radius: var(--om-radius-md);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .folder-option:hover {
-  border-color: #3b82f6;
+  border-color: var(--om-signal-action);
 }
 
 .folder-option.selected {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: #3b82f6;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border-color: var(--om-signal-action);
 }
 
 .folder-option.disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border-color: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
 }
 
 .folder-option.disabled:hover {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .folder-badge-link {
   font-size: 0.72rem;
-  color: #f59e0b;
+  color: var(--om-signal-value);
   margin-left: 6px;
   font-weight: normal;
 }
@@ -377,7 +385,7 @@ async function handleConfirm() {
   font-size: 0.75rem;
   background: var(--color-bg-hover);
   padding: 3px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-secondary);
   white-space: nowrap;
   max-width: 160px;
@@ -386,8 +394,8 @@ async function handleConfirm() {
 }
 
 .more-chip {
-  background: rgba(59, 130, 246, 0.2);
-  color: #93c5fa;
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .modal-footer {
@@ -395,16 +403,16 @@ async function handleConfirm() {
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 20px;
-  border-top: 1px solid var(--border-color, #333);
+  border-top: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .btn {
   padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
 }
 
@@ -419,21 +427,21 @@ async function handleConfirm() {
 }
 
 .btn-primary {
-  background: #3b82f6;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--om-signal-action);
 }
 
 .btn-danger {
-  background: #ef4444;
-  color: #fff;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #dc2626;
+  background: var(--om-status-danger);
 }
 
 .btn:disabled {

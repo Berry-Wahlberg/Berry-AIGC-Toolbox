@@ -3,6 +3,7 @@ import { ref, watch, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { save, open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { DatabaseStats } from "../types";
 import { formatBytes } from "../utils/image";
 
@@ -133,10 +134,10 @@ onMounted(() => {
     <div class="modal-container">
       <div class="modal-header">
         <div class="header-left">
-          <span class="header-icon">🗄️</span>
+          <span class="header-icon"><AppIcon name="database" :size="16" /></span>
           <h2>{{ t.dbModal.title }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" :title="t.dbModal.close">✕</button>
+        <button class="close-btn" @click="emit('close')" :title="t.dbModal.close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -191,7 +192,7 @@ onMounted(() => {
             <!-- Vacuum & Optimize -->
             <div class="action-card">
               <div class="action-info">
-                <div class="action-name">⚡ {{ t.dbModal.compactTitle }}</div>
+                <div class="action-name"><AppIcon name="sparkles" :size="14" /> {{ t.dbModal.compactTitle }}</div>
                 <div class="action-desc">
                   {{ t.dbModal.compactDesc }}
                 </div>
@@ -209,7 +210,7 @@ onMounted(() => {
             <!-- Backup Database -->
             <div class="action-card">
               <div class="action-info">
-                <div class="action-name">💾 {{ t.dbModal.backupTitle }}</div>
+                <div class="action-name"><AppIcon name="save" :size="14" /> {{ t.dbModal.backupTitle }}</div>
                 <div class="action-desc">
                   {{ t.dbModal.backupDesc }}
                 </div>
@@ -227,7 +228,7 @@ onMounted(() => {
             <!-- Restore Database -->
             <div class="action-card danger-card">
               <div class="action-info">
-                <div class="action-name">🔄 {{ t.dbModal.restoreTitle }}</div>
+                <div class="action-name"><AppIcon name="refresh" :size="14" /> {{ t.dbModal.restoreTitle }}</div>
                 <div class="action-desc">
                   {{ t.dbModal.restoreDesc }}
                 </div>
@@ -258,7 +259,7 @@ onMounted(() => {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -267,15 +268,15 @@ onMounted(() => {
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 680px;
   max-height: 88vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px var(--om-shadow);
   color: var(--color-text-primary);
 }
 
@@ -284,7 +285,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .header-left {
@@ -294,7 +295,9 @@ onMounted(() => {
 }
 
 .header-icon {
-  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .modal-header h2 {
@@ -304,13 +307,16 @@ onMounted(() => {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -328,21 +334,21 @@ onMounted(() => {
 
 .status-banner {
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   line-height: 1.4;
 }
 
 .status-banner.success {
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #4ade80;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 40%, transparent);
+  color: var(--om-status-success);
 }
 
 .status-banner.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
+  color: var(--om-status-danger);
 }
 
 .section {
@@ -378,9 +384,9 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #333);
-  border-radius: 8px;
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
+  border-radius: var(--om-radius-md);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -407,9 +413,9 @@ onMounted(() => {
 }
 
 .action-card {
-  background: var(--bg-card, #25252d);
-  border: 1px solid var(--border-color, #333);
-  border-radius: 8px;
+  background: var(--bg-card, var(--om-bg-raised));
+  border: 1px solid var(--border-color, var(--om-line-strong));
+  border-radius: var(--om-radius-md);
   padding: 14px 16px;
   display: flex;
   align-items: center;
@@ -422,10 +428,13 @@ onMounted(() => {
 }
 
 .action-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-body-2);
+  font-weight: var(--om-fw-label);
+  color: var(--om-text-primary);
+  margin-bottom: var(--om-space-2);
 }
 
 .action-desc {
@@ -438,16 +447,16 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   padding: 14px 20px;
-  border-top: 1px solid var(--border-color, #333);
+  border-top: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .btn {
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
   white-space: nowrap;
 }
@@ -463,23 +472,23 @@ onMounted(() => {
 }
 
 .btn-primary {
-  background: #3b82f6;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--om-signal-action);
 }
 
 .btn-danger {
-  background: rgba(239, 68, 68, 0.2);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: color-mix(in srgb, var(--om-status-danger) 20%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 40%, transparent);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #ef4444;
-  color: #fff;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
 }
 
 .btn:disabled {

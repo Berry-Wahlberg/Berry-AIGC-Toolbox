@@ -1,10 +1,12 @@
 import type { LocaleKey } from "./catalog-state";
+import type { IconName } from "../utils/icons";
 
 export interface HelpTopic {
   id: string;
   category: string;
   title: string;
-  icon: string;
+  /** Name from src/utils/icons.ts. Topics name a glyph; the UI draws it. */
+  icon: IconName;
   badge?: string;
   summary: string;
   content: string[];
@@ -31,8 +33,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "Close Help Guide",
     searchPlaceholder: "Search guides, parameters, shortcuts (e.g. stacks, video, models)...",
     noResults: "No documentation found matching \"{query}\".",
-    shortcutsHeading: "⚡ Essential Shortcuts",
-    tipBadge: "💡 Pro Tip",
+    shortcutsHeading: "Essential Shortcuts",
+    tipBadge: "Pro Tip",
     footerHint: "Press Esc to close · F1 to summon anywhere",
     done: "Done",
   },
@@ -42,8 +44,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "Hilfe schließen",
     searchPlaceholder: "Anleitungen, Parameter, Tastenkürzel suchen (z. B. Stapel, Video, Modelle)…",
     noResults: "Keine Dokumentation für \"{query}\" gefunden.",
-    shortcutsHeading: "⚡ Wichtige Tastenkürzel",
-    tipBadge: "💡 Profi-Tipp",
+    shortcutsHeading: "Wichtige Tastenkürzel",
+    tipBadge: "Profi-Tipp",
     footerHint: "Esc zum Schließen · F1 zum Öffnen",
     done: "Fertig",
   },
@@ -53,8 +55,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "Cerrar la guía",
     searchPlaceholder: "Buscar guías, parámetros, atajos (p. ej., pilas, vídeo, modelos)…",
     noResults: "No se encontró documentación para \"{query}\".",
-    shortcutsHeading: "⚡ Atajos esenciales",
-    tipBadge: "💡 Consejo pro",
+    shortcutsHeading: "Atajos esenciales",
+    tipBadge: "Consejo pro",
     footerHint: "Esc para cerrar · F1 para abrir",
     done: "Listo",
   },
@@ -64,8 +66,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "Fermer l'aide",
     searchPlaceholder: "Rechercher des guides, paramètres, raccourcis (ex. piles, vidéo, modèles)…",
     noResults: "Aucune documentation trouvée pour « {query} ».",
-    shortcutsHeading: "⚡ Raccourcis essentiels",
-    tipBadge: "💡 Astuce pro",
+    shortcutsHeading: "Raccourcis essentiels",
+    tipBadge: "Astuce pro",
     footerHint: "Échap pour fermer · F1 pour ouvrir",
     done: "Terminé",
   },
@@ -75,8 +77,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "ヘルプを閉じる",
     searchPlaceholder: "ガイド、パラメータ、ショートカットを検索（例: スタック、動画、モデル）…",
     noResults: "「{query}」に一致するドキュメントはありません。",
-    shortcutsHeading: "⚡ 主要ショートカット",
-    tipBadge: "💡 プロのヒント",
+    shortcutsHeading: "主要ショートカット",
+    tipBadge: "プロのヒント",
     footerHint: "Esc で閉じる · F1 で開く",
     done: "完了",
   },
@@ -86,8 +88,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "关闭帮助",
     searchPlaceholder: "搜索指南、参数、快捷键（例如堆叠、视频、模型）…",
     noResults: "未找到与“{query}”匹配的文档。",
-    shortcutsHeading: "⚡ 常用快捷键",
-    tipBadge: "💡 专业提示",
+    shortcutsHeading: "常用快捷键",
+    tipBadge: "专业提示",
     footerHint: "按 Esc 关闭 · 按 F1 随时打开",
     done: "完成",
   },
@@ -97,8 +99,8 @@ export const HELP_UI: Record<LocaleKey, HelpUi> = {
     closeLabel: "關閉說明",
     searchPlaceholder: "搜尋指南、參數、快捷鍵（例如堆疊、影片、模型）…",
     noResults: "找不到與「{query}」相符的文件。",
-    shortcutsHeading: "⚡ 常用快捷鍵",
-    tipBadge: "💡 專業提示",
+    shortcutsHeading: "常用快捷鍵",
+    tipBadge: "專業提示",
     footerHint: "按 Esc 關閉 · 按 F1 隨時開啟",
     done: "完成",
   },
@@ -110,7 +112,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "Getting Started",
       title: "Workspace Layout & 3-Pane View",
-      icon: "🖥️",
+      icon: "frame",
       badge: "Core",
       summary: "Overview of the studio interface: Navigation Sidebar, Gallery Canvas, and Metadata Inspector.",
       content: [
@@ -128,7 +130,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "Getting Started",
       title: "Keyboard Shortcuts & Fast Curation",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "Single-key shortcuts for rapid culling, rating, comparing and navigation.",
       content: [
         "Keyboard shortcuts let you triage thousands of images without taking your hands off the keyboard.",
@@ -152,7 +154,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "Library Management",
       title: "Folder Modes & Pipeline Ingestion",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "Architecture",
       summary: "External Link, Managed Vault, and AIGC Pipeline harvesting.",
       content: [
@@ -168,7 +170,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "Intelligent Curation",
       title: "Image Stacking & Burst Grouping",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "Poker-deck stacking, prompt clustering, hero selection and draft culling.",
       content: [
@@ -182,7 +184,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "Discovery & Analytics",
       title: "Search Syntax & Structured Filters",
-      icon: "🔍",
+      icon: "search",
       summary: "Structured tokens, parameter ranges, negation and multi-facet filtering.",
       content: [
         "Search supports structured key-value queries: prompt:cat, model:sdxl, steps:>=30, cfg:>7, rating:>=4.",
@@ -195,7 +197,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "Intelligent Curation",
       title: "AI Semantic Search & WD14 Tagger",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "AI Powered",
       summary: "Local CLIP/SigLIP natural-language search and local ONNX auto-tagging.",
       content: [
@@ -211,7 +213,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "Intelligent Curation",
       title: "Checkpoint Models & LoRA Trigger Words",
-      icon: "🎨",
+      icon: "image",
       summary: "Checkpoint hash lookups, cached Civitai previews, update badges and one-click LoRA trigger injection.",
       content: [
         "Tools > Model Manager displays checkpoint models with Civitai lookups, cached preview images and version update badges.",
@@ -222,7 +224,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "Export & Collaboration",
       title: "Batch Export, Transcoding & HTML Showcase",
-      icon: "📦",
+      icon: "box",
       summary: "Format conversion, privacy sanitization, sidecars and standalone HTML showcase.",
       content: [
         "Batch Export (Ctrl+E): convert selections to WebP, JPEG or PNG with resolution limits and collision handling.",
@@ -234,7 +236,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "Library Management",
       title: "Video & Animation AIGC Support",
-      icon: "🎬",
+      icon: "video",
       badge: "Core",
       summary: "MP4/WebM indexing, AnimateDiff/Hunyuan/Wan2.1 workflows and lightbox video controls.",
       content: [
@@ -247,7 +249,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "Reference & Maintenance",
       title: "Database Maintenance & Cloud Backups",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "SQLite VACUUM, safe WAL migrations and S3/WebDAV snapshots.",
       content: [
         "Database Compaction: Tools > Database Manager runs live VACUUM and integrity checks without downtime.",
@@ -258,7 +260,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "Reference & Maintenance",
       title: "Settings Reference & Privacy Policy",
-      icon: "🛡️",
+      icon: "shield",
       summary: "Preferences, themes, thumbnail cache budgets and local-first data protection.",
       content: [
         "Theme: switch between Dark, Light and Cyberpunk accents with high-contrast text.",
@@ -272,7 +274,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "Erste Schritte",
       title: "Arbeitsbereich & 3-Pane-Ansicht",
-      icon: "🖥️",
+      icon: "frame",
       badge: "Kern",
       summary: "Überblick über Seitenleiste, Galerie und Metadaten-Inspektor.",
       content: [
@@ -290,7 +292,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "Erste Schritte",
       title: "Tastenkürzel & schnelle Auswahl",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "Ein-Tasten-Kürzel für Bewertung, Vergleich und Navigation.",
       content: [
         "Tastenkürzel ermöglichen die Sichtung tausender Bilder ohne Maus.",
@@ -314,7 +316,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "Bibliotheksverwaltung",
       title: "Ordner-Modi & Pipeline-Import",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "Architektur",
       summary: "Externe Verknüpfung, verwalteter Tresor und AIGC-Pipeline.",
       content: [
@@ -330,7 +332,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "Intelligente Kuratierung",
       title: "Bildstapel & Burst-Gruppierung",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "Poker-Deck-Stapel, Prompt-Clustering, Heldenauswahl und Aussortieren.",
       content: [
@@ -344,7 +346,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "Entdeckung & Analyse",
       title: "Suchsyntax & strukturierte Filter",
-      icon: "🔍",
+      icon: "search",
       summary: "Strukturierte Tokens, Wertebereiche, Negation und Facetten.",
       content: [
         "Die Suche unterstützt strukturierte Schlüssel-Wert-Abfragen: prompt:cat, model:sdxl, steps:>=30, cfg:>7, rating:>=4.",
@@ -357,7 +359,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "Intelligente Kuratierung",
       title: "Semantische KI-Suche & WD14-Tagger",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "KI-gestützt",
       summary: "Lokale CLIP/SigLIP-Suche und ONNX-Auto-Tagging.",
       content: [
@@ -373,7 +375,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "Intelligente Kuratierung",
       title: "Checkpoint-Modelle & LoRA-Trigger",
-      icon: "🎨",
+      icon: "image",
       summary: "Modell-Hash-Abfragen, Civitai-Vorschauen, Update-Abzeichen und LoRA-Trigger.",
       content: [
         "Werkzeuge > Model Manager zeigt Checkpoints mit Civitai-Abfragen, zwischengespeicherten Vorschauen und Update-Abzeichen.",
@@ -384,7 +386,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "Export & Zusammenarbeit",
       title: "Batch-Export, Transkodierung & HTML-Showcase",
-      icon: "📦",
+      icon: "box",
       summary: "Formatkonvertierung, Datenschutz, Sidecars und HTML-Galerie.",
       content: [
         "Batch-Export (Strg+E): Auswahl in WebP, JPEG oder PNG mit Auflösungsgrenzen und Kollisionsbehandlung konvertieren.",
@@ -396,7 +398,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "Bibliotheksverwaltung",
       title: "Video- & Animationsunterstützung",
-      icon: "🎬",
+      icon: "video",
       badge: "Kern",
       summary: "MP4/WebM-Indizierung, Workflows und Lightbox-Videosteuerung.",
       content: [
@@ -409,7 +411,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "Referenz & Wartung",
       title: "Datenbankwartung & Cloud-Backups",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "SQLite-VACUUM, WAL-Migrationen und S3/WebDAV-Snapshots.",
       content: [
         "Datenbank-Kompaktierung: Werkzeuge > Datenbankmanager führt VACUUM und Integritätsprüfungen ohne Ausfall aus.",
@@ -420,7 +422,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "Referenz & Wartung",
       title: "Einstellungen & Datenschutz",
-      icon: "🛡️",
+      icon: "shield",
       summary: "Darstellung, Thumbnail-Budget und lokale Datenhaltung.",
       content: [
         "Design: Dunkel, Hell und Cyberpunk mit kontrastreicher Typografie.",
@@ -434,7 +436,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "Primeros pasos",
       title: "Diseño del espacio de trabajo y 3 paneles",
-      icon: "🖥️",
+      icon: "frame",
       badge: "Núcleo",
       summary: "Barra lateral, lienzo de galería e inspector de metadatos.",
       content: [
@@ -452,7 +454,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "Primeros pasos",
       title: "Atajos de teclado y selección rápida",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "Atajos de una tecla para valorar, comparar y navegar.",
       content: [
         "Los atajos permiten revisar miles de imágenes sin usar el ratón.",
@@ -476,7 +478,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "Gestión de biblioteca",
       title: "Modos de carpeta e ingesta",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "Arquitectura",
       summary: "Enlace externo, bóveda gestionada y canalización AIGC.",
       content: [
@@ -492,7 +494,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "Curaduría inteligente",
       title: "Apilado de imágenes y agrupación",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "Pilas tipo póker, agrupación por prompt, portada y descarte.",
       content: [
@@ -506,7 +508,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "Descubrimiento y análisis",
       title: "Sintaxis de búsqueda y filtros",
-      icon: "🔍",
+      icon: "search",
       summary: "Tokens, rangos, negación y facetas múltiples.",
       content: [
         "La búsqueda admite consultas clave-valor: prompt:cat, model:sdxl, steps:>=30, cfg:>7, rating:>=4.",
@@ -519,7 +521,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "Curaduría inteligente",
       title: "Búsqueda semántica y etiquetador WD14",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "Con IA",
       summary: "Búsqueda CLIP/SigLIP local y auto-etiquetado ONNX.",
       content: [
@@ -535,7 +537,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "Curaduría inteligente",
       title: "Modelos Checkpoint y disparadores LoRA",
-      icon: "🎨",
+      icon: "image",
       summary: "Consultas de hash, vistas previas Civitai, insignias y disparadores LoRA.",
       content: [
         "Herramientas > Administrador de modelos muestra checkpoints con consultas a Civitai, vistas previas en caché e insignias de actualización.",
@@ -546,7 +548,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "Exportación y colaboración",
       title: "Exportación por lotes y HTML",
-      icon: "📦",
+      icon: "box",
       summary: "Conversión, privacidad, archivos auxiliares y galería HTML.",
       content: [
         "Exportación por lotes (Ctrl+E): convierta a WebP, JPEG o PNG con límites de resolución y resolución de colisiones.",
@@ -558,7 +560,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "Gestión de biblioteca",
       title: "Soporte de vídeo y animación",
-      icon: "🎬",
+      icon: "video",
       badge: "Núcleo",
       summary: "Indexación MP4/WebM, workflows y controles de vídeo.",
       content: [
@@ -571,7 +573,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "Referencia y mantenimiento",
       title: "Mantenimiento y copias en la nube",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "VACUUM de SQLite, migraciones WAL y snapshots S3/WebDAV.",
       content: [
         "Compactación: Herramientas > Administrador de base de datos ejecuta VACUUM e integridad sin tiempo de inactividad.",
@@ -582,7 +584,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "Referencia y mantenimiento",
       title: "Ajustes y privacidad",
-      icon: "🛡️",
+      icon: "shield",
       summary: "Preferencias, temas, caché de miniaturas y datos locales.",
       content: [
         "Tema: Oscuro, Claro y Cyberpunk con texto de alto contraste.",
@@ -596,7 +598,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "Démarrage",
       title: "Espace de travail et vue à 3 panneaux",
-      icon: "🖥️",
+      icon: "frame",
       badge: "Essentiel",
       summary: "Barre latérale, canevas de galerie et inspecteur de métadonnées.",
       content: [
@@ -614,7 +616,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "Démarrage",
       title: "Raccourcis clavier et tri rapide",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "Raccourcis pour noter, comparer et naviguer.",
       content: [
         "Les raccourcis permettent de trier des milliers d'images sans lâcher le clavier.",
@@ -638,7 +640,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "Gestion de bibliothèque",
       title: "Modes de dossier et ingestion",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "Architecture",
       summary: "Lien externe, coffre géré et pipeline AIGC.",
       content: [
@@ -654,7 +656,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "Curation intelligente",
       title: "Empilement et regroupement",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "Piles type poker, regroupement par prompt, couverture et tri.",
       content: [
@@ -668,7 +670,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "Découverte et analyse",
       title: "Syntaxe de recherche et filtres",
-      icon: "🔍",
+      icon: "search",
       summary: "Tokens, plages, négation et facettes.",
       content: [
         "La recherche accepte des requêtes clé-valeur : prompt:cat, model:sdxl, steps:>=30, cfg:>7, rating:>=4.",
@@ -681,7 +683,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "Curation intelligente",
       title: "Recherche sémantique et tagger WD14",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "IA",
       summary: "Recherche CLIP/SigLIP locale et auto-tagging ONNX.",
       content: [
@@ -697,7 +699,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "Curation intelligente",
       title: "Modèles Checkpoint et déclencheurs LoRA",
-      icon: "🎨",
+      icon: "image",
       summary: "Recherches de hash, aperçus Civitai, badges et déclencheurs LoRA.",
       content: [
         "Outils > Gestionnaire de modèles affiche les checkpoints avec recherches Civitai, aperçus en cache et badges de mise à jour.",
@@ -708,7 +710,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "Export et collaboration",
       title: "Export par lot et HTML",
-      icon: "📦",
+      icon: "box",
       summary: "Conversion, confidentialité, sidecars et galerie HTML.",
       content: [
         "Export par lot (Ctrl+E) : conversion WebP/JPEG/PNG avec limites de résolution et gestion des collisions.",
@@ -720,7 +722,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "Gestion de bibliothèque",
       title: "Prise en charge vidéo et animation",
-      icon: "🎬",
+      icon: "video",
       badge: "Essentiel",
       summary: "Indexation MP4/WebM, workflows et contrôles vidéo.",
       content: [
@@ -733,7 +735,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "Référence et maintenance",
       title: "Maintenance et sauvegardes cloud",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "VACUUM SQLite, migrations WAL et snapshots S3/WebDAV.",
       content: [
         "Compactage : Outils > Gestionnaire de base de données exécute VACUUM et les contrôles d'intégrité sans interruption.",
@@ -744,7 +746,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "Référence et maintenance",
       title: "Préférences et confidentialité",
-      icon: "🛡️",
+      icon: "shield",
       summary: "Préférences, thèmes, cache de vignettes et données locales.",
       content: [
         "Thème : Sombre, Clair et Cyberpunk avec un texte à fort contraste.",
@@ -758,7 +760,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "はじめに",
       title: "ワークスペースと 3 ペイン表示",
-      icon: "🖥️",
+      icon: "frame",
       badge: "基本",
       summary: "サイドバー、ギャラリー、メタデータインスペクターの概要。",
       content: [
@@ -776,7 +778,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "はじめに",
       title: "キーボードショートカットと高速選別",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "評価、比較、移動のための単キーショートカット。",
       content: [
         "ショートカットで数千枚の画像をキーボードだけで選別できます。",
@@ -800,7 +802,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "ライブラリ管理",
       title: "フォルダモードとパイプライン取り込み",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "アーキテクチャ",
       summary: "外部リンク、管理ボルト、AIGC パイプライン。",
       content: [
@@ -816,7 +818,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "インテリジェント整理",
       title: "画像スタックとバースト分類",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "ポーカーデッキ表示、プロンプト分類、表紙、選別。",
       content: [
@@ -830,7 +832,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "発見と分析",
       title: "検索構文と構造化フィルター",
-      icon: "🔍",
+      icon: "search",
       summary: "構造化トークン、範囲、除外、複合ファセット。",
       content: [
         "検索は key:value クエリに対応：prompt:cat、model:sdxl、steps:>=30、cfg:>7、rating:>=4。",
@@ -843,7 +845,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "インテリジェント整理",
       title: "セマンティック検索と WD14 タガー",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "AI搭載",
       summary: "ローカル CLIP/SigLIP 検索と ONNX 自動タグ付け。",
       content: [
@@ -859,7 +861,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "インテリジェント整理",
       title: "Checkpoint モデルと LoRA トリガー",
-      icon: "🎨",
+      icon: "image",
       summary: "ハッシュ検索、Civitai プレビュー、更新バッジ、LoRA トリガー。",
       content: [
         "ツール > モデルマネージャーで Checkpoint の Civitai 検索、キャッシュ済みプレビュー、更新バッジを表示。",
@@ -870,7 +872,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "エクスポートと連携",
       title: "一括エクスポートと HTML",
-      icon: "📦",
+      icon: "box",
       summary: "形式変換、プライバシー、サイドカー、HTML ギャラリー。",
       content: [
         "一括エクスポート (Ctrl+E)：WebP/JPEG/PNG へ変換、解像度制限と衝突処理に対応。",
@@ -882,7 +884,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "ライブラリ管理",
       title: "動画・アニメーション対応",
-      icon: "🎬",
+      icon: "video",
       badge: "基本",
       summary: "MP4/WebM インデックス、ワークフロー、ライトボックス操作。",
       content: [
@@ -895,7 +897,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "リファレンスと保守",
       title: "データベース保守とクラウドバックアップ",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "SQLite VACUUM、WAL 移行、S3/WebDAV スナップショット。",
       content: [
         "データベース圧縮：ツール > データベースマネージャーで VACUUM と整合性チェックを無停止で実行。",
@@ -906,7 +908,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "リファレンスと保守",
       title: "設定とプライバシー",
-      icon: "🛡️",
+      icon: "shield",
       summary: "外観、サムネイルキャッシュ、ローカルデータ保護。",
       content: [
         "テーマ：ダーク、ライト、サイバーパンクを高コントラストで切り替え。",
@@ -920,7 +922,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "入门",
       title: "工作区布局与三栏视图",
-      icon: "🖥️",
+      icon: "frame",
       badge: "核心",
       summary: "导航侧栏、画廊画布与元数据检查器概览。",
       content: [
@@ -938,7 +940,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "入门",
       title: "快捷键与快速筛选",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "用于筛选、评分、对比与导航的单键快捷键。",
       content: [
         "快捷键让提示词工程师和创作者无需离开键盘即可筛选数千张图片。",
@@ -962,7 +964,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "媒体库管理",
       title: "文件夹模式与管道导入",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "架构",
       summary: "外链、托管保险库与 AIGC 管道。",
       content: [
@@ -978,7 +980,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "智能整理",
       title: "图片堆叠与连拍分组",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "扑克牌堆叠、提示词聚类、封面选择与草稿剔除。",
       content: [
@@ -992,7 +994,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "发现与分析",
       title: "搜索语法与结构化筛选",
-      icon: "🔍",
+      icon: "search",
       summary: "结构化标记、范围、排除与多面筛选。",
       content: [
         "搜索支持结构化键值查询：prompt:cat、model:sdxl、steps:>=30、cfg:>7、rating:>=4。",
@@ -1005,7 +1007,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "智能整理",
       title: "AI 语义搜索与 WD14 打标",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "AI 驱动",
       summary: "本地 CLIP/SigLIP 搜索与 ONNX 自动打标。",
       content: [
@@ -1021,7 +1023,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "智能整理",
       title: "Checkpoint 模型与 LoRA 触发词",
-      icon: "🎨",
+      icon: "image",
       summary: "模型哈希查询、Civitai 预览、更新徽章与 LoRA 触发词。",
       content: [
         "工具 > 模型管理器显示 Checkpoint 的 Civitai 查询、缓存预览与更新徽章。",
@@ -1032,7 +1034,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "导出与协作",
       title: "批量导出与 HTML 展示",
-      icon: "📦",
+      icon: "box",
       summary: "格式转换、隐私剥离、伴随文件与 HTML 画廊。",
       content: [
         "批量导出（Ctrl+E）：转换为 WebP/JPEG/PNG，支持分辨率限制与冲突处理。",
@@ -1044,7 +1046,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "媒体库管理",
       title: "视频与动画支持",
-      icon: "🎬",
+      icon: "video",
       badge: "核心",
       summary: "MP4/WebM 索引、AnimateDiff/Hunyuan/Wan2.1 工作流与播放控制。",
       content: [
@@ -1057,7 +1059,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "参考与维护",
       title: "数据库维护与云备份",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "SQLite VACUUM、WAL 迁移与 S3/WebDAV 快照。",
       content: [
         "数据库压缩：工具 > 数据库管理器可在线执行 VACUUM 与完整性检查。",
@@ -1068,7 +1070,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "参考与维护",
       title: "设置与隐私政策",
-      icon: "🛡️",
+      icon: "shield",
       summary: "偏好、主题、缩略图缓存与本地优先数据保护。",
       content: [
         "主题：深色、浅色与 Cyberpunk，高对比度文本渲染。",
@@ -1082,7 +1084,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "workspace-layout",
       category: "入門",
       title: "工作區配置與三欄檢視",
-      icon: "🖥️",
+      icon: "frame",
       badge: "核心",
       summary: "導覽側欄、畫廊畫布與中繼資料檢查器概覽。",
       content: [
@@ -1100,7 +1102,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "keyboard-shortcuts",
       category: "入門",
       title: "快捷鍵與快速篩選",
-      icon: "⌨️",
+      icon: "keyboard",
       summary: "用於篩選、評分、對比與導覽的單鍵快捷鍵。",
       content: [
         "快捷鍵讓提示詞工程師與創作者無需離開鍵盤即可篩選數千張圖片。",
@@ -1124,7 +1126,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "folder-modes",
       category: "媒體庫管理",
       title: "資料夾模式與管線匯入",
-      icon: "📂",
+      icon: "folderOpen",
       badge: "架構",
       summary: "外鏈、託管保險庫與 AIGC 管線。",
       content: [
@@ -1140,7 +1142,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "stacks-and-bursts",
       category: "智慧整理",
       title: "圖片堆疊與連拍分組",
-      icon: "🃏",
+      icon: "album",
       badge: "Pro",
       summary: "撲克牌堆疊、提示詞聚類、封面選擇與草稿剔除。",
       content: [
@@ -1154,7 +1156,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "search-and-filtering",
       category: "探索與分析",
       title: "搜尋語法與結構化篩選",
-      icon: "🔍",
+      icon: "search",
       summary: "結構化標記、範圍、排除與多面篩選。",
       content: [
         "搜尋支援結構化鍵值查詢：prompt:cat、model:sdxl、steps:>=30、cfg:>7、rating:>=4。",
@@ -1167,7 +1169,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "ai-semantic-and-tagger",
       category: "智慧整理",
       title: "AI 語意搜尋與 WD14 標註",
-      icon: "🧠",
+      icon: "sparkles",
       badge: "AI 驅動",
       summary: "本機 CLIP/SigLIP 搜尋與 ONNX 自動標註。",
       content: [
@@ -1183,7 +1185,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "models-and-loras",
       category: "智慧整理",
       title: "Checkpoint 模型與 LoRA 觸發詞",
-      icon: "🎨",
+      icon: "image",
       summary: "模型雜湊查詢、Civitai 預覽、更新徽章與 LoRA 觸發詞。",
       content: [
         "工具 > 模型管理器顯示 Checkpoint 的 Civitai 查詢、快取預覽與更新徽章。",
@@ -1194,7 +1196,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "export-and-showcase",
       category: "匯出與協作",
       title: "批次匯出與 HTML 展示",
-      icon: "📦",
+      icon: "box",
       summary: "格式轉換、隱私剝離、側車檔案與 HTML 畫廊。",
       content: [
         "批次匯出（Ctrl+E）：轉換為 WebP/JPEG/PNG，支援解析度限制與衝突處理。",
@@ -1206,7 +1208,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "video-support",
       category: "媒體庫管理",
       title: "影片與動畫支援",
-      icon: "🎬",
+      icon: "video",
       badge: "核心",
       summary: "MP4/WebM 索引、AnimateDiff/Hunyuan/Wan2.1 工作流程與播放控制。",
       content: [
@@ -1219,7 +1221,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "database-maintenance",
       category: "參考與維護",
       title: "資料庫維護與雲端備份",
-      icon: "⚙️",
+      icon: "sliders",
       summary: "SQLite VACUUM、WAL 移轉與 S3/WebDAV 快照。",
       content: [
         "資料庫壓縮：工具 > 資料庫管理器可線上執行 VACUUM 與完整性檢查。",
@@ -1230,7 +1232,7 @@ export const HELP_TOPICS: Record<LocaleKey, HelpTopic[]> = {
       id: "settings-reference",
       category: "參考與維護",
       title: "設定與隱私政策",
-      icon: "🛡️",
+      icon: "shield",
       summary: "偏好、主題、縮圖快取與本機優先資料保護。",
       content: [
         "主題：深色、淺色與 Cyberpunk，高對比文字呈現。",

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { SearchCriteria } from "../types";
 
 const props = defineProps<{
@@ -202,11 +203,11 @@ function reset() {
     <div class="drawer-panel" role="dialog" aria-modal="true">
       <header class="drawer-header">
         <div class="header-title">
-          <span class="header-icon">⚙</span>
+          <span class="header-icon"><AppIcon name="filter" :size="16" /></span>
           <h3>{{ t.filterDrawer.title }}</h3>
         </div>
         <button type="button" class="close-btn" title="Close (Esc)" @click="close">
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </header>
 
@@ -241,7 +242,7 @@ function reset() {
               <span class="sub-label">Min</span>
               <select v-model="minRating" class="form-select small-select">
                 <option value="">Any</option>
-                <option v-for="r in 10" :key="r" :value="r">★ {{ r }}+</option>
+                <option v-for="r in 10" :key="r" :value="r">{{ r }}+</option>
               </select>
             </div>
             <span class="range-sep">to</span>
@@ -249,7 +250,7 @@ function reset() {
               <span class="sub-label">Max</span>
               <select v-model="maxRating" class="form-select small-select">
                 <option value="">Any</option>
-                <option v-for="r in 10" :key="r" :value="r">★ {{ r }}</option>
+                <option v-for="r in 10" :key="r" :value="r">{{ r }}</option>
               </select>
             </div>
           </div>
@@ -342,7 +343,7 @@ function reset() {
               :class="{ active: isFavorite === true }"
               @click="isFavorite = true"
             >
-              ★ Favorites
+              <AppIcon name="star" :size="12" /> {{ t.sort.rating === undefined ? '' : '' }}Favorites
             </button>
           </div>
         </div>
@@ -365,7 +366,7 @@ function reset() {
               :class="{ active: isNsfw === false }"
               @click="isNsfw = false"
             >
-              🛡 SFW
+              <AppIcon name="shield" :size="12" /> SFW
             </button>
             <button
               type="button"
@@ -373,7 +374,7 @@ function reset() {
               :class="{ active: isNsfw === true }"
               @click="isNsfw = true"
             >
-              🔞 NSFW
+              <AppIcon name="alert" :size="12" /> NSFW
             </button>
           </div>
         </div>
@@ -396,7 +397,7 @@ function reset() {
               :class="{ active: mediaType === 'image' }"
               @click="mediaType = 'image'"
             >
-              🖼 {{ t.filterDrawer.mediaTypeImages }}
+              <AppIcon name="image" :size="12" /> {{ t.filterDrawer.mediaTypeImages }}
             </button>
             <button
               type="button"
@@ -404,7 +405,7 @@ function reset() {
               :class="{ active: mediaType === 'video' }"
               @click="mediaType = 'video'"
             >
-              🎬 {{ t.filterDrawer.mediaTypeVideos }}
+              <AppIcon name="video" :size="12" /> {{ t.filterDrawer.mediaTypeVideos }}
             </button>
           </div>
         </div>
@@ -635,7 +636,7 @@ function reset() {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--om-shadow);
   backdrop-filter: blur(2px);
   z-index: 1000;
   display: flex;
@@ -659,7 +660,7 @@ function reset() {
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   border-left: 1px solid var(--border-color);
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.25);
+  box-shadow: -4px 0 20px var(--om-shadow);
   display: flex;
   flex-direction: column;
   animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -679,7 +680,7 @@ function reset() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .header-title {
@@ -702,15 +703,15 @@ function reset() {
   background: transparent;
   border: none;
   font-size: 1.1em;
-  color: #888;
+  color: var(--om-text-muted);
   cursor: pointer;
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
   color: inherit;
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .drawer-body {
@@ -740,9 +741,9 @@ function reset() {
 .form-input {
   width: 100%;
   padding: 0.45rem 0.65rem;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  border-radius: 6px;
-  background: rgba(128, 128, 128, 0.06);
+  border: 1px solid var(--om-line-strong);
+  border-radius: var(--om-radius-sm);
+  background: var(--om-line-rule);
   color: inherit;
   font: inherit;
   font-size: 0.9em;
@@ -752,8 +753,8 @@ function reset() {
 
 .form-select:focus,
 .form-input:focus {
-  border-color: #2f6fed;
-  background: rgba(128, 128, 128, 0.12);
+  border-color: var(--om-signal-action);
+  background: var(--om-line-rule);
 }
 
 .form-select option {
@@ -799,24 +800,24 @@ function reset() {
   margin: 0.35rem 0 0;
   font-size: 0.72em;
   line-height: 1.35;
-  color: rgba(128, 128, 128, 0.9);
+  color: var(--om-line-strong);
 }
 
 .quick-chip {
-  background: rgba(128, 128, 128, 0.1);
-  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-rule);
   color: inherit;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78em;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .quick-chip:hover {
-  background: #2f6fed;
-  color: #fff;
-  border-color: #2f6fed;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
+  border-color: var(--om-signal-action);
 }
 
 .drawer-footer {
@@ -824,31 +825,31 @@ function reset() {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.2);
-  background: rgba(128, 128, 128, 0.04);
+  border-top: 1px solid var(--om-line-rule);
+  background: var(--om-line-rule);
 }
 
 .btn-reset {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
   padding: 0.45rem 0.9rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85em;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .btn-reset:hover {
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .btn-apply {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   padding: 0.45rem 1.2rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85em;
   font-weight: 600;
   cursor: pointer;
@@ -861,8 +862,8 @@ function reset() {
 
 .segmented-control {
   display: flex;
-  background: rgba(128, 128, 128, 0.12);
-  border-radius: 6px;
+  background: var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
   padding: 0.2rem;
   gap: 0.2rem;
 }
@@ -871,14 +872,14 @@ function reset() {
   flex: 1;
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font: inherit;
   font-size: 0.8em;
   font-weight: 500;
   padding: 0.35rem 0.6rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   white-space: nowrap;
   text-align: center;
 }
@@ -888,9 +889,9 @@ function reset() {
 }
 
 .seg-btn.active {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 3px var(--om-shadow);
 }
 </style>

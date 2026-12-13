@@ -78,6 +78,8 @@ function loadProductionVirtualGrid(componentId, viewMessages = {}) {
 
   scriptCode = scriptCode.replace(/import { t } from [^;]+;/, mockI18n);
   scriptCode = scriptCode.replace(/(['"])\.\.\/utils\//g, "$1../src/utils/");
+  scriptCode = scriptCode.replace(/import AppIcon from [^;]+;/,
+    'const AppIcon = { ssrRender(_ctx, push) { push("<svg aria-hidden=\"true\"></svg>"); }, render: () => null };');
   scriptCode = scriptCode.replace(/import type [^\n]+;/g, "");
 
   let templateCode = template.code.replace("export function ssrRender", "function ssrRender");
@@ -125,7 +127,7 @@ test("VirtualGrid renders masked cards and accessible reveal overlay or re-mask 
     assert.ok(html.includes('class="nsfw-overlay"'), "Renders nsfw-overlay button");
     assert.ok(html.includes('title="Click to reveal sensitive content"'), "Overlay has localized title");
     assert.ok(html.includes('aria-label="Click to reveal sensitive content"'), "Overlay has accessible aria-label");
-    assert.ok(html.includes("🔞"), "Overlay shows warning icon");
+    assert.ok(html.includes('class="nsfw-icon"') && html.includes("<svg"), "Overlay shows the lock glyph from the icon set");
 
     // Case 2: Explicitly revealed
     const appRevealed = createSSRApp(VirtualGrid, {
@@ -139,7 +141,7 @@ test("VirtualGrid renders masked cards and accessible reveal overlay or re-mask 
     assert.ok(htmlRevealed.includes('class="card-remask-btn"'), "Revealed card renders re-mask button");
     assert.ok(htmlRevealed.includes('title="Conceal sensitive content"'), "Re-mask button has localized title");
     assert.ok(htmlRevealed.includes('aria-label="Conceal sensitive content"'), "Re-mask button has accessible aria-label");
-    assert.ok(htmlRevealed.includes("🔒"), "Re-mask button shows lock icon");
+    assert.ok(htmlRevealed.includes('class="card-remask-icon"') && htmlRevealed.includes("<svg"), "Re-mask button shows the eye glyph from the icon set");
   } finally {
     if (fs.existsSync(loader.tmpPath)) fs.unlinkSync(loader.tmpPath);
   }

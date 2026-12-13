@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Album, Folder, LibraryCounts, NavTarget, ScanProgress, ScanStats, Tag } from "../types";
 
 const props = defineProps<{
@@ -14,6 +15,9 @@ const props = defineProps<{
   /** Latest `scan-progress` event, forwarded from the App shell listener. */
   progress: ScanProgress | null;
 }>();
+
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
 
 const emit = defineEmits<{
   removed: [folderId: number];
@@ -151,7 +155,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'all' })"
         >
           <div class="path">
-            <span class="row-icon">🖼️</span>
+            <span class="row-icon"><AppIcon name="image" :size="14" /></span>
             <span class="name">{{ t.nav.allImages }}</span>
             <span class="count-badge">{{ counts?.total ?? 0 }}</span>
           </div>
@@ -162,7 +166,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'favorites' })"
         >
           <div class="path">
-            <span class="row-icon">★</span>
+            <span class="row-icon"><AppIcon name="star" :size="14" /></span>
             <span class="name">{{ t.nav.favorites }}</span>
           </div>
         </li>
@@ -172,7 +176,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'nsfw' })"
         >
           <div class="path">
-            <span class="row-icon">🔞</span>
+            <span class="row-icon"><AppIcon name="alert" :size="14" /></span>
             <span class="name">{{ t.nav.sensitive }}</span>
           </div>
         </li>
@@ -183,7 +187,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('openPromptStats')"
         >
           <div class="path">
-            <span class="row-icon">📊</span>
+            <span class="row-icon"><AppIcon name="chart" :size="14" /></span>
             <span class="name">{{ t.nav.promptInsights }}</span>
           </div>
         </li>
@@ -203,7 +207,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'folder', folder })"
         >
           <div class="path">
-            <span class="row-icon">📁</span>
+            <span class="row-icon"><AppIcon name="folder" :size="14" /></span>
             <span class="name" :title="displayPath(folder.path)">
               {{ displayPath(folder.path).split(/[\\/]/).pop() || displayPath(folder.path) }}
             </span>
@@ -279,7 +283,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           @click="emit('selectNav', { type: 'album', album })"
         >
           <div class="path">
-            <span class="row-icon">🗂️</span>
+            <span class="row-icon"><AppIcon name="album" :size="14" /></span>
             <span class="name" :title="album.name">{{ album.name }}</span>
             <span v-if="albumCounts && albumCounts[album.id] !== undefined" class="count-badge">
               {{ albumCounts[album.id] }}
@@ -311,14 +315,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
           type="button"
           class="tag-nav-chip"
           :class="{ active: isTargetActive({ type: 'tag', tag }) }"
-          :style="{ borderColor: tag.color || '#3b82f6' }"
+          :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }"
           @dragover.prevent
           @drop="onDropOnTag($event, tag)"
           @click="emit('selectNav', { type: 'tag', tag })"
         >
           <span
             class="tag-nav-dot"
-            :style="{ backgroundColor: tag.color || '#3b82f6' }"
+            :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"
           />
           <span class="tag-nav-name">{{ tag.name }}</span>
         </button>
@@ -356,27 +360,27 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .section-add-btn {
   background: transparent;
   border: none;
-  color: #2f6fed;
+  color: var(--om-content-cyan-on-dark);
   font: inherit;
   font-size: 0.78em;
   font-weight: 600;
   cursor: pointer;
   padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .section-add-btn:hover {
-  background: rgba(47, 111, 237, 0.1);
+  background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
 }
 
 .empty {
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.82em;
   margin: 0.2rem 0 0.4rem 0.4rem;
   font-style: italic;
@@ -390,20 +394,20 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .row {
   padding: 0.45rem 0.75rem;
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 8px;
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
   margin-bottom: 0.4rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .row:hover {
-  border-color: rgba(128, 128, 128, 0.4);
+  border-color: var(--om-line-strong);
 }
 
 .row.active {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.08);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
   font-weight: 500;
 }
 
@@ -424,8 +428,9 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .row-icon {
-  font-size: 1.05em;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
   user-select: none;
 }
 
@@ -433,16 +438,16 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-size: 0.75em;
   font-weight: 600;
   padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-  background: rgba(128, 128, 128, 0.15);
-  color: #666;
+  border-radius: var(--om-radius-full);
+  background: var(--om-line-rule);
+  color: var(--om-text-muted);
   margin-right: 0.25rem;
 }
 
 @media (prefers-color-scheme: dark) {
   .count-badge {
-    background: rgba(255, 255, 255, 0.12);
-    color: #bbb;
+    background: color-mix(in srgb, var(--om-text-primary) 12%, transparent);
+    color: var(--om-text-secondary);
   }
 }
 
@@ -458,24 +463,24 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(128, 128, 128, 0.1);
+  border-radius: var(--om-radius-full);
+  background: var(--om-line-rule);
   border: 1px solid transparent;
   color: inherit;
   font: inherit;
   font-size: 0.8em;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tag-nav-chip:hover {
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
   transform: translateY(-1px);
 }
 
 .tag-nav-chip.active {
-  background: rgba(47, 111, 237, 0.15);
-  border-color: #2f6fed !important;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border-color: var(--om-signal-action) !important;
   font-weight: 600;
 }
 
@@ -492,9 +497,9 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 button.ghost {
   font: inherit;
   font-size: 0.82em;
-  border: 1px solid rgba(128, 128, 128, 0.35);
+  border: 1px solid var(--om-line-strong);
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.12rem 0.5rem;
   cursor: pointer;
 }
@@ -505,25 +510,25 @@ button.ghost:disabled {
 }
 
 button.remove {
-  color: #d33;
+  color: var(--om-status-danger);
 }
 
 button.rebuild {
-  color: #2f6fed;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .bar {
   position: relative;
   margin-top: 0.5rem;
   height: 1.1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
-  background: rgba(128, 128, 128, 0.15);
+  background: var(--om-line-rule);
 }
 
 .fill {
   height: 100%;
-  background: #2f6fed;
+  background: var(--om-signal-action);
   transition: width 0.15s ease-out;
 }
 
@@ -559,11 +564,11 @@ button.rebuild {
 .stats {
   margin: 0.4rem 0 0;
   font-size: 0.8em;
-  color: #666;
+  color: var(--om-text-muted);
 }
 
 .error {
-  color: #d33;
+  color: var(--om-status-danger);
   font-size: 0.85em;
 }
 </style>

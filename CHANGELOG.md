@@ -5,6 +5,25 @@ All notable changes to the Omera project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Omera 1.0 identity across the interface.** The app now renders on the
+  handover's token layer: `src/design-tokens/tokens.css` is the only file holding
+  literal colour, and every component reads `--om-*` (or a legacy alias mapped
+  onto it). Inter and JetBrains Mono are self-hosted from local woff2 files — no
+  remote font origin — with data values set in mono and tabular figures. The
+  frame takes the spec's numbers (48 px title bar, 220 px sidebar, 280 px
+  inspector, 168 px thumbnail reflowing within 96–320, 28 px nav rows, 44 px
+  toolbar), selection is a 2 px ground gap under a 1.5 px action line rather than
+  a glow, dialogs settle with an 8 px rise over 220 ms instead of scaling in, and
+  radii resolve from the 2/4/8/12/16/999 scale. Toolbar glyphs come from the
+  24-glyph, 24 px-grid `AppIcon` set, the violet theme is retired in favour of
+  system/midnight/graphite/light, and the new mark, wordmark, favicons and app
+  icon ladder ship in the shell. The identity documents are vendored under
+  [docs/brand](docs/brand/README.md).
+
 ## [0.8.0] - 2026-12-13
 
 The first release on the 1.0 train, and the largest feature release since 0.6.0:

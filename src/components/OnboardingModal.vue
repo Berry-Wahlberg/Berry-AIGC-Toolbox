@@ -7,6 +7,7 @@ import { saveAppConfig, type AppConfig, type StoragePaths } from "../utils/confi
 import { databaseDirectory, migrationMessage } from "../utils/legacy-migration";
 import type { Folder, PipelineDetectedPath, LegacyMigrationStatus } from "../types";
 import LegacyMigrationModal from "./LegacyMigrationModal.vue";
+import AppIcon from "./AppIcon.vue";
 
 const emit = defineEmits<{
   (e: "close"): void;
@@ -117,17 +118,17 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   <div class="modal-backdrop" @click.self="skip" v-dialog="skip">
     <div class="modal-dialog">
       <!-- Close button -->
-      <button type="button" class="btn-modal-close" :aria-label="t.legacyMigration.close" :disabled="submitting" @click="skip">✕</button>
+      <button type="button" class="btn-modal-close" :aria-label="t.legacyMigration.close" :disabled="submitting" @click="skip"><AppIcon name="close" :size="14" /></button>
 
       <!-- Header -->
       <div class="modal-header">
-        <div class="header-badge">🚀 {{ t.onboarding.badge }}</div>
+        <div class="header-badge"><AppIcon name="sparkles" :size="12" /> {{ t.onboarding.badge }}</div>
         <h2>{{ t.onboarding.title }}</h2>
         <p class="header-subtitle">{{ t.onboarding.subtitle }}</p>
       </div>
 
       <div v-if="error" class="modal-error">
-        ⚠️ {{ migrationMessage(error) }}
+        <AppIcon name="alert" :size="14" /> {{ migrationMessage(error) }}
         <details><summary>{{ t.legacyMigration.errorDetails }}</summary>{{ error }}</details>
       </div>
 
@@ -148,11 +149,11 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           <div
             v-if="legacyDiscoveredSourcesCount > 0"
             class="legacy-banner"
-            style="margin-top: 16px; padding: 14px 16px; background: rgba(2, 132, 199, 0.1); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px;"
+            style="margin-top: 16px; padding: 14px 16px; background: color-mix(in srgb, var(--om-signal-action) 10%, transparent); border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent); border-radius: var(--om-radius-md); display: flex; align-items: center; justify-content: space-between; gap: 12px;"
           >
             <div>
               <strong style="color: var(--color-text-primary); font-size: 0.95rem;">
-                📦 {{ t.legacyMigration.discoveredTitle }}
+                <AppIcon name="box" :size="14" /> {{ t.legacyMigration.discoveredTitle }}
               </strong>
               <p style="margin: 4px 0 0 0; font-size: 0.82rem; color: var(--color-text-secondary);">
                 {{ t.legacyMigration.discoveredDesc }}
@@ -164,7 +165,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
               style="white-space: nowrap; padding: 6px 14px; font-size: 0.82rem;"
               :disabled="submitting || checkingLegacy" @click="showLegacyMigrationModal = true"
             >
-              🚀 {{ t.legacyMigration.title }}
+              {{ t.legacyMigration.title }}
             </button>
           </div>
         </div>
@@ -177,7 +178,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           </div>
 
           <div v-if="detecting" class="loading-state">
-            <span class="spinner">⏳</span>
+            <span class="spinner"><AppIcon name="refresh" :size="13" class="is-spinning" /></span>
             <span>{{ t.addFolder.detecting }}</span>
           </div>
 
@@ -221,14 +222,14 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
           </div>
 
           <div v-else class="empty-detected">
-            <span class="empty-icon">📁</span>
+            <span class="empty-icon"><AppIcon name="folder" :size="24" /></span>
             <p>{{ t.onboarding.noAiDetected }}</p>
           </div>
         </div>
 
         <!-- Step 3: All Ready -->
         <div v-else-if="step === 3" class="step-pane ready-pane">
-          <div class="ready-hero">🎉</div>
+          <div class="ready-hero"><AppIcon name="check" :size="28" /></div>
           <h3>{{ t.onboarding.readyTitle }}</h3>
           <p>{{ t.onboarding.readyDesc }}</p>
           <div class="ready-tips">
@@ -292,7 +293,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   z-index: 400;
   display: flex;
@@ -301,19 +302,19 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
+  background: var(--om-bg-raised);
   color: var(--color-text-primary);
   width: 90%;
   max-width: 640px;
   max-height: 90vh;
-  border-radius: 14px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
+  box-shadow: 0 20px 50px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
-  animation: zoomIn 0.2s ease-out;
+  animation: omera-dialog-enter var(--om-dur-overlay) var(--om-ease-enter);
 }
 
 .btn-modal-close {
@@ -326,13 +327,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   font-size: 1.2rem;
   cursor: pointer;
   z-index: 10;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   width: 28px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-modal-close:hover {
@@ -340,20 +341,9 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   color: var(--color-text-primary);
 }
 
-@keyframes zoomIn {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
 .modal-header {
   padding: 1.5rem 1.8rem 1rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+  border-bottom: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -361,12 +351,18 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .header-badge {
-  font-size: 0.75em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-size: var(--om-fs-overline);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  line-height: 1;
   font-weight: 600;
-  background: rgba(47, 111, 237, 0.15);
-  color: #2f6fed;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 0.2rem 0.6rem;
-  border-radius: 20px;
+  border-radius: var(--om-radius-xl);
   margin-bottom: 0.5rem;
 }
 
@@ -379,15 +375,18 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .header-subtitle {
   margin: 0.4rem 0 0;
   font-size: 0.88em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  padding: 0.6rem 1.2rem;
-  font-size: 0.85em;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  padding: var(--om-space-4) var(--om-space-6);
+  font-size: var(--om-fs-body-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -415,8 +414,8 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   font-size: 1.5rem;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  background: rgba(47, 111, 237, 0.12);
+  border-radius: var(--om-radius-md);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -431,7 +430,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .feature-info p {
   margin: 0.2rem 0 0;
   font-size: 0.82em;
-  color: #888;
+  color: var(--om-text-muted);
   line-height: 1.35;
 }
 
@@ -443,13 +442,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .step-intro p {
   margin: 0 0 1rem;
   font-size: 0.82em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .section-label {
   font-size: 0.78em;
   text-transform: uppercase;
-  color: #888;
+  color: var(--om-text-muted);
   letter-spacing: 0.04em;
   font-weight: 600;
   display: block;
@@ -468,16 +467,16 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   align-items: center;
   gap: 0.8rem;
   padding: 0.6rem 0.8rem;
-  border-radius: 8px;
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  background: rgba(128, 128, 128, 0.05);
+  border-radius: var(--om-radius-md);
+  border: 1px solid var(--om-line-rule);
+  background: var(--om-line-rule);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .source-option.active {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.1);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
 }
 
 .radio-indicator .dot {
@@ -485,13 +484,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 2px solid rgba(128, 128, 128, 0.6);
+  border: 2px solid var(--om-line-strong);
 }
 
 .radio-indicator .dot.on {
-  border-color: #2f6fed;
-  background: #2f6fed;
-  box-shadow: inset 0 0 0 2px #fff;
+  border-color: var(--om-signal-action);
+  background: var(--om-signal-action);
+  box-shadow: inset 0 0 0 2px var(--om-paper-50);
 }
 
 .source-text {
@@ -508,15 +507,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .source-title .badge {
   font-size: 0.7em;
-  background: rgba(47, 111, 237, 0.2);
-  color: #2f6fed;
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  color: var(--om-content-cyan-on-dark);
   padding: 0.1rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .source-path {
   font-size: 0.75em;
-  color: #777;
+  color: var(--om-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -532,9 +531,9 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   flex: 1;
   min-width: 0;
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.85em;
@@ -542,14 +541,14 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 @media (prefers-color-scheme: light) {
   .path-group input {
-    background: #fff;
+    background: var(--om-paper-50);
   }
 }
 
 .btn-browse {
   padding: 0.5rem 0.8rem;
-  border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-strong);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -559,7 +558,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .hint {
   font-size: 0.75em;
-  color: #888;
+  color: var(--om-text-muted);
   margin-top: 0.25rem;
   display: block;
 }
@@ -567,13 +566,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .empty-detected {
   text-align: center;
   padding: 1.5rem 0;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .empty-icon {
-  font-size: 2.2rem;
-  display: block;
-  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--om-text-muted);
+  margin-bottom: var(--om-space-4);
 }
 
 .ready-pane {
@@ -581,8 +582,15 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .ready-hero {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--om-space-5);
+  border-radius: var(--om-radius-full);
+  background: color-mix(in srgb, var(--om-status-success) 14%, transparent);
+  color: var(--om-status-success);
 }
 
 .ready-pane h3 {
@@ -593,7 +601,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .ready-pane p {
   margin: 0.4rem 0 1.2rem;
   font-size: 0.85em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .ready-tips {
@@ -613,9 +621,9 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 }
 
 .tip-item kbd {
-  background: rgba(128, 128, 128, 0.2);
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  border-radius: 4px;
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-strong);
+  border-radius: var(--om-radius-sm);
   padding: 0.2rem 0.5rem;
   font-family: inherit;
   font-size: 0.85em;
@@ -629,13 +637,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.8rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.15);
+  border-top: 1px solid var(--om-line-rule);
 }
 
 .btn-skip {
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -653,7 +661,7 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 .btn-back,
 .btn-primary {
   padding: 0.5rem 1.1rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font: inherit;
   font-size: 0.85em;
   cursor: pointer;
@@ -661,13 +669,13 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
 
 .btn-back {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 500;
 }
@@ -677,8 +685,19 @@ function skip() { if (!submitting.value && !showLegacyMigrationModal.value) void
   cursor: not-allowed;
 }
 .setup-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.setup-field select { padding: 8px; color: var(--color-text-primary); background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; }
+.setup-field select { padding: 8px; color: var(--color-text-primary); background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); }
 @media (max-width: 600px) { .legacy-banner, .path-group { flex-wrap: wrap; } .modal-header, .modal-body, .modal-footer { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .setup-field .path-group input { background: var(--color-bg-secondary); color: var(--color-text-primary); }
+@keyframes omera-dialog-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes omera-dialog-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
 </style>

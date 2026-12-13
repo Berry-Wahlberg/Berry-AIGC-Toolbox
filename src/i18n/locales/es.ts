@@ -474,6 +474,7 @@ export const es: typeof en = {
     browseFolder: "Examinar carpeta...",
     modelLoaded: "Modelo cargado",
     unloadModel: "Descargar modelo de memoria",
+    notLoaded: "Sin cargar",
     modelUnloaded: "Modelo descargado de memoria con éxito",
     generalThreshold: "Umbral de etiquetas generales",
     characterThreshold: "Umbral de personajes",

@@ -88,18 +88,18 @@ watch(
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
 }
 
 .warning-dialog {
   width: min(480px, 100%);
   overflow: hidden;
-  border: 1px solid rgba(245, 158, 11, 0.38);
-  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 38%, transparent);
+  border-radius: var(--om-radius-lg);
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 70px var(--om-shadow);
 }
 
 .dialog-header {
@@ -122,8 +122,8 @@ watch(
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(245, 158, 11, 0.16);
-  color: #fbbf24;
+  background: color-mix(in srgb, var(--om-signal-value) 16%, transparent);
+  color: var(--om-signal-value);
   font-weight: 800;
 }
 
@@ -142,10 +142,10 @@ watch(
 
 .invariant-note {
   padding: 9px 10px;
-  border-left: 3px solid #f59e0b;
-  border-radius: 4px;
-  background: rgba(245, 158, 11, 0.08);
-  color: #d97706;
+  border-left: 3px solid var(--om-signal-value);
+  border-radius: var(--om-radius-sm);
+  background: color-mix(in srgb, var(--om-signal-value) 8%, transparent);
+  color: var(--om-signal-value);
 }
 
 .suppress-option {
@@ -158,7 +158,7 @@ watch(
 }
 
 .suppress-option input {
-  accent-color: #f59e0b;
+  accent-color: var(--om-signal-value);
 }
 
 .dialog-footer {
@@ -173,7 +173,7 @@ watch(
 .btn {
   padding: 7px 13px;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font: inherit;
   cursor: pointer;
@@ -184,13 +184,13 @@ watch(
 }
 
 .btn.warning {
-  background: #d97706;
-  border-color: #d97706;
-  color: #fff;
+  background: var(--om-signal-value);
+  border-color: var(--om-signal-value);
+  color: var(--color-on-accent);
 }
 
 .btn:focus-visible {
-  outline: 2px solid #fbbf24;
+  outline: 2px solid var(--om-signal-value);
   outline-offset: 2px;
 }
 </style>

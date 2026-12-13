@@ -27,6 +27,7 @@ async function controlsFor(name, props, invoke, run) {
     .replace(/import \{ open \} from [^;]+;/, 'const open = async () => null;')
     .replace(/import \{ saveAppConfig[^;]+;/, 'const saveAppConfig = config => invoke("save_app_config", { config });')
     .replace(/import LegacyMigrationModal from [^;]+;/, 'const LegacyMigrationModal = { render: () => null };')
+    .replace(/import AppIcon from [^;]+;/, 'const AppIcon = { props: ["name", "size", "strokeWidth", "filled"], ssrRender(_ctx, push) { push(`<svg class="app-icon app-icon-${_ctx.name}"></svg>`); }, render: () => null };')
     .replace('from "../i18n"', 'from "../src/i18n/index.ts"')
     .replace('from "../utils/legacy-migration"', 'from "../src/utils/legacy-migration.ts"')
     .replace('from "../utils/image"', 'from "../src/utils/image.ts"');

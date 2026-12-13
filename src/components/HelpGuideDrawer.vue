@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick } from "vue";
 import { currentLocale } from "../i18n";
 import { HELP_TOPICS, HELP_UI } from "../i18n/help-content";
+import AppIcon from "./AppIcon.vue";
 
 
 const props = withDefaults(
@@ -85,7 +86,7 @@ watch(
       <!-- Drawer Header -->
       <div class="drawer-header">
         <div class="header-branding">
-          <span class="header-icon">📖</span>
+          <span class="header-icon"><AppIcon name="book" :size="16" /></span>
           <div>
             <h2 id="help-drawer-title" class="drawer-title">{{ ui.title }}</h2>
             <p class="drawer-subtitle">{{ ui.subtitle }}</p>
@@ -97,20 +98,20 @@ watch(
           :aria-label="ui.closeLabel"
           @click="emit('close')"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
       <!-- Search Input -->
       <div class="drawer-search-bar">
-        <span class="search-icon">🔎</span>
+        <span class="search-icon"><AppIcon name="search" :size="14" /></span>
         <input
           v-model="searchQuery"
           type="search"
           class="drawer-search-input"
           :placeholder="ui.searchPlaceholder"
         />
-        <button v-if="searchQuery" class="clear-search-btn" @click="searchQuery = ''">✕</button>
+        <button v-if="searchQuery" class="clear-search-btn" @click="searchQuery = ''"><AppIcon name="close" :size="12" /></button>
       </div>
 
       <!-- Drawer Body: Split Navigation and Reader -->
@@ -130,7 +131,7 @@ watch(
                   :class="{ active: selectedTopicId === item.id }"
                   @click="selectTopic(item.id)"
                 >
-                  <span class="topic-icon">{{ item.icon }}</span>
+                  <span class="topic-icon"><AppIcon :name="item.icon" :size="15" /></span>
                   <span class="topic-label">{{ item.title }}</span>
                   <span v-if="item.badge" class="topic-badge">{{ item.badge }}</span>
                 </button>
@@ -147,7 +148,7 @@ watch(
         <main ref="articleContainer" class="drawer-content" tabindex="0">
           <div class="article-header">
             <div class="article-category">{{ activeTopic.category }}</div>
-            <h1 class="article-title">{{ activeTopic.icon }} {{ activeTopic.title }}</h1>
+            <h1 class="article-title"><AppIcon :name="activeTopic.icon" :size="20" /> {{ activeTopic.title }}</h1>
             <p class="article-summary">{{ activeTopic.summary }}</p>
           </div>
 
@@ -158,7 +159,7 @@ watch(
 
             <!-- Shortcuts Table if provided -->
             <div v-if="activeTopic.shortcuts && activeTopic.shortcuts.length" class="shortcuts-section">
-              <h4 class="section-heading">{{ ui.shortcutsHeading }}</h4>
+              <h4 class="section-heading"><AppIcon name="keyboard" :size="13" /> {{ ui.shortcutsHeading }}</h4>
               <div class="shortcut-matrix">
                 <div v-for="(sc, sidx) in activeTopic.shortcuts" :key="sidx" class="shortcut-row">
                   <kbd class="key-pill">{{ sc.key }}</kbd>
@@ -169,7 +170,7 @@ watch(
 
             <!-- Pro Tips Callout if provided -->
             <div v-if="activeTopic.tips && activeTopic.tips.length" class="pro-tips-card">
-              <div class="tip-badge">{{ ui.tipBadge }}</div>
+              <div class="tip-badge"><AppIcon name="info" :size="12" /> {{ ui.tipBadge }}</div>
               <ul class="tip-list">
                 <li v-for="(tip, tidx) in activeTopic.tips" :key="tidx">{{ tip }}</li>
               </ul>
@@ -191,7 +192,7 @@ watch(
 .help-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 1000;
   display: flex;
@@ -208,12 +209,12 @@ watch(
   width: 780px;
   max-width: 90vw;
   height: 100%;
-  background: var(--bg-surface, #1e1e24);
-  color: var(--text-main, #e0e0e0);
+  background: var(--bg-surface, var(--om-bg-raised));
+  color: var(--text-main, var(--om-text-primary));
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
-  border-left: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  box-shadow: -8px 0 32px var(--om-scrim);
+  border-left: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 10%, transparent));
   animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -234,8 +235,8 @@ watch(
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  background: var(--bg-header, rgba(255, 255, 255, 0.02));
+  border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
+  background: var(--bg-header, color-mix(in srgb, var(--om-text-primary) 2%, transparent));
 }
 
 .header-branding {
@@ -245,7 +246,9 @@ watch(
 }
 
 .header-icon {
-  font-size: 26px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .drawer-title {
@@ -268,8 +271,8 @@ watch(
   color: var(--color-text-muted);
   cursor: pointer;
   padding: 6px 10px;
-  border-radius: 6px;
-  transition: all 0.12s;
+  border-radius: var(--om-radius-sm);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-close:hover {
@@ -289,8 +292,8 @@ watch(
 .search-icon {
   position: absolute;
   left: 30px;
-  font-size: 14px;
-  color: var(--color-text-muted);
+  display: inline-flex;
+  color: var(--om-text-muted);
   pointer-events: none;
 }
 
@@ -299,7 +302,7 @@ watch(
   padding: 8px 32px 8px 34px;
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font-size: 13px;
   outline: none;
@@ -307,7 +310,7 @@ watch(
 }
 
 .drawer-search-input:focus {
-  border-color: var(--accent-color, #4f80ff);
+  border-color: var(--accent-color, var(--om-signal-action));
 }
 
 .clear-search-btn {
@@ -315,7 +318,7 @@ watch(
   right: 28px;
   background: none;
   border: none;
-  color: var(--text-muted, #8e8e93);
+  color: var(--text-muted, var(--om-text-secondary));
   cursor: pointer;
 }
 
@@ -327,10 +330,10 @@ watch(
 
 .drawer-nav {
   width: 260px;
-  border-right: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-right: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
   overflow-y: auto;
   padding: 12px 8px;
-  background: var(--bg-sidebar, rgba(0, 0, 0, 0.1));
+  background: var(--bg-sidebar, var(--om-shadow));
 }
 
 .category-header {
@@ -338,7 +341,7 @@ watch(
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--text-muted, #8e8e93);
+  color: var(--text-muted, var(--om-text-secondary));
   margin: 12px 10px 6px;
 }
 
@@ -354,14 +357,14 @@ watch(
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   border: none;
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 13px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.1s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .topic-button:hover {
@@ -370,8 +373,8 @@ watch(
 }
 
 .topic-button.active {
-  background: var(--accent-subtle, rgba(79, 128, 255, 0.2));
-  color: var(--accent-color, #4f80ff);
+  background: var(--accent-subtle, color-mix(in srgb, var(--om-signal-action) 20%, transparent));
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   font-weight: 500;
 }
 
@@ -389,9 +392,9 @@ watch(
 .topic-badge {
   font-size: 10px;
   padding: 2px 6px;
-  border-radius: 10px;
-  background: rgba(79, 128, 255, 0.15);
-  color: var(--accent-color, #4f80ff);
+  border-radius: var(--om-radius-md);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   font-weight: 600;
 }
 
@@ -414,7 +417,7 @@ watch(
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--accent-color, #4f80ff);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   margin-bottom: 6px;
 }
 
@@ -445,7 +448,7 @@ watch(
   margin-top: 24px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 16px;
 }
 
@@ -477,7 +480,7 @@ watch(
   border: 1px solid var(--border-color);
   border-bottom: 2px solid var(--border-color-strong);
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   min-width: 48px;
   text-align: center;
@@ -489,8 +492,8 @@ watch(
 
 .pro-tips-card {
   margin-top: 20px;
-  background: rgba(79, 128, 255, 0.08);
-  border-left: 3px solid var(--accent-color, #4f80ff);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
+  border-left: 3px solid var(--accent-color, var(--om-signal-action));
   padding: 14px 16px;
   border-radius: 0 8px 8px 0;
 }
@@ -498,7 +501,7 @@ watch(
 .tip-badge {
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent-color, #4f80ff);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
   margin-bottom: 6px;
 }
 
@@ -528,17 +531,17 @@ watch(
   background: var(--color-bg-tertiary);
   color: var(--color-text-primary);
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
 }
 
 .btn {
   padding: 6px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 13px;
   cursor: pointer;
   font-weight: 500;
   border: 1px solid var(--border-color);
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-secondary {

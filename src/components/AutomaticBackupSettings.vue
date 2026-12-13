@@ -71,14 +71,14 @@ function editInterval(event: Event) {
 </template>
 
 <style scoped>
-.automatic-backup { margin: 16px 0; padding: 16px; border: 1px solid var(--color-border); border-radius: 8px; }
+.automatic-backup { margin: 16px 0; padding: 16px; border: 1px solid var(--color-border); border-radius: var(--om-radius-md); }
 h5 { margin: 0 0 12px; font-size: 1rem; }
 .automatic-enable, .automatic-interval { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
 .automatic-interval { justify-content: space-between; flex-wrap: wrap; }
-input[type="number"] { width: 80px; padding: 6px; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 4px; }
+input[type="number"] { width: 80px; padding: 6px; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--om-radius-sm); }
 .automatic-hint { color: var(--color-text-muted); font-size: .85rem; line-height: 1.5; }
 dl { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr); gap: 8px 16px; font-size: .85rem; }
 dt { color: var(--color-text-muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
-.automatic-error { color: var(--color-danger, #f87171); overflow-wrap: anywhere; }
+.automatic-error { color: var(--color-danger, var(--om-status-danger)); overflow-wrap: anywhere; }
 </style>

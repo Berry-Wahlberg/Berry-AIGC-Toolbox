@@ -1,127 +1,173 @@
+/* Omera app stylesheet.
+ *
+ * Two layers:
+ *   1. design-tokens/tokens.css — the authored palette, type ramp, space,
+ *      radius and motion scale. It is the only file allowed to contain a
+ *      literal colour.
+ *   2. this file — fonts, the legacy variable bridge, and global element rules.
+ *
+ * Components ask for a semantic token (--om-signal-value) or one of the legacy
+ * names mapped below. They never carry a hex value of their own.
+ */
+
+@import "./design-tokens/tokens.css";
+
+/* ------------------------------------------------------------------ fonts */
+/* Self-hosted, local woff2 only. No CDN, no third-party origin. */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------- layout dimensions */
 :root {
   color-scheme: dark;
-  /* Layout Dimensions */
-  --sidebar-width: 220px;
-  --panel-width: 280px;
-  --header-height: 48px;
 
-  --font-reading: 14px;
+  --sidebar-width: var(--om-sidebar);
+  --panel-width: var(--om-inspector);
+  --header-height: var(--om-titlebar);
+
+  --font-reading: var(--om-fs-body-reading);
   --line-reading: 1.6;
 
-  /* Spacing */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
+  /* Spacing (the token scale owns the values) */
+  --spacing-xs: var(--om-space-2);
+  --spacing-sm: var(--om-space-4);
+  --spacing-md: var(--om-space-6);
+  --spacing-lg: var(--om-space-8);
 
-  /* Background Colors */
-  --color-bg-app: #0d0d10;
-  --color-bg-primary: #18181c;
-  --color-bg-secondary: #222228;
-  --color-bg-tertiary: #2c2c34;
-  --color-bg-hover: rgba(255, 255, 255, 0.06);
-  --color-bg-active: rgba(255, 255, 255, 0.1);
+  /* Backgrounds — the four depths of the room. */
+  --color-bg-app: var(--om-graphite-950);
+  --color-bg-primary: var(--om-bg-panel);
+  --color-bg-secondary: var(--om-bg-raised);
+  --color-bg-tertiary: var(--om-bg-hover);
+  --color-bg-hover: var(--om-bg-hover);
+  --color-bg-active: var(--om-line-rule);
 
-  /* Text Colors */
-  --color-text-primary: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  /* Text */
+  --color-text-primary: var(--om-text-primary);
+  --color-text-secondary: var(--om-text-secondary);
+  --color-text-muted: var(--om-text-muted);
 
-  /* Accent & Status Colors */
-  --color-accent: #6366f1;
-  --color-accent-hover: #4f46e5;
-  --color-danger: #ef4444;
-  --color-danger-hover: #dc2626;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
+  /* Action and status */
+  --color-accent: var(--om-signal-action);
+  --color-accent-hover: var(--om-signal-action-hover);
+  --color-accent-press: var(--om-signal-action-press);
+  --color-on-accent: var(--om-signal-on-action);
+  --color-danger: var(--om-status-danger);
+  --color-danger-hover: color-mix(in srgb, var(--om-status-danger) 84%, var(--om-graphite-950));
+  --color-success: var(--om-status-success);
+  --color-warning: var(--om-status-warning);
+  --color-info: var(--om-status-info);
 
-  /* Borders & Radius */
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-color-strong: rgba(255, 255, 255, 0.16);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Borders, radius, motion */
+  --border-color: var(--om-line-rule);
+  --border-color-strong: var(--om-line-strong);
+  --radius-sm: var(--om-radius-sm);
+  --radius-md: var(--om-radius-md);
+  --radius-lg: var(--om-radius-lg);
+  --transition-fast: var(--om-dur-micro) var(--om-ease-standard);
+  --transition-base: var(--om-dur-base) var(--om-ease-standard);
+
   /* Scrollbars */
-  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+  --scrollbar-thumb: var(--om-line-strong);
+  --scrollbar-thumb-hover: var(--om-graphite-500);
+
+  /* Overlays. A scrim sits over arbitrary artwork, so it must stay a neutral
+   * translucent black that works on any picture; it is scrim, not palette.
+   * The floating shadow is the one sanctioned elevation (menus, dialogs). */
+  --om-scrim: rgba(11, 11, 14, 0.62);
+  --om-shadow: rgba(11, 11, 14, 0.55);
 
   /* Surface & compatibility aliases */
   --bg-surface: var(--color-bg-primary);
   --bg-card: var(--color-bg-secondary);
   --color-border: var(--border-color);
+  --color-primary: var(--color-accent);
   --text-primary: var(--color-text-primary);
   --text-secondary: var(--color-text-secondary);
   --text-muted: var(--color-text-muted);
   --text-main: var(--color-text-primary);
   --bg-input: var(--color-bg-secondary);
 
-  /* Cyan & Accent Badges */
-  --badge-cyan-bg: rgba(18, 181, 203, 0.15);
-  --badge-cyan-text: #67e8f9;
-  --badge-cyan-border: rgba(18, 181, 203, 0.3);
+  /* Cyan badges: taken from the brand action hue, never a literal. */
+  --badge-cyan-bg: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  --badge-cyan-text: var(--om-content-cyan-on-dark);
+  --badge-cyan-border: color-mix(in srgb, var(--om-signal-action) 30%, transparent);
 }
 
+/* System dark is the same as the brand default. */
+:root[data-theme="system"],
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+}
+
+/* Graphite: identical neutrals, neutral accent, for users who want colour out
+ * of the way. The accent is a text step, not a fifth hue. The semantic action
+ * tokens move with it, so the legacy alias and every token-driven rule agree;
+ * text on a fill is chosen by the theme so contrast holds either way. */
 :root[data-theme="graphite"] {
-  --color-bg-app: #1b1c1f;
-  --color-bg-primary: #24262a;
-  --color-bg-secondary: #2d3035;
-  --color-bg-tertiary: #383c42;
-  --color-accent: #9ca3af;
-  --color-accent-hover: #d1d5db;
+  color-scheme: dark;
+  --color-accent: var(--om-text-secondary);
+  --color-accent-hover: var(--om-text-primary);
+  --color-on-accent: var(--om-text-inverse);
+  --om-signal-action: var(--om-text-secondary);
+  --om-signal-action-hover: var(--om-text-primary);
+  --om-signal-action-press: var(--om-text-muted);
+  --om-signal-on-action: var(--om-text-inverse);
+  --om-line-focus: var(--om-text-primary);
+  --badge-cyan-bg: color-mix(in srgb, var(--om-text-secondary) 15%, transparent);
+  --badge-cyan-text: var(--om-text-primary);
+  --badge-cyan-border: color-mix(in srgb, var(--om-text-secondary) 30%, transparent);
 }
 
-:root[data-theme="violet"] {
-  --color-bg-app: #100d18;
-  --color-bg-primary: #1b1627;
-  --color-bg-secondary: #272036;
-  --color-bg-tertiary: #342a48;
-  --color-accent: #a855f7;
-  --color-accent-hover: #c084fc;
-}
-
+/* Light: paper shell, ink text, cyan 700 accent so it passes on white. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg-app: #eef1f5;
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f5f6f8;
-  --color-bg-tertiary: #e5e7eb;
-  --color-bg-hover: rgba(15, 23, 42, 0.06);
-  --color-bg-active: rgba(15, 23, 42, 0.1);
-  --color-text-primary: #111827;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-  --border-color: rgba(15, 23, 42, 0.12);
-  --border-color-strong: rgba(15, 23, 42, 0.22);
-  --scrollbar-thumb: rgba(15, 23, 42, 0.2);
-  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.35);
-  --badge-cyan-bg: rgba(8, 145, 178, 0.12);
-  --badge-cyan-text: #155e75;
-  --badge-cyan-border: rgba(8, 145, 178, 0.28);
+  --color-bg-app: var(--om-graphite-950);
+  --color-bg-primary: var(--om-bg-panel);
+  --color-bg-secondary: var(--om-bg-raised);
+  --color-bg-tertiary: var(--om-bg-hover);
+  --color-bg-hover: var(--om-bg-hover);
+  --color-bg-active: var(--om-line-strong);
+  --color-text-primary: var(--om-text-primary);
+  --color-text-secondary: var(--om-text-secondary);
+  --color-text-muted: var(--om-text-muted);
+  --color-accent: var(--om-signal-action);
+  --color-accent-hover: var(--om-signal-action-hover);
+  --color-accent-press: var(--om-signal-action-press);
+  --color-on-accent: var(--om-signal-on-action);
+  --color-danger: var(--om-status-danger);
+  --color-success: var(--om-status-success);
+  --color-warning: var(--om-status-warning);
+  --color-info: var(--om-status-info);
+  --border-color: var(--om-line-rule);
+  --border-color-strong: var(--om-line-strong);
+  --scrollbar-thumb: var(--om-line-strong);
+  --scrollbar-thumb-hover: var(--om-graphite-500);
+  --badge-cyan-bg: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  --badge-cyan-text: var(--om-content-cyan-on-light);
+  --badge-cyan-border: color-mix(in srgb, var(--om-signal-action) 30%, transparent);
 }
 
-@media (prefers-color-scheme: light) {
-  :root[data-theme="system"] {
-    color-scheme: light;
-    --color-bg-app: #eef1f5;
-    --color-bg-primary: #ffffff;
-    --color-bg-secondary: #f5f6f8;
-    --color-bg-tertiary: #e5e7eb;
-    --color-bg-hover: rgba(15, 23, 42, 0.06);
-    --color-bg-active: rgba(15, 23, 42, 0.1);
-    --color-text-primary: #111827;
-    --color-text-secondary: #475569;
-    --color-text-muted: #64748b;
-    --border-color: rgba(15, 23, 42, 0.12);
-    --border-color-strong: rgba(15, 23, 42, 0.22);
-    --scrollbar-thumb: rgba(15, 23, 42, 0.2);
-    --scrollbar-thumb-hover: rgba(15, 23, 42, 0.35);
-    --badge-cyan-bg: rgba(8, 145, 178, 0.12);
-    --badge-cyan-text: #155e75;
-    --badge-cyan-border: rgba(8, 145, 178, 0.28);
-  }
-}
+/* `data-om-theme` drives the token layer itself. applyTheme() sets both, so the
+ * generated tokens and the legacy aliases always agree. */
+:root[data-om-theme="light"] { color-scheme: light; }
 
-:root[data-theme="light"] .grid-card,
+/* ------------------------------- light-theme compatibility (transition only) */
+/* Components that still carry their own surfaces are pinned to a semantic
+ * depth here while they migrate to tokens. Remove as the sweep lands. */
 :root[data-theme="light"] .settings-dialog,
 :root[data-theme="light"] .about-card,
 :root[data-theme="light"] .batch-bar,
@@ -150,95 +196,7 @@
   border-color: var(--border-color) !important;
 }
 
-:root[data-theme="light"] .dialog-title,
-:root[data-theme="light"] .panel-title,
-:root[data-theme="light"] .row-label,
-:root[data-theme="light"] .parser-name,
-:root[data-theme="light"] .card-title,
-:root[data-theme="light"] .target-title,
-:root[data-theme="light"] .brand-title,
-:root[data-theme="light"] .modal-title {
-  color: var(--color-text-primary) !important;
-}
-
-:root[data-theme="light"] .panel-subtitle,
-:root[data-theme="light"] .row-desc,
-:root[data-theme="light"] .card-meta,
-:root[data-theme="light"] .tab-btn,
-:root[data-theme="light"] .modal-desc {
-  color: var(--color-text-secondary) !important;
-}
-
-:root[data-theme="light"] .brand-subtitle,
-:root[data-theme="light"] .about-ver,
-:root[data-theme="light"] .scan-label,
-:root[data-theme="light"] .asset-name,
-:root[data-theme="light"] .progress-speed,
-:root[data-theme="light"] .storage-item-path,
-:root[data-theme="light"] .action-link {
-  color: var(--badge-cyan-text) !important;
-}
-
-@media (prefers-color-scheme: light) {
-  :root[data-theme="system"] .grid-card,
-  :root[data-theme="system"] .settings-dialog,
-  :root[data-theme="system"] .about-card,
-  :root[data-theme="system"] .batch-bar,
-  :root[data-theme="system"] .rating-menu,
-  :root[data-theme="system"] .modal-dialog,
-  :root[data-theme="system"] .modal-container,
-  :root[data-theme="system"] .update-dialog,
-  :root[data-theme="system"] .stats-dialog,
-  :root[data-theme="system"] .warning-dialog,
-  :root[data-theme="system"] .diag-dialog,
-  :root[data-theme="system"] .preview-dialog,
-  :root[data-theme="system"] .menu-dropdown,
-  :root[data-theme="system"] .profile-menu,
-  :root[data-theme="system"] .status-bar,
-  :root[data-theme="system"] .help-drawer {
-    background: var(--color-bg-primary) !important;
-    border-color: var(--border-color) !important;
-  }
-
-  :root[data-theme="system"] .settings-tabs,
-  :root[data-theme="system"] .setting-row,
-  :root[data-theme="system"] .parser-item,
-  :root[data-theme="system"] .dialog-footer,
-  :root[data-theme="system"] .search-bar-container {
-    background: var(--color-bg-secondary) !important;
-    border-color: var(--border-color) !important;
-  }
-
-  :root[data-theme="system"] .dialog-title,
-  :root[data-theme="system"] .panel-title,
-  :root[data-theme="system"] .row-label,
-  :root[data-theme="system"] .parser-name,
-  :root[data-theme="system"] .card-title,
-  :root[data-theme="system"] .target-title,
-  :root[data-theme="system"] .brand-title,
-  :root[data-theme="system"] .modal-title {
-    color: var(--color-text-primary) !important;
-  }
-
-  :root[data-theme="system"] .panel-subtitle,
-  :root[data-theme="system"] .row-desc,
-  :root[data-theme="system"] .card-meta,
-  :root[data-theme="system"] .tab-btn,
-  :root[data-theme="system"] .modal-desc {
-    color: var(--color-text-secondary) !important;
-  }
-
-  :root[data-theme="system"] .brand-subtitle,
-  :root[data-theme="system"] .about-ver,
-  :root[data-theme="system"] .scan-label,
-  :root[data-theme="system"] .asset-name,
-  :root[data-theme="system"] .progress-speed,
-  :root[data-theme="system"] .storage-item-path,
-  :root[data-theme="system"] .action-link {
-    color: var(--badge-cyan-text) !important;
-  }
-}
-
+/* ---------------------------------------------------------------- elements */
 /* Global native select & form control readability */
 select,
 input,
@@ -251,18 +209,18 @@ textarea {
 
 select option {
   color-scheme: inherit;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  color: var(--om-text-primary);
+  background-color: var(--om-bg-raised);
 }
 
-/* Accessible focus visible outlines */
+/* Focus: 2 px cyan at 2 px offset, on every interactive element. */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
+  outline: 2px solid var(--om-line-focus);
+  outline-offset: 2px;
 }
 
 *,
@@ -280,8 +238,9 @@ body {
   overflow: hidden;
   background-color: var(--color-bg-app);
   color: var(--color-text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-family: var(--om-font-sans);
+  font-size: var(--om-fs-body-2);
+  line-height: var(--om-lh-body-2);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -305,9 +264,29 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared interface atoms
+ *
+ * Small things the shell needs in more than one place. They live here so a
+ * component never re-invents them, which the identity's rules forbid.
+ * ------------------------------------------------------------------------- */
+
+/* Busy state: the glyph turns, nothing scales. */
+.is-spinning {
+  animation: omera-spin 900ms linear infinite;
+}
+
+@keyframes omera-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-spinning { animation: none; }
 }

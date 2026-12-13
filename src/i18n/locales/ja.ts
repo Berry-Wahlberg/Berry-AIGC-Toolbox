@@ -474,6 +474,7 @@ export const ja: typeof en = {
     browseFolder: "フォルダを選択...",
     modelLoaded: "モデル準備完了",
     unloadModel: "モデルをアンロード",
+    notLoaded: "未読み込み",
     modelUnloaded: "モデルがアンロードされました",
     generalThreshold: "一般タグしきい値",
     characterThreshold: "キャラクタータグしきい値",

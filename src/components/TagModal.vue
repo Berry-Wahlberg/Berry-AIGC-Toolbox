@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Tag } from "../types";
 
 const props = defineProps<{
@@ -19,15 +20,19 @@ const tagCounts = ref<Record<number, number>>({});
 const loading = ref(false);
 const error = ref("");
 
+// The eight content hues from the identity: tags are content, never action or
+// value (docs/DESIGN_LANGUAGE.md 5.4). A tag stores a token reference rather
+// than a hex, so the chip re-tints with the theme instead of freezing a step.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
 const PRESET_COLORS = [
-  "#3b82f6", // Blue
-  "#10b981", // Emerald
-  "#ec4899", // Pink
-  "#f59e0b", // Amber
-  "#8b5cf6", // Purple
-  "#ef4444", // Red
-  "#06b6d4", // Cyan
-  "#6b7280", // Gray
+  "var(--om-content-sage)",
+  "var(--om-content-teal)",
+  "var(--om-content-clay)",
+  "var(--om-content-slate)",
+  "var(--om-content-mauve)",
+  "var(--om-content-sand)",
+  "var(--om-content-cyan)",
+  "var(--om-content-amber)",
 ];
 
 const newTagName = ref("");
@@ -120,7 +125,7 @@ async function onApplyTag(tag: Tag) {
           aria-label="Close"
           @click="emit('update:open', false)"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
@@ -191,12 +196,12 @@ async function onApplyTag(tag: Tag) {
             :key="tag.id"
             class="tag-chip"
             :class="{ 'selectable': fileIds && fileIds.length > 0 }"
-            :style="{ borderColor: tag.color || '#3b82f6' }"
+            :style="{ borderColor: tag.color || DEFAULT_TAG_COLOR }"
             @click="onApplyTag(tag)"
           >
             <span
               class="tag-dot"
-              :style="{ backgroundColor: tag.color || '#3b82f6' }"
+              :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"
             />
             <span class="tag-label">{{ tag.name }}</span>
             <span v-if="tagCounts[tag.id]" class="tag-count-badge">{{ tagCounts[tag.id] }}</span>
@@ -207,7 +212,7 @@ async function onApplyTag(tag: Tag) {
               title="Delete Tag"
               @click.stop="onDeleteTag(tag.id)"
             >
-              ✕
+              <AppIcon name="close" :size="14" />
             </button>
           </div>
         </div>
@@ -220,7 +225,7 @@ async function onApplyTag(tag: Tag) {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 200;
   display: flex;
@@ -229,29 +234,18 @@ async function onApplyTag(tag: Tag) {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
+  background: var(--om-bg-raised);
   color: var(--color-text-primary);
   width: 90%;
   max-width: 440px;
   max-height: 80vh;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
+  box-shadow: 0 16px 40px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: zoomIn 0.15s ease-out;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  animation: omera-dialog-enter var(--om-dur-overlay) var(--om-ease-enter);
 }
 
 .modal-header {
@@ -259,7 +253,7 @@ async function onApplyTag(tag: Tag) {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.2rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .modal-header h2 {
@@ -269,25 +263,28 @@ async function onApplyTag(tag: Tag) {
 }
 
 .btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
   color: inherit;
-  font-size: 1.1em;
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .btn-close:hover {
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
   padding: 0.5rem 1rem;
   font-size: 0.85em;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -304,10 +301,10 @@ async function onApplyTag(tag: Tag) {
 }
 
 .btn-create {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.4rem 0.85rem;
   font: inherit;
   font-size: 0.85em;
@@ -321,9 +318,9 @@ async function onApplyTag(tag: Tag) {
 }
 
 .create-form {
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 8px;
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
   padding: 0.8rem 1rem;
   display: flex;
   flex-direction: column;
@@ -344,16 +341,16 @@ async function onApplyTag(tag: Tag) {
 
 .form-group label {
   font-size: 0.78em;
-  color: #888;
+  color: var(--om-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .form-group input {
   padding: 0.45rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.88em;
@@ -361,7 +358,7 @@ async function onApplyTag(tag: Tag) {
 
 @media (prefers-color-scheme: light) {
   .form-group input {
-    background: #fff;
+    background: var(--om-paper-50);
   }
 }
 
@@ -387,9 +384,9 @@ async function onApplyTag(tag: Tag) {
 }
 
 .color-dot.active {
-  border-color: #fff;
+  border-color: var(--color-on-accent);
   transform: scale(1.2);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 6px var(--om-scrim);
 }
 
 .form-actions {
@@ -402,7 +399,7 @@ async function onApplyTag(tag: Tag) {
 .btn-cancel,
 .btn-primary {
   padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font: inherit;
   font-size: 0.82em;
   cursor: pointer;
@@ -410,13 +407,13 @@ async function onApplyTag(tag: Tag) {
 
 .btn-cancel {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 500;
 }
@@ -437,11 +434,11 @@ async function onApplyTag(tag: Tag) {
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(128, 128, 128, 0.1);
+  border-radius: var(--om-radius-full);
+  background: var(--om-line-rule);
   border: 1px solid transparent;
   font-size: 0.85em;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tag-chip.selectable {
@@ -449,7 +446,7 @@ async function onApplyTag(tag: Tag) {
 }
 
 .tag-chip.selectable:hover {
-  background: rgba(128, 128, 128, 0.25);
+  background: var(--om-line-strong);
   transform: translateY(-1px);
 }
 
@@ -466,16 +463,16 @@ async function onApplyTag(tag: Tag) {
 .tag-count-badge {
   font-size: 0.75em;
   opacity: 0.65;
-  background: rgba(128, 128, 128, 0.18);
+  background: var(--om-line-rule);
   padding: 0.1em 0.4em;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   line-height: 1.2;
 }
 
 .tag-delete-btn {
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.8em;
   padding: 0 0.15rem;
   cursor: pointer;
@@ -484,14 +481,25 @@ async function onApplyTag(tag: Tag) {
 }
 
 .tag-delete-btn:hover {
-  color: #ef4444;
+  color: var(--om-status-danger);
 }
 
 .tag-empty,
 .tag-loading {
   text-align: center;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.88em;
   padding: 1.5rem 0;
+}
+@keyframes omera-dialog-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes omera-dialog-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 </style>

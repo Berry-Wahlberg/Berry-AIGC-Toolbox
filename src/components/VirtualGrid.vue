@@ -23,6 +23,7 @@ import {
   THUMBNAIL_PRIORITY,
 } from "../utils/thumbnail";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { shouldAttemptMotionScore, scoreVideoElement } from "../utils/motion-sweep";
 import { resolveStackHeroPaths } from "../utils/stack";
 import { calculateGalleryColumns, calculateGalleryTrackOffset } from "../utils/gallery-layout";
@@ -62,8 +63,8 @@ const props = withDefaults(
     loading: false,
     loadingMore: false,
     hasMore: false,
-    itemMinWidth: 180,
-    gap: 16,
+    itemMinWidth: 168,
+    gap: 12,
     overscan: 4,
     blurNsfw: true,
     showCardBadges: true,
@@ -749,7 +750,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 :title="fileSelectionLabel(file.path, !!selectedFilePaths?.has(file.path), t.view)"
                 @click.stop="toggleSelect(file)"
               >
-                {{ selectedFilePaths?.has(file.path) ? "✓" : "" }}
+                <AppIcon v-if="selectedFilePaths?.has(file.path)" name="check" :size="12" />
               </button>
               <button
                 v-if="file.id"
@@ -758,7 +759,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 :title="t.preview.findSimilar"
                 @click.stop="emit('findSimilar', file)"
               >
-                🔍
+                <AppIcon name="search" />
               </button>
 
               <!-- Video actively scrubbing on hover (strictly bounded to single active card) -->
@@ -795,7 +796,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 class="thumbnail-video-placeholder"
                 :class="{ 'nsfw-blurred': isMasked(file) }"
               >
-                <div class="video-placeholder-icon">🎬</div>
+                <div class="video-placeholder-icon"><AppIcon name="image" /></div>
               </div>
 
               <div
@@ -821,7 +822,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   :aria-label="t.preview.retryThumbnail"
                   @click.stop="retryImage(file)"
                 >
-                  ↻
+                  <AppIcon name="refresh" :size="12" />
                 </button>
               </div>
               <div v-else class="thumbnail-fallback">
@@ -834,7 +835,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 class="card-badge badge-video"
                 :title="`Video (${file.container.toUpperCase()})`"
               >
-                ▶ {{ formatDuration(file.metadata?.duration_seconds) || file.container.toUpperCase() }}
+                <AppIcon name="eye" /> {{ formatDuration(file.metadata?.duration_seconds) || file.container.toUpperCase() }}
               </span>
 
               <!-- Dynamic Hover Scrubbing Time Badge -->
@@ -866,7 +867,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 @click.stop="toggleNsfwReveal(file.path)"
               >
                 <div class="nsfw-overlay-content">
-                  <span class="nsfw-icon" aria-hidden="true">🔞</span>
+                  <span class="nsfw-icon" aria-hidden="true"><AppIcon name="lock" /></span>
                   <span class="nsfw-text">NSFW</span>
                 </div>
               </button>
@@ -880,7 +881,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 :aria-label="t.preview.remaskContent"
                 @click.stop="toggleNsfwReveal(file.path)"
               >
-                <span class="card-remask-icon" aria-hidden="true">🔒</span>
+                <span class="card-remask-icon" aria-hidden="true"><AppIcon name="eye" /></span>
               </button>
 
               <!-- Badges Container -->
@@ -891,7 +892,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   class="card-badge badge-fav"
                   title="Favorite"
                 >
-                  ★
+                  <AppIcon name="star" />
                 </span>
 
                 <!-- NSFW badge -->
@@ -918,7 +919,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   class="card-badge badge-rating"
                   :title="`Rating: ${file.rating}/10`"
                 >
-                  ★ {{ file.rating }}
+                  <AppIcon name="star" /> {{ file.rating }}
                 </span>
 
                 <!-- Similarity score badge -->
@@ -927,7 +928,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   class="card-badge badge-similarity"
                   :title="`${t.preview.similarityScore}: ${Math.round(file.similarity_score * 100)}%`"
                 >
-                  ⚡ {{ Math.round(file.similarity_score * 100) }}%
+                  {{ Math.round(file.similarity_score * 100) }}%
                 </span>
 
                 <!-- Stacking badge -->
@@ -954,7 +955,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   :title="t.compare.title || 'Compare Stack'"
                   @click.stop="emit('compareStack', file.stack_id)"
                 >
-                  ⚖️
+                  <AppIcon name="chart" />
                 </button>
 
                 <!-- Stack cull drafts trigger button -->
@@ -965,7 +966,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   :title="t.stack.cullDrafts || 'Cull Lower-Rated Drafts'"
                   @click.stop="emit('cullStack', file.stack_id)"
                 >
-                  🧹
+                  <AppIcon name="filter" />
                 </button>
               </template>
             </div>
@@ -1018,7 +1019,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   overflow-x: hidden;
   position: relative;
   outline: none;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
 }
 
 .load-more-indicator {
@@ -1028,7 +1029,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   width: max-content;
   margin: 0 auto;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
   color: var(--color-text-secondary);
   font-size: 0.72rem;
@@ -1037,7 +1038,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .virtual-grid-container:focus-visible {
-  box-shadow: 0 0 0 2px rgba(47, 111, 237, 0.4);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--om-signal-action) 40%, transparent);
 }
 
 .grid-placeholder {
@@ -1063,7 +1064,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   padding: 6px 16px;
   font-size: 0.85rem;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
   border: 1px solid var(--border-color);
@@ -1102,28 +1103,26 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: border-color var(--om-dur-micro) var(--om-ease-standard);
   user-select: none;
 }
 
+/* Hover lights the hairline; the tile does not lift or scale. */
 .grid-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-color: rgba(47, 111, 237, 0.4);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
 }
 
 /* Collapsed stacks use full card-shaped backing layers instead of a flat shadow. */
 .grid-card.is-collapsed-stack {
   overflow: visible;
   isolation: isolate;
-  border-color: rgba(47, 111, 237, 0.42);
-  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.16);
-  animation: stack-collapse-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-color: var(--om-line-strong);
+  animation: stack-collapse-in var(--om-dur-base) var(--om-ease-standard);
 }
 
 .grid-card.is-collapsed-stack::before,
@@ -1132,8 +1131,8 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   position: absolute;
   inset: 0;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: var(--color-bg-secondary);
+  border-radius: var(--om-radius-sm);
+  background: var(--om-bg-raised);
   pointer-events: none;
 }
 
@@ -1150,21 +1149,20 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .grid-card.is-collapsed-stack:hover {
-  transform: translateY(-3px) rotate(-0.25deg);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+  border-color: var(--om-line-strong);
 }
 
 .grid-card.is-collapsed-stack .thumbnail-wrapper {
-  border-radius: 7px 7px 0 0;
+  border-radius: var(--om-radius-sm) var(--om-radius-sm) 0 0;
 }
 
 .grid-card.is-collapsed-stack .card-info {
-  border-radius: 0 0 7px 7px;
+  border-radius: 0 0 var(--om-radius-sm) var(--om-radius-sm);
 }
 
 .grid-card.stack-expanded {
-  border-color: rgba(47, 111, 237, 0.5);
-  box-shadow: inset 0 3px 0 rgba(47, 111, 237, 0.32);
+  border-color: color-mix(in srgb, var(--om-signal-action) 50%, transparent);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--om-signal-action) 32%, transparent);
   animation: stack-spread-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -1178,27 +1176,11 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   to { transform: scale(1); }
 }
 
-@media (prefers-color-scheme: dark) {
-  .grid-card.is-collapsed-stack {
-    border-color: rgba(96, 165, 250, 0.58);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
-  }
-
-  .grid-card.is-collapsed-stack::before,
-  .grid-card.is-collapsed-stack::after {
-    border-color: rgba(148, 163, 184, 0.3);
-    background: linear-gradient(145deg, #334155, #1e293b);
-  }
-}
-
-.grid-card.active {
-  border-color: #2f6fed;
-  box-shadow: 0 0 0 2px #2f6fed, 0 4px 14px rgba(47, 111, 237, 0.25);
-}
-
+/* Selection is a frame, not a glow: 2 px of ground, then the action line. */
+.grid-card.active,
 .grid-card.multi-selected {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.05);
+  border-color: var(--om-signal-action);
+  box-shadow: 0 0 0 2px var(--om-bg-canvas), 0 0 0 3.5px var(--om-signal-action);
 }
 
 .card-select-btn {
@@ -1207,19 +1189,17 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 8px;
   width: 22px;
   height: 22px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background: rgba(0, 0, 0, 0.4);
-  color: #fff;
-  font-size: 0.8em;
-  font-weight: bold;
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 60%, transparent);
+  background: var(--om-shadow);
+  color: var(--om-text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 2;
   opacity: 0;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   padding: 0;
 }
 
@@ -1234,22 +1214,17 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .card-select-btn.checked {
-  background: #2f6fed;
-  border-color: #2f6fed;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
+  color: var(--om-signal-on-action);
 }
 
 .thumbnail-wrapper {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--om-bg-inset);
   overflow: hidden;
-}
-
-@media (prefers-color-scheme: dark) {
-  .thumbnail-wrapper {
-    background: rgba(0, 0, 0, 0.25);
-  }
 }
 
 .thumbnail-img {
@@ -1265,7 +1240,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   background: linear-gradient(
     110deg,
     transparent 25%,
-    rgba(255, 255, 255, 0.08) 45%,
+    color-mix(in srgb, var(--om-text-primary) 8%, transparent) 45%,
     transparent 65%
   );
   background-size: 220% 100%;
@@ -1280,7 +1255,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 @media (prefers-reduced-motion: reduce) {
   .thumbnail-pending {
     animation: none;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
   }
 }
 
@@ -1290,7 +1265,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .thumbnail-fallback.thumbnail-failed {
@@ -1299,25 +1274,23 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .retry-thumb-btn {
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #38bdf8;
-  border-radius: 4px;
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
+  color: var(--om-text-primary);
+  border-radius: var(--om-radius-sm);
   width: 26px;
   height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 1rem;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .retry-thumb-btn:hover {
-  background: #0284c7;
-  color: #fff;
-  border-color: #38bdf8;
-  transform: rotate(90deg);
+  background: var(--om-signal-action);
+  color: var(--om-signal-on-action);
+  border-color: var(--om-signal-action);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1335,7 +1308,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 .card-badge {
   position: absolute;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.7em;
   font-weight: 600;
   line-height: 1.2;
@@ -1345,26 +1318,25 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 .badge-format {
   top: 6px;
   left: 6px;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  background: var(--om-scrim);
+  color: var(--om-text-primary);
 }
 
 .badge-video {
   top: 6px;
   left: 6px;
-  background: rgba(14, 165, 233, 0.9);
-  color: #fff;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  background: var(--om-signal-action);
+  color: var(--om-signal-on-action);
+  font-weight: 600;
   backdrop-filter: blur(4px);
 }
 
 .badge-video-scrub {
   top: 6px;
   left: 6px;
-  background: rgba(15, 23, 42, 0.85);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: var(--om-scrim);
+  color: var(--om-content-cyan-on-dark);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
   font-family: ui-monospace, monospace;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1378,25 +1350,25 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 0;
   right: 0;
   height: 4px;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--om-shadow);
   z-index: 3;
 }
 
 .card-video-scrubber-progress {
   height: 100%;
-  background: #38bdf8;
+  background: var(--om-content-cyan-on-dark);
   border-radius: 0 2px 2px 0;
 }
 
 .thumbnail-video {
-  background: #000;
+  background: var(--om-bg-inset);
   pointer-events: none;
 }
 
 .thumbnail-video-placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.75));
+  background: linear-gradient(135deg, var(--om-scrim), var(--om-scrim));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1424,36 +1396,44 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 .badge-rating {
   top: 6px;
   right: 6px;
-  background: rgba(234, 179, 8, 0.9);
-  color: #000;
+  background: var(--om-signal-value);
+  color: var(--om-signal-on-value);
+  font-variant-numeric: tabular-nums;
 }
 
 .badge-fav {
   bottom: 6px;
   right: 6px;
-  background: rgba(234, 179, 8, 0.9);
-  color: #000;
-  font-size: 0.85em;
-  padding: 0.05rem 0.35rem;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-scrim);
+  color: var(--om-signal-value);
+  font-size: 11px;
+  line-height: 1;
 }
 
 .badge-nsfw {
   bottom: 6px;
   left: 6px;
-  background: rgba(220, 38, 38, 0.9);
-  color: #fff;
-  font-weight: 700;
+  background: var(--om-status-danger);
+  color: var(--om-paper-50);
+  font-weight: 600;
   font-size: 0.65em;
   padding: 0.05rem 0.35rem;
 }
 
+/* No gradient outside the campaign surface. */
 .badge-similarity {
   top: 6px;
   right: 6px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: #fff;
-  font-weight: 700;
-  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.4);
+  background: var(--om-signal-action);
+  color: var(--om-signal-on-action);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .badge-stack {
@@ -1465,17 +1445,17 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e0f2fe;
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 16%, transparent);
+  color: var(--om-text-primary);
   font-weight: 600;
   font-size: 0.72em;
   padding: 0.15rem 0.45rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   z-index: 2;
   opacity: 0.85;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .grid-card:hover .badge-stack,
@@ -1489,7 +1469,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   width: 11px;
   height: 9px;
   border: 1.5px solid currentColor;
-  border-radius: 2px;
+  border-radius: var(--om-radius-xs);
 }
 
 .stack-badge-icon::before,
@@ -1499,7 +1479,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   width: 9px;
   height: 7px;
   border: 1px solid currentColor;
-  border-radius: 2px;
+  border-radius: var(--om-radius-xs);
   z-index: -1;
 }
 
@@ -1516,23 +1496,23 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 
 .badge-stack:hover,
 .badge-stack:focus-visible {
-  background: #0284c7;
-  color: #fff;
-  border-color: #38bdf8;
-  outline: 2px solid #38bdf8;
+  background: var(--om-content-cyan-on-dark);
+  color: var(--color-on-accent);
+  border-color: var(--om-signal-action);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 1px;
 }
 
 .badge-stack.expanded {
-  background: rgba(37, 99, 235, 0.75);
-  color: #f0f9ff;
-  border-color: rgba(96, 165, 250, 0.55);
+  background: color-mix(in srgb, var(--om-signal-action) 75%, transparent);
+  color: var(--om-text-primary);
+  border-color: color-mix(in srgb, var(--om-signal-action) 55%, transparent);
 }
 
 .badge-stack.expanded:hover,
 .badge-stack.expanded:focus-visible {
-  background: #2563eb;
-  border-color: #60a5fa;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
 }
 
 .card-stack-compare-btn {
@@ -1541,10 +1521,10 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   right: 64px;
   width: 22px;
   height: 22px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.75em;
   display: flex;
   align-items: center;
@@ -1552,7 +1532,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   cursor: pointer;
   opacity: 0;
   z-index: 2;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .grid-card:hover .card-stack-compare-btn,
@@ -1562,13 +1542,13 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .card-stack-compare-btn:focus-visible {
-  outline: 2px solid #818cf8;
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 1px;
 }
 
 .card-stack-compare-btn:hover {
-  background: #4f46e5;
-  border-color: #818cf8;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
 }
 
 .card-stack-cull-btn {
@@ -1577,10 +1557,10 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   right: 90px;
   width: 22px;
   height: 22px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fbbf24;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
+  color: var(--om-signal-value);
   font-size: 0.75em;
   display: flex;
   align-items: center;
@@ -1588,7 +1568,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   cursor: pointer;
   opacity: 0;
   z-index: 2;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .grid-card:hover .card-stack-cull-btn,
@@ -1598,14 +1578,14 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .card-stack-cull-btn:focus-visible {
-  outline: 2px solid #f59e0b;
+  outline: 2px solid var(--om-signal-value);
   outline-offset: 1px;
 }
 
 .card-stack-cull-btn:hover {
-  background: #d97706;
-  border-color: #f59e0b;
-  color: #fff;
+  background: var(--om-signal-value);
+  border-color: var(--om-signal-value);
+  color: var(--color-on-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1631,11 +1611,11 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 8px;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.55);
+  border-radius: var(--om-radius-sm);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.75em;
   display: flex;
   align-items: center;
@@ -1653,8 +1633,8 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 }
 
 .card-similar-btn:hover {
-  background: rgba(99, 102, 241, 0.9);
-  border-color: rgba(255, 255, 255, 0.7);
+  background: color-mix(in srgb, var(--om-signal-action) 90%, transparent);
+  border-color: color-mix(in srgb, var(--om-text-primary) 70%, transparent);
 }
 
 .thumbnail-img.nsfw-blurred {
@@ -1669,7 +1649,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--om-shadow);
   cursor: pointer;
   z-index: 1;
   transition: background 0.15s ease;
@@ -1680,7 +1660,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 
 .nsfw-overlay:hover,
 .nsfw-overlay:focus-visible {
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   outline: 2px solid var(--color-primary);
   outline-offset: -2px;
 }
@@ -1691,10 +1671,10 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   left: 8px;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.85rem;
   display: flex;
   align-items: center;
@@ -1715,8 +1695,8 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 
 .card-remask-btn:hover,
 .card-remask-btn:focus-visible {
-  background: rgba(220, 38, 38, 0.9);
-  border-color: rgba(255, 255, 255, 0.8);
+  background: color-mix(in srgb, var(--om-status-danger) 90%, transparent);
+  border-color: color-mix(in srgb, var(--om-text-primary) 80%, transparent);
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
@@ -1731,7 +1711,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .nsfw-icon {
@@ -1742,40 +1722,61 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   font-size: 0.72em;
   font-weight: 700;
   letter-spacing: 0.08em;
-  background: #dc2626;
+  background: var(--om-status-danger);
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
+/* The caption states facts: filename, dimensions, format. Mono, tabular,
+ * muted, no emphasis inside it (UI-7, UI-11). */
 .card-info {
-  padding: 0.5rem 0.6rem;
+  padding: var(--om-space-3) var(--om-space-4);
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  min-height: 56px;
+  gap: var(--om-space-1);
+  min-height: 40px;
   box-sizing: border-box;
 }
 
 .card-title {
-  font-size: 0.8em;
-  font-weight: 500;
+  font-family: var(--om-font-mono);
+  font-size: 10.5px;
+  line-height: 14px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: inherit;
+  color: var(--om-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-card.active .card-title,
+.grid-card.multi-selected .card-title {
+  color: var(--om-text-primary);
 }
 
 .card-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72em;
-  color: var(--color-text-secondary);
+  gap: var(--om-space-3);
+  font-family: var(--om-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--om-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.card-meta > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-container {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.9em;
+  font-weight: 500;
+  font-size: inherit;
+  flex: none;
 }
 </style>

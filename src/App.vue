@@ -79,6 +79,9 @@ import {
 } from "./utils/config";
 import { checkForUpdates, openUrl } from "./utils/updater";
 import { applyTheme, normalizeTheme, type AppTheme } from "./utils/theme";
+import { clampThumb, grid as gridTokens } from "./utils/design";
+
+const DEFAULT_THUMB_WIDTH = gridTokens.thumbDefault;
 import ToastContainer from "./components/ToastContainer.vue";
 import { useNotification } from "./utils/notification";
 import { normalizeTableColumns, type TableColumnPreference } from "./utils/table-columns";
@@ -154,7 +157,11 @@ const searchQuery = ref("");
 const isSemanticSearch = ref(false);
 const clipModalOpen = ref(false);
 const loraModalOpen = ref(false);
-const gridItemWidth = ref(200);
+// Thumbnails reflow inside 96–320 px; the gutter never changes. Remembering
+// the width lets a user keep the density they chose.
+const THUMB_STORAGE_KEY = "thumbnail_width";
+const savedThumbWidth = getStorageItem(THUMB_STORAGE_KEY);
+const gridItemWidth = ref(clampThumb(savedThumbWidth === null ? Number.NaN : Number(savedThumbWidth)));
 const similaritySourceFile = ref<ImageFile | null>(null);
 const rawSimilarityFiles = shallowRef<ImageFile[]>([]);
 const semanticSearchFiles = shallowRef<ImageFile[]>([]);
@@ -991,12 +998,15 @@ async function runBackgroundStartupScan(intervalMinutes: number) {
 
 async function refreshCounts() {
   try {
-    const counts = await invoke<{ inbox: number; folders: Record<number, number>; tags: Record<number, number> }>("get_sidebar_counts");
+    const [counts, summary] = await Promise.all([
+      invoke<{ inbox: number; folders: Record<number, number>; tags: Record<number, number> }>("get_sidebar_counts"),
+      invoke<{ total: number; favorites: number; nsfw: number }>("get_library_counts"),
+    ]);
     libraryCounts.value = {
-      total: libraryCounts.value?.total ?? 0,
+      total: summary.total,
       folders: counts.folders,
-      favorites: libraryCounts.value?.favorites,
-      nsfw: libraryCounts.value?.nsfw,
+      favorites: summary.favorites,
+      nsfw: summary.nsfw,
       inbox: counts.inbox,
     };
     // Effective tag counts include opt-in folder inheritance, so a folder tag
@@ -1113,13 +1123,13 @@ const targetTitle = computed(() => {
       return rootName;
     }
     case "album":
-      return `📚 ${activeTarget.value.album.name}`;
+      return activeTarget.value.album.name;
     case "tag":
-      return `🏷️ #${activeTarget.value.tag.name}`;
+      return `#${activeTarget.value.tag.name}`;
     case "inbox":
       return t.value.nav.inbox;
     case "smart_folder":
-      return `⌕ ${activeTarget.value.smartFolder.name}`;
+      return activeTarget.value.smartFolder.name;
   }
 });
 
@@ -2714,16 +2724,21 @@ async function onOrganizeLibrary(scope: "current" | "all") {
   }
 }
 
+function setThumbWidth(next: number) {
+  gridItemWidth.value = clampThumb(next);
+  setStorageItem(THUMB_STORAGE_KEY, String(gridItemWidth.value));
+}
+
 function onZoomIn() {
-  gridItemWidth.value = Math.min(360, gridItemWidth.value + 20);
+  setThumbWidth(gridItemWidth.value + 20);
 }
 
 function onZoomOut() {
-  gridItemWidth.value = Math.max(130, gridItemWidth.value - 20);
+  setThumbWidth(gridItemWidth.value - 20);
 }
 
 function onResetZoom() {
-  gridItemWidth.value = 200;
+  setThumbWidth(DEFAULT_THUMB_WIDTH);
 }
 </script>
 
@@ -2874,12 +2889,10 @@ function onResetZoom() {
       <main class="gallery-canvas">
         <!-- Top Toolbar -->
         <div v-show="!lightboxFile" class="gallery-topbar">
-          <!-- Breadcrumbs / Title -->
+          <!-- Breadcrumbs / Title: the count is a fact, so it follows the name in mono -->
           <div class="topbar-left">
-            <h2 class="target-title">
-              {{ targetTitle }}
-              <span class="items-count-badge">({{ galleryTotal }})</span>
-            </h2>
+            <h2 class="target-title">{{ targetTitle }}</h2>
+            <span class="items-count-badge" :aria-label="`${galleryTotal}`">{{ galleryTotal }}</span>
             <button
               v-if="activeTarget.type === 'folder'"
               type="button"
@@ -2888,7 +2901,6 @@ function onResetZoom() {
               :title="(activeTarget.recursive ?? (activeTarget.subfolderPath ? false : true)) ? t.nav.recursiveMode : t.nav.singleLevelMode"
               @click="toggleRecursiveView"
             >
-              <span class="mode-icon">{{ (activeTarget.recursive ?? (activeTarget.subfolderPath ? false : true)) ? '🌳' : '📄' }}</span>
               <span class="mode-label">{{ (activeTarget.recursive ?? (activeTarget.subfolderPath ? false : true)) ? t.nav.recursiveMode : t.nav.singleLevelMode }}</span>
             </button>
           </div>
@@ -2933,17 +2945,18 @@ function onResetZoom() {
 
             <!-- Zoom Slider (Eagle style slider for grid thumbnail size) -->
             <div v-if="viewMode !== 'table'" class="zoom-slider-wrapper" :title="t.preview.zoomGrid">
-              <span class="zoom-icon small">▪</span>
+              <span class="zoom-icon small" aria-hidden="true"><AppIcon name="grid" :size="10" /></span>
               <input
-                v-model.number="gridItemWidth"
+                :value="gridItemWidth"
                 type="range"
-                min="130"
-                max="360"
-                step="10"
+                :min="gridTokens.thumbMin"
+                :max="gridTokens.thumbMax"
+                step="8"
+                @input="setThumbWidth(Number(($event.target as HTMLInputElement).value))"
                 class="zoom-slider"
                 :aria-label="t.preview.zoomGrid"
               />
-              <span class="zoom-icon large">◼</span>
+              <span class="zoom-icon large" aria-hidden="true"><AppIcon name="grid" :size="13" /></span>
             </div>
 
             <!-- View Mode Switch -->
@@ -2993,7 +3006,7 @@ function onResetZoom() {
               @click="onToggleGlobalMasking"
             >
               <AppIcon :name="blurNsfw ? 'lock' : 'eye'" />
-              {{ blurNsfw ? t.view.maskingOn : t.view.contentVisible }}
+              <span class="session-mask-label">{{ blurNsfw ? t.view.maskingOn : t.view.contentVisible }}</span>
             </button>
 
 
@@ -3050,7 +3063,7 @@ function onResetZoom() {
             :title="t.preview.similaritySearchExit"
             @click="exitSimilaritySearch"
           >
-            ✕ {{ t.preview.similaritySearchExit }}
+            <AppIcon name="close" :size="12" /> {{ t.preview.similaritySearchExit }}
           </button>
         </div>
 
@@ -3160,7 +3173,7 @@ function onResetZoom() {
           <Transition name="capture-drop">
             <div v-if="captureDropActive" class="capture-drop-overlay" aria-hidden="true">
               <div class="capture-drop-card">
-                <span class="capture-drop-icon">⬇</span>
+                <span class="capture-drop-icon" aria-hidden="true"><AppIcon name="arrowDown" :size="20" /></span>
                 <span>{{ t.capture.destination }}</span>
               </div>
             </div>
@@ -3452,7 +3465,7 @@ function onResetZoom() {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg-app);
+  background: var(--om-bg-inset);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -3461,14 +3474,15 @@ function onResetZoom() {
   background: transparent;
   border: none;
   color: var(--color-text-muted);
-  width: 32px;
-  height: 28px;
-  border-radius: 4px;
+  width: 30px;
+  height: var(--om-space-8);
+  border-radius: var(--om-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .titlebar-quick-btn:hover {
@@ -3476,9 +3490,10 @@ function onResetZoom() {
   color: var(--color-text-primary);
 }
 
+/* A toggle that is on is an action state, so it takes the action hue. */
 .titlebar-quick-btn.active {
-  color: #a855f7;
-  background: rgba(168, 85, 247, 0.12);
+  color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
 }
 
 .titlebar-repository-link {
@@ -3487,7 +3502,7 @@ function onResetZoom() {
 }
 
 .titlebar-repository-link:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 2px;
 }
 
@@ -3504,21 +3519,22 @@ function onResetZoom() {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: var(--color-bg-primary);
+  /* The grid well is the darkest surface; pictures sit in it, not on it. */
+  background: var(--om-bg-canvas);
   position: relative;
 }
 
 .gallery-topbar {
-  height: auto;
-  flex-wrap: wrap;
-  min-height: 42px;
-  padding: 6px 10px;
+  /* 44 px toolbar from the layout spec. */
+  height: 44px;
+  min-height: 44px;
+  padding: 0 var(--om-space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  background: var(--color-bg-primary);
-  border-bottom: 1px solid var(--border-color);
+  gap: var(--om-space-5);
+  background: var(--om-bg-panel);
+  border-bottom: 1px solid var(--om-line-rule);
   z-index: 10;
   overflow: visible;
 }
@@ -3526,45 +3542,52 @@ function onResetZoom() {
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
-  max-width: 260px;
+  gap: var(--om-space-4);
   min-width: 0;
-  flex-shrink: 0;
+  flex: 0 1 auto;
   overflow: hidden;
 }
 
 .recursive-view-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: var(--color-bg-secondary, rgba(255, 255, 255, 0.05));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  color: var(--color-text-secondary, #94a3b8);
-  font-size: 0.72rem;
+  gap: var(--om-space-2);
+  height: var(--om-space-7);
+  padding: 0 var(--om-space-3);
+  border-radius: var(--om-radius-sm);
+  background: transparent;
+  border: 1px solid var(--om-line-rule);
+  color: var(--om-text-secondary);
+  font-family: inherit;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    border-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
   flex-shrink: 0;
 }
 
 .recursive-view-toggle-btn:hover {
-  background: var(--color-bg-hover, rgba(255, 255, 255, 0.1));
-  color: var(--color-text-primary, #f8fafc);
+  border-color: var(--om-line-strong);
+  color: var(--om-text-primary);
 }
 
 .recursive-view-toggle-btn.active {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(139, 92, 246, 0.4);
-  color: #c4b5fd;
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .target-title {
   margin: 0;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
+  font-family: var(--om-font-sans);
+  font-size: var(--om-fs-body-1);
+  line-height: var(--om-lh-body-1);
+  font-weight: 600;
+  letter-spacing: var(--om-tracking-body-1);
+  color: var(--om-text-primary);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -3573,144 +3596,167 @@ function onResetZoom() {
   text-overflow: ellipsis;
 }
 
+/* A count is machine data: mono, tabular, muted (UI-10, UI-11). */
 .items-count-badge {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  font-weight: var(--om-fw-mono-ui);
+  letter-spacing: var(--om-tracking-mono-ui);
+  color: var(--om-text-muted);
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
 .topbar-center {
-  flex: 1;
-  min-width: 100px;
-  max-width: 460px;
+  flex: 1 1 220px;
+  min-width: 140px;
+  max-width: 420px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--om-space-3);
 }
 
+/* The chip pattern from ui-kit: 26 px, hairline, no fill until pressed. */
 .filter-btn {
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--border-color);
-  color: var(--color-text-secondary);
-  border-radius: 6px;
-  padding: 4px 8px;
-  font-size: 0.74rem;
+  background: transparent;
+  border: 1px solid var(--om-line-rule);
+  color: var(--om-text-secondary);
+  border-radius: var(--om-radius-sm);
+  padding: 0 var(--om-space-4);
+  font-family: inherit;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--om-space-3);
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.12s;
-  height: 30px;
+  transition: border-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
+  height: 44px;
 }
 
 .filter-btn:hover {
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  border-color: var(--om-line-strong);
+  color: var(--om-text-primary);
 }
 
 .filter-btn.active {
-  background: rgba(168, 85, 247, 0.16);
-  border-color: rgba(168, 85, 247, 0.35);
-  color: #d8b4fe;
+  border-color: var(--om-line-strong);
+  color: var(--om-text-primary);
 }
 
 .filter-count-badge {
-  font-size: 0.64rem;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: #a855f7;
-  color: #ffffff;
-  font-weight: 600;
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 var(--om-space-1);
+  border-radius: var(--om-radius-full);
+  background: color-mix(in srgb, var(--om-signal-action) 18%, transparent);
+  color: var(--om-content-cyan-on-dark);
+  font-family: var(--om-font-mono);
+  font-size: 9.5px;
+  line-height: 1;
 }
 
 .topbar-right {
-  max-width: 100%;
-  flex-wrap: wrap;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--om-space-3);
   flex-shrink: 0;
+}
+
+/* At narrow widths the toolbar keeps its row: the masking label and the zoom
+ * ramp are the first things to go, never the primary controls. */
+@media (max-width: 1180px) {
+  .session-mask-label { display: none; }
+}
+
+@media (max-width: 1020px) {
+  .zoom-slider-wrapper { display: none; }
 }
 
 .zoom-slider-wrapper {
   display: flex;
   align-items: center;
-  gap: 5px;
-  background: var(--color-bg-secondary);
-  padding: 3px 6px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  height: 32px;
+  gap: var(--om-space-3);
+  padding: 0 var(--om-space-4);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-rule);
+  height: 44px;
   flex-shrink: 0;
 }
 
 .zoom-icon {
-  color: var(--color-text-muted);
-  font-size: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
 }
 
 .zoom-icon.large {
-  font-size: 0.85rem;
+  color: var(--om-text-secondary);
 }
 
 .zoom-slider {
   width: 55px;
   height: 3px;
-  accent-color: #a855f7;
+  accent-color: var(--om-signal-action);
   cursor: pointer;
 }
 
 .session-mask-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  padding: 4px 8px;
-  color: var(--color-text-primary);
-  background: var(--color-bg-secondary);
-  font-size: 0.74rem;
+  justify-content: center;
+  gap: var(--om-space-3);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
+  padding: 0 var(--om-space-4);
+  height: 44px;
+  color: var(--om-text-primary);
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--om-fs-label);
   cursor: pointer;
   white-space: nowrap;
 }
-.session-mask-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.session-mask-btn:not(.active) { border-color: var(--color-warning, #f59e0b); }
+.session-mask-btn:focus-visible { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
+.session-mask-btn:not(.active) { border-color: var(--om-status-warning); }
 
 .view-mode-toggle {
   display: flex;
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  overflow: hidden;
-  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
+  height: 44px;
   flex-shrink: 0;
 }
 
 .toggle-btn {
   background: transparent;
-  border: none;
-  color: var(--color-text-muted);
-  padding: 0 7px;
-  font-size: 0.78rem;
+  border: 0;
+  border-radius: var(--om-radius-xs);
+  color: var(--om-text-muted);
+  padding: 0 var(--om-space-3);
+  font-size: var(--om-fs-label);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .toggle-btn:hover {
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
 .toggle-btn.active {
-  background: rgba(168, 85, 247, 0.2);
-  color: #f3e8ff;
-  font-weight: 600;
+  background: var(--om-bg-raised);
+  color: var(--om-text-primary);
 }
 
 .gallery-viewport {
@@ -3729,9 +3775,9 @@ function onResetZoom() {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px dashed var(--color-accent, #8b5cf6);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--color-accent, #8b5cf6) 12%, transparent);
+  border: 2px dashed var(--om-signal-action);
+  border-radius: var(--om-radius-lg);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
   pointer-events: none;
 }
 
@@ -3740,12 +3786,12 @@ function onResetZoom() {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border-radius: 10px;
-  background: var(--color-bg-primary, #14141a);
-  color: var(--color-text-primary, #e5e7eb);
+  border-radius: var(--om-radius-md);
+  background: var(--color-bg-primary, var(--om-bg-panel));
+  color: var(--color-text-primary, var(--om-text-primary));
   font-size: 13px;
   font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px var(--om-shadow);
 }
 
 .capture-drop-icon { font-size: 16px; }
@@ -3771,9 +3817,9 @@ function onResetZoom() {
   max-width: min(520px, calc(100vw - 32px));
   padding: 8px 14px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   background: color-mix(in srgb, var(--color-bg-secondary) 94%, transparent);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 30px var(--om-shadow);
   color: var(--color-text-primary);
   font-size: 0.78rem;
   transform: translateX(-50%);
@@ -3835,8 +3881,8 @@ function onResetZoom() {
   align-items: center;
   justify-content: space-between;
   padding: 6px 14px;
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
-  border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--om-signal-action) 15%, transparent), color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  border-bottom: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
   gap: 12px;
   animation: fadeIn 0.2s ease;
   flex-shrink: 0;
@@ -3866,7 +3912,7 @@ function onResetZoom() {
 
 .similarity-control-label {
   font-size: 0.74rem;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
   user-select: none;
   display: flex;
@@ -3876,22 +3922,22 @@ function onResetZoom() {
 
 .similarity-threshold-val {
   font-weight: 700;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   min-width: 40px;
 }
 
 .similarity-slider {
-  accent-color: #6366f1;
+  accent-color: var(--om-content-cyan-on-dark);
   width: 90px;
   height: 4px;
   cursor: pointer;
 }
 
 .similarity-limit-select {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(99, 102, 241, 0.4);
-  color: #e2e8f0;
-  border-radius: 4px;
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
+  color: var(--om-text-primary);
+  border-radius: var(--om-radius-sm);
   font-size: 0.72rem;
   padding: 2px 6px;
   cursor: pointer;
@@ -3900,20 +3946,20 @@ function onResetZoom() {
 }
 
 .similarity-limit-select:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .similarity-badge {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #a5b4fc;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
 }
 
 .similarity-file-name {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-on-accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3922,27 +3968,27 @@ function onResetZoom() {
 
 .similarity-count {
   font-size: 0.74rem;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
 }
 
 .similarity-exit-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #f1f5f9;
-  border-radius: 5px;
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 20%, transparent);
+  color: var(--om-text-primary);
+  border-radius: var(--om-radius-sm);
   padding: 3px 8px;
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard);
   flex-shrink: 0;
 }
 
 .similarity-exit-btn:hover {
-  background: rgba(239, 68, 68, 0.85);
-  border-color: rgba(239, 68, 68, 0.9);
-  color: #fff;
+  background: color-mix(in srgb, var(--om-status-danger) 85%, transparent);
+  border-color: color-mix(in srgb, var(--om-status-danger) 90%, transparent);
+  color: var(--color-on-accent);
 }
 </style>

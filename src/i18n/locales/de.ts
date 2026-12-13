@@ -474,6 +474,7 @@ export const de: typeof en = {
     browseFolder: "Ordner durchsuchen...",
     modelLoaded: "Modell geladen",
     unloadModel: "Modell entladen",
+    notLoaded: "Nicht geladen",
     modelUnloaded: "Modell erfolgreich entladen",
     generalThreshold: "Allgemeiner Schwellenwert",
     characterThreshold: "Charakter-Schwellenwert",

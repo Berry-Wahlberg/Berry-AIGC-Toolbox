@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Folder } from "../types";
 
 /**
@@ -137,7 +138,7 @@ onUnmounted(() => {
         @focus="onFocus(index)"
         @click="select(option.id)"
       >
-        <span class="option-check" aria-hidden="true">{{ option.id === modelValue ? "✓" : "" }}</span>
+        <span class="option-check" aria-hidden="true"><AppIcon v-if="option.id === modelValue" name="check" :size="12" /></span>
         <span class="option-text">
           <span class="option-label">{{ option.label }}</span>
           <span v-if="option.hint" class="option-hint">{{ option.hint }}</span>
@@ -160,7 +161,7 @@ onUnmounted(() => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--color-text-secondary, #888);
+  color: var(--color-text-secondary, var(--om-text-muted));
   margin-bottom: 6px;
 }
 .capture-destination-list {
@@ -169,8 +170,8 @@ onUnmounted(() => {
   gap: 2px;
   max-height: 220px;
   overflow-y: auto;
-  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.3));
-  border-radius: 8px;
+  border: 1px solid var(--border-color, var(--om-line-strong));
+  border-radius: var(--om-radius-md);
   padding: 4px;
 }
 .capture-destination-option {
@@ -179,7 +180,7 @@ onUnmounted(() => {
   gap: 8px;
   padding: 6px 8px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: transparent;
   color: inherit;
   text-align: left;
@@ -187,28 +188,28 @@ onUnmounted(() => {
   font-size: 13px;
 }
 .capture-destination-option:hover:not(:disabled) {
-  background: var(--color-bg-secondary, rgba(128, 128, 128, 0.12));
+  background: var(--color-bg-secondary, var(--om-line-rule));
 }
 .capture-destination-option.active {
-  border-color: var(--color-accent, #8b5cf6);
-  background: color-mix(in srgb, var(--color-accent, #8b5cf6) 14%, transparent);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
 }
 .capture-destination-option:focus-visible {
-  outline: 2px solid var(--color-accent, #8b5cf6);
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 1px;
 }
 .capture-destination-option:disabled { opacity: 0.6; cursor: default; }
-.option-check { width: 14px; color: var(--color-accent, #8b5cf6); }
+.option-check { width: 14px; height: 14px; display: inline-flex; align-items: center; color: var(--om-signal-action); }
 .option-text { display: flex; flex-direction: column; min-width: 0; }
 .option-label { font-weight: 500; }
 .option-hint {
   font-size: 11px;
-  color: var(--color-text-secondary, #888);
+  color: var(--color-text-secondary, var(--om-text-muted));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   direction: rtl;
   text-align: left;
 }
-.capture-destination-hint { font-size: 12px; color: var(--color-text-secondary, #888); margin-top: 6px; }
+.capture-destination-hint { font-size: 12px; color: var(--color-text-secondary, var(--om-text-muted)); margin-top: 6px; }
 </style>

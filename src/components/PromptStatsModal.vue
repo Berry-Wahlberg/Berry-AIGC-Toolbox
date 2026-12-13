@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { PromptKeywordStat, PromptStats } from "../types";
 
 const props = defineProps<{
@@ -130,7 +131,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
       <!-- Header -->
       <header class="stats-header">
         <div class="header-left">
-          <span class="header-icon">📊</span>
+          <span class="header-icon"><AppIcon name="chart" :size="16" /></span>
           <h2>{{ t.promptStatsModal.title }}</h2>
         </div>
         <div class="header-actions">
@@ -141,7 +142,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
             :disabled="loading"
             @click="loadStats"
           >
-            {{ loading ? t.promptStatsModal.refreshing : `↻ ${t.promptStatsModal.refresh}` }}
+            <AppIcon v-if="loading" name="refresh" :size="13" class="is-spinning" />
+            <AppIcon v-else name="refresh" :size="13" />
+            {{ loading ? t.promptStatsModal.refreshing : t.promptStatsModal.refresh }}
           </button>
           <button
             type="button"
@@ -150,7 +153,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
             :aria-label="t.promptStatsModal.close"
             @click="close"
           >
-            ✕
+            <AppIcon name="close" :size="14" />
           </button>
         </div>
       </header>
@@ -202,7 +205,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
           :class="{ active: activeTab === 'positive' }"
           @click="activeTab = 'positive'"
         >
-          🌟 {{ t.promptStatsModal.topPositive }}
+          <AppIcon name="sparkles" :size="12" /> {{ t.promptStatsModal.topPositive }}
           <span v-if="stats?.top_positive_words.length" class="tab-badge">
             {{ stats.top_positive_words.length }}
           </span>
@@ -213,7 +216,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
           :class="{ active: activeTab === 'negative' }"
           @click="activeTab = 'negative'"
         >
-          🚫 {{ t.promptStatsModal.topNegative }}
+          <AppIcon name="shield" :size="12" /> {{ t.promptStatsModal.topNegative }}
           <span v-if="stats?.top_negative_words.length" class="tab-badge">
             {{ stats.top_negative_words.length }}
           </span>
@@ -224,7 +227,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
           :class="{ active: activeTab === 'models' }"
           @click="activeTab = 'models'"
         >
-          🤖 {{ t.promptStatsModal.topModels }}
+          <AppIcon name="box" :size="12" /> {{ t.promptStatsModal.topModels }}
           <span v-if="stats?.top_models.length" class="tab-badge">
             {{ stats.top_models.length }}
           </span>
@@ -235,7 +238,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
           :class="{ active: activeTab === 'samplers' }"
           @click="activeTab = 'samplers'"
         >
-          ⚙️ {{ t.promptStatsModal.topSamplers }}
+          <AppIcon name="sliders" :size="12" /> {{ t.promptStatsModal.topSamplers }}
           <span v-if="stats?.top_samplers.length" class="tab-badge">
             {{ stats.top_samplers.length }}
           </span>
@@ -279,7 +282,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 
             <!-- Rating badge if available -->
             <div v-if="item.avg_rating" class="stat-rating" :title="t.promptStatsModal.avgRating">
-              ★ {{ item.avg_rating.toFixed(1) }}
+              <AppIcon name="star" :size="11" /> {{ item.avg_rating.toFixed(1) }}
             </div>
 
             <!-- Count badge -->
@@ -288,7 +291,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
             </div>
 
             <button type="button" class="stat-search-hint" :title="t.promptStatsModal.filterLibrary" :aria-label="t.promptStatsModal.filterLibrary">
-              🔍
+              <AppIcon name="search" :size="12" />
             </button>
           </div>
         </div>
@@ -297,7 +300,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
       <!-- Footer -->
       <footer class="stats-footer">
         <span class="footer-tip">
-          💡 {{ t.promptStatsModal.tip }}
+          <AppIcon name="info" :size="12" /> {{ t.promptStatsModal.tip }}
         </span>
         <button type="button" class="btn-done" @click="close">
           {{ t.promptStatsModal.done }}
@@ -311,7 +314,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 .stats-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 1050;
   display: flex;
@@ -323,13 +326,13 @@ function onSelectKeyword(item: PromptKeywordStat) {
   width: 900px;
   max-width: 95vw;
   height: 85vh;
-  background: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
+  background: var(--om-bg-raised);
+  color: var(--om-text-primary);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 48px var(--om-scrim);
   overflow: hidden;
 }
 
@@ -351,7 +354,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .header-icon {
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-secondary);
 }
 
 .stats-header h2 {
@@ -368,15 +373,18 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .refresh-btn {
-  background: var(--color-bg-tertiary);
-  border: 1px solid var(--border-color);
-  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  background: var(--om-bg-inset);
+  border: 1px solid var(--om-line-rule);
+  color: var(--om-text-secondary);
   font: inherit;
-  font-size: 0.82em;
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  font-size: var(--om-fs-label);
+  height: var(--om-control-height, 30px);
+  padding: 0 var(--om-space-5);
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 .refresh-btn:hover:not(:disabled) {
@@ -385,13 +393,16 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
-  color: var(--color-text-muted);
-  font-size: 1.1em;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -412,7 +423,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
 .kpi-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 0.75rem 1rem;
   display: flex;
   flex-direction: column;
@@ -436,19 +447,19 @@ function onSelectKeyword(item: PromptKeywordStat) {
 
 .kpi-sub {
   font-size: 0.72em;
-  color: #666;
+  color: var(--om-text-muted);
 }
 
 .highlight-blue {
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .highlight-red {
-  color: #f87171;
+  color: var(--om-status-danger);
 }
 
 .highlight-green {
-  color: #34d399;
+  color: var(--om-status-success);
 }
 
 .tab-bar {
@@ -471,9 +482,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
   font-size: 0.82em;
   font-weight: 500;
   padding: 0.4rem 0.85rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tab-btn:hover {
@@ -482,9 +493,9 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .tab-btn.active {
-  background: #2f6fed;
-  border-color: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 
@@ -492,7 +503,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   background: var(--color-bg-tertiary);
   font-size: 0.8em;
   padding: 0.1rem 0.4rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
 }
 
 .stats-content {
@@ -514,14 +525,14 @@ function onSelectKeyword(item: PromptKeywordStat) {
   padding: 0.45rem 0.75rem;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .stat-row:hover {
   background: var(--color-bg-hover);
-  border-color: rgba(47, 111, 237, 0.4);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
   transform: translateX(2px);
 }
 
@@ -548,41 +559,42 @@ function onSelectKeyword(item: PromptKeywordStat) {
   flex: 1;
   height: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .stat-bar-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   transition: width 0.3s ease-out;
 }
 
 .stat-bar-fill.positive {
-  background: #3b82f6;
+  background: var(--om-signal-action);
 }
 
 .stat-bar-fill.negative {
-  background: #ef4444;
+  background: var(--om-status-danger);
 }
 
 .stat-bar-fill.models {
-  background: #10b981;
+  background: var(--om-status-success);
 }
 
 .stat-bar-fill.samplers {
-  background: #8b5cf6;
+  background: var(--om-signal-action);
 }
 
 .stat-rating {
-  font-size: 0.76em;
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  padding: 0.15rem 0.45rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  color: var(--om-signal-value);
+  background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
+  border-radius: var(--om-radius-sm);
+  padding: 0 var(--om-space-2);
 }
 
 .stat-count-badge {
@@ -591,7 +603,7 @@ function onSelectKeyword(item: PromptKeywordStat) {
   color: var(--color-text-secondary);
   background: var(--color-bg-tertiary);
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   white-space: nowrap;
   flex-shrink: 0;
   min-width: 36px;
@@ -599,19 +611,20 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .stat-search-hint {
+  display: inline-flex;
+  align-items: center;
   background: transparent;
   border: none;
-  color: var(--color-text-muted);
-  font-size: 0.85em;
+  color: var(--om-text-muted);
   cursor: pointer;
-  padding: 0.15rem 0.3rem;
+  padding: 0;
   opacity: 0.5;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .stat-row:hover .stat-search-hint {
   opacity: 1;
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .loading-state,
@@ -629,8 +642,8 @@ function onSelectKeyword(item: PromptKeywordStat) {
 .spinner {
   width: 28px;
   height: 28px;
-  border: 3px solid rgba(128, 128, 128, 0.2);
-  border-top-color: #2f6fed;
+  border: 3px solid var(--om-line-rule);
+  border-top-color: var(--om-signal-action);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 1rem;
@@ -654,19 +667,22 @@ function onSelectKeyword(item: PromptKeywordStat) {
 }
 
 .footer-tip {
-  font-size: 0.78em;
-  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-size: var(--om-fs-body-2);
+  color: var(--om-text-muted);
 }
 
 .btn-done {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font: inherit;
   font-size: 0.85em;
   font-weight: 600;
   padding: 0.4rem 1.2rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   transition: opacity 0.15s ease;
 }

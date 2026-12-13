@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
+import BrandMark from "./BrandMark.vue";
+import AppIcon from "./AppIcon.vue";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
   AppInfo,
@@ -296,7 +298,7 @@ async function handleCreateSnapshot() {
       description: newSnapshotDescription.value.trim() || null,
     });
     if (res.success && res.snapshot) {
-      cloudActionMessage.value = `✓ Snapshot created: ${res.snapshot.filename} (${(res.snapshot.size_bytes / 1024 / 1024).toFixed(2)} MB)`;
+      cloudActionMessage.value = `Snapshot created: ${res.snapshot.filename} (${(res.snapshot.size_bytes / 1024 / 1024).toFixed(2)} MB)`;
       newSnapshotDescription.value = "";
       await handleListSnapshots();
     } else {
@@ -338,7 +340,7 @@ async function handleRestoreSnapshot(snapshot: CloudSnapshotMeta) {
       snapshotFilename: snapshot.filename,
     });
     if (res.success) {
-      cloudActionMessage.value = `✓ Successfully restored! (${res.restored_files_count} files in ${res.duration_ms} ms). Reloading...`;
+      cloudActionMessage.value = `Restored: (${res.restored_files_count} files in ${res.duration_ms} ms). Reloading...`;
       setTimeout(() => {
         window.location.reload();
       }, 1200);
@@ -456,7 +458,7 @@ async function handleMotionScan() {
     if (result.canceled) {
       motionMessage.value = t.value.settings.motionScanCanceled;
     } else {
-      motionMessage.value = `✓ ${result.scored} ${t.value.settings.motionScanScored}, ${result.failed} ${t.value.settings.motionScanFailed}`;
+      motionMessage.value = `${result.scored} ${t.value.settings.motionScanScored}, ${result.failed} ${t.value.settings.motionScanFailed}`;
     }
   } catch (e) {
     motionMessage.value = String(e);
@@ -540,7 +542,7 @@ async function handleClearCache() {
   cacheMessage.value = "";
   try {
     const count = await clearThumbnailCache();
-    cacheMessage.value = `✓ ${count} ${t.value.settings.thumbnailsCount}`;
+    cacheMessage.value = `${count} ${t.value.settings.thumbnailsCount}`;
     await loadCacheStats();
   } catch (e) {
     cacheMessage.value = `${e}`;
@@ -734,10 +736,10 @@ async function saveSettings() {
       <!-- Header -->
       <div class="dialog-header">
         <div class="header-left">
-          <span class="dialog-icon">⚙️</span>
+          <span class="dialog-icon"><AppIcon name="sliders" :size="18" /></span>
           <h3 class="dialog-title">{{ t.settings.title }}</h3>
         </div>
-        <button type="button" class="close-btn" :aria-label="t.settings.cancel" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" :aria-label="t.settings.cancel" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Body: Left Tabs + Right Content -->
@@ -745,7 +747,7 @@ async function saveSettings() {
         <aside class="settings-tabs">
           <div class="settings-search">
             <input v-model="searchQuery" type="search" :aria-label="t.settingsSearch.label" :placeholder="t.settingsSearch.placeholder" />
-            <button v-if="searchQuery" type="button" :aria-label="t.settingsSearch.clear" @click="searchQuery = ''">×</button>
+            <button v-if="searchQuery" type="button" :aria-label="t.settingsSearch.clear" @click="searchQuery = ''"><AppIcon name="close" :size="12" /></button>
           </div>
           <div role="tablist" :aria-label="t.settings.title">
           <button
@@ -756,7 +758,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'general'"
             @click="selectTab('general')"
           >
-            <span aria-hidden="true">⚙</span><span>{{ t.settings.tabs.general }}</span>
+            <span aria-hidden="true"><AppIcon name="sliders" :size="14" /></span><span>{{ t.settings.tabs.general }}</span>
           </button>
           <button
             type="button"
@@ -766,7 +768,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'display'"
             @click="selectTab('display')"
           >
-            <span aria-hidden="true">▦</span><span>{{ t.settings.tabs.display }}</span>
+            <span aria-hidden="true"><AppIcon name="grid" :size="14" /></span><span>{{ t.settings.tabs.display }}</span>
           </button>
           <button
             type="button"
@@ -776,7 +778,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'stacking'"
             @click="selectTab('stacking')"
           >
-            <span aria-hidden="true">▱</span><span>{{ t.settings.tabs.stacking || 'Stacks' }}</span>
+            <span aria-hidden="true"><AppIcon name="album" :size="14" /></span><span>{{ t.settings.tabs.stacking || 'Stacks' }}</span>
           </button>
           <button
             type="button"
@@ -786,7 +788,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'interop'"
             @click="selectTab('interop')"
           >
-            <span aria-hidden="true">🔌</span><span>{{ t.interop.title }}</span>
+            <span aria-hidden="true"><AppIcon name="link" :size="14" /></span><span>{{ t.interop.title }}</span>
           </button>
           <button
             type="button"
@@ -796,7 +798,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'capture'"
             @click="selectTab('capture')"
           >
-            <span aria-hidden="true">🖼️</span><span>{{ t.captureSettings.captureTab }}</span>
+            <span aria-hidden="true"><AppIcon name="image" :size="14" /></span><span>{{ t.captureSettings.captureTab }}</span>
           </button>
           <button
             type="button"
@@ -806,7 +808,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'collaboration'"
             @click="selectTab('collaboration')"
           >
-            <span aria-hidden="true">👥</span><span>{{ t.settings.tabs.collaboration || 'Team & Database' }}</span>
+            <span aria-hidden="true"><AppIcon name="users" :size="14" /></span><span>{{ t.settings.tabs.collaboration || 'Team & Database' }}</span>
           </button>
           <button
             type="button"
@@ -816,7 +818,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'cloudBackup'"
             @click="selectTab('cloudBackup')"
           >
-            <span aria-hidden="true">☁️</span><span>{{ t.settings.tabs.cloudBackup }}</span>
+            <span aria-hidden="true"><AppIcon name="cloud" :size="14" /></span><span>{{ t.settings.tabs.cloudBackup }}</span>
           </button>
           <button
             type="button"
@@ -826,7 +828,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'parsers'"
             @click="selectTab('parsers')"
           >
-            <span aria-hidden="true">⌘</span><span>{{ t.settings.tabs.parsers }}</span>
+            <span aria-hidden="true"><AppIcon name="database" :size="14" /></span><span>{{ t.settings.tabs.parsers }}</span>
           </button>
           <button
             type="button"
@@ -836,7 +838,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'developer'"
             @click="selectTab('developer')"
           >
-            <span aria-hidden="true">🛠️</span><span>{{ t.settings.developer }}</span>
+            <span aria-hidden="true"><AppIcon name="sparkles" :size="14" /></span><span>{{ t.settings.developer }}</span>
           </button>
           <button
             type="button"
@@ -846,7 +848,7 @@ async function saveSettings() {
             :aria-selected="activeTab === 'about'"
             @click="selectTab('about')"
           >
-            <span aria-hidden="true">ⓘ</span><span>{{ t.settings.tabs.about }}</span>
+            <span aria-hidden="true"><AppIcon name="info" :size="14" /></span><span>{{ t.settings.tabs.about }}</span>
           </button>
           </div>
         </aside>
@@ -1026,10 +1028,10 @@ async function saveSettings() {
                 <span class="row-label">{{ t.settings.cacheManagement }}</span>
                 <span class="row-desc">
                   {{ t.settings.currentUsage }}
-                  <strong style="color: var(--badge-cyan-text, #155e75);">
+                  <strong style="color: var(--badge-cyan-text, var(--badge-cyan-text));">
                     {{ cacheStats ? `${formatBytes(cacheStats.total_bytes)} / ${formatBytes(cacheStats.budget_bytes)} (${cacheStats.file_count} ${t.settings.thumbnailsCount})` : t.settings.calculating }}
                   </strong>
-                  <span v-if="cacheMessage" style="margin-left: 8px; color: #4ade80;">{{ cacheMessage }}</span>
+                  <span v-if="cacheMessage" style="margin-left: 8px; color: var(--om-status-success);">{{ cacheMessage }}</span>
                 </span>
               </div>
               <div class="cache-actions" style="display: flex; gap: 8px;">
@@ -1046,7 +1048,7 @@ async function saveSettings() {
                   class="btn secondary"
                   @click="showDiagnosticsModal = true"
                 >
-                  ⚡ {{ t.settings.diagnostics || 'Diagnostics' }}
+                  <AppIcon name="activity" :size="13" /> {{ t.settings.diagnostics || 'Diagnostics' }}
                 </button>
               </div>
 
@@ -1057,7 +1059,7 @@ async function saveSettings() {
                 <span class="row-label">{{ t.settings.motionScan }}</span>
                 <span class="row-desc">
                   {{ t.settings.motionScanDesc }}
-                  <span v-if="motionMessage" style="margin-left: 8px; color: #4ade80;">{{ motionMessage }}</span>
+                  <span v-if="motionMessage" style="margin-left: 8px; color: var(--om-status-success);">{{ motionMessage }}</span>
                 </span>
               </div>
               <div class="cache-actions" style="display: flex; gap: 8px;">
@@ -1161,7 +1163,8 @@ async function saveSettings() {
                   class="status-pill"
                   :class="comfyStatus"
                 >
-                  {{ comfyStatus === 'online' ? '🟢 ' + t.interop.online : '🔴 ' + t.interop.offline }}
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ comfyStatus === 'online' ? t.interop.online : t.interop.offline }}
                 </span>
               </div>
             </div>
@@ -1192,7 +1195,8 @@ async function saveSettings() {
                   class="status-pill"
                   :class="webuiStatus"
                 >
-                  {{ webuiStatus === 'online' ? '🟢 ' + t.interop.online : '🔴 ' + t.interop.offline }}
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ webuiStatus === 'online' ? t.interop.online : t.interop.offline }}
                 </span>
               </div>
             </div>
@@ -1259,7 +1263,8 @@ async function saveSettings() {
             <!-- Connection Ping Result Banner -->
             <div v-if="storageBackend !== 'sqlite' && pingStatus !== 'unknown'" class="setting-row ping-result-row">
               <span class="status-pill" :class="pingStatus === 'success' ? 'online' : 'offline'">
-                {{ pingStatus === 'success' ? '🟢 ' + t.settings.connectionSuccess + (pingLatency !== null ? ' (' + pingLatency + ' ms)' : '') : '🔴 ' + t.settings.connectionFailed }}
+                <span class="status-dot" aria-hidden="true"></span>
+                {{ pingStatus === 'success' ? t.settings.connectionSuccess + (pingLatency !== null ? ' (' + pingLatency + ' ms)' : '') : t.settings.connectionFailed }}
               </span>
               <span class="ping-message">{{ pingMessage }}</span>
             </div>
@@ -1283,7 +1288,7 @@ async function saveSettings() {
               <div v-if="Object.keys(rootMappings).length > 0" class="mappings-list">
                 <div v-for="(path, uuid) in rootMappings" :key="uuid" class="mapping-item">
                   <span class="mapping-uuid">{{ uuid }}</span>
-                  <span class="mapping-arrow">➔</span>
+                  <span class="mapping-arrow"><AppIcon name="arrowRight" :size="13" /></span>
                   <span class="mapping-path">{{ path }}</span>
                   <button type="button" class="btn-remove-mapping" @click="removeRootMappingEntry(String(uuid))">
                     {{ t.settings.removeRootMapping }}
@@ -1331,7 +1336,7 @@ async function saveSettings() {
                   class="btn-open-wizard"
                   @click="showMigrationWizardModal = true"
                 >
-                  🚀 {{ t.settings.openMigrationWizard }}
+                  <AppIcon name="download" :size="13" /> {{ t.settings.openMigrationWizard }}
                 </button>
               </div>
             </div>
@@ -1340,16 +1345,16 @@ async function saveSettings() {
             <div class="settings-subsection migration-card-section" style="margin-top: 14px;">
               <div class="migration-card-header">
                 <div>
-                  <h5 class="subsection-title">📦 {{ t.legacyMigration.title }}</h5>
+                  <h5 class="subsection-title"><AppIcon name="box" :size="13" /> {{ t.legacyMigration.title }}</h5>
                   <p class="panel-subtitle">{{ t.legacyMigration.subtitle }}</p>
                 </div>
                 <button
                   type="button"
                   class="btn-open-wizard"
-                  style="background: #0284c7; border-color: #38bdf8;"
+                  style="background: var(--om-signal-action); border-color: var(--om-content-cyan-on-dark);"
                   @click="showLegacyMigrationModal = true"
                 >
-                  📥 {{ t.legacyMigration.openSettingsMigration }}
+                  <AppIcon name="download" :size="13" /> {{ t.legacyMigration.openSettingsMigration }}
                 </button>
               </div>
             </div>
@@ -1515,30 +1520,30 @@ async function saveSettings() {
                   :disabled="cloudPingStatus === 'testing'"
                   @click="handleTestCloudConnection"
                 >
-                  <span v-if="cloudPingStatus === 'testing'">⏳ Testing...</span>
-                  <span v-else>📡 {{ t.settings.cloudBackup.testConnection }}</span>
+                  <span v-if="cloudPingStatus === 'testing'"><AppIcon name="refresh" :size="13" class="is-spinning" /> Testing...</span>
+                  <span v-else><AppIcon name="signal" :size="13" /> {{ t.settings.cloudBackup.testConnection }}</span>
                 </button>
               </div>
               <div>
                 <span
                   v-if="cloudPingStatus === 'success'"
-                  style="color: #4ade80; font-size: 0.85rem; font-weight: 500;"
+                  style="color: var(--om-status-success); font-size: 0.85rem; font-weight: 500;"
                 >
-                  ✓ {{ cloudPingMessage }} ({{ cloudPingLatency }} ms)
+                  <AppIcon name="check" :size="13" /> {{ cloudPingMessage }} ({{ cloudPingLatency }} ms)
                 </span>
                 <span
                   v-else-if="cloudPingStatus === 'error'"
-                  style="color: #f87171; font-size: 0.85rem;"
+                  style="color: var(--om-status-danger); font-size: 0.85rem;"
                 >
-                  ✕ {{ cloudPingMessage }}
+                  <AppIcon name="close" :size="13" /> {{ cloudPingMessage }}
                 </span>
               </div>
             </div>
 
             <!-- Snapshot Creation Card -->
-            <div class="settings-subsection" style="margin-top: 20px; padding: 16px; background: var(--color-bg-secondary); border-radius: 8px; border: 1px solid var(--border-color);">
+            <div class="settings-subsection" style="margin-top: 20px; padding: 16px; background: var(--om-bg-raised); border-radius: var(--om-radius-md); border: 1px solid var(--om-line-rule);">
               <h5 class="subsection-title" style="margin-bottom: 8px; font-size: 0.95rem; color: var(--color-text-primary);">
-                📦 {{ t.settings.cloudBackup.createSnapshot }}
+                <AppIcon name="box" :size="13" /> {{ t.settings.cloudBackup.createSnapshot }}
               </h5>
               <div style="display: flex; gap: 8px; margin-top: 8px;">
                 <input
@@ -1554,15 +1559,15 @@ async function saveSettings() {
                   :disabled="cloudCreatingSnapshot"
                   @click="handleCreateSnapshot"
                 >
-                  <span v-if="cloudCreatingSnapshot">⏳ {{ t.settings.cloudBackup.creating }}</span>
-                  <span v-else>🚀 {{ t.settings.cloudBackup.createSnapshot }}</span>
+                  <span v-if="cloudCreatingSnapshot"><AppIcon name="refresh" :size="13" class="is-spinning" /> {{ t.settings.cloudBackup.creating }}</span>
+                  <span v-else><AppIcon name="box" :size="13" /> {{ t.settings.cloudBackup.createSnapshot }}</span>
                 </button>
               </div>
-              <div v-if="cloudActionMessage" style="margin-top: 8px; color: #4ade80; font-size: 0.85rem;">
+              <div v-if="cloudActionMessage" style="margin-top: 8px; color: var(--om-status-success); font-size: 0.85rem;">
                 {{ cloudActionMessage }}
               </div>
-              <div v-if="cloudActionError" style="margin-top: 8px; color: #f87171; font-size: 0.85rem;">
-                ✕ {{ cloudActionError }}
+              <div v-if="cloudActionError" style="margin-top: 8px; color: var(--om-status-danger); font-size: 0.85rem;">
+                <AppIcon name="alert" :size="13" /> {{ cloudActionError }}
               </div>
             </div>
 
@@ -1570,7 +1575,7 @@ async function saveSettings() {
             <div class="settings-subsection" style="margin-top: 20px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <h5 class="subsection-title" style="margin: 0; font-size: 0.95rem; color: var(--color-text-primary);">
-                  ☁️ {{ t.settings.cloudBackup.snapshotsTitle }}
+                  <AppIcon name="cloud" :size="13" /> {{ t.settings.cloudBackup.snapshotsTitle }}
                 </h5>
                 <button
                   type="button"
@@ -1578,7 +1583,9 @@ async function saveSettings() {
                   :disabled="cloudSnapshotsLoading"
                   @click="handleListSnapshots"
                 >
-                  {{ cloudSnapshotsLoading ? '...' : '↻ ' + t.settings.cloudBackup.refreshSnapshots }}
+                  <AppIcon v-if="cloudSnapshotsLoading" name="refresh" :size="12" class="is-spinning" />
+                  <AppIcon v-else name="refresh" :size="12" />
+                  {{ cloudSnapshotsLoading ? '...' : t.settings.cloudBackup.refreshSnapshots }}
                 </button>
               </div>
 
@@ -1618,7 +1625,7 @@ async function saveSettings() {
                         <button
                           type="button"
                           class="btn-browse-mapping"
-                          style="padding: 4px 10px; font-size: 0.75rem; border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;"
+                          style="padding: 4px 10px; font-size: 0.75rem; border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent); color: var(--om-status-danger);"
                           :disabled="cloudRestoringSnapshot"
                           @click="handleRestoreSnapshot(item)"
                         >
@@ -1635,7 +1642,7 @@ async function saveSettings() {
             <div class="settings-subsection" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color);">
               <div class="panel-heading" style="margin-bottom: 12px;">
                 <h5 class="subsection-title" style="font-size: 1rem; color: var(--color-text-primary); margin-bottom: 4px;">
-                  🔄 {{ t.settings.cloudBackup.mediaSyncTitle }}
+                  <AppIcon name="refresh" :size="13" /> {{ t.settings.cloudBackup.mediaSyncTitle }}
                 </h5>
                 <p class="panel-subtitle" style="font-size: 0.8rem; color: var(--color-text-muted); margin: 0;">
                   {{ t.settings.cloudBackup.mediaSyncSubtitle }}
@@ -1707,12 +1714,12 @@ async function saveSettings() {
                 <input
                   v-model="syncDryRun"
                   type="checkbox"
-                  style="width: 18px; height: 18px; accent-color: var(--accent-color, #0284c7);"
+                  style="width: 18px; height: 18px; accent-color: var(--color-accent);"
                 />
               </div>
 
               <!-- Sync Action & Live Progress -->
-              <div style="margin-top: 14px; padding: 14px; background: var(--color-bg-secondary); border-radius: 8px; border: 1px solid var(--border-color);">
+              <div style="margin-top: 14px; padding: 14px; background: var(--om-bg-raised); border-radius: var(--om-radius-md); border: 1px solid var(--om-line-rule);">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <button
                     v-if="!syncProgress || syncProgress.phase === 'idle' || syncProgress.phase === 'completed' || syncProgress.phase === 'cancelled' || syncProgress.phase === 'failed'"
@@ -1721,46 +1728,46 @@ async function saveSettings() {
                     :disabled="syncStarting"
                     @click="handleStartCloudSync"
                   >
-                    🚀 {{ syncStarting ? t.settings.cloudBackup.syncing : t.settings.cloudBackup.startSync }}
+                    <AppIcon :name="syncStarting ? 'refresh' : 'download'" :size="13" :class="{ 'is-spinning': syncStarting }" />
+                    {{ syncStarting ? t.settings.cloudBackup.syncing : t.settings.cloudBackup.startSync }}
                   </button>
                   <button
                     v-else
                     type="button"
                     class="btn-browse-mapping"
-                    style="border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;"
+                    style="border-color: color-mix(in srgb, var(--om-status-danger) 40%, transparent); color: var(--om-status-danger);"
                     @click="handleCancelCloudSync"
                   >
-                    ⏹ {{ t.settings.cloudBackup.cancelSync }}
+                    <AppIcon name="stop" :size="13" /> {{ t.settings.cloudBackup.cancelSync }}
                   </button>
 
                   <div v-if="syncProgress && syncProgress.phase !== 'idle'">
                     <span
                       :style="{
-                        color:
-                          syncProgress.phase === 'completed'
-                            ? '#4ade80'
+                        color: syncProgress.phase === 'completed'
+                            ? 'var(--om-status-success)'
                             : syncProgress.phase === 'syncing' || syncProgress.phase === 'scanning'
-                            ? '#38bdf8'
+                            ? 'var(--om-content-cyan-on-dark)'
                             : syncProgress.phase === 'cancelled'
-                            ? '#fbbf24'
-                            : '#f87171',
+                            ? 'var(--om-signal-value)'
+                            : 'var(--om-status-danger)',
                         fontSize: '0.85rem',
                         fontWeight: '500',
                       }"
                     >
-                      ● {{ syncProgress.phase.toUpperCase() }}
+                      <span class="status-dot" aria-hidden="true"></span> {{ syncProgress.phase.toUpperCase() }}
                     </span>
                   </div>
                 </div>
 
                 <!-- Progress Bar & Details -->
                 <div v-if="syncProgress && syncProgress.phase !== 'idle'" style="margin-top: 12px;">
-                  <div style="width: 100%; height: 8px; background: var(--color-bg-tertiary); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 100%; height: 6px; background: var(--om-bg-inset); border-radius: var(--om-radius-xs); overflow: hidden;">
                     <div
                       :style="{
                         width: `${syncProgress.total_files > 0 ? Math.min(100, Math.round(((syncProgress.completed_files + syncProgress.skipped_files + syncProgress.failed_files) / syncProgress.total_files) * 100)) : 0}%`,
                         height: '100%',
-                        background: 'var(--accent-color, #0284c7)',
+                        background:  'var(--color-accent)',
                         transition: 'width 0.2s ease',
                       }"
                     ></div>
@@ -1790,8 +1797,8 @@ async function saveSettings() {
                   </div>
 
                   <!-- Summary Box -->
-                  <div v-if="syncSummary" style="margin-top: 10px; padding: 8px 12px; background: var(--color-bg-tertiary); border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; color: var(--color-text-primary);">
-                    ✓ {{ syncSummary.dry_run ? '[Dry Run] ' : '' }}{{ t.settings.cloudBackup.syncCompleted }}:
+                  <div v-if="syncSummary" style="margin-top: 10px; padding: 8px 12px; background: var(--om-bg-inset); border: 1px solid var(--om-line-rule); border-radius: var(--om-radius-sm); font-size: 0.8rem; color: var(--om-text-primary);">
+                    <AppIcon name="check" :size="12" style="vertical-align: -2px" /> {{ syncSummary.dry_run ? '[Dry Run] ' : '' }}{{ t.settings.cloudBackup.syncCompleted }}:
                     {{ syncSummary.synced_files }} synced, {{ syncSummary.skipped_files }} skipped, {{ syncSummary.failed_files }} failed ({{ (syncSummary.transferred_bytes / (1024 * 1024)).toFixed(2) }} MB in {{ (syncSummary.duration_ms / 1000).toFixed(1) }}s).
                   </div>
                 </div>
@@ -1871,7 +1878,7 @@ async function saveSettings() {
 
             <div class="about-card">
               <div class="about-logo">
-                <img src="../assets/logo.png" alt="Omera Logo" width="48" height="48" class="about-logo-img" />
+                <BrandMark :size="48" />
               </div>
               <div class="about-details">
                 <h5 class="about-name">Omera</h5>
@@ -1891,7 +1898,7 @@ async function saveSettings() {
               <h5 class="storage-section-title">{{ t.settings.storageTitle }}</h5>
 
               <div class="storage-notice-box">
-                <span class="notice-icon">🛡️</span>
+                <span class="notice-icon"><AppIcon name="shield" :size="14" /></span>
                 <span>{{ t.settings.storageNotice }}</span>
               </div>
 
@@ -1902,7 +1909,7 @@ async function saveSettings() {
                   <span class="storage-item-path" :title="storagePaths?.config_file">{{ storagePaths?.config_file || '—' }}</span>
                 </div>
                 <button type="button" class="btn secondary mini-action-btn" @click="handleOpenDir('config')">
-                  📁 {{ t.settings.openFolder }}
+                  <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
                 </button>
               </div>
 
@@ -1913,7 +1920,7 @@ async function saveSettings() {
                   <span class="storage-item-path" :title="storagePaths?.database_file">{{ storagePaths?.database_file || info?.database_path || '—' }}</span>
                 </div>
                 <button type="button" class="btn secondary mini-action-btn" @click="handleOpenDir('database')">
-                  📁 {{ t.settings.openFolder }}
+                  <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
                 </button>
               </div>
 
@@ -1924,7 +1931,7 @@ async function saveSettings() {
                   <span class="storage-item-path" :title="storagePaths?.thumbnails_dir">{{ storagePaths?.thumbnails_dir || '—' }}</span>
                 </div>
                 <button type="button" class="btn secondary mini-action-btn" @click="handleOpenDir('thumbnails')">
-                  📁 {{ t.settings.openFolder }}
+                  <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
                 </button>
               </div>
             </div>
@@ -1953,7 +1960,7 @@ async function saveSettings() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -1965,12 +1972,12 @@ async function saveSettings() {
 .settings-dialog {
   width: min(840px, 92vw);
   height: min(640px, 88vh);
-  background: var(--color-bg-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 50px var(--om-shadow);
   overflow: hidden;
 }
 
@@ -1980,7 +1987,7 @@ async function saveSettings() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .header-left {
@@ -1994,36 +2001,35 @@ async function saveSettings() {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: rgba(18, 181, 203, 0.14);
-  font-size: 1rem;
+  border-radius: var(--om-radius-md);
+  background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
+  color: var(--om-signal-action);
 }
 
 .dialog-title {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #71717a;
+  color: var(--om-text-muted);
   cursor: pointer;
   width: 32px;
   height: 32px;
-  border-radius: 7px;
-  font-size: 0.85rem;
+  border-radius: var(--om-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
+  color: var(--om-text-primary);
+  background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
 }
 
 .dialog-body {
@@ -2034,8 +2040,8 @@ async function saveSettings() {
 
 .settings-tabs {
   width: 205px;
-  background: var(--color-bg-app);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--om-bg-panel);
+  border-right: 1px solid var(--om-line-rule);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -2045,39 +2051,40 @@ async function saveSettings() {
 .tab-btn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   font-size: 0.8rem;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .tab-btn > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 18px;
-  color: #64748b;
-  text-align: center;
-  font-size: 0.9rem;
+  color: var(--om-text-muted);
 }
 
 .tab-btn:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: #f1f5f9;
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
+  color: var(--om-text-primary);
 }
 
 .tab-btn.active {
-  background: var(--badge-cyan-bg, rgba(18, 181, 203, 0.18));
-  color: var(--badge-cyan-text, #155e75);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  color: var(--om-text-primary);
   font-weight: 600;
 }
 
 .tab-btn.active > span:first-child {
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--om-signal-action);
 }
 
 .tab-btn:focus-visible,
@@ -2086,7 +2093,7 @@ async function saveSettings() {
 .select-input:focus-visible,
 .toggle-checkbox:focus-visible,
 .range-input:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--om-signal-action);
   outline-offset: 2px;
 }
 
@@ -2115,14 +2122,14 @@ async function saveSettings() {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .panel-subtitle {
   margin: 0;
   font-size: 0.76rem;
   line-height: 1.45;
-  color: #8b95a7;
+  color: var(--om-text-secondary);
 }
 
 .setting-row {
@@ -2133,17 +2140,17 @@ async function saveSettings() {
   min-height: 54px;
   padding: 12px 14px;
   background: var(--color-bg-secondary);
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--om-radius-md);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
 .setting-row:hover {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
 }
 
 .setting-row.immediate-action-row {
   margin-top: 6px;
-  background: rgba(18, 181, 203, 0.045);
+  background: color-mix(in srgb, var(--om-signal-action) 4%, transparent);
   border-style: dashed;
 }
 
@@ -2158,19 +2165,19 @@ async function saveSettings() {
 .row-label {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .row-desc {
   font-size: 0.71rem;
   line-height: 1.35;
-  color: #8b95a7;
+  color: var(--om-text-secondary);
 }
 
 .setting-feedback {
   margin-top: 3px;
   font-size: 0.68rem;
-  color: #4ade80;
+  color: var(--om-status-success);
 }
 
 .btn:disabled {
@@ -2187,7 +2194,7 @@ async function saveSettings() {
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   min-width: 178px;
   padding: 7px 30px 7px 10px;
   font-size: 0.75rem;
@@ -2205,9 +2212,9 @@ async function saveSettings() {
   flex: 0 0 auto;
   width: 38px;
   height: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 999px;
-  background: #34343b;
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
+  border-radius: var(--om-radius-full);
+  background: var(--om-bg-hover);
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease;
 }
@@ -2220,17 +2227,17 @@ async function saveSettings() {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: var(--om-bg-panel);
   transition: transform 0.16s ease;
 }
 
 .toggle-checkbox:checked {
-  background: #0891a5;
-  border-color: #22d3ee;
+  background: var(--om-signal-action);
+  border-color: var(--om-signal-action);
 }
 
 .toggle-checkbox:checked::after {
-  background: #fff;
+  background: var(--om-paper-50);
   transform: translateX(16px);
 }
 
@@ -2246,27 +2253,27 @@ async function saveSettings() {
   gap: 8px;
   padding: 6px 10px;
   background: var(--color-bg-secondary);
-  border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   font-size: 0.74rem;
 }
 
 .parser-badge {
   font-size: 0.66rem;
   padding: 1px 6px;
-  border-radius: 4px;
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
+  border-radius: var(--om-radius-sm);
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
   font-weight: 600;
 }
 
 .parser-name {
   font-weight: 500;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .parser-desc {
-  color: #71717a;
+  color: var(--om-text-muted);
   margin-left: auto;
   font-size: 0.68rem;
 }
@@ -2277,19 +2284,14 @@ async function saveSettings() {
   gap: 14px;
   padding: 12px;
   background: var(--color-bg-secondary);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--om-radius-md);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
 .about-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.about-logo-img {
-  display: block;
-  object-fit: contain;
 }
 
 .about-details {
@@ -2302,7 +2304,7 @@ async function saveSettings() {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .about-ver {
@@ -2310,11 +2312,11 @@ async function saveSettings() {
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 3px;
+  border-radius: var(--om-radius-xs);
   background: transparent;
   font-family: inherit;
   font-size: 0.72rem;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   font-weight: 600;
   cursor: pointer;
 }
@@ -2324,57 +2326,56 @@ async function saveSettings() {
 }
 
 .about-ver:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 2px;
 }
 
 .about-desc {
   margin: 2px 0 0;
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .dialog-footer {
   min-height: 60px;
-  padding: 0 22px;
+  padding: 0 var(--om-space-8);
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: var(--color-bg-app);
+  gap: var(--om-space-4);
+  border-top: 1px solid var(--om-line-rule);
 }
 
 .btn {
   min-height: 32px;
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.76rem;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
 }
 
 .btn.secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  background: color-mix(in srgb, var(--om-text-primary) 5%, transparent);
+  color: var(--om-text-primary);
 }
 
 .btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  color: var(--color-on-accent);
 }
 
 .btn.primary {
-  background: #12b5cb;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 500;
   min-width: 88px;
 }
 
 .btn.primary:hover {
-  background: #0e9aa7;
+  background: var(--om-signal-action);
 }
 
 /* Storage Section in Settings */
@@ -2383,8 +2384,8 @@ async function saveSettings() {
   flex-direction: column;
   gap: 10px;
   background: var(--color-bg-primary);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 14px;
 }
 
@@ -2392,19 +2393,24 @@ async function saveSettings() {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
+}
+
+.notice-icon {
+  display: inline-flex;
+  align-items: center;
 }
 
 .storage-notice-box {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  border-radius: 6px;
+  background: color-mix(in srgb, var(--om-status-success) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 20%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 8px 12px;
   font-size: 0.72rem;
-  color: #a7f3d0;
+  color: var(--om-status-success);
   line-height: 1.4;
 }
 
@@ -2415,8 +2421,8 @@ async function saveSettings() {
   gap: 12px;
   padding: 8px 10px;
   background: var(--color-bg-secondary);
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 4%, transparent);
 }
 
 .storage-item-info {
@@ -2430,13 +2436,13 @@ async function saveSettings() {
 .storage-item-label {
   font-size: 0.74rem;
   font-weight: 500;
-  color: #e2e8f0;
+  color: var(--om-text-primary);
 }
 
 .storage-item-path {
   font-size: 0.68rem;
   font-family: monospace;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2466,7 +2472,7 @@ async function saveSettings() {
     overflow-x: auto;
     padding: 9px 12px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
   }
 
   .tab-btn {
@@ -2500,7 +2506,7 @@ async function saveSettings() {
   background: var(--color-bg-primary);
   border: 1px solid var(--border-color);
   color: var(--color-text-primary);
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   padding: 6px 10px;
   font-size: 0.78rem;
   width: 220px;
@@ -2509,14 +2515,14 @@ async function saveSettings() {
 }
 
 .url-input:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
 }
 
 .btn-test-conn {
   padding: 6px 12px;
   font-size: 0.75rem;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   border: 1px solid var(--border-color);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
@@ -2536,41 +2542,50 @@ async function saveSettings() {
 }
 
 .status-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 999px;
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  font-weight: var(--om-fw-mono-ui);
+  padding: 0 var(--om-space-3);
+  height: 18px;
+  border-radius: var(--om-radius-full);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--om-space-2);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--om-radius-full);
+  background: currentColor;
 }
 
 .status-pill.online {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
 }
 
 .status-pill.offline {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .status-pill.checking {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: color-mix(in srgb, var(--om-signal-value) 15%, transparent);
+  color: var(--om-signal-value);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 30%, transparent);
 }
 
 .ping-result-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
   padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
 }
 
 .ping-message {
@@ -2605,18 +2620,20 @@ async function saveSettings() {
   padding: 8px 12px;
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.82rem;
 }
 
 .mapping-uuid {
   font-family: monospace;
   font-weight: 600;
-  color: var(--accent-color, #38bdf8);
+  color: var(--accent-color, var(--om-content-cyan-on-dark));
 }
 
 .mapping-arrow {
-  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
 }
 
 .mapping-path {
@@ -2629,17 +2646,17 @@ async function saveSettings() {
 }
 
 .btn-remove-mapping {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 0.75rem;
 }
 
 .btn-remove-mapping:hover {
-  background: rgba(239, 68, 68, 0.25);
+  background: color-mix(in srgb, var(--om-status-danger) 25%, transparent);
 }
 
 .add-mapping-row {
@@ -2654,7 +2671,7 @@ async function saveSettings() {
   padding: 7px 10px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font-size: 0.82rem;
 }
@@ -2664,7 +2681,7 @@ async function saveSettings() {
   padding: 7px 10px;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   font-size: 0.82rem;
 }
@@ -2672,7 +2689,7 @@ async function saveSettings() {
 .btn-browse-mapping {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   color: var(--color-text-primary);
   padding: 7px 12px;
   font-size: 0.8rem;
@@ -2681,14 +2698,14 @@ async function saveSettings() {
 }
 
 .btn-browse-mapping:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--om-text-primary) 12%, transparent);
 }
 
 .btn-add-mapping {
-  background: var(--accent-color, #0284c7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
-  color: #ffffff;
+  background: var(--accent-color, var(--om-content-cyan-on-dark));
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 20%, transparent);
+  border-radius: var(--om-radius-sm);
+  color: var(--color-on-accent);
   padding: 7px 14px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -2702,9 +2719,9 @@ async function saveSettings() {
 }
 
 .migration-card-section {
-  background: rgba(99, 102, 241, 0.05);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--om-signal-action) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 1.1rem;
 }
 
@@ -2716,10 +2733,10 @@ async function saveSettings() {
 }
 
 .btn-open-wizard {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
-  border-radius: 6px;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
+  border-radius: var(--om-radius-sm);
+  color: var(--color-on-accent);
   padding: 8px 16px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -2729,7 +2746,7 @@ async function saveSettings() {
 }
 
 .btn-open-wizard:hover {
-  background: #4338ca;
+  background: var(--om-signal-action);
   transform: translateY(-1px);
 }
 
@@ -2744,13 +2761,13 @@ async function saveSettings() {
 }
 .settings-tabs [role="tablist"] { display: flex; flex-direction: column; gap: 3px; }
 .settings-search { position: relative; margin-bottom: 12px; }
-.settings-search input { width: 100%; box-sizing: border-box; padding: 9px 27px 9px 10px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: .8rem; }
+.settings-search input { width: 100%; box-sizing: border-box; padding: 9px 27px 9px 10px; border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: .8rem; }
 .settings-search button { position: absolute; right: 4px; top: 4px; background: none; color: var(--text-primary); border: 0; cursor: pointer; font-size: 20px; }
-.settings-search-result { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; margin: 0 0 10px; text-align: left; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; font: inherit; }
+.settings-search-result { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; margin: 0 0 10px; text-align: left; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--om-radius-md); cursor: pointer; font: inherit; }
 .settings-search-result > span { color: var(--text-secondary); font-size: .78rem; line-height: 1.5; }
 .settings-search-result .result-category { color: var(--color-accent); }
 .settings-search-result:hover { border-color: var(--color-accent); }
-.settings-search input:focus-visible, .settings-search-result:focus-visible, .search-target { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.settings-search input:focus-visible, .settings-search-result:focus-visible, .search-target { outline: 2px solid var(--om-line-focus); outline-offset: 2px; }
 .setting-row[data-setting-id="settings.theme"] { align-items: flex-start; flex-direction: column; }
 @media (prefers-reduced-motion: reduce) { .tab-btn, .setting-row, .btn { transition: none; } }
 @media (max-width: 720px) {

@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 
 /**
  * Settings → Capture.
@@ -120,7 +121,7 @@ onMounted(() => {
       <p class="panel-subtitle">{{ t.captureSettings.captureSubtitle }}</p>
     </div>
 
-    <div v-if="error" class="capture-error" role="alert">⚠️ {{ error }}</div>
+    <div v-if="error" class="capture-error" role="alert"><AppIcon name="alert" :size="14" /> {{ error }}</div>
 
     <div
       class="setting-row"
@@ -246,26 +247,29 @@ onMounted(() => {
 <style scoped>
 .capture-settings { display: flex; flex-direction: column; gap: 12px; }
 .capture-error {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  padding: var(--om-space-4) var(--om-space-5);
+  border-radius: var(--om-radius-md);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  color: var(--om-status-danger);
+  font-size: var(--om-fs-body-2);
 }
 .capture-status { display: flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; }
-.capture-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; }
-.capture-dot.live { background: #22c55e; }
+.capture-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--om-bg-hover); }
+.capture-dot.live { background: var(--om-status-success); }
 .capture-min-version { margin: 0; }
 .capture-port { width: 110px; }
 .capture-section {
   margin-top: 10px;
   padding-top: 12px;
-  border-top: 1px solid var(--border-color, rgba(128, 128, 128, 0.2));
+  border-top: 1px solid var(--border-color, var(--om-line-rule));
 }
 .capture-section-title { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
 .capture-token-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .capture-token { flex: 1 1 220px; font-family: ui-monospace, monospace; font-size: 12px; }
-.capture-once { color: #f59e0b; }
+.capture-once { color: var(--om-signal-value); }
 .capture-path { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
 .capture-pairing-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .capture-pairing { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -273,11 +277,11 @@ onMounted(() => {
 .capture-badge {
   font-size: 11px;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   border: 1px solid currentColor;
 }
-.capture-badge.active { color: #22c55e; }
-.capture-badge.revoked { color: #9ca3af; }
+.capture-badge.active { color: var(--om-status-success); }
+.capture-badge.revoked { color: var(--om-text-secondary); }
 .capture-steps { margin: 6px 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
 .capture-download { align-self: flex-start; margin-top: 6px; text-decoration: none; }
 </style>

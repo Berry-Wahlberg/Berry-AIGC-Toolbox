@@ -2,6 +2,7 @@
 import { ref, watch } from "vue";
 import type { ImageFile } from "../types";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { assetUrl, getFileName } from "../utils/image";
 
 const props = defineProps<{
@@ -50,21 +51,21 @@ watch(
   <div v-if="open" class="modal-overlay" @click.self="emit('close')" v-dialog="() => emit('close')">
     <div class="cull-modal" role="dialog" aria-modal="true" :aria-label="t.stack.cullDrafts">
       <div class="modal-header">
-        <div class="header-icon">🗑️</div>
+        <div class="header-icon"><AppIcon name="trash" :size="18" /></div>
         <div class="header-text">
           <h3 class="modal-title">{{ t.stack.cullDrafts }}</h3>
           <p class="modal-desc">
             {{ t.stack.cullModalDesc.replace('{count}', String(drafts.length)) }}
           </p>
         </div>
-        <button type="button" class="close-btn" @click="emit('close')" aria-label="Close">✕</button>
+        <button type="button" class="close-btn" @click="emit('close')" aria-label="Close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
         <!-- Heroes section -->
         <div v-if="heroes.length > 0" class="cull-section">
           <div class="section-badge hero-badge">
-            ⭐ {{ t.stack.cullHeroesKept.replace('{count}', String(heroes.length)) }}
+            <AppIcon name="star" :size="12" /> {{ t.stack.cullHeroesKept.replace('{count}', String(heroes.length)) }}
           </div>
           <div class="thumbnail-strip">
             <div
@@ -74,7 +75,7 @@ watch(
               :title="getFileName(file.path)"
             >
               <img :src="assetUrl(file.path)" :alt="getFileName(file.path)" loading="lazy" />
-              <span v-if="file.rating" class="item-rating">★ {{ file.rating }}</span>
+              <span v-if="file.rating" class="item-rating"><AppIcon name="star" :size="10" /> {{ file.rating }}</span>
             </div>
             <div v-if="heroes.length > 8" class="more-item">
               +{{ heroes.length - 8 }}
@@ -85,7 +86,7 @@ watch(
         <!-- Drafts section -->
         <div class="cull-section">
           <div class="section-badge draft-badge">
-            🗑️ {{ t.stack.cullDraftsToTrash.replace('{count}', String(drafts.length)) }}
+            <AppIcon name="trash" :size="12" /> {{ t.stack.cullDraftsToTrash.replace('{count}', String(drafts.length)) }}
           </div>
           <div class="thumbnail-strip">
             <div
@@ -95,7 +96,7 @@ watch(
               :title="getFileName(file.path)"
             >
               <img :src="assetUrl(file.path)" :alt="getFileName(file.path)" loading="lazy" />
-              <span v-if="file.rating" class="item-rating draft-rating">★ {{ file.rating }}</span>
+              <span v-if="file.rating" class="item-rating draft-rating"><AppIcon name="star" :size="10" /> {{ file.rating }}</span>
             </div>
             <div v-if="drafts.length > 16" class="more-item">
               +{{ drafts.length - 16 }}
@@ -114,7 +115,7 @@ watch(
           :disabled="isSubmitting || drafts.length === 0"
           @click="onConfirm"
         >
-          🗑️ {{ t.stack.cullConfirm }} ({{ drafts.length }})
+          <AppIcon name="trash" :size="13" /> {{ t.stack.cullConfirm }} ({{ drafts.length }})
         </button>
       </div>
     </div>
@@ -125,7 +126,7 @@ watch(
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -138,10 +139,10 @@ watch(
   width: 520px;
   max-width: 95vw;
   max-height: 85vh;
-  background: var(--color-bg-primary, #1e2025);
-  border: 1px solid var(--border-color-strong, rgba(255, 255, 255, 0.16));
-  border-radius: 12px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  background: var(--color-bg-primary, var(--om-bg-raised));
+  border: 1px solid var(--border-color-strong, color-mix(in srgb, var(--om-text-primary) 16%, transparent));
+  border-radius: var(--om-radius-lg);
+  box-shadow: 0 20px 40px var(--om-scrim);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -152,12 +153,18 @@ watch(
   align-items: flex-start;
   gap: 12px;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
 }
 
 .header-icon {
-  font-size: 1.5rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--om-radius-md);
+  background: var(--om-bg-inset);
+  color: var(--om-text-secondary);
 }
 
 .header-text {
@@ -168,27 +175,31 @@ watch(
   margin: 0 0 4px 0;
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--color-text-primary, #fff);
+  color: var(--om-text-primary);
 }
 
 .modal-desc {
   margin: 0;
   font-size: 0.8rem;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--om-text-secondary));
   line-height: 1.4;
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--om-text-secondary);
   cursor: pointer;
-  font-size: 1rem;
-  padding: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .modal-body {
@@ -206,23 +217,28 @@ watch(
 }
 
 .section-badge {
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  font-weight: var(--om-fw-mono-ui);
+  padding: 0 var(--om-space-3);
+  height: 20px;
+  border-radius: var(--om-radius-sm);
   align-self: flex-start;
 }
 
 .hero-badge {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
 }
 
 .draft-badge {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .thumbnail-strip {
@@ -237,10 +253,10 @@ watch(
   position: relative;
   width: 54px;
   height: 54px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  background: #000;
+  border: 1.5px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  background: var(--om-bg-inset);
 }
 
 .thumb-item img {
@@ -251,11 +267,11 @@ watch(
 }
 
 .hero-item {
-  border-color: #22c55e;
+  border-color: var(--om-status-success);
 }
 
 .draft-item {
-  border-color: rgba(239, 68, 68, 0.5);
+  border-color: color-mix(in srgb, var(--om-status-danger) 50%, transparent);
   opacity: 0.8;
 }
 
@@ -263,24 +279,27 @@ watch(
   position: absolute;
   bottom: 2px;
   right: 2px;
-  font-size: 0.6rem;
-  font-weight: bold;
-  background: rgba(0, 0, 0, 0.75);
-  color: #facc15;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  background: var(--om-scrim);
+  color: var(--om-signal-value);
   padding: 0 3px;
-  border-radius: 2px;
+  border-radius: var(--om-radius-xs);
 }
 
 .more-item {
   width: 54px;
   height: 54px;
-  border-radius: 6px;
-  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--om-radius-sm);
+  border: 1.5px dashed color-mix(in srgb, var(--om-text-primary) 20%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  color: var(--color-text-muted, #94a3b8);
+  color: var(--color-text-muted, var(--om-text-secondary));
 }
 
 .modal-footer {
@@ -289,38 +308,40 @@ watch(
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 20px;
-  background: var(--color-bg-secondary, #25282e);
-  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--color-bg-secondary, var(--om-bg-raised));
+  border-top: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
 }
 
 .btn-cancel {
   background: transparent;
-  border: 1px solid var(--border-color-strong, rgba(255, 255, 255, 0.2));
-  color: var(--color-text-primary, #e2e8f0);
+  border: 1px solid var(--border-color-strong, color-mix(in srgb, var(--om-text-primary) 20%, transparent));
+  color: var(--color-text-primary, var(--om-text-primary));
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
   font-size: 0.8rem;
 }
 
 .btn-cancel:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .btn-danger {
-  background: #dc2626;
-  border: 1px solid #ef4444;
-  color: #fff;
-  padding: 6px 16px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  background: var(--om-status-danger);
+  border: 1px solid var(--om-status-danger);
+  color: var(--om-text-inverse);
+  padding: 0 var(--om-space-6);
+  height: var(--om-control-height, 30px);
+  border-radius: var(--om-radius-sm);
   cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 600;
-  transition: all 0.15s ease;
+  font-size: var(--om-fs-label);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #b91c1c;
+  background: var(--om-status-danger);
 }
 
 .btn-danger:disabled {

@@ -23,6 +23,9 @@ const props = defineProps<{
   collapsed?: boolean;
 }>();
 
+// Neutral content step until a tag is given one of the eight hues.
+const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
+
 const emit = defineEmits<{
   folderAdded: [folder: Folder];
   removed: [folderId: number];
@@ -762,7 +765,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                 @click.stop="toggleFolderExpand(folder)"
               >
                 <span v-if="loadingPaths.has(folder.path)" class="tree-loading-dot">…</span>
-                <span v-else>{{ expandedPaths.has(folder.path) ? '▼' : '▶' }}</span>
+                <AppIcon v-else :name="expandedPaths.has(folder.path) ? 'chevronDown' : 'chevronRight'" :size="12" />
               </button>
 
               <button
@@ -792,7 +795,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.importModal.title"
                   @click="handleImportToManaged(folder, $event)"
                 >
-                  📥
+                  <AppIcon name="download" :size="12" />
                 </button>
                 <button
                   v-if="folder.folder_type === 'pipeline'"
@@ -803,7 +806,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.nav.harvest"
                   @click="harvest(folder, $event)"
                 >
-                  {{ isBusy(folder.id) ? '⏳' : '⚡' }}
+                  <AppIcon :name="isBusy(folder.id) ? 'refresh' : 'sparkles'" :size="12" :class="{ 'is-spinning': isBusy(folder.id) }" />
                 </button>
                 <button
                   type="button"
@@ -813,7 +816,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.nav.scan"
                   @click="scan(folder, 'scan')"
                 >
-                  {{ isBusy(folder.id) ? '⏳' : '🔄' }}
+                  <AppIcon name="refresh" :size="12" :class="{ 'is-spinning': isBusy(folder.id) }" />
                 </button>
                 <button
                   type="button"
@@ -822,7 +825,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.folderTags.title"
                   @click="emit('openFolderTags', folder)"
                 >
-                  🏷️
+                  <AppIcon name="tag" :size="12" />
                 </button>
                 <button
                   type="button"
@@ -831,7 +834,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                   :aria-label="t.nav.remove"
                   @click="removeFolder(folder, $event)"
                 >
-                  ✕
+                  <AppIcon name="close" :size="12" />
                 </button>
               </div>
             </li>
@@ -895,7 +898,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               :title="smartFolderErrors?.[smartFolder.id] ? t.nav.smartFolderInvalid : smartFolder.query"
               @click="emit('selectNav', { type: 'smart_folder', smartFolder })"
             >
-              <span class="item-icon" aria-hidden="true">{{ smartFolderErrors?.[smartFolder.id] ? '⚠️' : '⌕' }}</span>
+              <span class="item-icon" aria-hidden="true"><AppIcon :name="smartFolderErrors?.[smartFolder.id] ? 'alert' : 'filter'" :size="13" /></span>
               <span class="item-label truncate">{{ smartFolder.name }}</span>
               <span
                 v-if="!smartFolderErrors?.[smartFolder.id] && smartFolderCounts?.[smartFolder.id] !== undefined"
@@ -910,14 +913,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
                 :title="t.nav.editSmartFolder"
                 :aria-label="t.nav.editSmartFolder"
                 @click="emit('editSmartFolder', smartFolder)"
-              >✎</button>
+              ><AppIcon name="edit" :size="12" /></button>
               <button
                 type="button"
                 class="icon-btn remove-btn"
                 :title="t.nav.deleteSmartFolder"
                 :aria-label="t.nav.deleteSmartFolder"
                 @click="emit('deleteSmartFolder', smartFolder)"
-              >✕</button>
+              ><AppIcon name="close" :size="12" /></button>
             </div>
           </li>
           <li v-if="!smartFolders || smartFolders.length === 0" class="empty-hint">
@@ -959,7 +962,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               :aria-label="album.name + (albumCounts?.[album.id] !== undefined ? ` (${albumCounts[album.id]})` : '')"
               @click="emit('selectNav', { type: 'album', album })"
             >
-              <span class="item-icon" aria-hidden="true">🗂️</span>
+              <span class="item-icon" aria-hidden="true"><AppIcon name="album" :size="13" /></span>
               <span class="item-label truncate">{{ album.name }}</span>
               <span class="item-badge" aria-hidden="true">{{ albumCounts?.[album.id] ?? 0 }}</span>
             </button>
@@ -1013,7 +1016,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               :aria-label="t.nav.clearTagFilter"
               @click="clearTagFilter"
             >
-              ✕
+              <AppIcon name="close" :size="11" />
             </button>
           </div>
         </div>
@@ -1035,7 +1038,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
             <span
               class="tag-dot"
               aria-hidden="true"
-              :style="{ backgroundColor: tag.color || '#8b5cf6' }"
+              :style="{ backgroundColor: tag.color || DEFAULT_TAG_COLOR }"
             ></span>
             <span class="tag-name">{{ tag.name }}</span>
             <span v-if="tagCounts?.[tag.id]" class="tag-count" aria-hidden="true">{{ tagCounts[tag.id] }}</span>
@@ -1118,18 +1121,19 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   max-width: var(--sidebar-width, 220px);
   flex-shrink: 0;
   height: 100%;
-  background: var(--color-bg-primary);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--om-bg-inset);
+  border-right: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
   user-select: none;
   overflow: hidden;
-  --nav-inset: 12px;
-  --nav-radius: 6px;
-  --nav-row-height: 36px;
-  --nav-font-size: 14px;
-  --nav-icon-size: 13px;
-  --nav-control-size: 28px;
+  --nav-inset: var(--om-space-5);
+  --nav-radius: var(--om-radius-sm);
+  /* 28 px is the nav row from the layout spec; it is not a spacing step. */
+  --nav-row-height: 28px;
+  --nav-font-size: var(--om-fs-body-2);
+  --nav-icon-size: 15px;
+  --nav-control-size: 22px;
 }
 
 .sidebar-scrollable {
@@ -1146,8 +1150,8 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   width: 4px;
 }
 .sidebar-scrollable::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
+  background: var(--om-line-strong);
+  border-radius: var(--om-radius-sm);
 }
 
 .nav-group {
@@ -1164,19 +1168,21 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   min-height: 32px;
 }
 
+/* The product's one uppercase register: overline, 10/14, +0.1 em. */
 .group-title {
-  font-size: 12px;
-  font-weight: 700;
+  font-family: var(--om-font-sans);
+  font-size: 10px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  line-height: 18px;
+  letter-spacing: 0.1em;
+  color: var(--om-text-muted);
+  line-height: 14px;
 }
 
 .group-action-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   width: var(--nav-control-size);
   height: var(--nav-control-size);
   border-radius: var(--nav-radius);
@@ -1184,12 +1190,13 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .group-action-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
 .nav-list {
@@ -1204,7 +1211,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .folder-row-container {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--om-space-1);
   width: 100%;
   border-radius: var(--nav-radius);
   position: relative;
@@ -1216,13 +1223,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--om-space-4);
+  padding: 0 var(--om-space-4);
   border-radius: var(--nav-radius);
   font-size: var(--nav-font-size);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  transition: background-color 0.12s, color 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
   background: transparent;
   border: none;
   text-align: left;
@@ -1245,7 +1253,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .folder-item-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: -1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1256,16 +1264,19 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   width: 100%;
 }
 
+/* 28 px rows; the active row carries a 2 px action bar on its leading edge, so
+ * the current location never depends on colour alone (UI-3). */
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--om-space-4);
+  padding: 0 var(--om-space-4);
   border-radius: var(--nav-radius);
   font-size: var(--nav-font-size);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  transition: background-color 0.12s, color 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
   position: relative;
   background: transparent;
   border: none;
@@ -1278,18 +1289,31 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .nav-item:hover {
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
 }
 
-.nav-item.active {
-  background: var(--color-bg-active);
-  color: var(--color-text-primary);
-  font-weight: 600;
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  background: var(--om-bg-hover);
+  color: var(--om-text-primary);
+  font-weight: 500;
+}
+
+.nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: var(--om-space-1);
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  transform: translateY(-50%);
+  border-radius: var(--om-radius-full);
+  background: var(--om-signal-action);
 }
 
 .nav-item:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: -1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1299,19 +1323,19 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  color: #94a3b8;
+  width: 15px;
+  color: var(--om-text-muted);
   font-size: var(--nav-icon-size);
   flex-shrink: 0;
 }
 
 .nav-item.active .item-icon,
 .folder-item-btn.active .item-icon {
-  color: #a855f7;
+  color: var(--om-signal-action);
 }
 
 .item-icon.star-icon {
-  color: #fbbf24;
+  color: var(--om-signal-value);
 }
 
 .item-icon :deep(svg) {
@@ -1329,19 +1353,22 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   white-space: nowrap;
 }
 
+/* Counts are mono facts, muted, tabular (UI-10, UI-11). */
 .item-badge {
-  font-size: 0.7rem;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #64748b;
+  font-family: var(--om-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 var(--om-space-1);
+  border-radius: var(--om-radius-xs);
+  background: transparent;
+  color: var(--om-text-muted);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .nav-item.active .item-badge,
 .folder-item-btn.active .item-badge {
-  background: rgba(168, 85, 247, 0.2);
-  color: #e9d5ff;
+  color: var(--om-text-secondary);
 }
 
 .folder-actions {
@@ -1351,7 +1378,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   position: absolute;
   right: 4px;
   background: var(--color-bg-primary);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding-left: 4px;
 }
 
@@ -1376,7 +1403,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .tree-arrow-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: 0.65rem;
   width: var(--nav-control-size);
   height: var(--nav-control-size);
@@ -1386,27 +1413,27 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   justify-content: center;
   cursor: pointer;
   border-radius: var(--nav-radius);
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   flex-shrink: 0;
 }
 
 .tree-arrow-btn:hover {
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--om-text-primary);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .tree-arrow-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--om-text-primary);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .group-action-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  color: var(--om-text-primary);
 }
 
 .tree-loading-dot {
@@ -1431,7 +1458,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 .icon-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   cursor: pointer;
   padding: 2px;
   border-radius: var(--nav-radius);
@@ -1449,7 +1476,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .icon-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -1467,8 +1494,8 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
-  background: var(--color-bg-secondary, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+  background: var(--color-bg-secondary, color-mix(in srgb, var(--om-text-primary) 4%, transparent));
+  border: 1px solid var(--color-border, color-mix(in srgb, var(--om-text-primary) 8%, transparent));
   border-radius: var(--nav-radius);
   padding: 8px;
   transition: border-color 0.12s, box-shadow 0.12s;
@@ -1476,15 +1503,15 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-search-input-wrapper:focus-within {
-  border-color: var(--color-accent, #6366f1);
-  box-shadow: 0 0 0 1px var(--color-accent, #6366f1);
+  border-color: var(--om-line-focus);
+  box-shadow: 0 0 0 1px var(--om-line-focus);
 }
 
 .tag-search-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: var(--om-text-muted);
   flex-shrink: 0;
 }
 
@@ -1494,7 +1521,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--color-text-primary, #f1f5f9);
+  color: var(--om-text-primary);
   font-size: 13px;
   font-family: inherit;
   padding: 0;
@@ -1503,14 +1530,14 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-search-input::placeholder {
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: inherit;
 }
 
 .tag-search-clear-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--om-text-muted);
   font-size: 0.68rem;
   width: var(--nav-control-size);
   height: var(--nav-control-size);
@@ -1521,22 +1548,22 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tag-search-clear-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  color: var(--om-text-primary);
 }
 
 .tag-search-clear-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .no-match-hint {
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .tags-container {
@@ -1556,7 +1583,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-size: 13px;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
   border: 1px solid transparent;
   font-family: inherit;
   min-height: 32px;
@@ -1569,13 +1596,13 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 }
 
 .tag-chip-eagle.active {
-  background: rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
+  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  color: var(--om-content-cyan-on-dark);
   font-weight: 600;
 }
 
 .tag-chip-eagle:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
   background: var(--color-bg-active);
   color: var(--color-text-primary);
@@ -1595,19 +1622,20 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
 .empty-hint {
   font-size: 0.74rem;
-  color: #475569;
+  color: var(--om-text-muted);
   padding: 4px 8px;
   margin: 0;
   font-style: italic;
 }
 
+/* The footer is part of the panel, not the window frame, so it follows the
+ * panel depth and only a hairline separates it. */
 .sidebar-footer {
-  padding: 12px var(--nav-inset);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background: var(--color-bg-app);
+  padding: var(--om-space-5) var(--nav-inset);
+  border-top: 1px solid var(--om-line-rule);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--om-space-4);
 }
 
 .footer-tools {
@@ -1621,27 +1649,27 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   align-items: center;
   gap: 8px;
   padding: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--om-text-primary) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 5%, transparent);
   border-radius: var(--nav-radius);
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   font-size: 13px;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
   min-height: 36px;
   line-height: 20px;
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.07);
-  color: #f1f5f9;
+  background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
+  color: var(--om-text-primary);
 }
 
 .tool-btn:focus-visible {
-  outline: 2px solid var(--color-accent, #6366f1);
+  outline: 2px solid var(--om-line-focus);
   outline-offset: 1px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #f1f5f9;
+  background: color-mix(in srgb, var(--om-text-primary) 7%, transparent);
+  color: var(--om-text-primary);
 }
 
 .tool-icon {

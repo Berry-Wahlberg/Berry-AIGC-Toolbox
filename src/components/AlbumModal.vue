@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { Album } from "../types";
 
 const props = defineProps<{
@@ -137,7 +138,7 @@ function startEditing(album: Album) {
           aria-label="Close"
           @click="emit('update:open', false)"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
@@ -187,7 +188,7 @@ function startEditing(album: Album) {
 
         <div v-else class="header-action">
           <button type="button" class="btn-create" @click="isCreating = true">
-            + {{ t.nav.newAlbum }}
+            <AppIcon name="plus" :size="13" /> {{ t.nav.newAlbum }}
           </button>
         </div>
 
@@ -218,7 +219,7 @@ function startEditing(album: Album) {
                   Save
                 </button>
                 <button type="button" class="btn-cancel-mini" @click="editingAlbumId = null">
-                  ✕
+                  <AppIcon name="close" :size="12" />
                 </button>
               </div>
               <template v-else>
@@ -241,7 +242,7 @@ function startEditing(album: Album) {
                 title="Rename Album"
                 @click="startEditing(album)"
               >
-                ✎
+                <AppIcon name="edit" :size="13" />
               </button>
               <button
                 type="button"
@@ -249,11 +250,11 @@ function startEditing(album: Album) {
                 title="Delete Album"
                 @click="onDeleteAlbum(album.id)"
               >
-                🗑
+                <AppIcon name="trash" :size="13" />
               </button>
             </div>
             <div v-else class="album-select-arrow">
-              →
+              <AppIcon name="arrowRight" :size="14" />
             </div>
           </div>
         </div>
@@ -266,7 +267,7 @@ function startEditing(album: Album) {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   z-index: 200;
   display: flex;
@@ -275,29 +276,18 @@ function startEditing(album: Album) {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
+  background: var(--om-bg-raised);
   color: var(--color-text-primary);
   width: 90%;
   max-width: 480px;
   max-height: 80vh;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  border-radius: var(--om-radius-lg);
+  border: 1px solid var(--om-line-rule);
+  box-shadow: 0 16px 40px var(--om-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: zoomIn 0.15s ease-out;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  animation: omera-dialog-enter var(--om-dur-overlay) var(--om-ease-enter);
 }
 
 .modal-header {
@@ -305,7 +295,7 @@ function startEditing(album: Album) {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.2rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .modal-header h2 {
@@ -321,19 +311,19 @@ function startEditing(album: Album) {
   font-size: 1.1em;
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .btn-close:hover {
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
   padding: 0.5rem 1rem;
   font-size: 0.85em;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .modal-body {
@@ -350,26 +340,30 @@ function startEditing(album: Album) {
 }
 
 .btn-create {
-  background: #2f6fed;
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  background: var(--om-signal-action);
+  color: var(--om-signal-on-action);
   border: none;
-  border-radius: 6px;
-  padding: 0.4rem 0.85rem;
+  border-radius: var(--om-radius-sm);
+  height: var(--om-control-height, 30px);
+  padding: 0 var(--om-space-5);
   font: inherit;
-  font-size: 0.85em;
-  font-weight: 500;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-create:hover {
-  opacity: 0.9;
+  background: color-mix(in srgb, var(--om-signal-action) 88%, var(--om-content-ink));
 }
 
 .create-form {
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 8px;
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
   padding: 0.8rem 1rem;
   display: flex;
   flex-direction: column;
@@ -390,16 +384,16 @@ function startEditing(album: Album) {
 
 .form-group label {
   font-size: 0.78em;
-  color: #888;
+  color: var(--om-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .form-group input {
   padding: 0.45rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-line-strong);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.88em;
@@ -407,7 +401,7 @@ function startEditing(album: Album) {
 
 @media (prefers-color-scheme: light) {
   .form-group input {
-    background: #fff;
+    background: var(--om-paper-50);
   }
 }
 
@@ -421,7 +415,7 @@ function startEditing(album: Album) {
 .btn-cancel,
 .btn-primary {
   padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font: inherit;
   font-size: 0.82em;
   cursor: pointer;
@@ -429,13 +423,13 @@ function startEditing(album: Album) {
 
 .btn-cancel {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid var(--om-line-strong);
   color: inherit;
 }
 
 .btn-primary {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
   font-weight: 500;
 }
@@ -456,10 +450,10 @@ function startEditing(album: Album) {
   align-items: center;
   justify-content: space-between;
   padding: 0.65rem 0.9rem;
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.15);
-  border-radius: 8px;
-  transition: all 0.15s ease;
+  background: var(--om-line-rule);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .album-item.selectable {
@@ -467,8 +461,8 @@ function startEditing(album: Album) {
 }
 
 .album-item.selectable:hover {
-  border-color: #2f6fed;
-  background: rgba(47, 111, 237, 0.1);
+  border-color: var(--om-signal-action);
+  background: color-mix(in srgb, var(--om-signal-action) 10%, transparent);
 }
 
 .album-info {
@@ -489,21 +483,21 @@ function startEditing(album: Album) {
 
 .album-count {
   font-size: 0.76em;
-  background: rgba(128, 128, 128, 0.2);
+  background: var(--om-line-rule);
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  color: #aaa;
+  border-radius: var(--om-radius-full);
+  color: var(--om-text-secondary);
 }
 
 @media (prefers-color-scheme: light) {
   .album-count {
-    color: #666;
+    color: var(--om-text-muted);
   }
 }
 
 .album-desc {
   font-size: 0.8em;
-  color: #888;
+  color: var(--om-text-muted);
   margin-top: 0.15rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -519,26 +513,26 @@ function startEditing(album: Album) {
 .op-btn {
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.95em;
   cursor: pointer;
   padding: 0.25rem 0.45rem;
-  border-radius: 4px;
-  transition: all 0.15s ease;
+  border-radius: var(--om-radius-sm);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .op-btn:hover {
-  color: #2f6fed;
-  background: rgba(47, 111, 237, 0.15);
+  color: var(--om-content-cyan-on-dark);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
 }
 
 .op-btn.delete-btn:hover {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.15);
+  color: var(--om-status-danger);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
 }
 
 .album-select-arrow {
-  color: #2f6fed;
+  color: var(--om-content-cyan-on-dark);
   font-weight: bold;
   font-size: 1.2em;
   padding-left: 0.5rem;
@@ -553,19 +547,19 @@ function startEditing(album: Album) {
 .edit-input {
   flex: 1;
   padding: 0.3rem 0.5rem;
-  border-radius: 4px;
-  border: 1px solid #2f6fed;
-  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid var(--om-signal-action);
+  background: var(--om-shadow);
   color: inherit;
   font: inherit;
   font-size: 0.88em;
 }
 
 .btn-save {
-  background: #2f6fed;
-  color: #fff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 0.3rem 0.6rem;
   font-size: 0.8em;
   cursor: pointer;
@@ -574,7 +568,7 @@ function startEditing(album: Album) {
 .btn-cancel-mini {
   background: transparent;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.85em;
   cursor: pointer;
 }
@@ -582,8 +576,19 @@ function startEditing(album: Album) {
 .album-empty,
 .album-loading {
   text-align: center;
-  color: #888;
+  color: var(--om-text-muted);
   font-size: 0.88em;
   padding: 1.5rem 0;
+}
+@keyframes omera-dialog-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes omera-dialog-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 </style>

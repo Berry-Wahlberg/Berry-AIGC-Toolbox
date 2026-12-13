@@ -2,6 +2,7 @@
 import { ref, computed, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type {
   Folder,
   Album,
@@ -175,23 +176,23 @@ async function handleStartImport() {
       <!-- Modal Header -->
       <div class="modal-header">
         <div class="header-titles">
-          <h3 class="modal-title">📥 {{ t.importModal.title }}</h3>
+          <h3 class="modal-title"><AppIcon name="download" :size="16" /> {{ t.importModal.title }}</h3>
           <p class="modal-subtitle">
             {{ t.importModal.itemsCount.replace('{count}', String(filePaths.length)) }}
           </p>
         </div>
-        <button type="button" class="close-btn" :disabled="importing" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" :disabled="importing" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Error Alert -->
       <div v-if="error" class="alert-box error">
-        <span>⚠️ {{ error }}</span>
+        <AppIcon name="alert" :size="14" /><span>{{ error }}</span>
       </div>
 
       <!-- Success Banner -->
       <div v-if="successCount !== null" class="summary-box success">
         <div class="summary-header">
-          <span class="summary-icon">✅</span>
+          <AppIcon class="summary-icon" name="check" :size="16" />
           <span class="summary-text">
             {{ t.importModal.importSuccess.replace('{count}', String(successCount)) }}
           </span>
@@ -202,7 +203,7 @@ async function handleStartImport() {
       <div class="modal-body">
         <!-- 0. Quick Preset Selector (T4) -->
         <div class="section-card">
-          <h4 class="section-title">⚡ {{ t.importModal.presetsTitle }}</h4>
+          <h4 class="section-title"><AppIcon name="sparkles" :size="14" /> {{ t.importModal.presetsTitle }}</h4>
           <div class="form-group">
             <select
               :value="selectedPreset"
@@ -221,7 +222,7 @@ async function handleStartImport() {
 
         <!-- 1. Destination Managed Vault & Album -->
         <div class="section-card">
-          <h4 class="section-title">📦 {{ t.importModal.targetVault }}</h4>
+          <h4 class="section-title"><AppIcon name="box" :size="14" /> {{ t.importModal.targetVault }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.targetVault }}</label>
@@ -230,7 +231,7 @@ async function handleStartImport() {
                   {{ t.importModal.selectManagedVault }}
                 </option>
                 <option v-for="folder in managedFolders" :key="folder.id" :value="folder.id">
-                  📦 {{ getFolderName(folder.path) }}
+{{ getFolderName(folder.path) }}
                 </option>
               </select>
             </div>
@@ -240,7 +241,7 @@ async function handleStartImport() {
               <select v-model="targetAlbumId" class="form-select" :disabled="importing || successCount !== null">
                 <option :value="null">{{ t.importModal.noAlbum }}</option>
                 <option v-for="album in albums" :key="album.id" :value="album.id">
-                  🗂️ {{ album.name }}
+{{ album.name }}
                 </option>
               </select>
             </div>
@@ -249,7 +250,7 @@ async function handleStartImport() {
 
         <!-- 2. Transcoding & Compression -->
         <div class="section-card">
-          <h4 class="section-title">🎨 {{ t.importModal.transcodeSection }}</h4>
+          <h4 class="section-title"><AppIcon name="image" :size="14" /> {{ t.importModal.transcodeSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.format }}</label>
@@ -281,7 +282,7 @@ async function handleStartImport() {
             <div v-else-if="format === 'webp'" class="form-group">
               <label class="form-label">{{ t.importModal.quality }}</label>
               <div class="lossless-badge">
-                <span>🛡️ {{ t.exportModal.losslessWebpNote }}</span>
+                <AppIcon name="shield" :size="13" /><span>{{ t.exportModal.losslessWebpNote }}</span>
               </div>
             </div>
           </div>
@@ -289,7 +290,7 @@ async function handleStartImport() {
 
         <!-- 3. Resolution Constraint & Scaling (T4) -->
         <div class="section-card">
-          <h4 class="section-title">📐 {{ t.importModal.dimensionSection }}</h4>
+          <h4 class="section-title"><AppIcon name="frame" :size="14" /> {{ t.importModal.dimensionSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.maxEdge }}</label>
@@ -349,7 +350,7 @@ async function handleStartImport() {
 
         <!-- 4. Target File Size Limit (T4) -->
         <div class="section-card">
-          <h4 class="section-title">🎯 {{ t.importModal.targetSize }}</h4>
+          <h4 class="section-title"><AppIcon name="target" :size="14" /> {{ t.importModal.targetSize }}</h4>
           <div class="form-group">
             <input
               v-model.number="targetSizeKb"
@@ -369,7 +370,7 @@ async function handleStartImport() {
 
         <!-- 4. Policies (Metadata & Collision) -->
         <div class="section-card">
-          <h4 class="section-title">🛡️ {{ t.importModal.metadataPolicy }} & {{ t.importModal.collisionPolicy }}</h4>
+          <h4 class="section-title"><AppIcon name="shield" :size="14" /> {{ t.importModal.metadataPolicy }} & {{ t.importModal.collisionPolicy }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.importModal.metadataPolicy }}</label>
@@ -391,14 +392,14 @@ async function handleStartImport() {
 
           <!-- Source Safety Guarantee Note -->
           <div class="safety-notice">
-            <span>🔒 {{ t.importModal.sourceSafetyNotice }}</span>
+            <AppIcon name="lock" :size="13" /><span>{{ t.importModal.sourceSafetyNotice }}</span>
           </div>
         </div>
 
         <!-- Progress Spinner / State -->
         <div v-if="importing" class="progress-section">
           <div class="progress-info">
-            <span class="progress-status">⏳ {{ t.importModal.importing }}</span>
+            <span class="progress-status"><AppIcon name="refresh" :size="13" class="is-spinning" /> {{ t.importModal.importing }}</span>
           </div>
           <div class="progress-track indeterminate">
             <div class="progress-fill-indeterminate"></div>
@@ -426,7 +427,8 @@ async function handleStartImport() {
             :disabled="!targetFolderId || importing || filePaths.length === 0"
             @click="handleStartImport"
           >
-            {{ importing ? '⏳ ...' : '🚀 ' + t.importModal.startImport }}
+            <template v-if="importing"><AppIcon name="refresh" :size="14" class="is-spinning" /> ...</template>
+            <template v-else>{{ t.importModal.startImport }}</template>
           </button>
         </div>
       </div>
@@ -438,7 +440,7 @@ async function handleStartImport() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -448,15 +450,15 @@ async function handleStartImport() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 620px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -489,7 +491,7 @@ async function handleStartImport() {
   font-size: 1.1rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 .close-btn:hover:not(:disabled) {
   background: var(--color-bg-hover);
@@ -497,28 +499,31 @@ async function handleStartImport() {
 }
 
 .alert-box {
-  margin: 1rem 1.5rem 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
+  margin: var(--om-space-6) var(--om-space-8) 0 var(--om-space-8);
+  padding: var(--om-space-5) var(--om-space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  border-radius: var(--om-radius-sm);
+  font-size: var(--om-fs-body-2);
 }
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
+  color: var(--om-status-danger);
 }
 
 .summary-box {
   margin: 1rem 1.5rem 0 1.5rem;
   padding: 0.85rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
 .summary-box.success {
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
 }
 
 .summary-header {
@@ -527,7 +532,7 @@ async function handleStartImport() {
   gap: 0.6rem;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #6ee7b7;
+  color: var(--om-status-success);
 }
 
 .modal-body {
@@ -539,9 +544,9 @@ async function handleStartImport() {
 }
 
 .section-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--om-text-primary) 2%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 7%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -550,9 +555,14 @@ async function handleStartImport() {
 
 .section-title {
   margin: 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  color: var(--om-text-secondary);
 }
 
 .grid-2-cols {
@@ -576,33 +586,33 @@ async function handleStartImport() {
 .form-label {
   font-size: 0.82rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .value-badge {
   font-size: 0.78rem;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-weight: 600;
 }
 
 .form-select,
 .form-input {
-  background: #121317;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 0.7rem;
-  color: #f8fafc;
+  color: var(--om-text-primary);
   font-size: 0.85rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .form-select:focus,
 .form-input:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .form-range {
-  accent-color: #6366f1;
+  accent-color: var(--om-content-cyan-on-dark);
   height: 6px;
   cursor: pointer;
 }
@@ -611,18 +621,18 @@ async function handleStartImport() {
   display: flex;
   align-items: center;
   height: 36px;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
   font-size: 0.82rem;
   font-weight: 500;
 }
 
 .safety-notice {
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 6px;
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 0.6rem 0.8rem;
   font-size: 0.76rem;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
   line-height: 1.4;
 }
 
@@ -630,9 +640,9 @@ async function handleStartImport() {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 6px;
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 0.75rem 0.9rem;
 }
 
@@ -641,13 +651,13 @@ async function handleStartImport() {
   justify-content: space-between;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #c7d2fe;
+  color: var(--om-content-cyan-on-dark);
 }
 
 .progress-track.indeterminate {
   height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  border-radius: var(--om-radius-xs);
   overflow: hidden;
   position: relative;
 }
@@ -657,7 +667,7 @@ async function handleStartImport() {
   top: 0;
   left: 0;
   bottom: 0;
-  background: #6366f1;
+  background: var(--om-signal-action);
   width: 40%;
   animation: indeterminate 1.5s infinite ease-in-out;
 }
@@ -689,7 +699,7 @@ async function handleStartImport() {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   cursor: pointer;
@@ -700,10 +710,10 @@ async function handleStartImport() {
 }
 
 .btn-primary {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
-  color: #ffffff;
-  border-radius: 6px;
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
+  color: var(--color-on-accent);
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1.15rem;
   font-size: 0.85rem;
   font-weight: 500;
@@ -711,7 +721,7 @@ async function handleStartImport() {
   transition: background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--om-signal-action);
 }
 .btn-primary:disabled {
   opacity: 0.5;

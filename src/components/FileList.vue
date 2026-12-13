@@ -22,6 +22,7 @@ import {
   invalidateThumbnail,
 } from "../utils/thumbnail";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { hasActiveDialog, isEditableTarget } from "../utils/dialog";
 import { useGalleryNavigation } from "../utils/gallery-navigation";
 import {
@@ -444,7 +445,7 @@ onUnmounted(() => {
               @keydown.space.prevent="onHeaderSort('path')"
             >
               <span>{{ t.sort.name }}</span>
-              <span v-if="sortField === 'path'" class="sort-indicator">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+              <AppIcon v-if="sortField === 'path'" class="sort-indicator" :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="12" />
             </th>
             <th v-if="showColumn('container')" role="columnheader">{{ t.preview.container }}</th>
             <th
@@ -458,7 +459,7 @@ onUnmounted(() => {
               @keydown.space.prevent="onHeaderSort('size_bytes')"
             >
               <span>{{ t.sort.size }}</span>
-              <span v-if="sortField === 'size_bytes'" class="sort-indicator">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+              <AppIcon v-if="sortField === 'size_bytes'" class="sort-indicator" :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="12" />
             </th>
             <th
               v-if="showColumn('modified')"
@@ -471,7 +472,7 @@ onUnmounted(() => {
               @keydown.space.prevent="onHeaderSort('modified_at')"
             >
               <span>{{ t.sort.modified }}</span>
-              <span v-if="sortField === 'modified_at'" class="sort-indicator">{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
+              <AppIcon v-if="sortField === 'modified_at'" class="sort-indicator" :name="sortDirection === 'desc' ? 'arrowDown' : 'arrowUp'" :size="12" />
             </th>
             <th v-if="showColumn('platform')" role="columnheader">{{ t.preview.platform }}</th>
             <th v-if="showColumn('prompt')" role="columnheader">{{ t.preview.prompt }}</th>
@@ -535,7 +536,7 @@ onUnmounted(() => {
                     :aria-label="t.preview.retryThumbnail"
                     @click.stop="retryImage(file)"
                   >
-                    ↻
+                    <AppIcon name="refresh" :size="12" />
                   </button>
                 </div>
                 <div
@@ -570,7 +571,7 @@ onUnmounted(() => {
                   :aria-label="t.preview.clickToReveal"
                   @click.stop="toggleNsfwReveal(file.path)"
                 >
-                  <span class="table-nsfw-badge" aria-hidden="true">🔞</span>
+                  <span class="table-nsfw-badge" aria-hidden="true"><AppIcon name="shield" :size="14" /></span>
                 </button>
 
                 <!-- Sensitive content re-mask button (when revealed) -->
@@ -582,7 +583,7 @@ onUnmounted(() => {
                   :aria-label="t.preview.remaskContent"
                   @click.stop="toggleNsfwReveal(file.path)"
                 >
-                  <span class="table-remask-icon" aria-hidden="true">🔒</span>
+                  <span class="table-remask-icon" aria-hidden="true"><AppIcon name="lock" :size="13" /></span>
                 </button>
               </div>
             </td>
@@ -597,7 +598,7 @@ onUnmounted(() => {
                 @click.stop="emit('toggleStackExpand', file.stack_id!)"
                 @dblclick.stop
               >
-                <span aria-hidden="true">{{ expandedStacks?.has(file.stack_id!) ? '▾' : '▸' }} {{ stackMap?.[file.stack_id!]?.count }}</span>
+                <span aria-hidden="true"><AppIcon :name="expandedStacks?.has(file.stack_id!) ? 'chevronDown' : 'chevronRight'" :size="11" /> {{ stackMap?.[file.stack_id!]?.count }}</span>
               </button>
               {{ getFileName(file.path) }}
             </td>
@@ -663,7 +664,7 @@ onUnmounted(() => {
   padding: 6px 16px;
   font-size: 0.85rem;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
   border: 1px solid var(--border-color);
@@ -680,20 +681,22 @@ onUnmounted(() => {
 .column-menu { position: relative; font-size: 0.82em; }
 .column-menu summary { cursor: pointer; padding: 4px 8px; }
 .column-panel { position: absolute; right: 0; top: 100%; z-index: 20; width: min(320px, calc(100vw - 40px));
-  padding: 12px; background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: 6px; }
+  padding: 12px; background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: var(--om-radius-sm); }
 .column-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .column-option label { min-width: 0; }
 .column-option input[type="number"] { width: 72px; background: var(--color-bg-secondary); color: var(--color-text-primary); }
 .column-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
 .table-stack-btn {
-  margin-right: 6px;
-  padding: 2px 5px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  color: var(--color-text-primary);
-  background: var(--color-bg-secondary);
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
+  margin-right: var(--om-space-3);
+  padding: 0 var(--om-space-2);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
+  color: var(--om-text-primary);
+  background: var(--om-bg-raised);
 }
 .table-stack-btn:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -759,9 +762,8 @@ onUnmounted(() => {
 }
 
 .sort-indicator {
-  margin-left: 4px;
-  color: var(--color-primary);
-  font-weight: 700;
+  margin-left: var(--om-space-1);
+  color: var(--om-signal-action);
 }
 
 .spacer-row {
@@ -782,7 +784,7 @@ onUnmounted(() => {
   width: max-content;
   margin: 0 auto;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   background: color-mix(in srgb, var(--color-bg-tertiary) 88%, transparent);
   color: var(--color-text-secondary);
   font-size: 0.72rem;
@@ -811,15 +813,15 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .thumb {
   width: 36px;
   height: 36px;
   object-fit: cover;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.1);
+  border-radius: var(--om-radius-sm);
+  background: var(--om-shadow);
   display: block;
 }
 
@@ -835,25 +837,26 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--om-scrim);
   border: none;
   padding: 0;
   cursor: pointer;
   z-index: 2;
   transition: background var(--transition-fast, 0.15s ease);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .table-nsfw-overlay:hover,
 .table-nsfw-overlay:focus-visible {
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   outline: 2px solid var(--color-primary);
   outline-offset: -2px;
 }
 
 .table-nsfw-badge {
-  font-size: 1.15rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-value);
   user-select: none;
 }
 
@@ -863,10 +866,10 @@ onUnmounted(() => {
   right: 1px;
   width: 18px;
   height: 18px;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #fff;
+  border-radius: var(--om-radius-xs);
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 35%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.65rem;
   display: flex;
   align-items: center;
@@ -886,19 +889,19 @@ onUnmounted(() => {
 
 .table-nsfw-remask-btn:hover,
 .table-nsfw-remask-btn:focus-visible {
-  background: rgba(220, 38, 38, 0.9);
-  border-color: rgba(255, 255, 255, 0.8);
+  background: color-mix(in srgb, var(--om-status-danger) 90%, transparent);
+  border-color: color-mix(in srgb, var(--om-text-primary) 80%, transparent);
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 
 .table-remask-icon {
-  font-size: 0.65rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
 }
 
 .thumb-video {
-  background: #000;
+  background: var(--om-bg-inset);
   pointer-events: none;
 }
 
@@ -910,32 +913,32 @@ onUnmounted(() => {
   justify-content: center;
   font-size: 0.7em;
   font-weight: 600;
-  color: #999;
-  background: rgba(0, 0, 0, 0.04);
-  border-radius: 4px;
+  color: var(--om-text-muted);
+  background: var(--om-shadow);
+  border-radius: var(--om-radius-sm);
 }
 
 .thumb-failed {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px dashed rgba(239, 68, 68, 0.4);
+  background: color-mix(in srgb, var(--om-status-danger) 12%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--om-status-danger) 40%, transparent);
 }
 
 .table-retry-btn {
   width: 22px;
   height: 22px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-scrim);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
+  color: var(--color-on-accent);
   font-size: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard), border-color var(--om-dur-base) var(--om-ease-standard);
 }
 
 .table-retry-btn:hover {
@@ -946,9 +949,9 @@ onUnmounted(() => {
 .thumb-pending {
   background: linear-gradient(
     110deg,
-    rgba(255, 255, 255, 0.02) 25%,
-    rgba(255, 255, 255, 0.1) 45%,
-    rgba(255, 255, 255, 0.02) 65%
+    color-mix(in srgb, var(--om-text-primary) 2%, transparent) 25%,
+    color-mix(in srgb, var(--om-text-primary) 10%, transparent) 45%,
+    color-mix(in srgb, var(--om-text-primary) 2%, transparent) 65%
   );
   background-size: 220% 100%;
   animation: table-thumbnail-queue-pulse 1.2s ease-in-out infinite;
@@ -962,7 +965,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .thumb-pending {
     animation: none;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
   }
   .thumb.nsfw-blurred,
   .table-nsfw-overlay,
@@ -980,7 +983,7 @@ onUnmounted(() => {
 
 .date {
   font-size: 0.85em;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .prompt {
@@ -997,15 +1000,15 @@ onUnmounted(() => {
 .format {
   display: inline-block;
   padding: 0.05rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   font-size: 0.75em;
   font-weight: 600;
-  background: rgba(47, 111, 237, 0.15);
-  color: #2f6fed;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--om-content-cyan-on-dark);
 }
 
 .none {
-  color: #999;
+  color: var(--om-text-muted);
 }
 
 tbody tr.data-row {
@@ -1014,15 +1017,15 @@ tbody tr.data-row {
 }
 
 tbody tr.data-row:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
 }
 
 tbody tr.row-selected {
-  background: rgba(47, 111, 237, 0.18) !important;
+  background: color-mix(in srgb, var(--om-signal-action) 18%, transparent) !important;
 }
 
 tbody tr.row-multi-selected {
-  background: rgba(47, 111, 237, 0.08);
+  background: color-mix(in srgb, var(--om-signal-action) 8%, transparent);
 }
 
 .th-checkbox,
@@ -1035,6 +1038,6 @@ tbody tr.row-multi-selected {
 .th-checkbox input,
 .td-checkbox input {
   cursor: pointer;
-  accent-color: #2f6fed;
+  accent-color: var(--om-content-cyan-on-dark);
 }
 </style>

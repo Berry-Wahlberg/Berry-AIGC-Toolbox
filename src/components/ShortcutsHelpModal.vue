@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { computed } from "vue";
 
 defineProps<{
@@ -35,7 +36,7 @@ const shortcuts = computed(() => [
           <span class="header-icon">⌨️</span>
           <h2>{{ t.shortcutsModal.title }}</h2>
         </div>
-        <button class="close-btn" @click="emit('close')" :title="t.shortcutsModal.close">✕</button>
+        <button class="close-btn" @click="emit('close')" :title="t.shortcutsModal.close"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <div class="modal-body">
@@ -70,7 +71,7 @@ const shortcuts = computed(() => [
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -79,15 +80,15 @@ const shortcuts = computed(() => [
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 580px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px var(--om-shadow);
   color: var(--color-text-primary);
 }
 
@@ -96,7 +97,7 @@ const shortcuts = computed(() => [
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .header-left {
@@ -116,13 +117,16 @@ const shortcuts = computed(() => [
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.2rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -145,14 +149,14 @@ const shortcuts = computed(() => [
   padding: 8px 12px;
   font-size: 0.8rem;
   color: var(--color-text-secondary);
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .shortcuts-table td {
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
+  border-bottom: 1px solid var(--border-color, color-mix(in srgb, var(--om-text-primary) 5%, transparent));
   font-size: 0.88rem;
 }
 
@@ -165,13 +169,13 @@ const shortcuts = computed(() => [
   display: inline-block;
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 2px 8px;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #60a5fa;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: var(--om-content-cyan-on-dark);
+  box-shadow: 0 1px 2px var(--om-shadow);
 }
 
 .desc-cell {
@@ -182,16 +186,16 @@ const shortcuts = computed(() => [
   display: flex;
   justify-content: flex-end;
   padding: 14px 20px;
-  border-top: 1px solid var(--border-color, #333);
+  border-top: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .btn {
   padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: none;
 }
 

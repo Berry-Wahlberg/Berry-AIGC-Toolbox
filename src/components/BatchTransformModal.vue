@@ -3,6 +3,7 @@ import { ref, computed, watch, onUnmounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type {
   Folder,
   ImageFile,
@@ -233,7 +234,7 @@ async function handleStartTransform() {
       <!-- Modal Header -->
       <div class="modal-header">
         <div class="header-titles">
-          <h3 class="modal-title">⚡ {{ t.batchTransformModal.title }}</h3>
+          <h3 class="modal-title"><AppIcon name="sparkles" :size="16" /> {{ t.batchTransformModal.title }}</h3>
           <p class="modal-subtitle">
             {{ t.batchTransformModal.subtitle }}
           </p>
@@ -244,7 +245,7 @@ async function handleStartTransform() {
           :disabled="transforming"
           @click="emit('close')"
         >
-          ✕
+          <AppIcon name="close" :size="14" />
         </button>
       </div>
 
@@ -252,7 +253,7 @@ async function handleStartTransform() {
       <div class="preflight-banner">
         <div class="preflight-stat">
           <span class="badge managed-badge">
-            📁 {{ t.batchTransformModal.eligibleCount.replace('{count}', String(managedFiles.length)) }}
+            <AppIcon name="folder" :size="13" /> {{ t.batchTransformModal.eligibleCount.replace('{count}', String(managedFiles.length)) }}
           </span>
         </div>
         <div v-if="linkedFiles.length > 0" class="preflight-warning">
@@ -264,13 +265,13 @@ async function handleStartTransform() {
 
       <!-- Error Alert -->
       <div v-if="error" class="alert-box error">
-        <span>⚠️ {{ error }}</span>
+        <AppIcon name="alert" :size="14" /><span>{{ error }}</span>
       </div>
 
       <!-- Success / Results Summary Banner -->
       <div v-if="receipt !== null" class="summary-box success">
         <div class="summary-header">
-          <span class="summary-icon">✅</span>
+          <AppIcon class="summary-icon" name="check" :size="16" />
           <span class="summary-title">{{ t.batchTransformModal.completedTitle }}</span>
         </div>
         <div class="summary-stats-grid">
@@ -293,7 +294,7 @@ async function handleStartTransform() {
       <div v-if="receipt === null" class="modal-body">
         <!-- 0. Quick Preset Selector (T4) -->
         <div class="section-card">
-          <h4 class="section-title">⚡ {{ t.batchTransformModal.presetsTitle }}</h4>
+          <h4 class="section-title"><AppIcon name="sparkles" :size="14" /> {{ t.batchTransformModal.presetsTitle }}</h4>
           <div class="form-group">
             <select
               :value="selectedPreset"
@@ -312,7 +313,7 @@ async function handleStartTransform() {
 
         <!-- 1. Output Format & Quality -->
         <div class="section-card">
-          <h4 class="section-title">🎨 {{ t.batchTransformModal.transcodeSection }}</h4>
+          <h4 class="section-title"><AppIcon name="image" :size="14" /> {{ t.batchTransformModal.transcodeSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.batchTransformModal.format }}</label>
@@ -353,7 +354,7 @@ async function handleStartTransform() {
             <div v-else-if="format === 'webp'" class="form-group">
               <label class="form-label">{{ t.batchTransformModal.quality }}</label>
               <div class="lossless-badge">
-                <span>🛡️ {{ t.exportModal.losslessWebpNote }}</span>
+                <AppIcon name="shield" :size="13" /><span>{{ t.exportModal.losslessWebpNote }}</span>
               </div>
             </div>
           </div>
@@ -361,7 +362,7 @@ async function handleStartTransform() {
 
         <!-- 2. Resolution Constraint & Scaling (T4) -->
         <div class="section-card">
-          <h4 class="section-title">📐 {{ t.batchTransformModal.dimensionSection }}</h4>
+          <h4 class="section-title"><AppIcon name="frame" :size="14" /> {{ t.batchTransformModal.dimensionSection }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.batchTransformModal.maxEdge }}</label>
@@ -425,7 +426,7 @@ async function handleStartTransform() {
 
         <!-- 3. Target File Size Limit (T4) -->
         <div class="section-card">
-          <h4 class="section-title">🎯 {{ t.batchTransformModal.targetSize }}</h4>
+          <h4 class="section-title"><AppIcon name="target" :size="14" /> {{ t.batchTransformModal.targetSize }}</h4>
           <div class="form-group">
             <input
               v-model.number="targetSizeKb"
@@ -445,7 +446,7 @@ async function handleStartTransform() {
 
         <!-- 3. Original File Disposition (Safety Selection) -->
         <div class="section-card">
-          <h4 class="section-title">📦 {{ t.batchTransformModal.dispositionSection }}</h4>
+          <h4 class="section-title"><AppIcon name="box" :size="14" /> {{ t.batchTransformModal.dispositionSection }}</h4>
           <div class="disposition-options">
             <label
               class="disposition-card"
@@ -459,7 +460,7 @@ async function handleStartTransform() {
                 :disabled="transforming"
               />
               <div class="disposition-content">
-                <span class="disposition-title">🛡️ {{ t.batchTransformModal.dispositionKeep }}</span>
+                <span class="disposition-title"><AppIcon name="shield" :size="13" /> {{ t.batchTransformModal.dispositionKeep }}</span>
                 <p class="disposition-desc">{{ t.batchTransformModal.dispositionKeepDesc }}</p>
               </div>
             </label>
@@ -476,7 +477,7 @@ async function handleStartTransform() {
                 :disabled="transforming"
               />
               <div class="disposition-content">
-                <span class="disposition-title">📦 {{ t.batchTransformModal.dispositionArchive }}</span>
+                <span class="disposition-title"><AppIcon name="box" :size="13" /> {{ t.batchTransformModal.dispositionArchive }}</span>
                 <p class="disposition-desc">{{ t.batchTransformModal.dispositionArchiveDesc }}</p>
               </div>
             </label>
@@ -493,7 +494,7 @@ async function handleStartTransform() {
                 :disabled="transforming"
               />
               <div class="disposition-content">
-                <span class="disposition-title">🗑 {{ t.batchTransformModal.dispositionTrash }}</span>
+                <span class="disposition-title"><AppIcon name="trash" :size="13" /> {{ t.batchTransformModal.dispositionTrash }}</span>
                 <p class="disposition-desc">{{ t.batchTransformModal.dispositionTrashDesc }}</p>
               </div>
             </label>
@@ -502,7 +503,7 @@ async function handleStartTransform() {
 
         <!-- 4. Policies (Metadata & Collision) -->
         <div class="section-card">
-          <h4 class="section-title">⚙️ {{ t.batchTransformModal.metadataPolicy }} & {{ t.batchTransformModal.collisionPolicy }}</h4>
+          <h4 class="section-title"><AppIcon name="sliders" :size="14" /> {{ t.batchTransformModal.metadataPolicy }} & {{ t.batchTransformModal.collisionPolicy }}</h4>
           <div class="grid-2-cols">
             <div class="form-group">
               <label class="form-label">{{ t.batchTransformModal.metadataPolicy }}</label>
@@ -532,14 +533,14 @@ async function handleStartTransform() {
 
           <!-- Non-destructive safety note -->
           <div class="safety-notice">
-            <span>🔒 {{ t.batchTransformModal.safetyGuarantee }}</span>
+            <AppIcon name="lock" :size="13" /><span>{{ t.batchTransformModal.safetyGuarantee }}</span>
           </div>
         </div>
 
         <!-- Progress Bar & Active item -->
         <div v-if="transforming" class="progress-section">
           <div class="progress-info">
-            <span class="progress-status">⏳ {{ t.batchTransformModal.transforming }}</span>
+            <span class="progress-status"><AppIcon name="refresh" :size="13" class="is-spinning" /> {{ t.batchTransformModal.transforming }}</span>
             <span class="progress-count">{{ progressCurrent }} / {{ progressTotal }} ({{ progressPercent }}%)</span>
           </div>
           <div class="progress-track">
@@ -574,7 +575,8 @@ async function handleStartTransform() {
             :disabled="managedFiles.length === 0 || transforming"
             @click="handleStartTransform"
           >
-            {{ transforming ? '⏳ ...' : '⚡ ' + t.batchTransformModal.startTransform }}
+            <template v-if="transforming"><AppIcon name="refresh" :size="14" class="is-spinning" /> ...</template>
+            <template v-else>{{ t.batchTransformModal.startTransform }}</template>
           </button>
         </div>
       </div>
@@ -586,7 +588,7 @@ async function handleStartTransform() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -596,15 +598,15 @@ async function handleStartTransform() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 640px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -644,8 +646,8 @@ async function handleStartTransform() {
   color: var(--color-text-muted);
   cursor: pointer;
   padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  transition: all 0.15s ease;
+  border-radius: var(--om-radius-sm);
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover:not(:disabled) {
@@ -663,10 +665,10 @@ async function handleStartTransform() {
 }
 
 .managed-badge {
-  background: var(--color-accent-subtle, rgba(99, 102, 241, 0.15));
-  color: var(--color-accent, #6366f1);
+  background: var(--color-accent-subtle, color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  color: var(--om-signal-action);
   padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -688,7 +690,7 @@ async function handleStartTransform() {
 .section-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -697,9 +699,14 @@ async function handleStartTransform() {
 
 .section-title {
   margin: 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  color: var(--om-text-secondary);
 }
 
 .grid-2-cols {
@@ -729,7 +736,7 @@ async function handleStartTransform() {
 .value-badge {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-accent, #6366f1);
+  color: var(--om-signal-action);
 }
 
 .lossless-badge {
@@ -738,14 +745,14 @@ async function handleStartTransform() {
   padding: 0.4rem 0.6rem;
   background: var(--color-bg-tertiary);
   border: 1px dashed var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .form-select,
 .form-input {
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 0.65rem;
   color: var(--color-text-primary);
   font-size: 0.85rem;
@@ -755,11 +762,11 @@ async function handleStartTransform() {
 
 .form-select:focus,
 .form-input:focus {
-  border-color: var(--color-accent, #6366f1);
+  border-color: var(--om-signal-action);
 }
 
 .form-range {
-  accent-color: var(--color-accent, #6366f1);
+  accent-color: var(--om-signal-action);
   cursor: pointer;
   height: 20px;
 }
@@ -777,9 +784,9 @@ async function handleStartTransform() {
   padding: 0.75rem 0.85rem;
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .disposition-card:hover {
@@ -787,13 +794,13 @@ async function handleStartTransform() {
 }
 
 .disposition-card.selected {
-  border-color: var(--color-accent, #6366f1);
-  background: var(--color-accent-subtle, rgba(99, 102, 241, 0.08));
+  border-color: var(--om-signal-action);
+  background: var(--color-accent-subtle, color-mix(in srgb, var(--om-signal-action) 8%, transparent));
 }
 
 .radio-input {
   margin-top: 0.2rem;
-  accent-color: var(--color-accent, #6366f1);
+  accent-color: var(--om-signal-action);
   cursor: pointer;
 }
 
@@ -817,12 +824,15 @@ async function handleStartTransform() {
 }
 
 .safety-notice {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  background: var(--color-bg-tertiary);
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  border-left: 3px solid var(--color-accent, #6366f1);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  font-size: var(--om-fs-mono-ui);
+  color: var(--om-text-secondary);
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
+  padding: var(--om-space-4) var(--om-space-5);
+  border-radius: var(--om-radius-sm);
+  border-left: 2px solid var(--om-signal-action);
   line-height: 1.35;
 }
 
@@ -832,7 +842,7 @@ async function handleStartTransform() {
   gap: 0.5rem;
   padding: 0.75rem;
   background: var(--color-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--border-color);
 }
 
@@ -848,14 +858,14 @@ async function handleStartTransform() {
   width: 100%;
   height: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: var(--color-accent, #6366f1);
-  border-radius: 999px;
+  background: var(--om-signal-action);
+  border-radius: var(--om-radius-full);
   transition: width 0.15s ease-out;
 }
 
@@ -868,30 +878,33 @@ async function handleStartTransform() {
 }
 
 .alert-box {
-  margin: 0.75rem 1.5rem 0;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
+  margin: var(--om-space-6) var(--om-space-8) 0 var(--om-space-8);
+  padding: var(--om-space-5) var(--om-space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  border-radius: var(--om-radius-md);
+  font-size: var(--om-fs-body-2);
 }
 
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #ef4444;
+  background: color-mix(in srgb, var(--om-status-danger) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
+  color: var(--om-status-danger);
 }
 
 .summary-box {
   margin: 1rem 1.5rem;
   padding: 1rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
 .summary-box.success {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: color-mix(in srgb, var(--om-status-success) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 25%, transparent);
   color: var(--color-text-primary);
 }
 
@@ -929,11 +942,11 @@ async function handleStartTransform() {
 }
 
 .text-success {
-  color: #22c55e;
+  color: var(--om-status-success);
 }
 
 .text-danger {
-  color: #ef4444;
+  color: var(--om-status-danger);
 }
 
 .text-muted {
@@ -957,13 +970,13 @@ async function handleStartTransform() {
 .btn-secondary {
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1rem;
   color: var(--color-text-primary);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -971,11 +984,11 @@ async function handleStartTransform() {
 }
 
 .btn-primary {
-  background: var(--color-accent, #6366f1);
+  background: var(--om-signal-action);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1.25rem;
-  color: #ffffff;
+  color: var(--color-on-accent);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;

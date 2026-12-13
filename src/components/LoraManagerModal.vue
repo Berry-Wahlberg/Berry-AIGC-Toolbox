@@ -3,6 +3,7 @@ import { ref, computed, watch, onMounted } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import { assetUrl } from "../utils/image";
 import type { CivitaiModelInfo, LoraModel } from "../types";
 
@@ -554,7 +555,7 @@ function injectPrompt(lora: LoraModel) {
                   @click="copyText(word, word)"
                 >
                   {{ word }}
-                  <span class="copy-icon">📋</span>
+                  <span class="copy-icon"><AppIcon name="copy" :size="13" /></span>
                 </span>
               </div>
             </div>
@@ -605,7 +606,7 @@ function injectPrompt(lora: LoraModel) {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -614,15 +615,15 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .modal-container {
-  background: var(--bg-surface, #1e1e24);
-  border: 1px solid var(--border-color, #333);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 90%;
   max-width: 820px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px var(--om-scrim);
   color: var(--color-text-primary);
 }
 
@@ -631,7 +632,7 @@ function injectPrompt(lora: LoraModel) {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color, #333);
+  border-bottom: 1px solid var(--border-color, var(--om-line-strong));
 }
 
 .modal-title-wrap {
@@ -643,7 +644,7 @@ function injectPrompt(lora: LoraModel) {
 .modal-icon {
   width: 22px;
   height: 22px;
-  color: #ec4899;
+  color: var(--om-status-danger);
 }
 
 .modal-header h2 {
@@ -656,20 +657,20 @@ function injectPrompt(lora: LoraModel) {
 .badge-triggers {
   font-size: 0.75rem;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: var(--om-radius-lg);
   font-weight: 500;
 }
 
 .badge-count {
-  background: rgba(236, 72, 153, 0.15);
-  color: #f472b6;
-  border: 1px solid rgba(236, 72, 153, 0.3);
+  background: color-mix(in srgb, var(--om-content-clay) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-content-clay) 30%, transparent);
 }
 
 .badge-triggers {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  color: var(--om-content-cyan-on-dark);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
 }
 
 .close-btn {
@@ -679,7 +680,7 @@ function injectPrompt(lora: LoraModel) {
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .close-btn:hover {
@@ -697,31 +698,31 @@ function injectPrompt(lora: LoraModel) {
 
 .alert-msg {
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
 }
 
 .alert-msg.success {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
+  color: var(--om-status-success);
 }
 
 .alert-msg.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #f87171;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
+  color: var(--om-status-danger);
 }
 
 .toast-feedback {
-  background: #ec4899;
-  color: #fff;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   font-weight: 500;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--om-content-clay) 40%, transparent);
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -751,7 +752,7 @@ function injectPrompt(lora: LoraModel) {
   transform: translateY(-50%);
   width: 16px;
   height: 16px;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .search-input {
@@ -759,7 +760,7 @@ function injectPrompt(lora: LoraModel) {
   box-sizing: border-box;
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 7px 10px 7px 32px;
   font-size: 0.85rem;
   color: var(--color-text-primary);
@@ -767,7 +768,7 @@ function injectPrompt(lora: LoraModel) {
 
 .search-input:focus {
   outline: none;
-  border-color: #ec4899;
+  border-color: var(--om-status-danger);
 }
 
 .btn-group {
@@ -782,32 +783,32 @@ function injectPrompt(lora: LoraModel) {
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .primary-btn {
-  background: #ec4899;
-  color: #fff;
+  background: var(--om-status-danger);
+  color: var(--color-on-accent);
 }
 
 .primary-btn:hover {
-  background: #db2777;
+  background: var(--om-status-danger);
 }
 
 .secondary-btn {
-  background: #282832;
-  border-color: #3e3e4a;
-  color: #ddd;
+  background: var(--om-bg-raised);
+  border-color: var(--om-line-rule);
+  color: var(--om-text-primary);
 }
 
 .secondary-btn:hover:not(:disabled) {
-  background: #343442;
-  color: #fff;
+  background: var(--om-bg-hover);
+  color: var(--color-on-accent);
 }
 
 .secondary-btn:disabled {
@@ -822,9 +823,9 @@ function injectPrompt(lora: LoraModel) {
 
 /* Edit Drawer Card */
 .edit-card {
-  background: #252530;
-  border: 1px solid #3f3f50;
-  border-radius: 8px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -835,7 +836,7 @@ function injectPrompt(lora: LoraModel) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #333344;
+  border-bottom: 1px solid var(--om-line-rule);
   padding-bottom: 8px;
 }
 
@@ -843,19 +844,19 @@ function injectPrompt(lora: LoraModel) {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #f472b6;
+  color: var(--om-status-danger);
 }
 
 .text-btn {
   background: none;
   border: none;
-  color: #aaa;
+  color: var(--om-text-secondary);
   cursor: pointer;
   font-size: 0.85rem;
 }
 
 .text-btn:hover {
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .form-grid {
@@ -876,14 +877,14 @@ function injectPrompt(lora: LoraModel) {
 
 .form-group label {
   font-size: 0.78rem;
-  color: #aaa;
+  color: var(--om-text-secondary);
 }
 
 .input-field,
 .textarea-field {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 7px 10px;
   font-size: 0.85rem;
   color: var(--color-text-primary);
@@ -892,11 +893,11 @@ function injectPrompt(lora: LoraModel) {
 .input-field:focus,
 .textarea-field:focus {
   outline: none;
-  border-color: #ec4899;
+  border-color: var(--om-status-danger);
 }
 
 .range-slider {
-  accent-color: #ec4899;
+  accent-color: var(--om-status-danger);
   cursor: pointer;
 }
 
@@ -915,9 +916,9 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .lora-card {
-  background: #23232c;
-  border: 1px solid #353544;
-  border-radius: 8px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-md);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -926,8 +927,8 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .lora-card:hover {
-  border-color: #4f4f66;
-  background: #272732;
+  border-color: var(--om-line-rule);
+  background: var(--om-bg-raised);
 }
 
 .lora-card-header {
@@ -943,27 +944,27 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .lora-badge {
-  background: rgba(236, 72, 153, 0.2);
-  color: #f472b6;
+  background: color-mix(in srgb, var(--om-content-clay) 20%, transparent);
+  color: var(--om-status-danger);
   font-size: 0.7rem;
   font-weight: 700;
   padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid rgba(236, 72, 153, 0.4);
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-content-clay) 40%, transparent);
 }
 
 .lora-name {
   font-weight: 600;
   font-size: 0.95rem;
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .lora-weight-tag {
   font-size: 0.75rem;
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
+  color: var(--om-signal-value);
+  background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .card-menu {
@@ -974,10 +975,10 @@ function injectPrompt(lora: LoraModel) {
 .icon-btn {
   background: none;
   border: none;
-  color: #888;
+  color: var(--om-text-muted);
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .icon-btn svg {
@@ -986,13 +987,13 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .icon-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-on-accent);
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
 }
 
 .icon-btn.danger:hover {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.15);
+  color: var(--om-status-danger);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
 }
 
 .lora-meta-row {
@@ -1003,16 +1004,16 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .hash-chip {
-  background: #1c1c24;
-  border: 1px solid #333342;
-  color: #999;
+  background: var(--om-bg-panel);
+  border: 1px solid var(--om-line-rule);
+  color: var(--om-text-muted);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-family: monospace;
 }
 
 .desc-text {
-  color: #aaa;
+  color: var(--om-text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1028,14 +1029,14 @@ function injectPrompt(lora: LoraModel) {
 
 .triggers-label {
   font-size: 0.75rem;
-  color: #888;
+  color: var(--om-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .no-triggers {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--om-text-muted);
   font-style: italic;
 }
 
@@ -1053,20 +1054,21 @@ function injectPrompt(lora: LoraModel) {
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 3px 8px;
-  border-radius: 5px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.8rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .trigger-chip:hover {
   background: var(--color-bg-hover);
-  border-color: #ec4899;
-  color: #f472b6;
+  border-color: var(--om-status-danger);
+  color: var(--om-status-danger);
 }
 
 .copy-icon {
-  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
   opacity: 0.6;
 }
 
@@ -1091,7 +1093,7 @@ function injectPrompt(lora: LoraModel) {
 .lora-preview {
   width: 100%;
   max-height: 160px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   overflow: hidden;
   background: var(--color-bg-secondary);
 }
@@ -1108,9 +1110,9 @@ function injectPrompt(lora: LoraModel) {
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  border: 1px solid rgba(96, 165, 250, 0.25);
-  border-radius: 6px;
-  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 25%, transparent);
+  border-radius: var(--om-radius-sm);
+  background: color-mix(in srgb, var(--om-signal-action) 6%, transparent);
 }
 
 .civitai-card-head {
@@ -1121,7 +1123,7 @@ function injectPrompt(lora: LoraModel) {
 
 .civitai-card-name {
   font-size: 0.82rem;
-  color: #60a5fa;
+  color: var(--om-content-cyan-on-dark);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1131,7 +1133,7 @@ function injectPrompt(lora: LoraModel) {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   padding: 1px 5px;
 }
 
@@ -1146,10 +1148,10 @@ function injectPrompt(lora: LoraModel) {
 .update-badge {
   align-self: flex-start;
   font-size: 0.72rem;
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  border-radius: 4px;
+  color: var(--om-signal-value);
+  background: color-mix(in srgb, var(--om-signal-value) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-value) 35%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 2px 6px;
 }
 
@@ -1158,10 +1160,10 @@ function injectPrompt(lora: LoraModel) {
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.78rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .footer-action-btn:hover {
@@ -1171,27 +1173,27 @@ function injectPrompt(lora: LoraModel) {
 }
 
 .footer-action-btn.highlight {
-  background: rgba(236, 72, 153, 0.12);
-  border-color: rgba(236, 72, 153, 0.3);
-  color: #f472b6;
+  background: color-mix(in srgb, var(--om-content-clay) 12%, transparent);
+  border-color: color-mix(in srgb, var(--om-content-clay) 30%, transparent);
+  color: var(--om-status-danger);
 }
 
 .footer-action-btn.highlight:hover {
-  background: rgba(236, 72, 153, 0.22);
-  border-color: #ec4899;
+  background: color-mix(in srgb, var(--om-content-clay) 22%, transparent);
+  border-color: var(--om-status-danger);
 }
 
 .empty-state {
   text-align: center;
   padding: 40px 20px;
-  color: #888;
+  color: var(--om-text-muted);
 }
 
 .spinner {
   width: 24px;
   height: 24px;
-  border: 2px solid #333;
-  border-top-color: #ec4899;
+  border: 2px solid var(--om-line-strong);
+  border-top-color: var(--om-status-danger);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 12px;

@@ -3,6 +3,7 @@ import { ref, watch, computed } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
+import AppIcon from "./AppIcon.vue";
 import type { DatabaseStats, MigrationOptions, MigrationSummary } from "../types";
 import { formatBytes } from "../utils/image";
 
@@ -130,10 +131,10 @@ async function copyCliCommand() {
       <!-- Header -->
       <div class="modal-header">
         <div class="header-titles">
-          <h3 class="modal-title">📦 {{ t.migrationWizard.title }}</h3>
+          <h3 class="modal-title"><AppIcon name="box" :size="16" /> {{ t.migrationWizard.title }}</h3>
           <p class="modal-subtitle">{{ t.migrationWizard.subtitle }}</p>
         </div>
-        <button type="button" class="close-btn" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" @click="emit('close')"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Step Indicator Bar -->
@@ -161,7 +162,7 @@ async function copyCliCommand() {
 
       <!-- Error Alert -->
       <div v-if="exportError" class="alert-box error">
-        <span>⚠️ {{ exportError }}</span>
+        <AppIcon name="alert" :size="14" /><span>{{ exportError }}</span>
       </div>
 
       <!-- Modal Body -->
@@ -175,7 +176,7 @@ async function copyCliCommand() {
 
           <div class="stats-grid">
             <div class="stat-card">
-              <span class="stat-icon">🖼️</span>
+              <span class="stat-icon"><AppIcon name="image" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? stats.file_count.toLocaleString() : '...' }}</span>
                 <span class="stat-name">{{ t.migrationWizard.totalFiles }}</span>
@@ -183,7 +184,7 @@ async function copyCliCommand() {
             </div>
 
             <div class="stat-card">
-              <span class="stat-icon">📁</span>
+              <span class="stat-icon"><AppIcon name="folder" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? stats.album_count.toLocaleString() : '...' }}</span>
                 <span class="stat-name">{{ t.migrationWizard.totalAlbums }}</span>
@@ -191,7 +192,7 @@ async function copyCliCommand() {
             </div>
 
             <div class="stat-card">
-              <span class="stat-icon">🏷️</span>
+              <span class="stat-icon"><AppIcon name="tag" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? stats.tag_count.toLocaleString() : '...' }}</span>
                 <span class="stat-name">{{ t.migrationWizard.totalTags }}</span>
@@ -199,7 +200,7 @@ async function copyCliCommand() {
             </div>
 
             <div class="stat-card">
-              <span class="stat-icon">💾</span>
+              <span class="stat-icon"><AppIcon name="database" :size="16" /></span>
               <div class="stat-meta">
                 <span class="stat-val">{{ stats ? formatBytes(stats.db_size_bytes) : '...' }}</span>
                 <span class="stat-name">Local SQLite Size</span>
@@ -226,7 +227,7 @@ async function copyCliCommand() {
           <div class="form-group">
             <div class="label-with-hint">
               <label class="form-label">{{ t.migrationWizard.targetRootUuid }}</label>
-              <button type="button" class="btn-text-action" @click="generateNewUuid">🎲 New UUID</button>
+              <button type="button" class="btn-text-action" @click="generateNewUuid">New UUID</button>
             </div>
             <input v-model="targetRootUuid" type="text" class="form-input mono" placeholder="Canonical UUID" />
             <span class="input-hint">{{ t.migrationWizard.targetRootUuidDesc }}</span>
@@ -259,7 +260,7 @@ async function copyCliCommand() {
         <!-- Step 4: Ready -->
         <div v-if="currentStep === 4 && exportSummary" class="step-content">
           <div class="success-banner">
-            <span class="banner-icon">✅</span>
+            <span class="banner-icon"><AppIcon name="check" :size="14" /></span>
             <span class="banner-text">
               {{ t.migrationWizard.successNotice.replace('{duration}', String(exportSummary.duration_ms)) }}
             </span>
@@ -305,7 +306,7 @@ async function copyCliCommand() {
 
         <div class="footer-right">
           <button v-if="currentStep === 1" type="button" class="btn-primary" @click="currentStep = 2">
-            {{ t.migrationWizard.next }} ➔
+            {{ t.migrationWizard.next }} <AppIcon name="arrowRight" :size="13" />
           </button>
 
           <button
@@ -315,7 +316,7 @@ async function copyCliCommand() {
             :disabled="!destPath.trim()"
             @click="handleStartExport"
           >
-            🚀 {{ t.migrationWizard.startExport }}
+            <AppIcon name="download" :size="13" /> {{ t.migrationWizard.startExport }}
           </button>
 
           <button v-if="currentStep === 4" type="button" class="btn-primary" @click="emit('close')">
@@ -334,7 +335,7 @@ async function copyCliCommand() {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -344,15 +345,15 @@ async function copyCliCommand() {
 }
 
 .modal-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   width: 100%;
   max-width: 680px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px var(--om-shadow);
   color: var(--color-text-primary);
   overflow: hidden;
 }
@@ -366,10 +367,13 @@ async function copyCliCommand() {
 }
 
 .modal-title {
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-size: var(--om-fs-title-3);
+  font-weight: var(--om-fw-title-3);
+  color: var(--om-text-primary);
 }
 
 .modal-subtitle {
@@ -379,13 +383,16 @@ async function copyCliCommand() {
 }
 
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
+  color: var(--om-text-secondary);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 .close-btn:hover {
   background: var(--color-bg-hover);
@@ -397,8 +404,8 @@ async function copyCliCommand() {
   align-items: center;
   justify-content: space-between;
   padding: 0.9rem 2.5rem;
-  background: rgba(0, 0, 0, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--om-shadow);
+  border-bottom: 1px solid color-mix(in srgb, var(--om-text-primary) 6%, transparent);
 }
 
 .step-badge {
@@ -410,11 +417,11 @@ async function copyCliCommand() {
 }
 .step-badge.active {
   opacity: 1;
-  color: #818cf8;
+  color: var(--om-content-cyan-on-dark);
 }
 .step-badge.completed {
   opacity: 0.85;
-  color: #34d399;
+  color: var(--om-status-success);
 }
 
 .step-num {
@@ -437,24 +444,27 @@ async function copyCliCommand() {
 .step-line {
   flex: 1;
   height: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--om-text-primary) 10%, transparent);
   margin: 0 0.75rem;
   transition: background 0.2s ease;
 }
 .step-line.filled {
-  background: #34d399;
+  background: var(--om-status-success);
 }
 
 .alert-box {
-  margin: 1rem 1.5rem 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  margin: var(--om-space-6) var(--om-space-8) 0;
+  padding: var(--om-space-5) var(--om-space-6);
+  border-radius: var(--om-radius-sm);
+  font-size: var(--om-fs-body-2);
 }
 .alert-box.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
+  color: var(--om-status-danger);
 }
 
 .modal-body {
@@ -471,13 +481,13 @@ async function copyCliCommand() {
   margin: 0 0 0.3rem 0;
   font-size: 1.02rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--om-text-primary);
 }
 
 .step-desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   line-height: 1.45;
 }
 
@@ -491,14 +501,21 @@ async function copyCliCommand() {
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--om-text-primary) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 1rem;
 }
 
 .stat-icon {
-  font-size: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--om-radius-sm);
+  background: var(--om-bg-inset);
+  color: var(--om-text-secondary);
 }
 
 .stat-meta {
@@ -509,12 +526,12 @@ async function copyCliCommand() {
 .stat-val {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--om-text-primary);
 }
 
 .stat-name {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
   margin-top: 2px;
 }
 
@@ -534,14 +551,17 @@ async function copyCliCommand() {
 .form-label {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .btn-text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-1);
   background: none;
   border: none;
-  color: #818cf8;
-  font-size: 0.78rem;
+  color: var(--om-signal-action);
+  font-size: var(--om-fs-label);
   cursor: pointer;
   padding: 0;
 }
@@ -551,18 +571,18 @@ async function copyCliCommand() {
 
 .form-select,
 .form-input {
-  background: #121317;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 12%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 0.55rem 0.75rem;
-  color: #f8fafc;
+  color: var(--om-text-primary);
   font-size: 0.88rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .form-select:focus,
 .form-input:focus {
-  border-color: #6366f1;
+  border-color: var(--om-signal-action);
 }
 
 .form-input.mono {
@@ -572,7 +592,7 @@ async function copyCliCommand() {
 
 .input-hint {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--om-text-muted);
 }
 
 .path-input-group {
@@ -585,17 +605,17 @@ async function copyCliCommand() {
 }
 
 .btn-browse {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 6px;
-  color: #e2e8f0;
+  background: color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 15%, transparent);
+  border-radius: var(--om-radius-sm);
+  color: var(--om-text-primary);
   font-size: 0.82rem;
   padding: 0 0.85rem;
   cursor: pointer;
   white-space: nowrap;
 }
 .btn-browse:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--om-text-primary) 14%, transparent);
 }
 
 .centered {
@@ -610,8 +630,8 @@ async function copyCliCommand() {
 .loading-spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid rgba(99, 102, 241, 0.2);
-  border-top-color: #6366f1;
+  border: 3px solid color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  border-top-color: var(--om-signal-action);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 1.25rem;
@@ -627,11 +647,11 @@ async function copyCliCommand() {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--om-status-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 35%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 0.85rem 1rem;
-  color: #6ee7b7;
+  color: var(--om-status-success);
   font-size: 0.9rem;
   font-weight: 500;
   margin-bottom: 1.25rem;
@@ -645,12 +665,12 @@ async function copyCliCommand() {
 }
 
 .summary-pill {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  background: color-mix(in srgb, var(--om-text-primary) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 8%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 0.4rem 0.65rem;
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: var(--om-text-primary);
 }
 
 .cli-section {
@@ -661,15 +681,15 @@ async function copyCliCommand() {
 
 .cli-label {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--om-text-secondary);
 }
 
 .cli-code-container {
   display: flex;
   align-items: center;
-  background: #0f1013;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  background: var(--om-bg-inset);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  border-radius: var(--om-radius-sm);
   padding: 0.45rem 0.75rem;
   gap: 0.75rem;
 }
@@ -678,23 +698,23 @@ async function copyCliCommand() {
   flex: 1;
   font-family: monospace;
   font-size: 0.82rem;
-  color: #a5b4fc;
+  color: var(--om-content-cyan-on-dark);
   overflow-x: auto;
   white-space: nowrap;
 }
 
 .btn-copy {
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #c7d2fe;
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--om-signal-action) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  color: var(--om-content-cyan-on-dark);
+  border-radius: var(--om-radius-sm);
   padding: 0.35rem 0.75rem;
   font-size: 0.78rem;
   cursor: pointer;
   white-space: nowrap;
 }
 .btn-copy:hover {
-  background: rgba(99, 102, 241, 0.28);
+  background: color-mix(in srgb, var(--om-signal-action) 28%, transparent);
 }
 
 .modal-footer {
@@ -715,7 +735,7 @@ async function copyCliCommand() {
   background: var(--color-bg-hover);
   border: 1px solid var(--border-color);
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   cursor: pointer;
@@ -726,18 +746,22 @@ async function copyCliCommand() {
 }
 
 .btn-primary {
-  background: #4f46e5;
-  border: 1px solid #6366f1;
-  color: #ffffff;
-  border-radius: 6px;
-  padding: 0.5rem 1.1rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  height: var(--om-control-height, 30px);
+  background: var(--om-signal-action);
+  border: 1px solid var(--om-signal-action);
+  color: var(--om-signal-on-action);
+  border-radius: var(--om-radius-sm);
+  padding: 0 var(--om-space-6);
+  font: inherit;
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
   cursor: pointer;
-  transition: background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--om-signal-action);
 }
 .btn-primary:disabled {
   opacity: 0.5;

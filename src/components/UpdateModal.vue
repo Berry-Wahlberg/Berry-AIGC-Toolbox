@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { runBackgroundTask } from "../utils/background-tasks";
+import BrandMark from "./BrandMark.vue";
+import AppIcon from "./AppIcon.vue";
 import { computed, ref, watch, onMounted } from "vue";
 import { currentLocale, t } from "../i18n";
 import {
@@ -165,10 +167,10 @@ function handleOpenUpdatesFolder() {
       <!-- Header -->
       <div class="dialog-header">
         <div class="header-left">
-          <img src="../assets/logo.png" alt="Omera" width="20" height="20" class="dialog-logo" />
+          <BrandMark :size="20" class="dialog-logo" />
           <h3 class="dialog-title">{{ t.updater.title }}</h3>
         </div>
-        <button type="button" class="close-btn" :disabled="busy" @click="handleClose">✕</button>
+        <button type="button" class="close-btn" :disabled="busy" @click="handleClose"><AppIcon name="close" :size="14" /></button>
       </div>
 
       <!-- Body -->
@@ -176,7 +178,7 @@ function handleOpenUpdatesFolder() {
         <!-- 1. Checking State -->
         <div v-if="checking" class="state-container">
           <div class="spinner-pulse">
-            <img src="../assets/logo.png" alt="Omera" width="40" height="40" class="pulsing-logo" />
+            <BrandMark :size="40" class="pulsing-logo" />
           </div>
           <h4 class="state-title">{{ t.updater.checkingTitle }}</h4>
           <p class="state-desc">{{ t.updater.checkingDesc }}</p>
@@ -184,7 +186,7 @@ function handleOpenUpdatesFolder() {
 
         <!-- 2. Up to Date -->
         <div v-else-if="result?.status === 'up_to_date'" class="state-container">
-          <div class="status-icon success">✓</div>
+          <div class="status-icon success"><AppIcon name="check" :size="20" /></div>
           <h4 class="state-title">{{ t.updater.upToDateTitle }}</h4>
           <p class="state-desc">
             {{ t.updater.upToDateDesc }} (v{{ props.currentVersion }})
@@ -218,7 +220,7 @@ function handleOpenUpdatesFolder() {
 
           <!-- In-place update and data retention notice -->
           <div class="preserve-notice-box">
-            <span class="notice-icon">🛡️</span>
+            <span class="notice-icon"><AppIcon name="shield" :size="14" /></span>
             <span class="notice-text">{{ t.updater.preserveDataNotice }}</span>
           </div>
 
@@ -228,13 +230,13 @@ function handleOpenUpdatesFolder() {
           <div v-if="downloading || downloadedFilePath || downloadError" class="download-progress-card" role="status" aria-live="polite">
             <!-- If download error -->
             <div v-if="downloadError" class="download-error-line">
-              <span>⚠️ {{ downloadError }}</span>
+              <span><AppIcon name="alert" :size="13" /> {{ downloadError }}</span>
             </div>
 
             <!-- If currently downloading -->
             <div v-if="downloading" class="progress-details">
               <div class="progress-header">
-                <span class="progress-title">⚡ {{ verifying ? t.updater.verifying : t.updater.downloading }}</span>
+                <span class="progress-title"><AppIcon name="download" :size="13" /> {{ verifying ? t.updater.verifying : t.updater.downloading }}</span>
                 <span class="progress-speed">
                   {{ downloadProgress?.speed_bytes_per_sec ? `${formatBytes(downloadProgress.speed_bytes_per_sec)}/s` : '' }}
                 </span>
@@ -251,7 +253,7 @@ function handleOpenUpdatesFolder() {
             <!-- If downloaded and ready to install -->
             <div v-else-if="downloadedFilePath" class="ready-details">
               <div class="ready-title-line">
-                <span class="ready-badge">✓</span>
+                <span class="ready-badge"><AppIcon name="check" :size="11" /></span>
                 <span class="ready-text">{{ installing ? t.updater.installing : t.updater.downloadComplete }}</span>
               </div>
             </div>
@@ -262,7 +264,7 @@ function handleOpenUpdatesFolder() {
             <div class="changelog-header">
               <span>{{ t.updater.releaseNotes }}</span>
               <span v-if="result.matchedAsset" class="asset-name">
-                📦 {{ result.matchedAsset.name }} ({{ formatBytes(result.matchedAsset.size) }})
+                <AppIcon name="box" :size="12" /> {{ result.matchedAsset.name }} ({{ formatBytes(result.matchedAsset.size) }})
               </span>
             </div>
             <div class="changelog-body">
@@ -273,7 +275,7 @@ function handleOpenUpdatesFolder() {
 
         <!-- 4. Ahead of Release / Dev Build -->
         <div v-else-if="result?.status === 'ahead_of_release'" class="state-container">
-          <div class="status-icon dev">⚡</div>
+          <div class="status-icon dev"><AppIcon name="sparkles" :size="20" /></div>
           <h4 class="state-title">{{ t.updater.aheadTitle }}</h4>
           <p class="state-desc">
             {{ t.updater.aheadDesc }}
@@ -283,7 +285,7 @@ function handleOpenUpdatesFolder() {
               <span class="ver-label">{{ t.updater.currentBuild }}</span>
               <span class="ver-value current">v{{ props.currentVersion }}</span>
             </div>
-            <div class="ver-arrow">→</div>
+            <div class="ver-arrow"><AppIcon name="arrowRight" :size="14" /></div>
             <div class="ver-col">
               <span class="ver-label">{{ t.updater.publicRelease }}</span>
               <span class="ver-value public">
@@ -295,7 +297,7 @@ function handleOpenUpdatesFolder() {
 
         <!-- 5. Error State -->
         <div v-else-if="result?.status === 'error'" class="state-container">
-          <div class="status-icon error">⚠️</div>
+          <div class="status-icon error"><AppIcon name="alert" :size="20" /></div>
           <h4 class="state-title">{{ t.updater.errorTitle }}</h4>
           <p class="state-desc error-text">
             {{ result.errorMessage || t.updater.errorDesc }}
@@ -311,7 +313,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="runCheck"
         >
-          🔄 {{ t.updater.checkAgain }}
+          <AppIcon name="refresh" :size="13" /> {{ t.updater.checkAgain }}
         </button>
 
         <!-- Auto Download Action Button -->
@@ -331,7 +333,7 @@ function handleOpenUpdatesFolder() {
           class="btn primary"
           disabled
         >
-          ⏳ {{ verifying ? t.updater.verifying : t.updater.downloading }}
+          <AppIcon name="refresh" :size="13" class="is-spinning" /> {{ verifying ? t.updater.verifying : t.updater.downloading }}
         </button>
 
         <button
@@ -353,7 +355,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="handleOpenRelease"
         >
-          🌐 GitHub Releases
+          <AppIcon name="external" :size="13" /> GitHub Releases
         </button>
 
         <!-- Browser fallback download button -->
@@ -363,7 +365,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="handleDownloadAsset"
         >
-          🌐 {{ t.updater.downloadInBrowser }}
+          <AppIcon name="globe" :size="13" /> {{ t.updater.downloadInBrowser }}
         </button>
 
         <button
@@ -372,7 +374,7 @@ function handleOpenUpdatesFolder() {
           class="btn secondary"
           @click="handleOpenUpdatesFolder"
         >
-          📁 {{ t.settings.openFolder }}
+          <AppIcon name="folderOpen" :size="13" /> {{ t.settings.openFolder }}
         </button>
 
           </div>
@@ -396,7 +398,7 @@ function handleOpenUpdatesFolder() {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--om-scrim);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -409,12 +411,12 @@ function handleOpenUpdatesFolder() {
   width: 600px;
   max-height: 90vh;
   max-width: 90vw;
-  background: var(--color-bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px var(--om-scrim);
   overflow: hidden;
 }
 
@@ -452,7 +454,7 @@ function handleOpenUpdatesFolder() {
   cursor: pointer;
   padding: 4px;
   font-size: 0.85rem;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover {
@@ -511,21 +513,21 @@ function handleOpenUpdatesFolder() {
 }
 
 .status-icon.success {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: color-mix(in srgb, var(--om-status-success) 15%, transparent);
+  color: var(--om-status-success);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 30%, transparent);
 }
 
 .status-icon.dev {
-  background: var(--badge-cyan-bg, rgba(18, 181, 203, 0.15));
-  color: var(--badge-cyan-text, #155e75);
-  border: 1px solid var(--badge-cyan-border, rgba(18, 181, 203, 0.3));
+  background: var(--badge-cyan-bg, color-mix(in srgb, var(--om-signal-action) 15%, transparent));
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
+  border: 1px solid var(--badge-cyan-border, color-mix(in srgb, var(--om-signal-action) 30%, transparent));
 }
 
 .status-icon.error {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
+  color: var(--om-status-danger);
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 30%, transparent);
 }
 
 .state-title {
@@ -544,12 +546,12 @@ function handleOpenUpdatesFolder() {
 }
 
 .error-text {
-  color: #fca5a5;
+  color: var(--om-status-danger);
   font-family: monospace;
   font-size: 0.72rem;
-  background: rgba(239, 68, 68, 0.08);
+  background: color-mix(in srgb, var(--om-status-danger) 8%, transparent);
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
 }
 
 .release-pill {
@@ -558,7 +560,7 @@ function handleOpenUpdatesFolder() {
   gap: 10px;
   background: var(--color-bg-secondary);
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   border: 1px solid var(--border-color);
   font-size: 0.74rem;
   color: var(--color-text-secondary);
@@ -574,7 +576,7 @@ function handleOpenUpdatesFolder() {
   gap: 16px;
   background: var(--color-bg-secondary);
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   border: 1px solid var(--border-color);
   margin-top: 4px;
 }
@@ -587,7 +589,7 @@ function handleOpenUpdatesFolder() {
 
 .ver-label {
   font-size: 0.68rem;
-  color: #64748b;
+  color: var(--om-text-muted);
 }
 
 .ver-value {
@@ -597,16 +599,17 @@ function handleOpenUpdatesFolder() {
 }
 
 .ver-value.current {
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
 }
 
 .ver-value.public {
-  color: #a1a1aa;
+  color: var(--om-text-secondary);
 }
 
 .ver-arrow {
-  color: #64748b;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-text-muted);
 }
 
 /* Update Available Layout */
@@ -620,9 +623,9 @@ function handleOpenUpdatesFolder() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, rgba(18, 181, 203, 0.15), rgba(250, 184, 43, 0.1));
-  border: 1px solid rgba(18, 181, 203, 0.3);
-  border-radius: 8px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--om-signal-action) 15%, transparent), color-mix(in srgb, var(--om-signal-value) 10%, transparent));
+  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 12px 16px;
 }
 
@@ -635,10 +638,10 @@ function handleOpenUpdatesFolder() {
 .update-pill {
   font-size: 0.65rem;
   font-weight: 700;
-  background: #12b5cb;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--om-radius-sm);
 }
 
 .banner-titles {
@@ -670,7 +673,7 @@ function handleOpenUpdatesFolder() {
   gap: 6px;
   background: var(--color-bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   overflow: hidden;
 }
 
@@ -687,9 +690,12 @@ function handleOpenUpdatesFolder() {
 }
 
 .asset-name {
-  font-size: 0.7rem;
-  color: var(--badge-cyan-text, #155e75);
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-ui);
+  color: var(--om-text-muted);
 }
 
 .changelog-body {
@@ -730,9 +736,9 @@ function handleOpenUpdatesFolder() {
 }
 
 .changelog-text :deep(li + li) { margin-top: 0.3em; }
-.changelog-text :deep(a) { color: var(--accent-color, #12b5cb); text-decoration: underline; }
+.changelog-text :deep(a) { color: var(--accent-color, var(--om-content-cyan-on-dark)); text-decoration: underline; }
 .changelog-text :deep(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
-.changelog-text :deep(code) { background: var(--color-bg-secondary); padding: 0.1em 0.3em; border-radius: 3px; }
+.changelog-text :deep(code) { background: var(--color-bg-secondary); padding: 0.1em 0.3em; border-radius: var(--om-radius-xs); }
 .changelog-text :deep(pre) { overflow-x: auto; padding: 0.7em; background: var(--color-bg-secondary); }
 .changelog-text :deep(pre code) { padding: 0; }
 .changelog-text :deep(blockquote) { padding-left: 0.8em; border-left: 2px solid var(--border-color); }
@@ -756,11 +762,11 @@ function handleOpenUpdatesFolder() {
 
 .btn {
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--om-radius-sm);
   font-size: 0.76rem;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.12s ease;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard);
   border: 1px solid var(--border-color);
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
@@ -772,22 +778,22 @@ function handleOpenUpdatesFolder() {
 }
 
 .btn.primary {
-  background: #12b5cb;
-  color: #ffffff;
+  background: var(--om-signal-action);
+  color: var(--color-on-accent);
   font-weight: 500;
 }
 
 .btn.primary:hover {
-  background: #0e9aa7;
+  background: var(--om-signal-action);
 }
 
 .btn.install-btn {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--om-status-success), var(--om-status-success));
   font-weight: 600;
 }
 
 .btn.install-btn:hover {
-  background: linear-gradient(135deg, #059669, #047857);
+  background: linear-gradient(135deg, var(--om-status-success), var(--om-status-success));
 }
 
 .btn:disabled {
@@ -800,28 +806,29 @@ function handleOpenUpdatesFolder() {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  border-radius: 8px;
+  background: color-mix(in srgb, var(--om-status-success) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-status-success) 25%, transparent);
+  border-radius: var(--om-radius-md);
   padding: 10px 14px;
 }
 
 .notice-icon {
-  font-size: 1.1rem;
-  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-signal-action);
 }
 
 .notice-text {
   font-size: 0.76rem;
   line-height: 1.45;
-  color: var(--color-success, #10b981);
+  color: var(--color-success, var(--om-status-success));
 }
 
 /* Download Progress Card */
 .download-progress-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--om-radius-md);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -829,11 +836,14 @@ function handleOpenUpdatesFolder() {
 }
 
 .download-error-line {
-  color: #f87171;
-  font-size: 0.76rem;
-  background: rgba(239, 68, 68, 0.1);
-  padding: 6px 10px;
-  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  color: var(--om-status-danger);
+  font-size: var(--om-fs-mono-ui);
+  background: color-mix(in srgb, var(--om-status-danger) 10%, transparent);
+  padding: var(--om-space-3) var(--om-space-5);
+  border-radius: var(--om-radius-sm);
 }
 
 .progress-details {
@@ -849,29 +859,32 @@ function handleOpenUpdatesFolder() {
 }
 
 .progress-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--om-space-2);
+  font-size: var(--om-fs-label);
+  font-weight: var(--om-fw-label);
+  color: var(--om-text-primary);
 }
 
 .progress-speed {
   font-size: 0.74rem;
   font-family: monospace;
-  color: var(--badge-cyan-text, #155e75);
+  color: var(--badge-cyan-text, var(--badge-cyan-text));
 }
 
 .progress-bar-track {
   width: 100%;
   height: 8px;
   background: var(--color-bg-tertiary);
-  border-radius: 999px;
+  border-radius: var(--om-radius-full);
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #12b5cb, #38bdf8);
-  border-radius: 999px;
+  background: linear-gradient(90deg, var(--om-signal-action), var(--om-content-cyan-on-dark));
+  border-radius: var(--om-radius-full);
   transition: width 0.2s ease-out;
 }
 
@@ -902,13 +915,11 @@ function handleOpenUpdatesFolder() {
 }
 
 .ready-badge {
-  background: #10b981;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.75rem;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+  background: var(--om-status-success);
+  color: var(--om-text-inverse);
+  width: 18px;
+  height: 18px;
+  border-radius: var(--om-radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -917,7 +928,7 @@ function handleOpenUpdatesFolder() {
 .ready-text {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #10b981;
+  color: var(--om-status-success);
 }
 
 .install-mode-notice {
@@ -930,9 +941,9 @@ function handleOpenUpdatesFolder() {
 
 <style scoped>
 .fallback-actions { position: relative; order: -1; margin-right: auto; font-size: 13px; }
-.fallback-actions summary { cursor: pointer; padding: 8px; border-radius: 6px; }
-.fallback-actions summary:focus-visible { outline: 2px solid var(--color-accent); }
+.fallback-actions summary { cursor: pointer; padding: 8px; border-radius: var(--om-radius-sm); }
+.fallback-actions summary:focus-visible { outline: 2px solid var(--om-line-focus); }
 .fallback-menu { position: absolute; bottom: calc(100% + 8px); left: 0; display: flex;
   flex-direction: column; gap: 6px; min-width: 200px; padding: 8px; z-index: 2;
-  background: var(--color-bg-primary); border: 1px solid var(--border-color); border-radius: 6px; }
+  background: var(--om-bg-raised); border: 1px solid var(--om-line-rule); border-radius: var(--om-radius-sm); }
 </style>
