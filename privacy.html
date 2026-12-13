@@ -3,197 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy - Omera</title>
-  <meta name="description" content="Privacy Policy for Omera. 100% local, offline-first AI image asset manager." />
-  <link rel="icon" type="image/svg+xml" href="app-icon.svg" />
-  <link rel="alternate icon" type="image/png" href="app-icon.png" />
+  <title>Privacy — Omera</title>
+  <meta name="description" content="What Omera stores, what it sends, and when. Local by default: no telemetry, no accounts, no analytics." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <meta name="theme-color" content="#0B0B0E" />
+  <link rel="stylesheet" href="assets/tokens.css" />
+  <link rel="stylesheet" href="assets/site.css" />
   <style>
-    :root {
-      --bg: #0b0f19;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --primary: #06b6d4;
-      --primary-hover: #0891b2;
+    /* The one page-specific rule: measure. A document sets a 68-character
+       measure and a lower reading size; see docs/brand/BRAND_GUIDELINES.md §3.5. */
+    .doc { max-width: 68ch; }
+    .doc h2 { margin-top: var(--om-space-9); margin-bottom: var(--om-space-4); }
+    .doc h1 { margin-bottom: var(--om-space-4); }
+    .doc p, .doc li {
+      color: var(--om-text-secondary);
+      font-size: var(--om-fs-body-reading);
+      line-height: var(--om-lh-body-reading);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    .doc p { margin-top: var(--om-space-4); }
+    .doc ul { margin-top: var(--om-space-4); display: flex; flex-direction: column; gap: var(--om-space-3); }
+    .doc li { padding-left: var(--om-space-6); position: relative; }
+    .doc li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 6px;
+      height: 1px;
+      background: var(--om-line-strong);
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 40px 20px 80px;
+    .doc strong { color: var(--om-text-primary); font-weight: var(--om-fw-label); }
+    .doc code {
+      font-family: var(--om-font-mono);
+      font-size: var(--om-fs-mono-ui);
+      color: var(--om-text-primary);
+      background: var(--om-bg-inset);
+      border: 1px solid var(--om-line-rule);
+      border-radius: var(--om-radius-xs);
+      padding: 1px var(--om-space-2);
     }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    header {
-      margin-bottom: 40px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.25rem;
-    }
-    .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-    }
-    .back-link {
-      color: var(--primary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-    .back-link:hover {
-      text-decoration: underline;
-    }
-    h1 {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-    .updated {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 32px;
-    }
-    section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-    h2 {
-      font-size: 1.3rem;
-      color: #fff;
-      margin-bottom: 12px;
-    }
-    p, ul {
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-    ul {
-      padding-left: 24px;
-    }
-    li {
-      margin-bottom: 6px;
-    }
-    strong {
-      color: var(--text);
-    }
-    footer {
-      text-align: center;
-      margin-top: 60px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+    .doc a { color: var(--om-signal-action); }
+    .doc a:hover { text-decoration: underline; }
+    .doc .rule { border: 0; border-top: 1px solid var(--om-line-rule); margin: var(--om-space-9) 0; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html" class="brand">
-        <img src="app-icon.svg" alt="Omera Logo" />
-        <span>Omera</span>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand-lockup" href="index.html" aria-label="Omera">
+        <img src="assets/logos/omera-primary-on-dark.svg" alt="Omera" width="95" height="20" />
       </a>
-      <a href="index.html" class="back-link">← Back to Home</a>
-    </header>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html" data-i18n="back">Back to the site</a>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: September 6, 2026</p>
+  <main class="shell section">
+    <article class="doc">
+      <p class="t-overline ink-muted" data-i18n="overline">Privacy</p>
+      <h1 class="t-display-2" data-i18n="title">What Omera stores and what it sends</h1>
+      <p class="t-mono-ui ink-muted" data-i18n="updated">Applies to 1.0.0 · last revised 2026-12-13</p>
 
-      <section>
-        <h2>1. Overview & Core Philosophy</h2>
-        <p>
-          <strong>Omera</strong> ("we", "our", or "the app") is designed from the ground up as a <strong>100% local, offline-first application</strong>. We firmly believe that your artwork, prompts, creative workflows, and metadata belong exclusively to you.
-        </p>
-        <p>
-          We do <strong>not</strong> collect, store, sell, or transmit any personal information, images, prompts, generation parameters, or usage telemetry to our servers or any third parties.
-        </p>
-      </section>
+      <hr class="rule" />
 
-      <section>
-        <h2>2. Data Stored Locally On Your Device</h2>
-        <p>All data generated or processed while using Omera remains entirely on your computer:</p>
-        <ul>
-          <li><strong>Image Files & Folders:</strong> Read and indexed only from the directories you explicitly grant the app permission to access.</li>
-          <li><strong>Local SQLite Database:</strong> Saved locally in your OS application data container (e.g. <code>~/Library/Application Support/com.berryuiki.omera</code> on macOS).</li>
-          <li><strong>Thumbnail Cache:</strong> Stored locally in your app data container for fast rendering. You can purge this at any time in the app settings.</li>
-          <li><strong>Preferences:</strong> Your UI preferences (language, default view, blur settings) are stored locally in your local storage.</li>
-        </ul>
-      </section>
+      <h2 class="t-title-2" data-i18n="s1.title">The short version</h2>
+      <p data-i18n="s1.p1">Omera has no accounts, no analytics and no telemetry. Scanning, metadata parsing, thumbnails, embeddings and the database all happen on your machine. There is no Omera server, and nothing is sent to the project.</p>
+      <p data-i18n="s1.p2">The only network requests Omera makes are the ones you start, listed in section 3.</p>
 
-      <section>
-        <h2>3. Network Communications</h2>
-        <p>The app only makes outbound network requests in the following user-triggered scenarios:</p>
-        <ul>
-          <li><strong>Optional Model Name Resolution:</strong> If you explicitly trigger a model hash lookup, the app may query the public Civitai API or HuggingFace to fetch the model title. Only the cryptographic hash of the model is queried.</li>
-          <li><strong>External Links:</strong> Clicking external links (e.g. GitHub documentation, feedback issue tracker) opens your system's default web browser.</li>
-        </ul>
-        <p>Under no circumstances does Omera transmit your images, prompts, album contents, or metadata across the network.</p>
-        <p><strong>Local capture endpoint.</strong> Omera 0.9.0 and later can run an optional HTTP listener bound to <code>127.0.0.1</code> only, so that the companion Omera Capture browser extension can save an image you right-click into your local library. This listener is disabled by default and only starts when you enable it in <strong>Settings &rarr; Capture</strong>. It is never bound to a LAN interface, never reachable from another machine, and there is no cloud relay. Requests are authenticated with a per-install pairing token stored in your operating system credential store and revocable at any time; the token is not written to the configuration file or to any backup. Saved images, the source page URL and the page title are written to your local library and to nothing else.</p>
-        <p><strong>Browser extension.</strong> The Omera Capture extension for Chrome and Edge reads the image you right-click and the URL and title of the page you are on, and sends them to that local listener. It transmits nothing to the extension developer or to any third party, and it is distributed separately from the desktop installer.</p>
-      </section>
+      <h2 class="t-title-2" data-i18n="s2.title">1. What is stored, and where</h2>
+      <ul>
+        <li data-i18n="s2.l1">Your files. Omera reads the folders you add and never moves or rewrites a source file. An External Link folder stays exactly where it is.</li>
+        <li data-i18n="s2.l2">The index. A SQLite database, in the application data directory — on macOS <code>~/Library/Application Support/com.berryuiki.omera</code>, on Windows <code>%APPDATA%\\com.berryuiki.omera</code>, on Linux <code>~/.local/share/com.berryuiki.omera</code>.</li>
+        <li data-i18n="s2.l3">Thumbnails. Cached beside the database for fast scrolling, and removable from Settings at any time.</li>
+        <li data-i18n="s2.l4">Preferences. Window layout, view, theme, locale and privacy settings, in a local configuration file.</li>
+        <li data-i18n="s2.l5">Imported media. Only for items you import into the Managed Vault or bring in through the AIGC Pipeline or the capture extension. Imported copies live in the same application data directory.</li>
+      </ul>
 
-      <section>
-        <h2>4. macOS App Sandbox &amp; Permissions</h2>
-        <p>
-          Omera strictly adheres to Apple's App Sandbox guidelines. The app only accesses files and directories that you explicitly select using system file dialogs or drag-and-drop operations. The app does not request or possess unrestricted access to your file system.
-        </p>
-        <p>
-          The sandbox entitlements Omera requests are: <code>files.user-selected.read-write</code> (to read and write the folders you pick), <code>network.client</code> (for the outbound requests listed in section 3), and &mdash; from version 0.9.0, only when you enable local capture &mdash; <code>network.server</code>, which lets the app accept a loopback connection on <code>127.0.0.1</code> from the Omera Capture extension. <code>network.server</code> does not open any port to your local network or to the internet.
-        </p>
-      </section>
+      <h2 class="t-title-2" data-i18n="s3.title">2. What is never collected</h2>
+      <p data-i18n="s3.p1">No image, prompt, negative prompt, model hash, album, tag, rating, search query, file path oder device identifier leaves your machine as part of normal use. There is no crash reporting, no usage counter and no identifier that follows you between launches.</p>
 
-      <section>
-        <h2>5. Children's Privacy</h2>
-        <p>
-          Omera does not collect any personal data from anyone, including children under the age of 13.
-        </p>
-      </section>
+      <h2 class="t-title-2" data-i18n="s4.title">3. Network requests, all of them</h2>
+      <ul>
+        <li data-i18n="s4.l1">Civitai lookup, when you trigger it. The public API is queried with a model hash or name. No image is uploaded.</li>
+        <li data-i18n="s4.l2">Cloud backup, when you configure it. Snapshots and mirrored media go to the S3 or WebDAV endpoint you entered, using credentials you supplied. The project operates no storage of its own.</li>
+        <li data-i18n="s4.l3">Update check, when you ask for it or leave automatic checks on. The signed update manifest is fetched from GitHub Releases.</li>
+        <li data-i18n="s4.l4">ComfyUI and WebUI, on <code>127.0.0.1</code> or the address you configure, when you send an image to them.</li>
+        <li data-i18n="s4.l5">Links you click. External links open in your default browser.</li>
+      </ul>
 
-      <section>
-        <h2>6. Changes to This Policy</h2>
-        <p>
-          If we update our privacy practices, we will post the revised policy on this page with an updated modification date.
-        </p>
-      </section>
+      <h2 class="t-title-2" data-i18n="s5.title">4. The local capture endpoint</h2>
+      <p data-i18n="s5.p1">From 0.8.0 Omera can run an optional HTTP listener so the companion Omera Capture extension can save an image you right-click. It is off until you enable it in Settings. It binds <code>127.0.0.1</code> only, is never reachable from another machine, and has no cloud relay.</p>
+      <p data-i18n="s5.p2">Requests carry a per-install pairing token held in the operating system credential store and revocable at any time. The token is not written into the configuration file or into any backup. A captured image, its source page URL and the page title are written to your local library and nowhere else.</p>
+      <p data-i18n="s5.p3">The Omera Capture extension for Chrome and Edge reads the image you choose and the URL and title of that page, and sends them to that local listener. It transmits nothing to the extension author or to a third party, and it ships separately from the desktop installer.</p>
 
-      <section>
-        <h2>7. Contact Us</h2>
-        <p>
-          If you have any questions or feedback regarding this Privacy Policy, please contact us via our GitHub repository:
-        </p>
-        <p>
-          <a href="https://github.com/BerryUIKI/Omera" style="color: var(--primary);" target="_blank" rel="noopener noreferrer">
-            https://github.com/BerryUIKI/Omera
-          </a>
-        </p>
-      </section>
-    </main>
+      <h2 class="t-title-2" data-i18n="s6.title">5. macOS App Sandbox</h2>
+      <p data-i18n="s6.p1">Omera runs inside Apple's App Sandbox and only reaches files and folders you choose in a system dialog or drop onto the window.</p>
+      <p data-i18n="s6.p2">It requests <code>files.user-selected.read-write</code> for those folders and <code>network.client</code> for the requests in section 3. <code>network.server</code>, added in 0.8.0, is what lets capture accept a loopback connection from the extension and is off by default. It opens no port to your network or to the internet.</p>
 
-    <footer>
-      <p>© 2026 BerryUIKI. All rights reserved.</p>
-    </footer>
-  </div>
+      <h2 class="t-title-2" data-i18n="s7.title">6. Deleting data</h2>
+      <p data-i18n="s7.p1">Uninstalling removes the application. The index, thumbnails and imported media remain in the application data directory until you delete that folder; the paths are shown in Settings so you can find them. Removing a folder from Omera removes it from the index and never touches the files on disk. A legacy Berry library is only cleaned up after a validated import and a separate confirmation.</p>
+
+      <h2 class="t-title-2" data-i18n="s8.title">7. Children</h2>
+      <p data-i18n="s8.p1">Omera collects no personal data from anyone, and therefore none from children.</p>
+
+      <h2 class="t-title-2" data-i18n="s9.title">8. Changes</h2>
+      <p data-i18n="s9.p1">A change to these practices is recorded in the repository and dated on this page.</p>
+
+      <h2 class="t-title-2" data-i18n="s10.title">9. Contact</h2>
+      <p data-i18n="s10.p1">Questions and reports belong in the issue tracker: <a href="https://github.com/BerryUIKI/Omera/issues" target="_blank" rel="noopener">github.com/BerryUIKI/Omera/issues</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-legal t-mono-ui" style="opacity: 0.4; margin-top: 0">
+        <span data-i18n="footer.line">Local-first · Lossless metadata · Apache-2.0.</span>
+        <span>© 2026 BerryUIKI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* The privacy page is long prose and stays English-only, matching the legal
+     * text in the repository. Only the chrome around it is translated. */
+    const STRINGS = {
+      en: { overline: "Privacy", title: "What Omera stores and what it sends", updated: "Applies to 1.0.0 · last revised 2026-12-13", back: "Back to the site", "footer.line": "Local-first · Lossless metadata · Apache-2.0." },
+      "zh-CN": { overline: "隐私", title: "Omera 存储什么，发送什么", updated: "适用于 1.0.0 · 最后修订 2026-12-13", back: "返回网站", "footer.line": "本地优先 · 无损元数据 · Apache-2.0。" },
+      "zh-TW": { overline: "隱私", title: "Omera 儲存什麼，傳送什麼", updated: "適用於 1.0.0 · 最後修訂 2026-12-13", back: "返回網站", "footer.line": "本機優先 · 無損中繼資料 · Apache-2.0。" },
+      ja: { overline: "プライバシー", title: "Omera が保存するもの、送信するもの", updated: "1.0.0 が対象 · 最終改訂 2026-12-13", back: "サイトへ戻る", "footer.line": "ローカル優先 · 可逆メタデータ · Apache-2.0。" },
+      de: { overline: "Datenschutz", title: "Was Omera speichert und was es sendet", updated: "Gilt für 1.0.0 · zuletzt geändert am 2026-12-13", back: "Zurück zur Website", "footer.line": "Lokal zuerst · Verlustfreie Metadaten · Apache-2.0." },
+      fr: { overline: "Confidentialité", title: "Ce qu'Omera stocke et ce qu'il envoie", updated: "S'applique à 1.0.0 · dernière révision le 2026-12-13", back: "Retour au site", "footer.line": "Local d'abord · Métadonnées sans perte · Apache-2.0." },
+      es: { overline: "Privacidad", title: "Qué guarda Omera y qué envía", updated: "Se aplica a 1.0.0 · última revisión 2026-12-13", back: "Volver al sitio", "footer.line": "Local primero · Metadatos sin pérdida · Apache-2.0." }
+    };
+    const TAGS = { en: "en", "zh-CN": "zh-CN", "zh-TW": "zh-TW", ja: "ja", de: "de", fr: "fr", es: "es" };
+    const preferred = (navigator.language || "en").toLowerCase();
+    const lang =
+      Object.keys(STRINGS).find((code) => code.toLowerCase() === preferred) ||
+      (preferred.startsWith("zh-tw") || preferred.startsWith("zh-hk") ? "zh-TW"
+        : preferred.startsWith("zh") ? "zh-CN"
+        : preferred.startsWith("ja") ? "ja"
+        : preferred.startsWith("de") ? "de"
+        : preferred.startsWith("fr") ? "fr"
+        : preferred.startsWith("es") ? "es"
+        : "en");
+    document.documentElement.lang = TAGS[lang];
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const value = STRINGS[lang][element.dataset.i18n];
+      if (value) element.textContent = value;
+    });
+  </script>
 </body>
 </html>
