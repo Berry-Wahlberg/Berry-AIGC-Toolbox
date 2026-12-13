@@ -4,15 +4,28 @@ use image::{DynamicImage, GenericImageView};
 /// Preprocesses an image for standard CLIP / SigLIP vision models:
 /// 1. Resize and center crop (or direct resize) to `(size, size)`
 /// 2. Convert to RGB float in [0.0, 1.0]
-/// 3. Normalize with CLIP standard mean and std:
-///    mean = [0.48145466, 0.4578275, 0.40821073]
-///    std  = [0.26862954, 0.26130258, 0.27577711]
+/// 3. Normalize with the model's mean and std
 /// 4. Output shape: [1, 3, size, size] in NCHW planar layout.
 #[allow(clippy::excessive_precision)]
 pub fn preprocess_image(img: &DynamicImage, size: u32) -> ([usize; 4], Vec<f32>) {
-    let mean = [0.48145466f32, 0.4578275f32, 0.40821073f32];
-    let std = [0.26862954f32, 0.261_302_6_f32, 0.275_777_1_f32];
+    preprocess_image_with(
+        img,
+        size,
+        [0.48145466f32, 0.4578275f32, 0.40821073f32],
+        [0.26862954f32, 0.261_302_6_f32, 0.275_777_1_f32],
+    )
+}
 
+/// Preprocess an image with explicit mean/std.
+///
+/// CLIP and SigLIP normalize differently (SigLIP uses 0.5/0.5), so the
+/// constants come from the model spec rather than this function.
+pub fn preprocess_image_with(
+    img: &DynamicImage,
+    size: u32,
+    mean: [f32; 3],
+    std: [f32; 3],
+) -> ([usize; 4], Vec<f32>) {
     // Crop or resize keeping aspect ratio if desirable, or resize_exact
     // Standard CLIP vision processors resize shorter edge to 224 then center crop 224x224.
     let (width, height) = img.dimensions();
@@ -89,5 +102,15 @@ mod tests {
         let norm = l2_normalize(&v);
         assert!((norm[0] - 0.6).abs() < 1e-5);
         assert!((norm[1] - 0.8).abs() < 1e-5);
+    }
+
+    #[test]
+    fn siglip_normalization_differs_from_clip() {
+        let img = DynamicImage::ImageRgb8(RgbImage::from_pixel(8, 8, image::Rgb([64, 64, 64])));
+        let (_, clip) = preprocess_image(&img, 8);
+        let (_, siglip) = preprocess_image_with(&img, 8, [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]);
+        // 64/255 ≈ 0.251: CLIP lands near -0.86, SigLIP near -0.50.
+        assert!(clip[0] < -0.8);
+        assert!((siglip[0] + 0.498).abs() < 0.01);
     }
 }
