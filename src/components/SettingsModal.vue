@@ -1972,12 +1972,12 @@ async function saveSettings() {
 .settings-dialog {
   width: min(840px, 92vw);
   height: min(640px, 88vh);
-  background: var(--color-bg-primary);
-  border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  background: var(--om-bg-raised);
+  border: 1px solid var(--om-line-rule);
   border-radius: var(--om-radius-lg);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px var(--om-scrim);
+  box-shadow: 0 20px 50px var(--om-shadow);
   overflow: hidden;
 }
 
