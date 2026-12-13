@@ -143,6 +143,35 @@ export interface EagleImportReport {
   library_root: string;
 }
 
+export type CaptureIngestStatus = "stored" | "duplicate" | "canceled" | "failed";
+
+/** One file's result after a paste or a drop. */
+export interface CaptureIngestItem {
+  file_id: number | null;
+  name: string;
+  status: CaptureIngestStatus;
+  content_hash: string | null;
+  folder_id: number | null;
+  path: string | null;
+  error: string | null;
+}
+
+/** The outcome of one paste or drop request. */
+export interface CaptureIngestReport {
+  items: CaptureIngestItem[];
+  imported: number;
+  file_ids: number[];
+  folder_id: number | null;
+}
+
+/** A hash match the user is asked about before a second copy is stored. */
+export interface CaptureDuplicatePrompt {
+  index: number;
+  name: string;
+  file_id: number;
+  path: string;
+}
+
 export interface ImageFile {
   id: number | null;
   /** Null for an unfiled item, which is what the Inbox lists. */
