@@ -519,6 +519,9 @@ export const de: typeof en = {
   },
   clipModal: {
     title: "CLIP / SigLIP KI-Semantiksuchmaschine",
+    downloadModel: "Modell herunterladen",
+    reinstallModel: "Erneut herunterladen",
+    cancelDownload: "Download abbrechen",
     modelLabel: "CLIP-Modell",
     noModels: "Keine CLIP-Modelle gefunden. Platzieren Sie visual.onnx, textual.onnx und tokenizer.json im Ordner models/clip/<model_name>/ oder wählen Sie einen lokalen Ordner.",
     loadModel: "Modell laden",

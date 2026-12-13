@@ -519,6 +519,9 @@ export const es: typeof en = {
   },
   clipModal: {
     title: "Motor de búsqueda semántica CLIP / SigLIP",
+    downloadModel: "Descargar modelo",
+    reinstallModel: "Volver a descargar",
+    cancelDownload: "Cancelar descarga",
     modelLabel: "Modelo CLIP",
     noModels: "No se encontraron modelos CLIP. Coloque visual.onnx, textual.onnx y tokenizer.json en models/clip/<model_name>/ o seleccione una carpeta local.",
     loadModel: "Cargar modelo",

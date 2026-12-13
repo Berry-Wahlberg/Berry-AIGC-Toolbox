@@ -519,6 +519,9 @@ export const ja: typeof en = {
   },
   clipModal: {
     title: "CLIP / SigLIP AI テキストセマンティック検索エンジン",
+    downloadModel: "モデルをダウンロード",
+    reinstallModel: "再ダウンロード",
+    cancelDownload: "ダウンロードをキャンセル",
     modelLabel: "CLIPモデル",
     noModels: "CLIPモデルが見つかりません。visual.onnx、textual.onnx、tokenizer.jsonを models/clip/<model_name>/ に配置するか、ローカルフォルダを選択してください。",
     loadModel: "モデルを読み込む",

@@ -2,6 +2,7 @@ pub mod backup_scheduler;
 mod capture_ingest;
 mod capture_server;
 pub mod civitai;
+pub mod clip_download;
 pub mod cloud_backup;
 pub mod cloud_sync;
 mod commands;
@@ -42,6 +43,8 @@ pub struct AppState {
     pub clip_failures: Arc<Mutex<HashMap<String, HashSet<i64>>>>,
     /// Cooperative cancellation flag for CLIP batch indexing.
     pub clip_cancel: Arc<AtomicBool>,
+    /// Cooperative cancellation flag for the SigLIP 2 model download.
+    pub clip_download_cancel: Arc<AtomicBool>,
     /// Cooperative cancellation flag for WD14 model download.
     pub tagger_cancel: Arc<AtomicBool>,
     /// Cooperative cancellation flag for WD14 batch auto-tagging.
@@ -124,6 +127,7 @@ pub fn run() {
                 cloud_sync: Arc::new(Mutex::new(cloud_sync::CloudSyncState::default())),
                 clip_failures: Arc::new(Mutex::new(HashMap::new())),
                 clip_cancel: Arc::new(AtomicBool::new(false)),
+                clip_download_cancel: Arc::new(AtomicBool::new(false)),
                 tagger_cancel: Arc::new(AtomicBool::new(false)),
                 batch_tagger_cancel: Arc::new(AtomicBool::new(false)),
                 capture_cancel: Arc::new(AtomicBool::new(false)),
@@ -283,6 +287,9 @@ pub fn run() {
             commands::auto_tag_file,
             commands::batch_auto_tag_files,
             commands::cancel_batch_auto_tag,
+            commands::list_downloadable_clip_models,
+            commands::download_clip_model,
+            commands::cancel_clip_model_download,
             commands::list_clip_models,
             commands::load_clip_model,
             commands::unload_clip_model,

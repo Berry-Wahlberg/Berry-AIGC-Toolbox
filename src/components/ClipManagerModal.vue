@@ -4,7 +4,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "../i18n";
 import AppIcon from "./AppIcon.vue";
-import type { ClipModelSummary, ClipIndexStatus } from "../types";
+import type {
+  ClipModelSummary,
+  ClipIndexStatus,
+  DownloadableClipModel,
+  ClipDownloadProgress,
+} from "../types";
 import { ClipIndexingController } from "../utils/clip-indexing";
 
 defineProps<{
@@ -22,6 +27,9 @@ const loadedModel = ref<{ name: string; model_id: string } | null>(null);
 const indexStatus = ref<ClipIndexStatus | null>(null);
 
 const batchSize = ref<number>(20);
+const downloadable = ref<DownloadableClipModel[]>([]);
+const downloadProgress = ref<ClipDownloadProgress | null>(null);
+const isDownloading = ref(false);
 const controller = new ClipIndexingController();
 const isIndexing = ref<boolean>(false);
 const failureCount = ref<number>(0);
@@ -34,6 +42,43 @@ const percentIndexed = computed(() => {
     Math.round((indexStatus.value.indexed_images / indexStatus.value.total_images) * 100),
   );
 });
+
+async function loadDownloadable() {
+  try {
+    downloadable.value = await invoke<DownloadableClipModel[]>("list_downloadable_clip_models");
+  } catch (err: any) {
+    console.error("Failed to load downloadable models:", err);
+  }
+}
+
+async function onDownloadModel(model: DownloadableClipModel) {
+  if (isDownloading.value) return;
+  isDownloading.value = true;
+  message.value = null;
+  downloadProgress.value = null;
+  try {
+    const info = await invoke<{ name: string; model_id: string }>("download_clip_model", {
+      modelId: model.id,
+    });
+    loadedModel.value = info;
+    downloadProgress.value = null;
+    await loadDownloadable();
+    await loadModelsAndStatus();
+    message.value = { type: "success", text: t.value.clipModal.modelLoaded };
+  } catch (err: any) {
+    message.value = { type: "error", text: String(err) };
+  } finally {
+    isDownloading.value = false;
+  }
+}
+
+async function onCancelDownload() {
+  try {
+    await invoke("cancel_clip_model_download");
+  } catch {
+    // Best-effort cancellation
+  }
+}
 
 async function loadModelsAndStatus() {
   try {
@@ -182,12 +227,24 @@ function stopIndexing() {
   void controller.stopIndexing();
 }
 
-onMounted(() => {
+let unlistenProgress: (() => void) | null = null;
+
+onMounted(async () => {
+  await loadDownloadable();
   loadModelsAndStatus();
+  try {
+    const { listen } = await import("@tauri-apps/api/event");
+    unlistenProgress = await listen<ClipDownloadProgress>("clip-download-progress", (event) => {
+      downloadProgress.value = event.payload;
+    });
+  } catch {
+    // Event API unavailable outside the desktop shell.
+  }
 });
 
 onUnmounted(() => {
   controller.reset(false);
+  if (unlistenProgress) unlistenProgress();
 });
 </script>
 
@@ -206,6 +263,48 @@ onUnmounted(() => {
         <!-- Model Selection Section -->
         <div class="section-card">
           <div class="section-title">{{ t.clipModal.modelLabel }}</div>
+
+          <div v-if="downloadable.length > 0" class="download-row">
+            <div
+              v-for="m in downloadable"
+              :key="m.id"
+              class="download-entry"
+            >
+              <div class="download-info">
+                <span class="download-name">{{ m.name }}</span>
+                <span class="download-meta">
+                  {{ (m.total_bytes / 1048576).toFixed(0) }} MB ·
+                  {{ m.embedding_dim }}d · {{ m.image_size }}px
+                </span>
+              </div>
+              <button
+                v-if="!m.installed"
+                class="action-btn primary"
+                :disabled="isDownloading"
+                @click="onDownloadModel(m)"
+              >
+                <AppIcon name="download" :size="13" /> {{ t.clipModal.downloadModel }}
+              </button>
+              <button
+                v-else
+                class="action-btn secondary"
+                :disabled="isDownloading"
+                @click="onDownloadModel(m)"
+              >
+                <AppIcon name="refresh" :size="13" /> {{ t.clipModal.reinstallModel }}
+              </button>
+            </div>
+            <div v-if="isDownloading" class="download-progress">
+              <progress :value="downloadProgress?.percent ?? 0" max="100" />
+              <span>
+                {{ (downloadProgress?.percent ?? 0).toFixed(0) }}%
+                <template v-if="downloadProgress?.current_file">· {{ downloadProgress.current_file }}</template>
+              </span>
+              <button class="action-btn danger-outline" @click="onCancelDownload">
+                {{ t.clipModal.cancelDownload }}
+              </button>
+            </div>
+          </div>
 
           <div v-if="models.length > 0" class="model-select-row">
             <select
@@ -433,6 +532,54 @@ onUnmounted(() => {
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.download-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.download-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
+  background: var(--om-bg-inset);
+}
+
+.download-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.download-name {
+  font-size: 0.85rem;
+  color: var(--om-text-primary);
+}
+
+.download-meta {
+  font-family: var(--om-font-mono);
+  font-size: 0.72rem;
+  color: var(--om-text-muted);
+}
+
+.download-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--om-text-secondary);
+}
+
+.download-progress progress {
+  flex: 1;
+  height: 6px;
 }
 
 .model-select-row {
