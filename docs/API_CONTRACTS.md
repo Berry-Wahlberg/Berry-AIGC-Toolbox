@@ -584,6 +584,10 @@ drop chooses either.
 **Endpoint.** `/v1/capture` (multipart) and `/v1/capture/url` (JSON `{url}`)
 are served by an `axum` listener bound to `127.0.0.1` only, started only when
 `capture_enabled` is on. `/v1/health` answers without authentication.
+`/v1/folders` also answers without a token and returns `{ folders: [{id, name}] }`
+for **managed vaults only** — capture refuses a linked folder, so offering one
+would be a destination the next request rejects. It carries names and ids, no
+paths and no counts.
 
 - **Auth.** `Authorization: Bearer <token>`. Tokens are 32 random bytes, stored
   in the OS credential store; SQLite holds only a `keyring:<uuid>` reference,
@@ -603,7 +607,12 @@ are served by an `axum` listener bound to `127.0.0.1` only, started only when
   manually and re-validated at each hop, up to three.
 - **CORS.** `Access-Control-Allow-Origin` echoes only `chrome-extension://`
   origins, with `Access-Control-Allow-Private-Network: true` and a preflight on
-  both POST routes.
+  every route including `/v1/health` and `/v1/folders`, which the extension
+  popup reads from its own origin.
+- **Extension.** The client is `extension/capture/`; its one network
+  destination is `127.0.0.1` and it ships as `omera-capture.zip` plus a
+  versioned archive and SHA-256 sums, outside the installer signing path. See
+  `extension/capture/README.md`.
 - **macOS.** The listener requires `com.apple.security.network.server` in
   `src-tauri/Entitlements.plist`; without it the App Sandbox refuses to bind
   even on loopback. See [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
