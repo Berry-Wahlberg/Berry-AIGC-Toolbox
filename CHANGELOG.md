@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Send a library image to ComfyUI as a workflow input**
+  ([#464](https://github.com/BerryUIKI/Omera/issues/464)). The inspector gains
+  *Send as ComfyUI input*: the image is uploaded to ComfyUI's `input/` folder and
+  the name is written into the `LoadImage` or ControlNet node you choose, then
+  the workflow is queued. The node is never guessed, a workflow without one says
+  so before anything is uploaded, and the library copy is never modified.
+- The Inbox, Smart Folders, folder-level tags, clipboard and drag ingest, and the
+  loopback capture endpoint with pairing tokens (issues
+  [#457](https://github.com/BerryUIKI/Omera/issues/457)–[#462](https://github.com/BerryUIKI/Omera/issues/462),
+  [#465](https://github.com/BerryUIKI/Omera/issues/465)); see
+  [API_CONTRACTS.md](docs/API_CONTRACTS.md) for the capture contract.
 - Freeze the 1.0 scope in
   [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)
   and the milestone impact in

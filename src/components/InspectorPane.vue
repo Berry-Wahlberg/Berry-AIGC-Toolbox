@@ -20,6 +20,9 @@ import { useNotification } from "../utils/notification";
 
 const WorkflowGraphModal = defineAsyncComponent(() => import("./WorkflowGraphModal.vue"));
 const workflowGraphOpen = ref(false);
+const ComfyInputDialog = defineAsyncComponent(() => import("./ComfyInputDialog.vue"));
+const comfyInputOpen = ref(false);
+const comfyEndpoint = ref("http://127.0.0.1:8188");
 
 const props = defineProps<{
   file: ImageFile | null;
@@ -76,6 +79,7 @@ onBeforeUnmount(() => { thumbnailRequest++; tagsRequest++; lorasRequest++; });
 const isCurrent = (file: ImageFile) => props.file?.id === file.id && props.file?.path === file.path && props.file?.modified_at === file.modified_at;
 watch([() => props.file?.id, () => props.file?.path, () => props.file?.modified_at], () => {
   workflowGraphOpen.value = false;
+  comfyInputOpen.value = false;
   const snapshot = props.file;
   const request = ++thumbnailRequest;
   rawExpanded.value = false;
@@ -216,6 +220,32 @@ async function handleSendToComfyUI() {
     sendingComfy.value = false;
     setTimeout(() => { comfyStatusMsg.value = null; }, 5000);
   }
+}
+
+/**
+ * Open the "send as input" dialog. The workflow and endpoint are resolved now
+ * so the dialog only has to list nodes and upload.
+ */
+async function handleSendAsComfyInput() {
+  if (!props.file) return;
+  const json = extractWorkflowJson(props.file);
+  if (!json) {
+    comfyStatusMsg.value = t.value.interop.noWorkflow;
+    setTimeout(() => { comfyStatusMsg.value = null; }, 3000);
+    return;
+  }
+  try {
+    const cfg = await loadAppConfig();
+    comfyEndpoint.value = cfg.comfyui_url || "http://127.0.0.1:8188";
+  } catch {
+    // Keep the default endpoint; the dialog reports an unreachable one.
+  }
+  comfyInputOpen.value = true;
+}
+
+function onComfyInputSent(message: string) {
+  comfyStatusMsg.value = message;
+  setTimeout(() => { comfyStatusMsg.value = null; }, 6000);
 }
 
 async function handleSendToWebUI() {
@@ -460,6 +490,17 @@ function onWorkflowDragStart(e: DragEvent) {
             @click="handleSendToComfyUI"
           >
             <span>⚡ {{ sendingComfy ? t.interop.checking : t.interop.sendToComfyUI }}</span>
+          </button>
+
+          <!-- Send this image as a workflow input -->
+          <button
+            v-if="hasComfyWorkflow(file)"
+            type="button"
+            class="interop-action-btn comfy-style"
+            :title="t.interop.sendAsInput"
+            @click="handleSendAsComfyInput"
+          >
+            <span>🖼️ {{ t.interop.sendAsInput }}</span>
           </button>
 
           <!-- Send to SD WebUI -->
@@ -742,6 +783,15 @@ function onWorkflowDragStart(e: DragEvent) {
       </details>
     </div>
   </aside>
+  <ComfyInputDialog
+    v-if="comfyInputOpen && file?.id != null && extractWorkflowJson(file)"
+    :endpoint="comfyEndpoint"
+    :file-id="file.id!"
+    :file-name="getFileName(file.path)"
+    :workflow-json="extractWorkflowJson(file)!"
+    @close="comfyInputOpen = false"
+    @sent="onComfyInputSent"
+  />
   <WorkflowGraphModal v-if="workflowGraphOpen && file" :source="extractWorkflowJson(file)" :title="getFileName(file.path)" @close="workflowGraphOpen = false" />
 </template>
 
