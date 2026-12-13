@@ -128,6 +128,33 @@ pub(crate) fn resolve_backup_credentials(
     Ok(config)
 }
 
+/// Store a secret in the OS credential store and return its `keyring:<uuid>`
+/// reference, suitable for a configuration field.
+///
+/// The capture pairing token uses this path so it never lands in `config.json`
+/// and therefore never appears in a configuration export or cloud snapshot.
+pub(crate) fn secure_secret(secret: &str) -> Result<String, String> {
+    let mut value = Some(secret.to_string());
+    protect(&mut value)?;
+    value.ok_or_else(|| "The credential store rejected the secret".to_string())
+}
+
+/// Read a secret previously stored through [`secure_secret`].
+pub(crate) fn resolve_secret(reference: &str) -> Result<String, String> {
+    let mut value = Some(reference.to_string());
+    resolve(&mut value)?;
+    value.ok_or_else(|| "The credential store returned no secret".to_string())
+}
+
+/// Delete a secret from the OS credential store by its reference.
+pub(crate) fn forget_secret(reference: &str) {
+    if let Some(account) = reference.strip_prefix(PREFIX) {
+        if let Ok(entry) = keyring::Entry::new("Omera", account) {
+            let _ = entry.delete_credential();
+        }
+    }
+}
+
 pub fn save(path: &Path, mut config: AppConfig) -> Result<AppConfig, String> {
     let _guard = CONFIG_LOCK.lock().map_err(|e| e.to_string())?;
     let current = read(path)?;

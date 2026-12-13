@@ -4,11 +4,11 @@ use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use omera_domain::{
-    Album, ChangeLogEntry, ChangeLogSyncQuery, CheckpointModelStat, CivitaiModelInfo,
-    CleanupQueueItem, Container, CursorFilePage, DatabaseStats, ExtractedMetadata, FilePage,
-    FileSortField, FilesystemChange, Folder, ImageFile, LoraModel, ModelCacheEntry, MutationResult,
-    PageCursor, PromptInsights, PromptKeywordStat, PromptStat, SearchCriteria, SimilarityMatch,
-    SmartFolder, SortDirection, StackSummary, StorageRoot, Tag,
+    Album, CapturePairing, ChangeLogEntry, ChangeLogSyncQuery, CheckpointModelStat,
+    CivitaiModelInfo, CleanupQueueItem, Container, CursorFilePage, DatabaseStats,
+    ExtractedMetadata, FilePage, FileSortField, FilesystemChange, Folder, ImageFile, LoraModel,
+    ModelCacheEntry, MutationResult, PageCursor, PromptInsights, PromptKeywordStat, PromptStat,
+    SearchCriteria, SimilarityMatch, SmartFolder, SortDirection, StackSummary, StorageRoot, Tag,
 };
 use rusqlite::{params, Connection, OpenFlags, OptionalExtension};
 use uuid::Uuid;
@@ -720,6 +720,59 @@ impl Database {
             return Err(DatabaseError::FolderNotFound(id));
         }
         Ok(unfiled)
+    }
+
+    // --- Capture pairings ---
+
+    /// One row of `capture_pairings`.
+    ///
+    /// `token_ref` is a credential-store reference; the secret never reaches
+    /// SQLite, so a database copy cannot leak a pairing token.
+    pub fn list_capture_pairings(&self) -> Result<Vec<CapturePairing>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, token_ref, created_at, revoked_at, last_used_at
+             FROM capture_pairings ORDER BY id",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok(CapturePairing {
+                id: row.get(0)?,
+                token_ref: row.get(1)?,
+                created_at: row.get(2)?,
+                revoked_at: row.get(3)?,
+                last_used_at: row.get(4)?,
+            })
+        })?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
+    }
+
+    /// Record a new pairing, returning its id.
+    pub fn create_capture_pairing(&self, token_ref: &str) -> Result<i64, DatabaseError> {
+        self.conn.execute(
+            "INSERT INTO capture_pairings (token_ref) VALUES (?1)",
+            [token_ref],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    /// Revoke a pairing. The row and its `last_used_at` stay for the record.
+    pub fn revoke_capture_pairing(&self, id: i64) -> Result<bool, DatabaseError> {
+        let affected = self.conn.execute(
+            "UPDATE capture_pairings SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+             WHERE id = ?1 AND revoked_at IS NULL",
+            [id],
+        )?;
+        Ok(affected == 1)
+    }
+
+    /// Mark a pairing as used, for the "last used" line in Settings.
+    pub fn touch_capture_pairing(&self, id: i64) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "UPDATE capture_pairings SET last_used_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+             WHERE id = ?1",
+            [id],
+        )?;
+        Ok(())
     }
 
     // --- Smart Folders ---

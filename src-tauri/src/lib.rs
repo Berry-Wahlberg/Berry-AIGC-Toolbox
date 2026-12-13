@@ -1,5 +1,6 @@
 pub mod backup_scheduler;
 mod capture_ingest;
+mod capture_server;
 pub mod civitai;
 pub mod cloud_backup;
 pub mod cloud_sync;
@@ -51,6 +52,10 @@ pub struct AppState {
     pub backup_worker: backup_scheduler::BackupWorker,
     /// Cooperative cancellation flag for a drop or paste in flight.
     pub capture_cancel: Arc<AtomicBool>,
+    /// Pairing secrets for the loopback capture endpoint, loaded at startup.
+    pub capture_pairings: Arc<capture_server::token::PairingStore>,
+    /// The running loopback listener, present only while capture is enabled.
+    pub capture_server: Mutex<Option<capture_server::CaptureServer>>,
     /// Explicit ComfyUI connection only; construction does not contact a server.
     pub comfy_monitor: Arc<omera_comfy::monitor::MonitorService>,
 }
@@ -106,6 +111,9 @@ pub fn run() {
                         None
                     }
                 };
+            let capture_pairings = Arc::new(capture_server::token::PairingStore::load(
+                db.list_capture_pairings().unwrap_or_default(),
+            ));
             app.manage(AppState {
                 comfy_monitor: Arc::new(omera_comfy::monitor::MonitorService::default()),
                 db: Mutex::new(db),
@@ -119,6 +127,8 @@ pub fn run() {
                 tagger_cancel: Arc::new(AtomicBool::new(false)),
                 batch_tagger_cancel: Arc::new(AtomicBool::new(false)),
                 capture_cancel: Arc::new(AtomicBool::new(false)),
+                capture_pairings,
+                capture_server: Mutex::new(None),
                 migration_coordinator: migration_coordinator.clone(),
                 backup_worker: backup_scheduler::BackupWorker::start(
                     data_dir.clone(),
@@ -354,6 +364,10 @@ pub fn run() {
             capture_ingest::cancel_capture_ingest,
             capture_ingest::find_dropped_duplicates,
             capture_ingest::backfill_content_hashes,
+            capture_ingest::get_capture_status,
+            capture_ingest::apply_capture_settings,
+            capture_ingest::create_capture_pairing,
+            capture_ingest::revoke_capture_pairing,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

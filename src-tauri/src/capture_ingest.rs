@@ -17,7 +17,7 @@ use omera_scan::ingest::{
 use omera_scan::ScanStats;
 use omera_storage::Database;
 use serde::{Deserialize, Serialize};
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 
 use crate::commands::db;
 use crate::watcher::LibraryFilesChanged;
@@ -415,4 +415,127 @@ pub async fn backfill_content_hashes(
     })
     .await
     .map_err(|error| error.to_string())?
+}
+
+// --- Capture endpoint settings and pairing ---------------------------------
+//
+// The listener itself lives in `capture_server`; these commands only start and
+// stop it, and manage the pairing tokens it accepts.
+
+/// State of the loopback capture endpoint, as Settings shows it.
+#[derive(Debug, Clone, Serialize)]
+pub struct CaptureStatus {
+    /// Whether the user has enabled capture.
+    pub enabled: bool,
+    /// Whether a listener is actually running right now.
+    pub listening: bool,
+    /// The bound address, `127.0.0.1:<port>`, when listening.
+    pub address: Option<String>,
+    /// Port configured in Settings.
+    pub port: u16,
+    /// Minimum extension version the endpoint accepts.
+    pub min_extension_version: &'static str,
+    /// Live and revoked pairings, newest first.
+    pub pairings: Vec<CapturePairingView>,
+}
+
+/// One pairing row for Settings. Never includes the token itself.
+#[derive(Debug, Clone, Serialize)]
+pub struct CapturePairingView {
+    /// Row id, used to revoke.
+    pub id: i64,
+    /// When it was created.
+    pub created_at: String,
+    /// When it was revoked, if it has been.
+    pub revoked_at: Option<String>,
+    /// Last successful use.
+    pub last_used_at: Option<String>,
+    /// Whether it can still authenticate a request.
+    pub active: bool,
+}
+
+/// Snapshot of the endpoint and its pairings.
+#[tauri::command]
+pub fn get_capture_status(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<CaptureStatus, String> {
+    let config = crate::config_store::load(
+        &app.path()
+            .app_data_dir()
+            .map_err(|error| error.to_string())?
+            .join("config.json"),
+    )?;
+    let pairings = db(&state)?
+        .list_capture_pairings()
+        .map_err(|error| error.to_string())?
+        .into_iter()
+        .map(|pairing| CapturePairingView {
+            id: pairing.id,
+            created_at: pairing.created_at,
+            revoked_at: pairing.revoked_at.clone(),
+            last_used_at: pairing.last_used_at,
+            active: pairing.revoked_at.is_none() && state.capture_pairings.holds(pairing.id),
+        })
+        .collect();
+    let server = state.capture_server.lock().map_err(|e| e.to_string())?;
+    Ok(CaptureStatus {
+        enabled: config.capture_enabled,
+        listening: server.is_some(),
+        address: server.as_ref().map(|server| server.address.to_string()),
+        port: config.capture_port,
+        min_extension_version: crate::capture_server::policy::MIN_EXTENSION_VERSION,
+        pairings,
+    })
+}
+
+/// Start or stop the listener to match the saved setting.
+///
+/// Called after Settings saves `capture_enabled`; idempotent, so a no-op save
+/// never disturbs a running listener.
+#[tauri::command]
+pub fn apply_capture_settings(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<CaptureStatus, String> {
+    let config = crate::config_store::load(
+        &app.path()
+            .app_data_dir()
+            .map_err(|error| error.to_string())?
+            .join("config.json"),
+    )?;
+    let database_path = database_path(&state)?;
+    let mut server = state.capture_server.lock().map_err(|e| e.to_string())?;
+    if config.capture_enabled {
+        if server.is_none() {
+            let context = crate::capture_server::CaptureContext {
+                database_path,
+                pairings: state.capture_pairings.clone(),
+            };
+            *server = Some(crate::capture_server::CaptureServer::start(
+                context,
+                config.capture_port,
+            )?);
+        }
+    } else if let Some(running) = server.take() {
+        running.stop();
+    }
+    drop(server);
+    get_capture_status(app, state)
+}
+
+/// Create a pairing token. The plaintext is returned exactly once.
+#[tauri::command]
+pub fn create_capture_pairing(state: State<'_, AppState>) -> Result<String, String> {
+    let database = db(&state)?;
+    let (_, token) =
+        crate::capture_server::token::create_pairing(&database, &state.capture_pairings)?;
+    Ok(token)
+}
+
+/// Revoke a pairing. Its token stops working immediately.
+#[tauri::command]
+pub fn revoke_capture_pairing(id: i64, state: State<'_, AppState>) -> Result<bool, String> {
+    let database = db(&state)?;
+    crate::capture_server::token::revoke_pairing(&database, &state.capture_pairings, id)
 }

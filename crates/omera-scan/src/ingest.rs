@@ -482,9 +482,11 @@ fn reuse_existing(
     else {
         return Ok(None);
     };
+    // Filing is a best-effort courtesy: an Inbox item already exists in the
+    // library, so a race that removed it must not turn a reused duplicate into
+    // an error. The outcome below still reports the item by its stored path.
     if let (Some(existing_id), Some(destination)) = (existing.id, request.folder_id) {
-        db.file_into_folder(existing_id, destination)
-            .map_err(|error| error.to_string())?;
+        let _ = db.file_into_folder(existing_id, destination);
     }
     Ok(Some(IngestOutcome {
         file_id: existing.id,

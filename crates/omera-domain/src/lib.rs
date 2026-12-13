@@ -6,6 +6,7 @@
 
 mod album;
 mod backup_schedule;
+mod capture_pairing;
 mod checkpoint;
 mod civitai;
 mod cloud_backup;
@@ -34,6 +35,7 @@ pub mod transform;
 
 pub use album::Album;
 pub use backup_schedule::{AutomaticBackupStatus, BackupSchedule};
+pub use capture_pairing::CapturePairing;
 pub use checkpoint::{CheckpointModelStat, ModelCacheEntry};
 pub use civitai::CivitaiModelInfo;
 pub use cloud_backup::{

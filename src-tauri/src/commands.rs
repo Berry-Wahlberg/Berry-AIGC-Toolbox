@@ -3631,6 +3631,13 @@ pub struct AppConfig {
     pub cloud_backup: omera_domain::CloudBackupConfig,
     #[serde(default)]
     pub allow_override_existing_prompt: bool,
+    /// Whether the loopback capture endpoint listens. Off by default; no
+    /// socket exists until the user turns this on.
+    #[serde(default)]
+    pub capture_enabled: bool,
+    /// Port the capture endpoint binds on `127.0.0.1`.
+    #[serde(default = "default_capture_port")]
+    pub capture_port: u16,
 }
 
 fn default_comfyui_url() -> String {
@@ -3647,6 +3654,10 @@ fn default_storage_backend() -> String {
 
 fn default_client_identifier() -> String {
     "local_client".to_string()
+}
+
+fn default_capture_port() -> u16 {
+    8724
 }
 
 fn default_auto_stack() -> bool {
@@ -3710,6 +3721,8 @@ impl Default for AppConfig {
             root_mappings: HashMap::new(),
             cloud_backup: omera_domain::CloudBackupConfig::default(),
             allow_override_existing_prompt: false,
+            capture_enabled: false,
+            capture_port: default_capture_port(),
         }
     }
 }
