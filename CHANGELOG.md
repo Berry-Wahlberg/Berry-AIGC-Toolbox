@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The Omera Capture browser extension**
+  ([#463](https://github.com/BerryUIKI/Omera/issues/463)). A Manifest V3
+  extension for Chrome and Edge: right-click an image to save it to the library,
+  with a destination submenu built from the app's managed vaults. It talks to
+  `127.0.0.1` only, falls back to fetching through the page when a host blocks
+  hotlinking, and honours the `srcset` candidate you actually right-clicked. It
+  ships as `omera-capture.zip` with a versioned copy and SHA-256 sums, separate
+  from the signed installers.
 - Freeze the 1.0 scope in
   [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)
   and the milestone impact in
