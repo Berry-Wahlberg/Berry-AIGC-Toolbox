@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Omera Capture",
+  "version": "0.9.0",
+  "description": "Save a reference image from any page straight into your local Omera library.",
+  "minimum_chrome_version": "109",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwD8vMQG7N3DfgCOon9yNMbddnwfWSz+rcYaLTlXDoPIZxbCuKL+GU2OxCfYkvQ+HsCJYZlqG8MfX4qaDBazEGs1whisa+KmF4tODUgXIW1Xx9S8d67j1yuTAQZHovojoIpMa7Hc3iNpL0KIV0bjY3RHxfrv/dYy+LvcLu8HWMG78gOkonnATSJubPZp28SaI6uc5BP2ZABymv25R1KdTlLF7+4SnnHgY5KJcpfMmaLejnwoxx3mBmAqaFSwgim+Qakb+jDOp6OUVEKWoNQMW+KV0OuwxI0bpvsL1Q96gYVpOiOtg9NCPXBPNn4WpNRObb/BJHgy4Vjxe5NBPnlxDOQIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Omera Capture",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

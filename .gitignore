@@ -16,6 +16,7 @@ src-tauri/windows/generated/
 node_modules/
 dist/
 build/
+dist-extension/
 *.local
 .pnpm-store/
 
