@@ -2079,13 +2079,26 @@ async function loadFiles() {
 }
 
 function currentPagedCriteria(offset: number, cursor?: PageCursor | null): SearchCriteria {
-  return targetCriteria(activeTarget.value, folders.value, {
-    sort: sortField.value,
-    direction: sortDirection.value,
-    limit: GALLERY_PAGE_SIZE,
-    offset,
-    cursor: cursor ?? null,
+  return semanticScope({
+    ...targetCriteria(activeTarget.value, folders.value, {
+      sort: sortField.value,
+      direction: sortDirection.value,
+      limit: GALLERY_PAGE_SIZE,
+      offset,
+      cursor: cursor ?? null,
+    }),
+    ...activeCriteria.value,
   });
+}
+
+/**
+ * Semantic ranking applies one scope, not two. The text box is the semantic
+ * query itself, so the structured `text`/`prompt` terms parsed from it must not
+ * also filter candidates; navigation and drawer filters still do.
+ */
+function semanticScope(criteria: SearchCriteria): SearchCriteria {
+  if (!isSemanticSearch.value) return criteria;
+  return { ...criteria, text: null, prompt: null, negative_prompt: null };
 }
 
 function toggleRecursiveView() {
@@ -2286,6 +2299,13 @@ function onClearSearch() {
 
 function onApplyFilters(criteria: SearchCriteria) {
   activeCriteria.value = criteria;
+  if (isSemanticSearch.value) {
+    // Keep the semantic query in the box; only the drawer's structured filters
+    // change the scope. Replacing the text would make it a literal keyword
+    // search and silently drop the semantic query.
+    void loadFiles();
+    return;
+  }
   const q = criteriaToQuery(criteria);
   searchQuery.value = q;
   void loadFiles();
