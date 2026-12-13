@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Omera Capture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <img src="icons/48.png" alt="" width="30" height="30" />
+        <div class="popup-title">
+          <h1>Omera Capture</h1>
+          <p class="muted" id="state-subtitle">Checking the local app…</p>
+        </div>
+      </header>
+
+      <p class="state" id="state" data-kind="checking" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="state-text">Connecting…</span>
+      </p>
+
+      <label class="field">
+        <span class="field-label">Pairing token</span>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the token from Omera" />
+        <span class="hint">Created in Omera under Settings → Capture. It is stored only in this browser profile and is never sent anywhere except 127.0.0.1.</span>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Port</span>
+          <input id="port" type="number" min="1024" max="65535" step="1" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span class="field-label">If already in the library</span>
+          <select id="duplicate">
+            <option value="reuse">Use the existing item</option>
+            <option value="keep">Save another copy</option>
+          </select>
+        </label>
+      </div>
+      <span class="hint">The port must match Omera’s Capture settings (default 8724).</span>
+
+      <label class="field">
+        <span class="field-label">Send images to</span>
+        <select id="destination">
+          <option value="">Inbox</option>
+        </select>
+        <span class="hint" id="destination-hint">The Inbox holds captures until you file them.</span>
+      </label>
+
+      <button id="save" class="primary" type="button">Save</button>
+      <p class="result" id="result" role="status" aria-live="polite"></p>
+
+      <footer class="popup-footer">
+        <button id="install" class="link" type="button">Omera help</button>
+        <span class="muted" id="version"></span>
+      </footer>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

@@ -1473,7 +1473,7 @@ export const es: typeof en = {
     "captureActive": "Activo",
     "captureInstallTitle": "Instalar la extensión",
     "captureInstallStep1": "Descarga omera-capture.zip desde la última versión.",
-    "captureInstallStep2": "Descomprímelo en Documents/Omera Capture.",
+    "captureInstallStep2": "Descomprímelo en la carpeta que se muestra abajo (no en Descargas).",
     "captureInstallStep3": "En Chrome o Edge, abre chrome://extensions, activa el modo de desarrollador, elige «Cargar extensión descomprimida» y selecciona esa carpeta.",
     "captureDownload": "Descargar extensión",
     "capturePath": "Carpeta resuelta: {path}",

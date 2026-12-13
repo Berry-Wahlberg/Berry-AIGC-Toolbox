@@ -1470,7 +1470,7 @@ export const en = {
     "captureActive": "Active",
     "captureInstallTitle": "Install the extension",
     "captureInstallStep1": "Download omera-capture.zip from the latest release.",
-    "captureInstallStep2": "Unzip it into Documents/Omera Capture.",
+    "captureInstallStep2": "Unzip it into the folder shown below (not the Downloads folder).",
     "captureInstallStep3": "In Chrome or Edge, open chrome://extensions, turn on Developer mode, choose Load unpacked, and select that folder.",
     "captureDownload": "Download extension",
     "capturePath": "Resolved folder: {path}",

@@ -37,6 +37,8 @@ interface CaptureStatus {
   port: number;
   min_extension_version: string;
   pairings: PairingView[];
+  /** Resolved install folder; null when the platform will not name one. */
+  install_folder: string | null;
 }
 
 const status = ref<CaptureStatus | null>(null);
@@ -47,7 +49,6 @@ const copied = ref(false);
 const pairing = ref(false);
 
 const downloadUrl = "https://github.com/BerryUIKI/Omera/releases/latest/download/omera-capture.zip";
-const installFolder = "Documents/Omera Capture";
 
 const listeningLabel = computed(() =>
   status.value?.listening && status.value.address
@@ -228,8 +229,12 @@ onMounted(() => {
         <li>{{ t.captureSettings.captureInstallStep2 }}</li>
         <li>{{ t.captureSettings.captureInstallStep3 }}</li>
       </ol>
-      <p class="row-desc">
-        {{ t.captureSettings.capturePath.replace("{path}", installFolder) }}
+      <!-- The resolved path, not a hard-coded one: under the macOS App Sandbox
+           ~/Documents is the container's Documents directory, so a literal
+           "Documents/Omera Capture" would send users somewhere the app cannot
+           read. -->
+      <p v-if="status?.install_folder" class="row-desc capture-path">
+        {{ t.captureSettings.capturePath.replace("{path}", status.install_folder) }}
       </p>
       <a class="btn-secondary capture-download" :href="downloadUrl" target="_blank" rel="noopener noreferrer">
         {{ t.captureSettings.captureDownload }}
@@ -261,6 +266,7 @@ onMounted(() => {
 .capture-token-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .capture-token { flex: 1 1 220px; font-family: ui-monospace, monospace; font-size: 12px; }
 .capture-once { color: #f59e0b; }
+.capture-path { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
 .capture-pairing-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .capture-pairing { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .capture-pairing-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

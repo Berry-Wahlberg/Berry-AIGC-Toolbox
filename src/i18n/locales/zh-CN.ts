@@ -1473,7 +1473,7 @@ export const zhCN: typeof en = {
     "captureActive": "有效",
     "captureInstallTitle": "安装扩展",
     "captureInstallStep1": "从最新发行版下载 omera-capture.zip。",
-    "captureInstallStep2": "解压到 Documents/Omera Capture。",
+    "captureInstallStep2": "解压到下方显示的文件夹（不要用下载文件夹）。",
     "captureInstallStep3": "在 Chrome 或 Edge 中打开 chrome://extensions，启用开发者模式，选择“加载已解压的扩展程序”，然后选择该文件夹。",
     "captureDownload": "下载扩展",
     "capturePath": "解析后的文件夹：{path}",

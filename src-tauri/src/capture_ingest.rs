@@ -437,6 +437,28 @@ pub struct CaptureStatus {
     pub min_extension_version: &'static str,
     /// Live and revoked pairings, newest first.
     pub pairings: Vec<CapturePairingView>,
+    /// Where the install guide tells the user to unzip the extension.
+    ///
+    /// Resolved from the platform rather than hard-coded: under macOS App
+    /// Sandbox `~/Documents` is the container's Documents directory, and the
+    /// app cannot read a path outside it.
+    pub install_folder: Option<String>,
+}
+
+/// The folder the in-app guide names for the unzipped extension.
+///
+/// Under the App Sandbox this is the container's own Documents directory, which
+/// is exactly what `documents_dir()` returns there; on an unsandboxed build it
+/// resolves the same way for the current user. `None` when the platform will not
+/// name it, so the guide can fall back to its own wording instead of showing a
+/// path the app cannot see.
+fn extension_install_folder(app: &AppHandle) -> Option<String> {
+    app.path().document_dir().ok().map(|documents| {
+        documents
+            .join("Omera Capture")
+            .to_string_lossy()
+            .into_owned()
+    })
 }
 
 /// One pairing row for Settings. Never includes the token itself.
@@ -486,6 +508,7 @@ pub fn get_capture_status(
         port: config.capture_port,
         min_extension_version: crate::capture_server::policy::MIN_EXTENSION_VERSION,
         pairings,
+        install_folder: extension_install_folder(&app),
     })
 }
 
