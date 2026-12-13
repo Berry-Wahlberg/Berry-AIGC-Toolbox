@@ -14,6 +14,7 @@ overview.
 - [Performance](PERFORMANCE.md) — gallery, thumbnail and scanning performance model
 - [Ingestion and stacking](INGESTION_AND_STACKING.md) — folder modes, AIGC pipeline and stacks
 - [Trunk-based workflow](TRUNK_BASED_WORKFLOW.md) — how the `main`-only branch model replaced `dev`
+- [Brand and design system](brand/README.md) — the identity the interface implements, and where each asset lives
 
 ## Interfaces and contracts
 
