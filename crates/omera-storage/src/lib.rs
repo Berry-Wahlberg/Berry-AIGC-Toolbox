@@ -21,4 +21,5 @@ pub mod recovery;
 
 pub use db::{Database, DatabaseError, ThumbnailCacheEntry};
 pub use engine::{DatabaseDialect, StorageEngine};
+pub use omera_domain::CapturePairing;
 pub use rusqlite;

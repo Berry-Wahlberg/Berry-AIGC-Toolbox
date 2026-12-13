@@ -20,7 +20,7 @@ fn exported_fixture() -> (TempDir, Database, PathBuf, PathBuf, i64) {
     let id = db
         .upsert_file(&ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: source.to_string_lossy().into_owned(),
             size_bytes: fs::metadata(&source).unwrap().len(),
             modified_at: 1,
@@ -33,6 +33,12 @@ fn exported_fixture() -> (TempDir, Database, PathBuf, PathBuf, i64) {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         })
         .unwrap();
     let exports = dir.path().join("exports");

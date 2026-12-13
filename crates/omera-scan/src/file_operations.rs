@@ -48,7 +48,9 @@ pub fn execute(
                 .map_err(|e| e.to_string())?
                 .ok_or_else(|| "Source is not indexed".to_string())?;
 
-            let source_folder = all_folders.iter().find(|f| f.id == original.folder_id);
+            let source_folder = original
+                .folder_id
+                .and_then(|id| all_folders.iter().find(|f| f.id == id));
             if matches!(operation, Operation::Move)
                 && source_folder.is_some_and(|f| f.folder_type == "link")
             {
@@ -99,14 +101,15 @@ pub fn execute(
                 let mut copied = original.clone();
                 copied.id = None;
                 copied.path = destinations[0].to_string_lossy().into_owned();
-                copied.folder_id = destination.ok_or("Missing destination")?;
+                let destination_folder = target.as_ref().ok_or("Missing destination")?;
+                copied.folder_id = Some(destination_folder.id);
                 copied.stack_id = None;
                 copied.stack_order = 0;
                 // Persist destination before removing any source. Failed writes leave originals safe.
                 let persisted = if matches!(operation, Operation::Copy) {
                     db.upsert_file(&copied).map(|_| ())
                 } else {
-                    db.move_file_record(path, &copied.path, copied.folder_id)
+                    db.move_file_record(path, &copied.path, destination_folder.id)
                         .map(|_| ())
                 };
                 if let Err(error) = persisted {
@@ -209,7 +212,7 @@ mod tests {
 
         let image_file = omera_domain::ImageFile {
             id: None,
-            folder_id: link_folder.id,
+            folder_id: Some(link_folder.id),
             path: file_path.to_string_lossy().to_string(),
             size_bytes: 17,
             modified_at: 1000,
@@ -222,6 +225,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&image_file).unwrap();
 
@@ -269,7 +278,7 @@ mod tests {
 
         let image_file = omera_domain::ImageFile {
             id: None,
-            folder_id: managed_folder.id,
+            folder_id: Some(managed_folder.id),
             path: file_path.to_string_lossy().to_string(),
             size_bytes: 13,
             modified_at: 1000,
@@ -282,6 +291,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&image_file).unwrap();
 
@@ -338,7 +353,7 @@ mod tests {
 
         let image_file = omera_domain::ImageFile {
             id: None,
-            folder_id: link_folder.id,
+            folder_id: Some(link_folder.id),
             path: file_path.to_string_lossy().to_string(),
             size_bytes: 16,
             modified_at: 1000,
@@ -351,6 +366,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         db.upsert_file(&image_file).unwrap();
 

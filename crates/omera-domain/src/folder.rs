@@ -26,6 +26,14 @@ pub struct Folder {
     /// For pipeline: whether real-time / auto-harvest is active.
     #[serde(default = "default_auto_harvest")]
     pub auto_harvest: bool,
+    /// Parent folder in the materialized Eagle tree; `None` for a top-level
+    /// folder. Omera folders remain path-addressed; this only records the
+    /// nesting an import recreated.
+    #[serde(default)]
+    pub parent_id: Option<i64>,
+    /// Whether this folder's tags apply to items beneath it. Off by default.
+    #[serde(default)]
+    pub inherit_tags: bool,
 }
 
 fn default_folder_type() -> String {

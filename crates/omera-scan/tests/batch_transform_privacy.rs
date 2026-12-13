@@ -32,7 +32,7 @@ fn fixture() -> (TempDir, Database, i64) {
         .unwrap();
     let file = ImageFile {
         id: None,
-        folder_id: folder.id,
+        folder_id: Some(folder.id),
         path: source.to_string_lossy().into_owned(),
         size_bytes: fs::metadata(&source).unwrap().len(),
         modified_at: 1,
@@ -45,6 +45,12 @@ fn fixture() -> (TempDir, Database, i64) {
         is_nsfw: true,
         stack_id: Some("curated-stack".into()),
         stack_order: 2,
+        notes: None,
+        source_url: None,
+        content_hash: None,
+        source_title: None,
+        captured_at: None,
+        capture_channel: None,
     };
     let id = db.upsert_file(&file).unwrap();
     let tag = db.create_tag("curated", None).unwrap();

@@ -6,7 +6,7 @@ use std::collections::HashSet;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PromptStackCandidate {
     pub file_id: i64,
-    pub folder_id: i64,
+    pub folder_id: Option<i64>,
     pub modified_at: i64,
     pub prompt: String,
     pub model_name: Option<String>,
@@ -154,7 +154,7 @@ mod tests {
     fn candidate(id: i64, folder: i64, modified_at: i64, prompt: &str) -> PromptStackCandidate {
         PromptStackCandidate {
             file_id: id,
-            folder_id: folder,
+            folder_id: Some(folder),
             modified_at,
             prompt: prompt.to_string(),
             model_name: Some("Model A".to_string()),

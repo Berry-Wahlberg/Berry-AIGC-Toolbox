@@ -145,6 +145,15 @@ pub fn parse_query(input: &str) -> SearchCriteria {
                 "tag" | "tag_id" => {
                     if let Ok(id) = val.parse::<i64>() {
                         criteria.tag_id = Some(id);
+                    } else {
+                        // A tag name, resolved through the shared tag table:
+                        // one token for direct and inherited folder tags.
+                        criteria.tag_name = Some(val.to_string());
+                    }
+                }
+                "folder" | "folder_id" => {
+                    if let Ok(id) = val.parse::<i64>() {
+                        criteria.folder_id = Some(id);
                     }
                 }
                 _ => {

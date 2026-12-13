@@ -810,7 +810,7 @@ mod tests {
         database
             .upsert_file(&ImageFile {
                 id: None,
-                folder_id: folder.id,
+                folder_id: Some(folder.id),
                 path: source.to_string_lossy().into_owned(),
                 container: omera_domain::Container::Png,
                 size_bytes: original.len() as u64,
@@ -823,6 +823,12 @@ mod tests {
                 is_nsfw: false,
                 stack_id: None,
                 stack_order: 0,
+                notes: None,
+                source_url: None,
+                content_hash: None,
+                source_title: None,
+                captured_at: None,
+                capture_channel: None,
             })
             .unwrap();
         let id = database.list_files(folder.id).unwrap()[0].id.unwrap();
@@ -880,7 +886,7 @@ mod tests {
     fn test_format_export_filename_substitution() {
         let file = ImageFile {
             id: Some(42),
-            folder_id: 1,
+            folder_id: Some(1),
             path: "C:\\AI_Images\\hero_cyberpunk.png".to_string(),
             container: Container::Png,
             size_bytes: 1024,
@@ -893,6 +899,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let formatted = format_export_filename("{date}_{name}_r{rating}_{id}", &file, "webp", 0);
@@ -943,7 +955,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(1),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: fs::metadata(&src_img_path).unwrap().len(),
@@ -956,6 +968,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1014,7 +1032,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(10),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Jpeg,
             size_bytes: fs::metadata(&src_img_path).unwrap().len(),
@@ -1027,6 +1045,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1062,7 +1086,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(42),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: fs::metadata(&src_img_path).unwrap().len(),
@@ -1075,6 +1099,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1129,7 +1159,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(1),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: img_data.len() as u64,
@@ -1142,6 +1172,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1210,7 +1246,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(2),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: img_data.len() as u64,
@@ -1223,6 +1259,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1278,7 +1320,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(3),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: img_data.len() as u64,
@@ -1291,6 +1333,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1335,7 +1383,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(4),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: fs::metadata(&src_img_path).unwrap().len(),
@@ -1348,6 +1396,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         let options = ExportOptions {
@@ -1402,7 +1456,7 @@ mod tests {
 
         let file = ImageFile {
             id: Some(1),
-            folder_id: 1,
+            folder_id: Some(1),
             path: src_img_path.to_string_lossy().to_string(),
             container: Container::Png,
             size_bytes: fs::metadata(&src_img_path).unwrap().len(),
@@ -1415,6 +1469,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
 
         // Test all combinations of privacy modes with TextPrompt sidecar

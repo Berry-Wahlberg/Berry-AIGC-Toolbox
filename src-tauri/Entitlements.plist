@@ -13,5 +13,13 @@
     <!-- Outgoing network connections (Civitai hash query, updates/links, thumbnail/remote metadata) -->
     <key>com.apple.security.network.client</key>
     <true/>
+
+    <!-- Incoming connections for the loopback capture endpoint (/v1/capture).
+         The App Sandbox refuses to bind any TCP listener, including on
+         127.0.0.1, without this key. The listener itself is bound to loopback
+         only and starts only when the user enables capture in Settings, so a
+         user who never enables it never has a listening socket. -->
+    <key>com.apple.security.network.server</key>
+    <true/>
 </dict>
 </plist>

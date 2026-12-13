@@ -1,10 +1,13 @@
 pub mod backup_scheduler;
+mod capture_ingest;
+mod capture_server;
 pub mod civitai;
 pub mod cloud_backup;
 pub mod cloud_sync;
 mod commands;
 mod config_store;
 pub mod legacy_migration;
+mod library_continuity;
 mod net;
 #[cfg(any(target_os = "windows", test))]
 mod update_installation;
@@ -47,6 +50,12 @@ pub struct AppState {
     pub migration_coordinator: Arc<Mutex<legacy_migration::MigrationCoordinator>>,
     /// Single opt-in automatic snapshot worker; status has its own short lock.
     pub backup_worker: backup_scheduler::BackupWorker,
+    /// Cooperative cancellation flag for a drop or paste in flight.
+    pub capture_cancel: Arc<AtomicBool>,
+    /// Pairing secrets for the loopback capture endpoint, loaded at startup.
+    pub capture_pairings: Arc<capture_server::token::PairingStore>,
+    /// The running loopback listener, present only while capture is enabled.
+    pub capture_server: Mutex<Option<capture_server::CaptureServer>>,
     /// Explicit ComfyUI connection only; construction does not contact a server.
     pub comfy_monitor: Arc<omera_comfy::monitor::MonitorService>,
 }
@@ -102,6 +111,9 @@ pub fn run() {
                         None
                     }
                 };
+            let capture_pairings = Arc::new(capture_server::token::PairingStore::load(
+                db.list_capture_pairings().unwrap_or_default(),
+            ));
             app.manage(AppState {
                 comfy_monitor: Arc::new(omera_comfy::monitor::MonitorService::default()),
                 db: Mutex::new(db),
@@ -114,6 +126,9 @@ pub fn run() {
                 clip_cancel: Arc::new(AtomicBool::new(false)),
                 tagger_cancel: Arc::new(AtomicBool::new(false)),
                 batch_tagger_cancel: Arc::new(AtomicBool::new(false)),
+                capture_cancel: Arc::new(AtomicBool::new(false)),
+                capture_pairings,
+                capture_server: Mutex::new(None),
                 migration_coordinator: migration_coordinator.clone(),
                 backup_worker: backup_scheduler::BackupWorker::start(
                     data_dir.clone(),
@@ -328,6 +343,31 @@ pub fn run() {
             commands::preview_legacy_cleanup,
             commands::confirm_legacy_cleanup,
             commands::defer_legacy_cleanup,
+            library_continuity::eagle_import_preview,
+            library_continuity::eagle_import_run,
+            library_continuity::eagle_import_reset,
+            library_continuity::get_sidebar_counts,
+            library_continuity::create_smart_folder,
+            library_continuity::list_smart_folders,
+            library_continuity::update_smart_folder,
+            library_continuity::duplicate_smart_folder,
+            library_continuity::delete_smart_folder,
+            library_continuity::smart_folder_counts,
+            library_continuity::get_folder_tags,
+            library_continuity::add_folder_tag,
+            library_continuity::remove_folder_tag,
+            library_continuity::set_folder_inherit_tags,
+            library_continuity::get_file_tag_breakdown,
+            library_continuity::file_inbox_items,
+            capture_ingest::capture_clipboard_image,
+            capture_ingest::capture_drop_files,
+            capture_ingest::cancel_capture_ingest,
+            capture_ingest::find_dropped_duplicates,
+            capture_ingest::backfill_content_hashes,
+            capture_ingest::get_capture_status,
+            capture_ingest::apply_capture_settings,
+            capture_ingest::create_capture_pairing,
+            capture_ingest::revoke_capture_pairing,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

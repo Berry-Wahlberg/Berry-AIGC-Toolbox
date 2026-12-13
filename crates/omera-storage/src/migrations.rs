@@ -259,6 +259,122 @@ pub const MIGRATIONS: &[&str] = &[
 
     CREATE INDEX idx_files_motion_score ON files(motion_score);
     "#,
+    // v20: library-continuity organization layer. Adds what the Eagle import,
+    // Inbox, Smart Folders, folder tags and clipboard/drag ingest write:
+    //
+    // - `folders.parent_id` materializes Eagle's nested folder tree on top of
+    //   the existing path-addressed folders. NULL is a top-level folder.
+    // - `folders.inherit_tags` opts a folder into applying its `folder_tags`
+    //   to items beneath it; off by default and never written into a linked
+    //   folder on disk.
+    // - `files.folder_id` becomes nullable: an imported, captured or dropped
+    //   item with no destination has no folder and shows in the Inbox. The
+    //   `ON DELETE SET NULL` replaces the old cascade so removing a folder no
+    //   longer deletes the items it held; they become unfiled instead.
+    //   SQLite cannot alter a foreign-key action in place, so `files` is
+    //   rebuilt with the same columns and every index recreated.
+    // - `files.notes` and `files.source_url` carry Eagle `annotation`/`url`.
+    // - `files.content_hash` is the stored SHA-256 used by duplicate prompts
+    //   on paste, drop and capture.
+    // - `smart_folders` persists rule-based collections as a query string.
+    r#"
+    ALTER TABLE folders ADD COLUMN parent_id INTEGER REFERENCES folders(id) ON DELETE SET NULL;
+    ALTER TABLE folders ADD COLUMN inherit_tags INTEGER NOT NULL DEFAULT 0;
+
+    CREATE INDEX IF NOT EXISTS idx_folders_parent ON folders(parent_id);
+
+    CREATE TABLE folder_tags (
+        folder_id   INTEGER NOT NULL REFERENCES folders(id) ON DELETE CASCADE,
+        tag_id      INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+        created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        PRIMARY KEY (folder_id, tag_id)
+    ) STRICT;
+
+    CREATE INDEX idx_folder_tags_tag ON folder_tags(tag_id);
+
+    CREATE TABLE smart_folders (
+        id              INTEGER PRIMARY KEY,
+        name            TEXT NOT NULL,
+        query           TEXT NOT NULL,
+        grammar_version INTEGER NOT NULL DEFAULT 1,
+        sort_field      TEXT,
+        sort_direction  TEXT,
+        icon            TEXT,
+        created_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        updated_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+    ) STRICT;
+
+    CREATE UNIQUE INDEX idx_smart_folders_name ON smart_folders(name);
+
+    CREATE TABLE files_v20 (
+        id              INTEGER PRIMARY KEY,
+        folder_id       INTEGER REFERENCES folders(id) ON DELETE SET NULL,
+        path            TEXT NOT NULL UNIQUE,
+        container       TEXT NOT NULL,
+        size_bytes      INTEGER NOT NULL,
+        modified_at     INTEGER NOT NULL,
+        metadata        TEXT,
+        indexed_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        rating          INTEGER,
+        aesthetic_score REAL,
+        is_favorite     INTEGER NOT NULL DEFAULT 0,
+        is_nsfw         INTEGER NOT NULL DEFAULT 0,
+        stack_id        TEXT,
+        stack_order     INTEGER NOT NULL DEFAULT 0,
+        version         INTEGER NOT NULL DEFAULT 1,
+        motion_score    REAL,
+        notes           TEXT,
+        source_url      TEXT,
+        content_hash    TEXT
+    ) STRICT;
+
+    INSERT INTO files_v20 (
+        id, folder_id, path, container, size_bytes, modified_at, metadata,
+        indexed_at, rating, aesthetic_score, is_favorite, is_nsfw, stack_id,
+        stack_order, version, motion_score
+    )
+    SELECT
+        id, folder_id, path, container, size_bytes, modified_at, metadata,
+        indexed_at, rating, aesthetic_score, is_favorite, is_nsfw, stack_id,
+        stack_order, version, motion_score
+    FROM files;
+
+    DROP TABLE files;
+    ALTER TABLE files_v20 RENAME TO files;
+
+    CREATE INDEX idx_files_folder ON files(folder_id);
+    CREATE INDEX idx_files_modified ON files(modified_at);
+    CREATE INDEX idx_files_rating ON files(rating);
+    CREATE INDEX idx_files_aesthetic ON files(aesthetic_score);
+    CREATE INDEX idx_files_favorite ON files(is_favorite);
+    CREATE INDEX idx_files_nsfw ON files(is_nsfw);
+    CREATE INDEX idx_files_folder_modified ON files(folder_id, modified_at DESC);
+    CREATE INDEX idx_files_size ON files(size_bytes DESC);
+    CREATE INDEX idx_files_stack_id ON files(stack_id);
+    CREATE INDEX idx_files_motion_score ON files(motion_score);
+    CREATE INDEX idx_files_cursor_mtime ON files(modified_at DESC, id DESC);
+    CREATE INDEX idx_files_cursor_size ON files(size_bytes DESC, id DESC);
+    CREATE INDEX idx_files_cursor_rating ON files(rating DESC, id DESC);
+    CREATE INDEX idx_files_content_hash ON files(content_hash) WHERE content_hash IS NOT NULL;
+    "#,
+    // v21: capture provenance. `source_url` and `content_hash` already exist
+    // from v20 because import and clipboard ingest write them a release
+    // earlier; this adds the capture-specific columns beside them.
+    r#"
+    ALTER TABLE files ADD COLUMN source_title TEXT;
+    ALTER TABLE files ADD COLUMN captured_at TEXT;
+    ALTER TABLE files ADD COLUMN capture_channel TEXT;
+
+    CREATE INDEX IF NOT EXISTS idx_files_captured_at ON files(captured_at);
+
+    CREATE TABLE capture_pairings (
+        id           INTEGER PRIMARY KEY,
+        token_ref    TEXT NOT NULL,
+        created_at   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        revoked_at   TEXT,
+        last_used_at TEXT
+    ) STRICT;
+    "#,
 ];
 
 /// The schema version the current code migrates databases to.
@@ -295,7 +411,7 @@ mod tests {
             Some("preserved")
         );
         let record = db.get_file_by_id(73).unwrap().unwrap();
-        assert_eq!(record.folder_id, 42);
+        assert_eq!(record.folder_id, Some(42));
         assert_eq!(record.rating, Some(7));
         let count: i64 = db
             .connection()

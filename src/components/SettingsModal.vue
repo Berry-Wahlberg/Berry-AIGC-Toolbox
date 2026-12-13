@@ -46,6 +46,7 @@ import {
 } from "../utils/config";
 import { settingsSearchIndex, searchSettings, type SettingsTab, type SettingsSearchEntry } from "../utils/settings-search";
 import ThemePicker from "./ThemePicker.vue";
+import CaptureSettingsPanel from "./CaptureSettingsPanel.vue";
 import { applyTheme, normalizeTheme, type AppTheme } from "../utils/theme";
 import ThumbnailDiagnosticsModal from "./ThumbnailDiagnosticsModal.vue";
 import MigrationWizardModal from "./MigrationWizardModal.vue";
@@ -86,6 +87,10 @@ const emit = defineEmits<{
 
 const activeTab = ref<SettingsTab>("general");
 const allowOverrideExistingPrompt = ref(false);
+// Capture endpoint settings. The listener itself is started or stopped by the
+// backend after these values are saved.
+const captureEnabled = ref(false);
+const capturePort = ref(8724);
 const settingsContent = ref<HTMLElement | null>(null);
 const searchQuery = ref("");
 const focusedSetting = ref("");
@@ -520,6 +525,8 @@ async function loadSettingsAndPaths() {
     }
 
     allowOverrideExistingPrompt.value = config.allow_override_existing_prompt ?? false;
+    captureEnabled.value = config.capture_enabled ?? false;
+    capturePort.value = config.capture_port ?? 8724;
 
     storagePaths.value = await getStoragePaths();
     void checkDesktopShortcut();
@@ -673,11 +680,22 @@ async function saveSettings() {
       root_mappings: rootMappings.value,
       cloud_backup: getCurrentCloudConfig(),
       allow_override_existing_prompt: allowOverrideExistingPrompt.value,
+      capture_enabled: captureEnabled.value,
+      capture_port: capturePort.value,
     };
     await prepareLocale(locale);
     await saveAppConfig(updatedConfig);
     // Update loadedConfig to the newly saved version
     loadedConfig.value = updatedConfig;
+
+    // Start or stop the loopback listener to match the saved toggle. A bind
+    // failure (port in use) is reported here rather than left silent.
+    try {
+      await invoke("apply_capture_settings");
+    } catch (captureError) {
+      // The settings themselves are saved; only the listener failed to start.
+      saveError.value = String(captureError);
+    }
 
     await setLocale(locale);
     setThumbnailMaxEdge(thumbnailMaxEdge.value);
@@ -769,6 +787,16 @@ async function saveSettings() {
             @click="selectTab('interop')"
           >
             <span aria-hidden="true">🔌</span><span>{{ t.interop.title }}</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            :class="{ active: activeTab === 'capture' }"
+            role="tab"
+            :aria-selected="activeTab === 'capture'"
+            @click="selectTab('capture')"
+          >
+            <span aria-hidden="true">🖼️</span><span>{{ t.captureSettings.captureTab }}</span>
           </button>
           <button
             type="button"
@@ -1803,6 +1831,16 @@ async function saveSettings() {
                 <span class="parser-desc">Invoke Metadata & JSON Sidecar</span>
               </div>
             </div>
+          </div>
+
+          <!-- Tab: Capture -->
+          <div v-if="activeTab === 'capture'" class="settings-panel" data-setting-id="category-capture" tabindex="-1">
+            <CaptureSettingsPanel
+              :enabled="captureEnabled"
+              :port="capturePort"
+              @update:enabled="captureEnabled = $event"
+              @update:port="capturePort = $event"
+            />
           </div>
 
           <!-- Tab: Developer Options -->

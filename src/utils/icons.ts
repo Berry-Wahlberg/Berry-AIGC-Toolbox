@@ -31,5 +31,7 @@ export const iconPaths = {
   trash: "M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7",
   heart: "M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-5 5 3 11 8 15 5-4 13-10 8-15z",
   plus: "M12 4v16 M4 12h16",
+  inbox: "M3 12h5l2 3h4l2-3h5 M5 4h14l2 8v7H3v-7z",
+  wand: "M4 20 16 8 M14 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z M20 10l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z",
 } as const;
 export type IconName = keyof typeof iconPaths;

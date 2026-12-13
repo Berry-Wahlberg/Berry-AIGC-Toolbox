@@ -24,7 +24,7 @@ impl Fixture {
             let folder = db.add_folder(root.to_str().unwrap()).unwrap();
             db.upsert_file(&ImageFile {
                 id: None,
-                folder_id: folder.id,
+                folder_id: Some(folder.id),
                 path: path.to_string_lossy().into_owned(),
                 size_bytes: 4,
                 modified_at: 1,
@@ -37,6 +37,12 @@ impl Fixture {
                 is_nsfw: false,
                 stack_id: None,
                 stack_order: 0,
+                notes: None,
+                source_url: None,
+                content_hash: None,
+                source_title: None,
+                captured_at: None,
+                capture_channel: None,
             })
             .unwrap();
         }

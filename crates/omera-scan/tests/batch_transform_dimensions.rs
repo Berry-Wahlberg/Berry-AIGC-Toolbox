@@ -100,7 +100,7 @@ fn decoded_dimensions_survive_batch_transform_gallery_query_and_restart() {
             let id = db
                 .upsert_file(&ImageFile {
                     id: None,
-                    folder_id: folder.id,
+                    folder_id: Some(folder.id),
                     path: source.to_string_lossy().into_owned(),
                     size_bytes: source_bytes.len() as u64,
                     modified_at: 1,
@@ -113,6 +113,12 @@ fn decoded_dimensions_survive_batch_transform_gallery_query_and_restart() {
                     is_nsfw: true,
                     stack_id: Some("same-stack".into()),
                     stack_order: 3,
+                    notes: None,
+                    source_url: None,
+                    content_hash: None,
+                    source_title: None,
+                    captured_at: None,
+                    capture_channel: None,
                 })
                 .unwrap();
             let before = db.get_file_by_id(id).unwrap().unwrap();

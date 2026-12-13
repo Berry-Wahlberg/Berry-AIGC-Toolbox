@@ -34,6 +34,10 @@ export interface AppConfig {
   root_mappings: Record<string, string>;
   cloud_backup: CloudBackupConfig;
   allow_override_existing_prompt: boolean;
+  /** Whether the loopback capture endpoint listens. Off by default. */
+  capture_enabled: boolean;
+  /** Port the capture endpoint binds on 127.0.0.1. */
+  capture_port: number;
 }
 
 export const STACK_MERGE_WARNING_ID = "stack_merge";
@@ -92,6 +96,8 @@ const DEFAULT_CONFIG: AppConfig = {
     auto_backup_interval_days: 7,
   },
   allow_override_existing_prompt: false,
+  capture_enabled: false,
+  capture_port: 8724,
 };
 
 /**

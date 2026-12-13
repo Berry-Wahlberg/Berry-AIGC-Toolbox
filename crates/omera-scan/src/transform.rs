@@ -879,7 +879,7 @@ fn publish_managed_import_item_with_sidecars(
 
     let image_file = omera_domain::ImageFile {
         id: None,
-        folder_id,
+        folder_id: Some(folder_id),
         path: tgt_str.clone(),
         size_bytes: final_meta.len(),
         modified_at: file_mtime,
@@ -892,6 +892,12 @@ fn publish_managed_import_item_with_sidecars(
         is_nsfw,
         stack_id: None,
         stack_order: 0,
+        notes: None,
+        source_url: None,
+        content_hash: None,
+        source_title: None,
+        captured_at: None,
+        capture_channel: None,
     };
 
     let file_id = match db.upsert_file(&image_file) {
@@ -1123,7 +1129,9 @@ where
         }
 
         // Verify that folder is a managed vault, not an external reference folder
-        let folder = folders.iter().find(|f| f.id == file.folder_id);
+        let folder = file
+            .folder_id
+            .and_then(|id| folders.iter().find(|f| f.id == id));
         let Some(folder) = folder else {
             failed += 1;
             items.push(TransformItemReceipt {
@@ -1402,7 +1410,7 @@ mod tests {
             let id = db
                 .upsert_file(&ImageFile {
                     id: None,
-                    folder_id: folder.id,
+                    folder_id: Some(folder.id),
                     path: source.to_string_lossy().into_owned(),
                     size_bytes: original.len() as u64,
                     modified_at: 1,
@@ -1415,6 +1423,12 @@ mod tests {
                     is_nsfw: false,
                     stack_id: None,
                     stack_order: 0,
+                    notes: None,
+                    source_url: None,
+                    content_hash: None,
+                    source_title: None,
+                    captured_at: None,
+                    capture_channel: None,
                 })
                 .unwrap();
             let shared = std::sync::Arc::new(Mutex::new(db));
@@ -1680,7 +1694,7 @@ mod tests {
 
         let m_file = ImageFile {
             id: None,
-            folder_id: m_folder.id,
+            folder_id: Some(m_folder.id),
             path: m_img.to_string_lossy().to_string(),
             size_bytes: 500,
             modified_at: 1000,
@@ -1693,12 +1707,18 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let m_id = db.upsert_file(&m_file).unwrap();
 
         let l_file = ImageFile {
             id: None,
-            folder_id: l_folder.id,
+            folder_id: Some(l_folder.id),
             path: l_img.to_string_lossy().to_string(),
             size_bytes: 500,
             modified_at: 1000,
@@ -1711,6 +1731,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let l_id = db.upsert_file(&l_file).unwrap();
 
@@ -1769,7 +1795,7 @@ mod tests {
 
         let m_file = ImageFile {
             id: None,
-            folder_id: m_folder.id,
+            folder_id: Some(m_folder.id),
             path: m_img.to_string_lossy().to_string(),
             size_bytes: 800,
             modified_at: 1000,
@@ -1782,6 +1808,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let m_id = db.upsert_file(&m_file).unwrap();
 
@@ -2193,7 +2225,7 @@ mod tests {
 
         let file = omera_domain::ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: source.to_string_lossy().into_owned(),
             size_bytes: fs::metadata(&source).unwrap().len(),
             modified_at: 1,
@@ -2206,6 +2238,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let id = db.upsert_file(&file).unwrap();
 
@@ -2284,7 +2322,7 @@ mod tests {
 
         let file = omera_domain::ImageFile {
             id: None,
-            folder_id: folder.id,
+            folder_id: Some(folder.id),
             path: source.to_string_lossy().into_owned(),
             size_bytes: fs::metadata(&source).unwrap().len(),
             modified_at: 1,
@@ -2297,6 +2335,12 @@ mod tests {
             is_nsfw: false,
             stack_id: None,
             stack_order: 0,
+            notes: None,
+            source_url: None,
+            content_hash: None,
+            source_title: None,
+            captured_at: None,
+            capture_channel: None,
         };
         let id = db.upsert_file(&file).unwrap();
 
