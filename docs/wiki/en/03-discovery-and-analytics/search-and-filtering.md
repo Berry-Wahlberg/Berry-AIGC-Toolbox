@@ -91,7 +91,21 @@ The filter drawer features an active filter badge counter so you can see at a gl
 
 ---
 
-## 4. Gallery Sorting Options (`SortBar.vue`)
+## 4. AI Semantic Search
+
+Switch the search bar to **Semantic mode** (the 🧠 toggle) and type a natural-language description. Omera encodes the text with the active local CLIP/SigLIP model and ranks indexed images by cosine similarity.
+
+- **Semantic search stays inside the current view.** The active folder, album, tag, Inbox, favorites and NSFW scope are applied before ranking, exactly like structured filters. A semantic query inside a folder will not return images from the rest of the library.
+- **Results page.** The gallery shows the exact number of in-scope indexed images and loads further pages as you scroll, up to a 2,000-result cap. Narrow the scope instead of paging deeper.
+- **Model choice.** Tools → CLIP Semantic Search Index lists downloadable models. SigLIP 2 Base/16@224 (int8) is the recommended default: it is multilingual and its retrieval quality is above first-generation CLIP at the same size. Existing CLIP directories remain selectable.
+- **Indexing.** Each model keeps its own embeddings keyed by model id. Changing the model requires indexing the library again; progress is shown in the same dialog.
+- **Stale vectors.** When a file's size or modification time changes, its stored embedding is dropped and the file is queued for re-embedding, so transformed or replaced images never match on their old pixels.
+
+Measured baseline for the exact scan: 1 ms at 1k indexed images, 10 ms at 10k, 51 ms at 50k (768-dim). See [SEMANTIC_SEARCH_BASELINE.md](../../../benchmarks/SEMANTIC_SEARCH_BASELINE.md).
+
+---
+
+## 5. Gallery Sorting Options (`SortBar.vue`)
 
 To the right of the gallery canvas header, you can sort your active results:
 

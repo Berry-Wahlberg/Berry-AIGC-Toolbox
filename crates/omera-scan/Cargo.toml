@@ -34,3 +34,7 @@ harness = false
 [[bench]]
 name = "directory_fingerprint"
 harness = false
+
+[[bench]]
+name = "semantic_search"
+harness = false

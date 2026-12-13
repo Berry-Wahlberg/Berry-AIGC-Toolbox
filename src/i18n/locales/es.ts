@@ -518,6 +518,7 @@ export const es: typeof en = {
     confirmBatchMessage: "¿Está seguro de que desea ejecutar el reconocimiento WD14 en {count} imágenes seleccionadas?",
   },
   clipModal: {
+    modelChangedReindex: "Cambiar el modelo de embedding requiere volver a indexar la biblioteca.",
     title: "Motor de búsqueda semántica CLIP / SigLIP",
     downloadModel: "Descargar modelo",
     reinstallModel: "Volver a descargar",

@@ -71,6 +71,8 @@ shows the selectable loaded count. Clearing/navigating resets selection normally
 - After a successful library transform, the bounded gallery reload resets detail generations. Only affected open Inspector/Lightbox selections fetch the published record (at most two IDs, deduplicated); path/revision and generation checks discard stale responses, while concurrent curation edits survive. The new path also changes the thumbnail source revision.
 - Free-form queries retain the active folder, album, tag, favorite, or sensitivity scope instead of widening back to the full library. Stack summaries use the same SQL filter predicate as the page, and filtered expansion loads only matching members.
 - Semantic-search grouping is derived in one pass over its bounded result set, so stack counts and heroes never include images outside the semantic result.
+- Semantic ranking scans every in-scope embedding and is linear in the indexed population: measured 1 ms at 1k, 10 ms at 10k and 51 ms at 50k for 768-dim vectors ([benchmark](benchmarks/SEMANTIC_SEARCH_BASELINE.md)). The scope predicate is applied in SQL before the distance loop, so a narrow folder or tag costs a fraction of the unscoped scan. Semantic pages are capped at 2,000 results; the shared database mutex, not the distance loop, is the limit to watch at 50k and above.
+- Stored embeddings are invalidated by a schema trigger when a file's size or modification time changes, so transformed or replaced images are re-embedded instead of matching on stale pixels.
 
 ### Thumbnail pipeline
 

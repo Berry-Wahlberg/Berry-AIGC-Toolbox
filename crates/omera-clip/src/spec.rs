@@ -168,7 +168,10 @@ pub fn load_spec(dir: &Path) -> Result<EmbeddingModelSpec, SpecError> {
         read_json(&dir.join("preprocessor_config.json"))?.unwrap_or_default();
     let config: ModelConfig = read_json(&dir.join("config.json"))?.unwrap_or_default();
 
-    let combined = first_file(dir, &["model.onnx"]);
+    let combined = first_file(
+        dir,
+        &["model.onnx", "model_int8.onnx", "model_quantized.onnx"],
+    );
     let visual = first_file(dir, &["visual.onnx", "vision_model.onnx"]);
     let textual = first_file(dir, &["textual.onnx", "text_model.onnx"]);
 
@@ -340,5 +343,16 @@ mod tests {
         );
         let spec = load_spec(dir.path()).unwrap();
         assert_eq!(spec.preprocess.image_size, 384);
+    }
+
+    #[test]
+    fn downloaded_int8_graph_is_recognised_as_combined() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("model_int8.onnx"), b"stub").unwrap();
+        write(dir.path(), "tokenizer.json", "{}");
+        write(dir.path(), "config.json", r#"{"model_type":"siglip"}"#);
+        let spec = load_spec(dir.path()).unwrap();
+        assert_eq!(spec.layout, GraphLayout::Combined);
+        assert_eq!(spec.visual_model_path, spec.textual_model_path);
     }
 }

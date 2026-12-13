@@ -518,6 +518,7 @@ export const de: typeof en = {
     confirmBatchMessage: "Möchten Sie die automatische WD14-Tag-Erkennung wirklich für {count} ausgewählte Bilder durchführen?",
   },
   clipModal: {
+    modelChangedReindex: "Ein Wechsel des Einbettungsmodells erfordert eine erneute Indizierung der Bibliothek.",
     title: "CLIP / SigLIP KI-Semantiksuchmaschine",
     downloadModel: "Modell herunterladen",
     reinstallModel: "Erneut herunterladen",

@@ -3127,14 +3127,17 @@ pub fn list_clip_models(
         for entry in entries.flatten() {
             let path = entry.path();
             if path.is_dir() {
-                let has_visual = path.join("visual.onnx").is_file()
-                    || path.join("vision_model.onnx").is_file()
-                    || path.join("model.onnx").is_file();
-                let has_textual =
+                // A combined graph carries both towers; split directories keep
+                // separate vision/text files. Both layouts are valid.
+                let combined =
+                    path.join("model.onnx").is_file() || path.join("model_int8.onnx").is_file();
+                let visual =
+                    path.join("visual.onnx").is_file() || path.join("vision_model.onnx").is_file();
+                let textual =
                     path.join("textual.onnx").is_file() || path.join("text_model.onnx").is_file();
                 let has_tokenizer = path.join("tokenizer.json").is_file();
 
-                if has_visual && has_textual && has_tokenizer {
+                if (combined || (visual && textual)) && has_tokenizer {
                     let dir_name = path
                         .file_name()
                         .and_then(|s| s.to_str())
@@ -3146,18 +3149,24 @@ pub fn list_clip_models(
                         .map(|p| p == &path)
                         .unwrap_or(false);
 
-                    let visual_path = if path.join("visual.onnx").is_file() {
-                        path.join("visual.onnx")
-                    } else if path.join("vision_model.onnx").is_file() {
-                        path.join("vision_model.onnx")
-                    } else {
+                    let graph_path = if path.join("model.onnx").is_file() {
                         path.join("model.onnx")
+                    } else if path.join("model_int8.onnx").is_file() {
+                        path.join("model_int8.onnx")
+                    } else if path.join("visual.onnx").is_file() {
+                        path.join("visual.onnx")
+                    } else {
+                        path.join("vision_model.onnx")
                     };
+
+                    let visual_path = graph_path.clone();
 
                     let textual_path = if path.join("textual.onnx").is_file() {
                         path.join("textual.onnx")
-                    } else {
+                    } else if path.join("text_model.onnx").is_file() {
                         path.join("text_model.onnx")
+                    } else {
+                        graph_path
                     };
 
                     models.push(ClipModelSummary {

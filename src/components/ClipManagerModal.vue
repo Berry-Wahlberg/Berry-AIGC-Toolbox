@@ -64,7 +64,10 @@ async function onDownloadModel(model: DownloadableClipModel) {
     downloadProgress.value = null;
     await loadDownloadable();
     await loadModelsAndStatus();
-    message.value = { type: "success", text: t.value.clipModal.modelLoaded };
+    const previous = indexStatus.value?.model_id;
+    message.value = previous && previous !== info.model_id
+      ? { type: "info", text: t.value.clipModal.modelChangedReindex }
+      : { type: "success", text: t.value.clipModal.modelLoaded };
   } catch (err: any) {
     message.value = { type: "error", text: String(err) };
   } finally {
@@ -91,9 +94,14 @@ async function loadModelsAndStatus() {
     if (current) {
       selectedDirPath.value = current.model_id;
     } else if (list.length > 0) {
-      selectedDirPath.value = list[0].dir_path;
-      // Auto load first model if available
-      await onSelectModel(list[0]);
+      // Prefer the manifest's default (SigLIP 2) when it is installed; fall
+      // back to the first directory a user placed by hand.
+      const defaultModel = downloadable.value.find((m) => m.default && m.installed);
+      const preferred = defaultModel
+        ? list.find((m) => m.dir_path.endsWith(defaultModel.id)) ?? list[0]
+        : list[0];
+      selectedDirPath.value = preferred.dir_path;
+      await onSelectModel(preferred);
     }
 
     await refreshIndexStatus();
