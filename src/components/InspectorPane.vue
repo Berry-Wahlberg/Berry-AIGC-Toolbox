@@ -864,7 +864,7 @@ function onWorkflowDragStart(e: DragEvent) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover {
@@ -961,7 +961,7 @@ function onWorkflowDragStart(e: DragEvent) {
   border: 1px solid var(--border-color);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .preview-card:hover {
@@ -1180,7 +1180,7 @@ function onWorkflowDragStart(e: DragEvent) {
   color: var(--color-text-secondary);
   padding: 2px 6px;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .copy-btn:hover {

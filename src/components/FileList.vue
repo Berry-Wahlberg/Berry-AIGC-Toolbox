@@ -938,7 +938,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard), border-color var(--om-dur-base) var(--om-ease-standard);
 }
 
 .table-retry-btn:hover {

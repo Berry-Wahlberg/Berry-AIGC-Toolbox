@@ -272,7 +272,7 @@ watch(
   cursor: pointer;
   padding: 6px 10px;
   border-radius: var(--om-radius-sm);
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-close:hover {
@@ -364,7 +364,7 @@ watch(
   font-size: 13px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.1s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .topic-button:hover {
@@ -541,7 +541,7 @@ watch(
   cursor: pointer;
   font-weight: 500;
   border: 1px solid var(--border-color);
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .btn-secondary {

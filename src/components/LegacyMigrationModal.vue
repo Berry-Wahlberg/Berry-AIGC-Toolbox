@@ -286,7 +286,7 @@ async function close() {
   border: 1px solid var(--border-color, var(--om-line-rule));
   border-radius: var(--om-radius-md);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard), border-color var(--om-dur-base) var(--om-ease-standard);
 }
 
 .source-card:hover:not(.locked) {
@@ -587,7 +587,7 @@ async function close() {
   padding: 8px 16px;
   border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard), border-color var(--om-dur-base) var(--om-ease-standard);
 }
 
 .btn-secondary:hover:not(:disabled) {

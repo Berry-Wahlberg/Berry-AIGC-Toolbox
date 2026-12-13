@@ -1548,7 +1548,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .tag-search-clear-btn:hover {
@@ -1583,7 +1583,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   font-size: 13px;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
   border: 1px solid transparent;
   font-family: inherit;
   min-height: 32px;
@@ -1655,7 +1655,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
   color: var(--om-text-secondary);
   font-size: 13px;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
   min-height: 36px;
   line-height: 20px;
 }

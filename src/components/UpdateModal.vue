@@ -454,7 +454,7 @@ function handleOpenUpdatesFolder() {
   cursor: pointer;
   padding: 4px;
   font-size: 0.85rem;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .close-btn:hover {

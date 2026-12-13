@@ -725,7 +725,7 @@ onUnmounted(() => {
   border-radius: var(--om-radius-sm);
   font-size: 0.76rem;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .hud-btn:hover {
@@ -810,7 +810,7 @@ onUnmounted(() => {
   cursor: pointer;
   border-radius: var(--om-radius-sm);
   backdrop-filter: blur(4px);
-  transition: all 0.15s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
   z-index: 10;
 }
 
@@ -950,7 +950,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .v-ctrl-btn:hover {
@@ -1132,7 +1132,7 @@ onUnmounted(() => {
   padding: 2px 6px;
   border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color var(--om-dur-micro) var(--om-ease-standard), color var(--om-dur-micro) var(--om-ease-standard), border-color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .mini-copy-btn:hover {

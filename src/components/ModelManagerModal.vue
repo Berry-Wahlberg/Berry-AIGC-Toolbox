@@ -586,7 +586,7 @@ onMounted(() => {
   padding: 2px 6px;
   border-radius: var(--om-radius-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard), border-color var(--om-dur-base) var(--om-ease-standard);
 }
 
 .hash-badge:hover {
@@ -607,7 +607,7 @@ onMounted(() => {
   border-radius: var(--om-radius-sm);
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard), border-color var(--om-dur-base) var(--om-ease-standard);
 }
 
 .action-btn:hover {

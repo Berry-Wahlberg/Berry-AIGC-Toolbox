@@ -138,7 +138,7 @@ const { toasts, dismissToast } = useNotification();
 
 .toast-fade-enter-active,
 .toast-fade-leave-active {
-  transition: all 0.25s ease;
+  transition: transform var(--om-dur-base) var(--om-ease-enter), opacity var(--om-dur-base) var(--om-ease-enter);
 }
 
 .toast-fade-enter-from {

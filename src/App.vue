@@ -3982,7 +3982,7 @@ function onResetZoom() {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard), color var(--om-dur-base) var(--om-ease-standard);
   flex-shrink: 0;
 }
 
