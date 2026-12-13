@@ -1473,7 +1473,7 @@ export const ja: typeof en = {
     "captureActive": "有効",
     "captureInstallTitle": "拡張機能をインストール",
     "captureInstallStep1": "最新リリースから omera-capture.zip をダウンロードします。",
-    "captureInstallStep2": "Documents/Omera Capture に解凍します。",
+    "captureInstallStep2": "下に表示されるフォルダーに解凍します（ダウンロードフォルダーは使わないでください）。",
     "captureInstallStep3": "Chrome または Edge で chrome://extensions を開き、デベロッパーモードを有効にして「パッケージ化されていない拡張機能を読み込む」を選び、そのフォルダを指定します。",
     "captureDownload": "拡張機能をダウンロード",
     "capturePath": "解決されたフォルダ: {path}",
