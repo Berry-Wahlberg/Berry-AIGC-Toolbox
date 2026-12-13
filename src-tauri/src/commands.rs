@@ -4729,6 +4729,96 @@ pub async fn send_to_comfyui(
 }
 
 #[tauri::command]
+pub fn comfyui_image_nodes(
+    workflow_json: String,
+) -> Result<Vec<omera_comfy::input::ImageNode>, String> {
+    let parsed: serde_json::Value = serde_json::from_str(&workflow_json)
+        .map_err(|_| "This image has no readable ComfyUI workflow".to_string())?;
+    omera_comfy::input::image_nodes(&parsed).map_err(|error| error.message())
+}
+
+/// Send a library image to ComfyUI as a workflow input.
+///
+/// The image is uploaded once, its stored name is written into the node the
+/// user picked, and the resulting graph is submitted. The library row and the
+/// file on disk are read, never written: the reference stays exactly as it is.
+#[tauri::command]
+pub async fn send_image_to_comfyui_input(
+    endpoint: String,
+    file_id: i64,
+    workflow_json: String,
+    node_id: String,
+    state: State<'_, AppState>,
+) -> Result<serde_json::Value, String> {
+    let client_id = state.comfy_monitor.client_for_endpoint(&endpoint);
+    let target = omera_comfy::protocol::endpoint(&endpoint)?;
+    let path = {
+        let db = state.db.lock().map_err(|error| error.to_string())?;
+        let file = db
+            .get_file_by_id(file_id)
+            .map_err(|error| error.to_string())?
+            .ok_or("That image is no longer in the library")?;
+        std::path::PathBuf::from(&file.path)
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        let graph: serde_json::Value = serde_json::from_str(&workflow_json)
+            .map_err(|_| "This image has no readable ComfyUI workflow".to_string())?;
+        // Validity of the chosen node is checked before the upload, so a graph
+        // that cannot take an image never leaves a stray file in ComfyUI.
+        omera_comfy::input::image_nodes(&graph).map_err(|error| error.message())?;
+
+        let bytes = std::fs::read(&path)
+            .map_err(|error| format!("Could not read {}: {error}", path.display()))?;
+        let extension = path
+            .extension()
+            .and_then(|value| value.to_str())
+            .unwrap_or("png")
+            .to_ascii_lowercase();
+        let content_type = match extension.as_str() {
+            "jpg" | "jpeg" => "image/jpeg",
+            "webp" => "image/webp",
+            "avif" => "image/avif",
+            "gif" => "image/gif",
+            "bmp" => "image/bmp",
+            "mp4" => "video/mp4",
+            "webm" => "video/webm",
+            _ => "image/png",
+        };
+        // A send must never collide with another send or another user's file:
+        // ComfyUI writes into input/ by name, so the name carries the file id.
+        let upload_name = format!(
+            "omera-{}-{}.{}",
+            file_id,
+            uuid::Uuid::new_v4().simple(),
+            extension
+        );
+        let uploaded =
+            omera_comfy::upload::upload_image(&target, &upload_name, content_type, &bytes)
+                .map_err(|error| {
+                    format!("Could not upload {} to ComfyUI: {error}", path.display())
+                })?;
+        let injected = omera_comfy::input::inject(
+            &graph,
+            &node_id,
+            &omera_comfy::input::widget_value(&uploaded),
+        )
+        .map_err(|error| error.message())?;
+        let payload = prepare_comfyui_prompt_payload(&injected, client_id.as_deref());
+        let mut answer = omera_comfy::upload::submit(&target, &payload).map_err(|error| {
+            format!("The image was uploaded but ComfyUI rejected the workflow: {error}")
+        })?;
+        // Report what the workflow now refers to, so the UI can say it.
+        if let Some(object) = answer.as_object_mut() {
+            object.insert("omera_input".into(), serde_json::json!(uploaded.name));
+            object.insert("omera_node".into(), serde_json::json!(node_id));
+        }
+        Ok(answer)
+    })
+    .await
+    .map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
 pub async fn send_to_webui(
     endpoint: String,
     payload: serde_json::Value,
