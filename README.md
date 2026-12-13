@@ -1,14 +1,12 @@
 <div align="center">
 
-# 🍇 Omera
+<img src="docs/brand/assets/logos/omera-primary-on-dark.svg" alt="Omera" width="320">
 
-**The open-source asset manager & prompt studio for AI-generated images.**
+**A local asset manager and prompt studio for AI-generated images.**
 
-Organize, search, compare, and export tens of thousands of AIGC artworks — all from a blazing-fast local desktop app.
+Omera indexes 100,000+ generated images on your own disk, reads the prompt and parameters out of every file, and hands the workflow back to ComfyUI or WebUI. Offline by default. Apache-2.0.
 
-<br/>
-
-**[English](README.md)** | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)** | **[日本語](README.ja.md)**
+**[English](README.md)** | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)** | **[日本語](README.ja.md)** | **[Website](https://berryuiki.github.io/Omera/)**
 
 <br/>
 
@@ -18,134 +16,124 @@ Organize, search, compare, and export tens of thousands of AIGC artworks — all
 
 <br/>
 
-[![Release](https://img.shields.io/github/v/release/BerryUIKI/Omera?display_name=tag&style=flat-square&color=blue)](https://github.com/BerryUIKI/Omera/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/BerryUIKI/Omera/total?style=flat-square&color=green)](https://github.com/BerryUIKI/Omera/releases)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Website](https://img.shields.io/badge/website-GitHub%20Pages-12b5cb?style=flat-square)](https://berryuiki.github.io/Omera/)
+[![Release](https://img.shields.io/github/v/release/BerryUIKI/Omera?display_name=tag&style=flat-square&labelColor=18181D&color=33333D&label=release)](https://github.com/BerryUIKI/Omera/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/BerryUIKI/Omera/total?style=flat-square&labelColor=18181D&color=33333D&label=downloads)](https://github.com/BerryUIKI/Omera/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-33333D?style=flat-square&labelColor=18181D)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-33333D?style=flat-square&labelColor=18181D)](#downloads)
 
-[![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
-[![Rust](https://img.shields.io/badge/Rust-1.75+-f74c00?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Vue 3](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vue.js&logoColor=white)](https://vuejs.org)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](#-downloads)
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gui_preview_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gui_preview_light.svg">
-  <img alt="Omera — 3-Pane Studio Workspace" src="docs/screenshots/gui_preview_dark.svg" width="100%">
-</picture>
-
-<sub>Illustrative UI mockup · v0.5.0</sub>
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-33333D?style=flat-square&labelColor=18181D)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-1.75%2B-33333D?style=flat-square&labelColor=18181D)](https://www.rust-lang.org)
+[![Vue 3](https://img.shields.io/badge/Vue-3-33333D?style=flat-square&labelColor=18181D)](https://vuejs.org)
+[![SQLite](https://img.shields.io/badge/SQLite-WAL-33333D?style=flat-square&labelColor=18181D)](https://sqlite.org)
 
 </div>
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/studio_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/studio_light.png">
+  <img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_dark.png" width="100%">
+</picture>
 
-## 🚀 Quick Start
-
-1. **Download** — Grab the [latest release](https://github.com/BerryUIKI/Omera/releases/latest) for your platform.
-2. **Set Up** — Choose the application language and database directory. Review any discovered Berry library before importing; restart to activate a verified snapshot. Cleanup is optional and requires separate confirmation.
-3. **Add a Folder** — Point Omera at your WebUI / ComfyUI / NovelAI output directory. Choose *External Link* (zero-copy) or *AIGC Pipeline* (auto-harvest) mode.
-4. **Browse & Create** — Your library is instantly searchable. Rate, tag, compare, and export with full metadata preserved.
-
----
-
-## 🆕 What's New in v0.5.0
-
-> **Flux.1 / SD3.5 parsing**, **direct Civitai integration**, and **signed 0.5.0 installers** — [Read the full changelog →](CHANGELOG.md)
-
-- 🧬 **Flux.1 / SD3.5 parameter parsing** — Guidance, Distilled CFG Scale, Shift, schedule type and dual CLIP-L / T5-XXL prompts from A1111/Forge and ComfyUI metadata.
-- 🔎 **Civitai lookups** — Reverse-lookup checkpoint and LoRA hashes, cache preview cards locally, flag newer published versions, and merge trained trigger words into your LoRA catalog.
-- 🛡️ **Signed release** — v0.5.0 ships signed Windows, macOS and Linux installers with matching `.minisig` assets.
-- 🎨 **Clearer generation details** — The Inspector surfaces the new Flux/SD3.5 fields and dual text-encoder prompts in all seven languages.
+<sub>Screenshot of the running application, captured with `node scripts/capture-site-shots.mjs`. One tile selected, one prompt open.</sub>
 
 ---
 
-## ✨ Key Features
+## Quick start
 
-### 🎨 All-in-One 3-Pane Studio Workspace
+1. **Download** the [latest release](https://github.com/BerryUIKI/Omera/releases/latest) for your platform and run the signed installer.
+2. **Choose a library.** Point Omera at your WebUI, ComfyUI or NovelAI output folder as an *External Link* — referenced in place, zero copy — or as an *AIGC Pipeline* folder that harvests new output in the background.
+3. **Browse.** The gallery is indexed and searchable within seconds of the first scan. Rate, tag, stack, compare and export with the metadata intact.
 
-- **Frameless Window with Native Quality** — Custom title bar with integrated desktop menu bar (`File`, `Edit`, `View`, `Tools`, `Help`), drag region, and window controls.
-- **Left Navigation Sidebar** — Quick filters (All Images, Favorites, Sensitive 18+), hierarchical folder tree with real-time scan indicators, color-coded tags, and smart albums.
-- **Center Canvas — Grid · Waterfall · Table** — Ultra-fast virtual scrolling rendering tens of thousands of images. Masonry Waterfall view, smooth thumbnail zoom slider (130 px – 360 px), and one-click ⊞ / ▦ / ☰ view switcher.
-- **Stable Responsive Density** — Fixed card widths during resize; columns are added or removed instead of stretching images.
-- **Right Property Inspector** — Large preview card, star ratings (0–5), favorite toggle, tokenized prompt chips with one-click copy, LoRA tags, generation parameters, and collapsible raw workflow JSON.
-- **Immersive Lightbox (Quick Look)** — Full-screen viewer (`Space` / `Enter`) with smooth mouse-wheel zoom, pan, and keyboard navigation.
+If Omera finds a legacy Berry library it shows a preview and waits for your review before importing anything. Cleanup of the old data is a separate, explicit confirmation.
 
-### 🔍 Lossless AIGC Metadata Parsers
+---
 
-Automatically extracts and indexes Prompt, Negative Prompt, Model, Hash, Sampler, Steps, CFG, Seed, Dimensions, and full Workflow JSON:
+## What 1.0.0 is
+
+Omera 1.0 is the release where the interface is built on the 1.0 identity rather than the pre-1.0 skin. Import, capture and organizing landed in 0.8.0 immediately before it.
+
+- **One token layer.** Colour, type, space, radius and motion live in `src/design-tokens/tokens.css`, the only file allowed to hold a literal colour. The site and this README are drawn from the same file.
+- **One drawn icon set.** A 24-glyph set at a 1.75 px stroke, inheriting `currentColor`. The 2×2 grid motif belongs to the mark, so the grid view uses a masonry glyph instead.
+- **Cyan acts, amber keeps.** Cyan is the only action colour; amber marks what you kept. Themes are midnight, graphite and light — a stored violet setting opens as midnight.
+- **Signed installers.** Windows x64, macOS Apple Silicon and Linux x64, each with a `.minisig` signature beside it.
+
+The 1.0 train shipped 0.8.0 → 1.0.0. The single item reserved for 0.9.0, *reference to generation*, was not built; it is deferred to the post-1.0 roadmap rather than implied as shipped. [Full changelog →](CHANGELOG.md)
+
+---
+
+## Features
+
+### A gallery for large libraries
+
+- **Virtual grid over SQLite.** 143.55 ms to a usable gallery at 50,000 images, and no main-thread long tasks during a rapid scrollbar drag.
+- **Stable density.** Cards keep their width while you resize; the grid adds or removes columns instead of stretching images.
+- **Grid, masonry, table.** Waterfall layout for mixed aspect ratios, square grid for a contact sheet, table for metadata columns. Thumbnails zoom 130–360 px.
+- **Lightbox.** Full-screen viewer on `Space` or `Enter`, with wheel zoom, pan and keyboard navigation.
+- **Mobile-style filtering.** Facets for rating, colour tags, albums, folders, media type, duration, frame rate and motion score.
+
+### Prompt and parameter recovery
+
+Positive and negative prompts, model, hash, sampler, steps, CFG, seed, dimensions and the full workflow JSON are read from the file itself.
 
 | Platform | Source |
 |:---|:---|
-| **AUTOMATIC1111 / SD.Next** | PNG `tEXt`/`iTXt` parameters, WebP EXIF |
-| **ComfyUI** | Full prompt & workflow graph JSON, LoRA Loader detection |
-| **NovelAI** | Comment & Description signature decoding |
-| **Fooocus / Fooocus-MRE** | Parameter parsing & model resolution |
-| **InvokeAI & EasyDiffusion** | Embedded metadata & JSON sidecars |
+| **AUTOMATIC1111 / SD.Next / Forge** | PNG `tEXt`/`iTXt` parameters, WebP EXIF |
+| **ComfyUI** | Prompt and workflow graph JSON, LoRA loader detection |
+| **NovelAI** | Comment and description signature |
+| **Fooocus / Fooocus-MRE** | Parameter parsing and model resolution |
+| **InvokeAI / EasyDiffusion** | Embedded metadata and JSON sidecars |
 | **Flux.1 / SD3.5** | A1111/Forge guidance fields, ComfyUI dual-encoder prompts |
-| **Sidecar Files** | `.txt` companion metadata |
+| **Sidecar files** | `.txt` companion metadata |
 
-**Supported formats:** PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM
+Containers: PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM.
 
-### 🎬 Video & Animation Support
+### Workflow back to ComfyUI
 
-- **AIGC video metadata** — MP4/WebM containers with ComfyUI AnimateDiff, Wan2.1, HunyuanVideo, CogVideoX, LTX-Video and SVD workflows.
-- **Hover scrubbing** — Scrub through video frames directly on Grid and Waterfall cards.
-- **Fullscreen player** — Loop, 0.25x–2x speed, frame-by-frame stepping (`.` / `,`), mute, and the shared Inspector.
-- **Video facets** — Filter by duration range, frame rate (FPS), pixel width/height, video codec, media type and derived motion score (Still / Subtle / Lively / Dynamic). Hovering a video scores it on the fly, and Settings can sweep the rest of the library.
+- **Drag to ComfyUI.** Drop a card on the ComfyUI canvas and the node graph is rebuilt from that image's own metadata.
+- **Drag to WebUI.** Drop it on PNG Info and every generation parameter comes back the same way.
+- **Send from the inspector.** One button on the open image does the same without leaving the keyboard.
 
-### 🗃️ Multi-Mode Ingestion & Smart Stacking
+### Stacks, tags and Smart Folders
 
-- **External Link** — Reference in-place, zero-copy.
-- **Managed Vault** — Dedicated app-managed storage.
-- **AIGC Pipeline** — Automatic background harvest from WebUI/ComfyUI output folders with debounced ingestion.
-- **Intelligent Burst Stacking** — Auto-groups sequential generations with similar prompts.
-- **Interactive Stack Cards** — Poker-deck visual cards with badge counts, inline expand/collapse, cover selection (`Alt+S`), side-by-side compare (`C`), and safe transactional stack merging.
+- **Burst stacking.** Sequential generations with similar prompts collapse into poker-deck stacks with a chosen cover, range selection and one-click flattening.
+- **Compare.** Synchronized pan and zoom across several images, with a parameter diff at the pixel level.
+- **Folder tags.** Tags attach to folders with opt-in inheritance, so a tag on a nested path applies exactly once.
+- **Smart Folders.** Saved queries with live sidebar counts and a per-folder error state rather than a silently empty result.
+- **Inbox.** Anything imported, dropped or captured without a destination is filed rather than refused.
 
-### 🧠 AI Intelligence
+### Search that runs on the machine
 
-- **Local CLIP / SigLIP Semantic Search** — Search images using natural language via local ONNX models — no cloud required.
-- **WD14 / Danbooru Auto-Tagging** — Automated anime & realistic tag extraction with confidence thresholds.
-- **Visual Similarity Search** — Find compositionally similar images from any starting point.
-- **LoRA Trigger Word Library** — Scan LoRA directories, merge Civitai trained words, descriptions and previews, and one-click inject trigger words.
-- **Prompt Keyword Insights** — Frequency analysis of prompt tokens with average rating correlations.
-- **Checkpoint Model Manager** — Direct Civitai lookups by AutoV2/SHA256, cached preview cards, version update badges, and one-click model filtering.
+- **CLIP and SigLIP.** Semantic search through local ONNX embeddings, no service in the loop.
+- **WD14 auto-tagging.** Danbooru-style tags with confidence thresholds, on-device.
+- **Similarity search.** Start from any image and find compositionally similar work.
+- **LoRA catalog.** Scan local weights, read training tags and trigger words, merge Civitai trained words, insert the right weight syntax.
+- **Prompt insights.** Token frequency with average rating correlation.
+- **Model manager.** Civitai lookup by hash, cached preview cards and update badges.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gui_model_manager_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gui_model_manager_light.svg">
-  <img alt="Omera Model Manager with Civitai lookups, cached previews and update badges" src="docs/screenshots/gui_model_manager_dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
+  <img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_dark.png" width="100%">
 </picture>
 
-<sub>Illustrative UI mockup · Civitai lookups, cached previews and update badges</sub>
+<sub>Checkpoint catalogue. Hash badges are read-only facts; a newer published version is the one amber mark on the screen.</sub>
 
-### ☁️ Cloud Sync & Export
+### Backup and export
 
-- **S3 / WebDAV Snapshot Backup** — Hot `VACUUM INTO` snapshots to AWS S3, Cloudflare R2, MinIO, Backblaze B2, and WebDAV servers with schema verification and rollback safety.
-- **Incremental Remote Media Mirroring (Upload-Only)** — One-way library media upload mirroring to S3, WebDAV, and network paths with file-size and SHA-256 change detection, token-bucket bandwidth throttling, dry-run simulation, and cancelable multi-threading. Remote-to-local pull, ETag delta reconciliation, and bidirectional sync planned; this release remains upload-only.
-- **Batch Export & Transcoding** — Multi-threaded WebP/JPEG/PNG conversion with 4-tier privacy metadata stripping and customizable filename templates.
-- **HTML Showcase Generator** — Standalone zero-dependency `index.html` with responsive dark gallery, fullscreen lightbox, prompt inspector, and instant keyword filter.
+- **S3 / WebDAV snapshot backup.** Hot `VACUUM INTO` snapshots to AWS S3, Cloudflare R2, MinIO, Backblaze B2 and WebDAV, with schema verification and rollback safety.
+- **Incremental Remote Media Mirroring (Upload-Only).** One-way library media upload mirroring to S3, WebDAV and network paths, with file-size and SHA-256 change detection, token-bucket throttling, dry-run simulation and cancelable multi-threading. Remote-to-local pull, ETag delta reconciliation and bidirectional sync planned; this release remains upload-only.
+- **Batch export.** Multi-threaded WebP/JPEG/PNG conversion with four tiers of privacy metadata stripping and filename templates.
+- **HTML showcase.** A standalone zero-dependency `index.html` with a responsive gallery, lightbox, prompt inspector and instant filter.
 
-### 👥 Multi-Database Team Studio (Planned)
+### Internationalization and updates
 
-- **Current Runtime: SQLite** — Fast local database with WAL mode for single-user and network file system scenarios.
-- **Storage Engine Abstraction** — `StorageEngine` trait and dialect system designed for multi-backend support. MySQL 8.0+ and PostgreSQL 14+ backends are experimental/planned.
-- **Cross-Platform Storage Roots** — Path normalization for multi-user collaboration across Windows, macOS, and Linux.
-- **SQL Export & Connection Testing** — Export SQLite data for migration; test remote connection strings (implementation of live query backends is planned).
-
-### 🌐 Internationalization & Auto-Update
-
-- **7 Languages** — English · 简体中文 · 繁體中文 · 日本語 · Deutsch · Français · Español
-- **Auto OS Language Detection** — Follows your system language by default.
-- **Built-in Updater** — Check for updates directly from `Help > Check for Updates…` with release notes and one-click download.
+- **Seven locales.** English · 简体中文 · 繁體中文 · 日本語 · Deutsch · Français · Español, following the system language by default.
+- **Signed updater.** `Help → Check for Updates…` downloads an installer whose signature is verified before it runs.
 
 ---
 
-## ⚡ Performance
+## Performance
 
-Omera is built for large libraries. The gallery renders from the indexed SQLite database before any filesystem reconciliation begins — no blocking startup scan.
+The gallery renders from the indexed database before any filesystem reconciliation begins.
 
 | Metric | 1 k images | 10 k images | 50 k images |
 |:---|:---:|:---:|:---:|
@@ -153,160 +141,169 @@ Omera is built for large libraries. The gallery renders from the indexed SQLite 
 | Main-thread long tasks (> 50 ms) during rapid scrollbar drag | **0** | **0** | **0** |
 | Thumbnail manifest adoption | — | — | **3.26 s** (15,300 files/sec) |
 
-**Additional safeguards:**
+- **O(1) keyset pagination.** Under 1 ms per page at 500 k+ assets, 84× faster than `OFFSET`.
+- **Frame-coalesced scrolling.** At most one reactive update per `requestAnimationFrame`.
+- **Per-column binary search.** Waterfall visibility is computed by binary search, not a full-library scan.
+- **Demand-driven thumbnails.** Visible images decode first; look-ahead starts only after scrolling settles.
+- **Directory fingerprint gating.** A parent `mtime` check gives 2.5× local and 5.6× network speedup on re-scans.
 
-- **O(1) Keyset Cursor Pagination** — < 1 ms per page at 500 k+ assets (84× faster than `OFFSET`).
-- **Frame-Coalesced Scrolling** — At most 1 reactive update per `requestAnimationFrame`.
-- **Per-Column Binary Search** — Waterfall visibility computed via binary search, not full-library scan.
-- **Demand-Driven Thumbnails** — Visible images decoded first; look-ahead starts only after scrolling settles.
-- **Directory Fingerprint Gating** — Parent `mtime` check delivers 2.5× local / 5.6× network speedup on re-scans.
-
-📖 See [Performance Architecture & Benchmarks](docs/PERFORMANCE.md) for full details.
+[Performance architecture and benchmarks →](docs/PERFORMANCE.md)
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture_light.svg">
-  <img alt="Omera architecture: Vue 3 frontend over Tauri IPC, the omera app shell, six omera-* Rust crates, and external SQLite, asset, watcher, Civitai, update and cloud services" src="docs/screenshots/architecture_dark.svg" width="100%">
+  <img alt="Omera architecture: Vue 3 frontend over Tauri IPC, the omera app shell of thin adapters, six Rust crates, and external SQLite, asset, watcher, Civitai, release and cloud services." src="docs/screenshots/architecture_dark.svg" width="100%">
 </picture>
 
-**Tech Stack:** Tauri 2 · Rust (2021 edition) · Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite (WAL) · Rayon · ONNX Runtime
+Tauri 2 · Rust (2021) · Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite (WAL) · Rayon · ONNX Runtime.
+
+The shell holds adapters only: validate the input, lock the state that is needed, call a crate, return a Serde value. Business logic lives in the six crates; no shared lock is held across network, decode or inference work.
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## Keyboard
 
 | Shortcut | Action | Shortcut | Action |
 |:---|:---|:---|:---|
-| `Space` / `Enter` | Open / Close Lightbox | `0` – `5` | Set Star Rating (0 = Clear) |
-| `F` | Toggle Favorite | `B` | Toggle Sidebar |
-| `I` | Toggle Inspector | `/` or `Ctrl+F` | Focus Search Bar |
-| `Ctrl+A` | Select loaded items | `Esc` | Clear Selection / Close Modal |
-| `Ctrl+O` | Folder Wizard | `Ctrl+,` | Settings |
-| `Ctrl+G` | Merge Stacks | `Ctrl+Shift+G` | Unstack |
-| `Alt+S` | Set Stack Cover | `C` | Side-by-Side Compare |
-| `Delete` | Move to Trash | `?` | Shortcuts Guide |
+| `Space` / `Enter` | Open or close the lightbox | `0` – `5` | Set rating (0 clears) |
+| `F` | Toggle favourite | `B` | Toggle sidebar |
+| `I` | Toggle inspector | `/` or `Ctrl+F` | Focus search |
+| `Ctrl+A` | Select loaded items | `Esc` | Clear selection or close modal |
+| `Ctrl+O` | Folder wizard | `Ctrl+,` | Settings |
+| `Ctrl+G` | Merge stacks | `Ctrl+Shift+G` | Unstack |
+| `Alt+S` | Set stack cover | `C` | Side-by-side compare |
+| `Delete` | Move to trash | `?` | Shortcut guide |
+
+Every action is reachable from the keyboard; nothing is drag-only.
 
 ---
 
-## 📥 Downloads
+<a id="downloads"></a>
 
-Get the latest pre-built binaries from **[GitHub Releases](https://github.com/BerryUIKI/Omera/releases/latest)**:
+## Downloads
 
-| Platform | Architecture | Format | File Name |
+Get them from **[GitHub Releases](https://github.com/BerryUIKI/Omera/releases/latest)**. Every installer has a `.minisig` signature beside it.
+
+| Platform | Architecture | Format | File name |
 |:---|:---|:---|:---|
-| **Windows** | x86_64 | NSIS Installer | `Omera_<version>_x64-setup.exe` |
 | **Windows** | x86_64 | MSI | `Omera_<version>_x64_en-US.msi` |
+| **Windows** | x86_64 | NSIS installer | `Omera_<version>_x64-setup.exe` |
 | **macOS** | Apple Silicon (arm64) | DMG | `Omera_<version>_aarch64.dmg` |
+| **macOS** | Apple Silicon (arm64) | App bundle | `Omera_aarch64.app.tar.gz` |
 | **Linux** | x86_64 | AppImage | `Omera_<version>_amd64.AppImage` |
 | **Linux** | x86_64 | Debian | `Omera_<version>_amd64.deb` |
 | **Linux** | x86_64 | RPM | `Omera-<version>-1.x86_64.rpm` |
+| **Browser** | Chrome / Edge | Extension | `omera-capture-<version>.zip` |
 
-The current release matrix covers Windows x64, macOS Apple Silicon and Linux x64. Intel macOS and a portable ZIP are not published.
+The matrix covers Windows x64, macOS Apple Silicon and Linux x64. Intel macOS and a portable ZIP are not published. The capture extension is packaged separately from the installer and keeps its own manifest version.
 
 ---
 
-## 🛠️ Building from Source
+## Building from source
 
-### Prerequisites
-
-- **Node.js** v18+ & **pnpm** — `npm install -g pnpm`
-- **Rust** 1.75+ — Install via [rustup.rs](https://rustup.rs/)
-- **Platform Toolchain** — MSVC Build Tools (Windows), Xcode CLI (macOS), `libwebkit2gtk-4.1` (Linux)
-
-### Build
+**Prerequisites:** Node.js 18+ with pnpm, Rust 1.75+ through [rustup](https://rustup.rs/), and the platform toolchain — MSVC Build Tools on Windows, the Xcode command-line tools on macOS, `libwebkit2gtk-4.1-dev` on Linux.
 
 ```bash
-# Clone
 git clone https://github.com/BerryUIKI/Omera.git
 cd Omera
 
-# Install dependencies
-pnpm install
-
-# Development (hot-reload)
-pnpm dev:desktop
-
-# Production build
-pnpm tauri build
+pnpm install          # frontend dependencies
+pnpm dev:desktop      # development, hot reload
+pnpm tauri build      # release bundle → src-tauri/target/release/bundle/
 ```
 
-Output: `src-tauri/target/release/bundle/`
+`dist/` must exist before any command that compiles `src-tauri`: `tauri::generate_context!` embeds `frontendDist` at compile time.
+
+<details>
+<summary>Site and screenshot tooling</summary>
+
+```bash
+pnpm dev                                  # Vite on http://localhost:1420
+node scripts/capture-site-shots.mjs       # screenshots for the site and this README
+node scripts/generate-readme-diagrams.mjs # the two diagrams below
+node scripts/generate-og-card.mjs         # site/assets/og/omera-link-card.png
+```
+
+The site under `site/` is plain HTML and CSS on the same token layer as the application: `site/assets/tokens.css` is a verbatim copy of `src/design-tokens/tokens.css`, and `site/assets/site.css` holds every rule, expressed only through `--om-*` variables. Fonts are self-hosted WOFF2 — there is no CDN request, which would contradict the offline claim.
+
+</details>
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera roadmap status at v0.8.0: milestones 1–13 and 20–21 complete, milestone 15 and 17 partial, and milestone 23 carrying the 1.0 release" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera roadmap at 1.0.0: eighteen milestones complete, two in progress. Milestone 23 shipped the 1.0 identity; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
-**1.0 is the next package.** Its scope is frozen in [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md): importing an existing **Eagle `.library`**, one Inbox for unfiled references, Smart Folders, folder-level tags, clipboard and drag ingest, a loopback capture endpoint with a Chrome/Edge extension, and sending a reference straight to ComfyUI. It ships as 0.8.0 → 0.9.0 → 1.0.0.
+**Shipped.** 1.0.0 on 2026-12-13. Eighteen milestones are complete.
 
-Milestone 15 (video) and Milestone 17 (ComfyUI studio) are otherwise complete; Milestone 17's remaining pipeline depth is post-1.0. Milestones 18–19 (LAN web companion, color analytics) move behind 1.0, with **color analytics first** — Eagle palettes are already captured on import, so that work is cheapest to do right after the release.
+**Open.** Milestone 15 (video) is code complete and waits on real-media validation. Milestone 17 (ComfyUI studio) has pipeline depth left.
 
-📖 See [docs/ROADMAP.md](docs/ROADMAP.md) for the full checklist.
+**Next.** Milestones 18 and 19 follow the release — the LAN web companion and colour analytics — with colour analytics first, because Eagle palettes are already captured on import. *Reference to generation* joins them.
+
+[Full checklist →](docs/ROADMAP.md)
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-We welcome bug reports, feature requests, new metadata parsers, and translation contributions!
+Bug reports, feature requests, new metadata parsers and translations are all welcome.
 
-1. Fork the repo and branch from `main`, then open your pull request against `main`.
-2. Read the [Contributing Guide](CONTRIBUTING.md) and [Agent Guidelines](AGENTS.md).
-3. Ensure all checks pass before opening a PR:
+1. Branch from an up-to-date `main` and open the pull request against `main`.
+2. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+3. Match CI before you hand off:
 
 ```bash
-pnpm run build          # Frontend build
-pnpm run test:stack     # Behavior tests
-cargo clippy --workspace -- -D warnings
-cargo test --workspace  # Rust tests
+pnpm run build
+pnpm run test:stack
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
 ```
 
 ---
 
-## 📄 License
+## License
 
-This project is licensed under the **[Apache-2.0 License](LICENSE)**.
+**[Apache-2.0](LICENSE)**, copyright © 2026 BerryUIKI.
 
-Copyright © 2026 [BerryUIKI](https://github.com/BerryUIKI).
+Omera is not affiliated with any generator it reads. "Works with ComfyUI" describes a file format reader, not a partnership.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-Omera is built on the shoulders of these excellent open-source projects:
+Omera is built on the shoulders of these projects:
 
-- [Tauri](https://tauri.app) — Lightweight cross-platform app framework
-- [Vue.js](https://vuejs.org) — Progressive JavaScript framework
-- [Rust](https://www.rust-lang.org) & [Rayon](https://github.com/rayon-rs/rayon) — Fearless concurrency
-- [rusqlite](https://github.com/rusqlite/rusqlite) — Ergonomic SQLite bindings
-- [ONNX Runtime](https://onnxruntime.ai) — Cross-platform ML inference
-- [CLIP](https://github.com/openai/CLIP) & [SigLIP](https://arxiv.org/abs/2303.15343) — Vision-language models
-- [WD14 Tagger](https://huggingface.co/SmilingWolf) — Anime image classification
+- [Tauri](https://tauri.app) — lightweight cross-platform application shell
+- [Vue.js](https://vuejs.org) — progressive JavaScript framework
+- [Rust](https://www.rust-lang.org) and [Rayon](https://github.com/rayon-rs/rayon) — safe concurrency
+- [rusqlite](https://github.com/rusqlite/rusqlite) — SQLite bindings
+- [ONNX Runtime](https://onnxruntime.ai) — cross-platform inference
+- [CLIP](https://github.com/openai/CLIP) and [SigLIP](https://arxiv.org/abs/2303.15343) — vision-language models
+- [WD14 Tagger](https://huggingface.co/SmilingWolf) — anime image classification
+- [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — the interface typefaces, SIL OFL 1.1
 
 ---
 
 <div align="center">
 
-**[⬆ Back to Top](#-omera)**
-
-If you find Omera useful, please consider giving it a ⭐ — it helps others discover the project!
+**[Back to top](#omera)**
 
 <a href="https://star-history.com/#BerryUIKI/Omera&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
+    <img alt="Star history" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
   </picture>
 </a>
 
-<sub>Made with ❤️ by the Omera community</sub>
+<sub>Local-first · Lossless metadata · Apache-2.0.</sub>
 
 </div>

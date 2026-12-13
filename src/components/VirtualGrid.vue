@@ -1276,7 +1276,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 .retry-thumb-btn {
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
-  color: var(--om-text-primary);
+  color: var(--color-on-scrim);
   border-radius: var(--om-radius-sm);
   width: 26px;
   height: 26px;
@@ -1319,7 +1319,9 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   top: 6px;
   left: 6px;
   background: var(--om-scrim);
-  color: var(--om-text-primary);
+  /* A badge sits on the picture, and the scrim stays dark in every theme, so
+   * its text is fixed light rather than the theme's own text colour. */
+  color: var(--color-on-scrim);
 }
 
 .badge-video {
@@ -1411,7 +1413,8 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   padding: 0;
   border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
-  color: var(--om-signal-value);
+  /* On the scrim, so the fixed amber rather than the theme's value step. */
+  color: var(--om-amber-600);
   font-size: 11px;
   line-height: 1;
 }
@@ -1447,7 +1450,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   gap: 6px;
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 16%, transparent);
-  color: var(--om-text-primary);
+  color: var(--color-on-scrim);
   font-weight: 600;
   font-size: 0.72em;
   padding: 0.15rem 0.45rem;
@@ -1505,7 +1508,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
 
 .badge-stack.expanded {
   background: color-mix(in srgb, var(--om-signal-action) 75%, transparent);
-  color: var(--om-text-primary);
+  color: var(--color-on-scrim);
   border-color: color-mix(in srgb, var(--om-signal-action) 55%, transparent);
 }
 
@@ -1524,7 +1527,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-size: 0.75em;
   display: flex;
   align-items: center;
@@ -1560,7 +1563,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 25%, transparent);
-  color: var(--om-signal-value);
+  color: var(--om-amber-600);
   font-size: 0.75em;
   display: flex;
   align-items: center;
@@ -1615,7 +1618,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   background: var(--om-scrim);
   backdrop-filter: blur(4px);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-size: 0.75em;
   display: flex;
   align-items: center;
@@ -1674,7 +1677,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-size: 0.85rem;
   display: flex;
   align-items: center;
@@ -1711,7 +1714,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
 }
 
 .nsfw-icon {

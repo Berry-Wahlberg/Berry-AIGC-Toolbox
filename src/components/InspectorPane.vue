@@ -1015,7 +1015,7 @@ function onWorkflowDragStart(e: DragEvent) {
   padding: 2px 7px;
   border-radius: var(--om-radius-sm);
   font-size: 0.68rem;
-  color: var(--om-text-primary);
+  color: var(--color-on-scrim);
   border: 1px solid var(--border-color);
   opacity: 0;
   transition: opacity 0.15s;

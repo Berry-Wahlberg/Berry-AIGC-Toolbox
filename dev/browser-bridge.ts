@@ -33,6 +33,9 @@ function unlisten(id: number) {
 
 const PLATFORMS = ["AUTOMATIC1111", "ComfyUI", "NovelAI", "InvokeAI", "Fooocus"];
 const CONTAINERS = ["Png", "Jpeg", "WebP"] as const;
+/** The eight content hues from src/design-tokens/colors.json. Placeholder art
+ *  is mixed from these and graphite so the preview never shows a colour the
+ *  identity does not own. */
 const PALETTE = ["#8FAE8B", "#4E9E9B", "#B25F52", "#7C93B0", "#A98BB5", "#C2A87E"];
 const PROMPTS = [
   "interior of a print studio, late afternoon, dust in the light, one wall lit by a single lamp, film grain, muted teal and clay palette, 35mm, shallow depth of field",
@@ -54,12 +57,14 @@ const random = rng(20261213);
 const pick = <T,>(items: readonly T[]): T => items[Math.floor(random() * items.length)];
 
 function makeThumb(id: number, width: number, height: number) {
-  const hue = 190 + Math.floor(random() * 60);
-  const light = 18 + Math.floor(random() * 14);
+  // Placeholder art in the identity's own hues: a graphite panel with two
+  // content-hue forms. No gradient, no hue outside colors.json.
+  const base = PALETTE[id % PALETTE.length];
+  const accent = PALETTE[(id + 3) % PALETTE.length];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 100 100">
-    <rect width="100" height="100" fill="hsl(${hue} 18% ${light}%)"/>
-    <circle cx="${20 + (id * 13) % 60}" cy="${30 + (id * 7) % 50}" r="${10 + (id % 9)}" fill="hsl(${hue + 30} 24% ${light + 16}%)" opacity="0.65"/>
-    <rect x="${8 + (id % 20)}" y="${52 + (id % 14)}" width="${28 + (id % 30)}" height="${16 + (id % 20)}" rx="2" fill="hsl(${hue - 40} 22% ${light + 10}%)" opacity="0.7"/>
+    <rect width="100" height="100" fill="#18181D"/>
+    <circle cx="${20 + (id * 13) % 60}" cy="${30 + (id * 7) % 50}" r="${10 + (id % 9)}" fill="${base}" opacity="0.34"/>
+    <rect x="${8 + (id % 20)}" y="${52 + (id % 14)}" width="${28 + (id % 30)}" height="${16 + (id % 20)}" rx="2" fill="${accent}" opacity="0.38"/>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -122,6 +127,61 @@ const tags = PALETTE.map((color, index) => ({
 const folderCounts = { 1: 18, 2: 20, 3: 10 };
 const tagCounts = { 1: 14, 2: 9, 3: 6, 4: 12, 5: 7, 6: 5 };
 
+/** Model Manager rows. Hashes are the first eight of a synthetic SHA-256 so the
+ *  dialog's mono column has the right shape; they match no real checkpoint. */
+const MODEL_TITLES: Record<string, string> = {
+  "4f9c1a02": "Studio Interior · SDXL",
+  "8b2d6e41": "Flux Dev · base",
+  "c71a3f58": "Juggernaut XL v9",
+  "1e6d9b73": "Refiner · SDXL",
+  "2a84cf60": "Portrait light · checkpoint",
+  "7d3e5a19": "Ceramics still life · LoRA base",
+};
+
+const checkpointModels = [
+  { model_name: "sdxl_base_1.0", model_hash: "4f9c1a02", count: 1264 },
+  { model_name: "flux1-dev", model_hash: "8b2d6e41", count: 842 },
+  { model_name: "juggernautXL_v9", model_hash: "c71a3f58", count: 512 },
+  { model_name: "sd_xl_refiner", model_hash: "1e6d9b73", count: 239 },
+  { model_name: "realvisxl_v40", model_hash: "2a84cf60", count: 148 },
+  { model_name: "sd15_ceramics", model_hash: "7d3e5a19", count: 56 },
+];
+
+const civitaiInfo = [
+  {
+    hash: "4f9c1a02",
+    model_id: 101055,
+    model_name: "Studio Interior SDXL",
+    model_type: "Checkpoint",
+    version_id: 128713,
+    version_name: "v1.0",
+    base_model: "SDXL 1.0",
+    trained_words: [],
+    update_available: false,
+  },
+  {
+    hash: "c71a3f58",
+    model_id: 133005,
+    model_name: "Juggernaut XL",
+    model_type: "Checkpoint",
+    version_id: 196432,
+    version_name: "v9 + RunDiffusion Photo",
+    base_model: "SDXL 1.0",
+    trained_words: [],
+    update_available: true,
+    latest_version_id: 210988,
+    latest_version_name: "v9.1",
+  },
+];
+
+/** ?view=grid|masonry|table, preview-only, same reason as ?theme. */
+function previewView(): string {
+  const requested = new URLSearchParams(location.search).get("view");
+  return requested === "grid" || requested === "masonry" || requested === "table"
+    ? requested
+    : CONFIG.default_view;
+}
+
 const CONFIG = {
   config_revision: 1,
   legacy_migration_complete: true,
@@ -174,8 +234,16 @@ function page(criteria: Record<string, unknown> = {}) {
 }
 
 const handlers: Record<string, (args?: Record<string, unknown>) => unknown> = {
-  get_app_info: () => ({ app_version: "0.8.0", schema_version: 42, database_path: storagePanels.database_file }),
-  get_app_config: () => ({ ...CONFIG }),
+  get_app_info: () => ({ app_version: "1.0.0", schema_version: 42, database_path: storagePanels.database_file }),
+  // A preview-only knob so the screenshot script can shoot each theme without
+  // a settings round-trip: ?theme=light or ?theme=midnight in the page URL.
+  get_app_config: () => {
+    const requested = new URLSearchParams(location.search).get("theme");
+    const theme = requested === "light" || requested === "midnight" || requested === "graphite"
+      ? requested
+      : CONFIG.theme;
+    return { ...CONFIG, theme, default_view: previewView() };
+  },
   save_app_config: (args) => ({ ...CONFIG, ...(args?.config as object) }),
   get_storage_paths: () => storagePanels,
   get_legacy_migration_status: () => ({ stage: "none" }),
@@ -197,6 +265,16 @@ const handlers: Record<string, (args?: Record<string, unknown>) => unknown> = {
   smart_folder_counts: () => [{ id: 1, count: 16, error: null }],
   list_distinct_models: () => MODELS,
   list_distinct_samplers: () => ["dpmpp_2m_sde", "euler_a", "dpmpp_3m_sde"],
+  // Model Manager: enough rows for the identity screenshot of that dialog.
+  get_checkpoint_models: () => checkpointModels,
+  list_model_cache: () => checkpointModels.map((model) => ({
+    hash: model.model_hash,
+    name: model.model_name,
+    title: MODEL_TITLES[model.model_hash] ?? null,
+    sha256: null,
+  })),
+  list_civitai_cache: () => civitaiInfo,
+  fetch_civitai_preview: () => null,
   search_files_page: (args) => page(args?.criteria as Record<string, unknown>),
   search_files_cursor_page: (args) => {
     const result = page(args?.criteria as Record<string, unknown>);

@@ -1,101 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
-<title id="title">Omera roadmap status at v0.8.0</title>
-<desc id="desc">Fifteen milestones are complete; Milestone 21 shipped in v0.8.0. Milestone 15 awaits its real-media validation, Milestone 17 has pipeline depth pending, and Milestone 22 still carries reference to generation. Milestone 23 is next before 1.0.0, and Milestones 18 and 19 follow it.</desc>
-<rect width="1200" height="600" rx="24" fill="#0b0b0e"/>
-<rect x="1" y="1" width="1198" height="598" rx="23" fill="none" stroke="#2b2b35"/>
-<text x="48" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#f3f4f6" text-anchor="start">Omera roadmap</text>
-<text x="48" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9ca3af" text-anchor="start">Status at v0.8.0 · December 2026</text>
-<rect x="1000" y="34" width="152" height="34" rx="17" fill="#172554" stroke="#2563eb"/>
-<text x="1076" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#60a5fa" text-anchor="middle">v0.8.0 released</text>
-<rect x="48" y="112" width="150" height="34" rx="10" fill="#1f1f26" stroke="#2b2b35"/>
-<text x="123" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6" text-anchor="middle">15 complete</text>
-<rect x="214" y="112" width="150" height="34" rx="10" fill="#1f1f26" stroke="#2b2b35"/>
-<text x="289" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6" text-anchor="middle">3 in progress</text>
-<rect x="380" y="112" width="150" height="34" rx="10" fill="#1f1f26" stroke="#2b2b35"/>
-<text x="455" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6" text-anchor="middle">3 planned</text>
-<line x1="110" y1="208" x2="1060" y2="208" stroke="#2a2a35" stroke-width="5" stroke-linecap="round"/>
-<line x1="110" y1="208" x2="490" y2="208" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-<line x1="490" y1="208" x2="1060" y2="208" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-<circle cx="110" cy="208" r="22" fill="#22c55e" stroke="#2b2b35" stroke-width="3"/>
-<text x="110" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
-<text x="110" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f3f4f6" text-anchor="middle">Foundation</text>
-<text x="110" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">Milestones 1–6</text>
-<circle cx="300" cy="208" r="22" fill="#22c55e" stroke="#2b2b35" stroke-width="3"/>
-<text x="300" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
-<text x="300" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f3f4f6" text-anchor="middle">AI &amp; workflows</text>
-<text x="300" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">Milestones 8–11</text>
-<circle cx="490" cy="208" r="22" fill="#22c55e" stroke="#2b2b35" stroke-width="3"/>
-<text x="490" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
-<text x="490" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f3f4f6" text-anchor="middle">Cloud &amp; performance</text>
-<text x="490" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">Milestones 12–13</text>
-<circle cx="680" cy="208" r="22" fill="#22c55e" stroke="#2b2b35" stroke-width="3"/>
-<text x="680" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
-<text x="680" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f3f4f6" text-anchor="middle">Library continuity</text>
-<text x="680" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">Milestone 21 · v0.8.0</text>
-<circle cx="870" cy="208" r="22" fill="#f59e0b" stroke="#2b2b35" stroke-width="3"/>
-<text x="870" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">◐</text>
-<text x="870" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f3f4f6" text-anchor="middle">ComfyUI studio</text>
-<text x="870" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">Milestone 17 · pipeline depth pending</text>
-<circle cx="1060" cy="208" r="22" fill="#4b5563" stroke="#2b2b35" stroke-width="3"/>
-<text x="1060" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#cbd5e1" text-anchor="middle" dominant-baseline="middle">○</text>
-<text x="1060" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f3f4f6" text-anchor="middle">Next</text>
-<text x="1060" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">Milestone 23 · then 18–19</text>
-<rect x="48" y="300" width="530" height="252" rx="18" fill="#17171c" stroke="#2b2b35"/>
-<text x="72" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f3f4f6" text-anchor="start">Milestone 21 · Library continuity</text>
-<rect x="482" y="316" width="74" height="28" rx="14" fill="#1f1f26" stroke="#2b2b35"/>
-<text x="519" y="335" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">6 / 6</text>
-<rect x="72" y="360" width="482" height="10" rx="5" fill="#2a2a35"/>
-<rect x="72" y="364" width="482" height="10" rx="5" fill="#22c55e"/>
-<circle cx="79" cy="392" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="79" y="393" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="98" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Eagle .library import, preview before write, idempotent re-runs</text>
-<circle cx="79" cy="418" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="79" y="419" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="98" y="423" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Inbox for unfiled imported, dropped and captured items</text>
-<circle cx="79" cy="444" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="79" y="445" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="98" y="449" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Smart Folders with live sidebar counts</text>
-<circle cx="79" cy="470" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="79" y="471" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="98" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Folder tags with opt-in inheritance</text>
-<circle cx="79" cy="496" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="79" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="98" y="501" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Paste, drop and duplicate detection by content hash</text>
-<circle cx="79" cy="522" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="79" y="523" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="98" y="527" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Schema v20 organization columns and a safe files rebuild</text>
-<rect x="622" y="300" width="530" height="252" rx="18" fill="#17171c" stroke="#2b2b35"/>
-<text x="646" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f3f4f6" text-anchor="start">Milestone 22 · Reference capture</text>
-<rect x="1056" y="316" width="74" height="28" rx="14" fill="#1f1f26" stroke="#2b2b35"/>
-<text x="1093" y="335" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">5 / 6</text>
-<rect x="646" y="360" width="482" height="10" rx="5" fill="#2a2a35"/>
-<rect x="646" y="364" width="402" height="10" rx="5" fill="#22c55e"/>
-<circle cx="653" cy="392" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="653" y="393" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="672" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Loopback /v1/capture with a keyring-held pairing token</text>
-<circle cx="653" cy="418" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="653" y="419" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="672" y="423" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Chrome and Edge extension shipped as a separate zip</text>
-<circle cx="653" cy="444" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="653" y="445" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="672" y="449" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">macOS network.server entitlement, off by default</text>
-<circle cx="653" cy="470" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="653" y="471" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="672" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Schema v21 capture provenance and pairing table</text>
-<circle cx="653" cy="496" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="653" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="672" y="501" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Send a library image to ComfyUI as a workflow input</text>
-<circle cx="653" cy="522" r="9" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
-<text x="653" y="523" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">◐</text>
-<text x="672" y="527" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#f3f4f6" text-anchor="start">Reference to generation — carried into 0.9.0</text>
-<circle cx="48" cy="584" r="9" fill="#22c55e" stroke="#22c55e" stroke-width="2"/>
-<text x="48" y="585" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
-<text x="66" y="589" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ca3af" text-anchor="start">Complete</text>
-<circle cx="168" cy="584" r="9" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
-<text x="168" y="585" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">◐</text>
-<text x="186" y="589" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ca3af" text-anchor="start">Partial</text>
-<circle cx="268" cy="584" r="9" fill="none" stroke="#2b2b35" stroke-width="2"/>
-<text x="268" y="585" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="middle">○</text>
-<text x="286" y="589" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ca3af" text-anchor="start">Planned</text>
-<text x="1152" y="589" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9ca3af" text-anchor="end">Full checklist → docs/ROADMAP.md</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+<title id="title">Omera roadmap status at 1.0.0</title>
+<desc id="desc">Eighteen milestones are complete and two are in progress. Milestone 23 shipped the 1.0 identity as v1.0.0 on 2026-12-13. Reference to generation was deferred past 1.0.0, and Milestones 18 and 19 follow the release.</desc>
+<!-- Generated by scripts/generate-readme-diagrams.mjs. Do not edit. -->
+<rect x="0" y="0" width="1200" height="800" rx="0" fill="#0B0B0E" />
+<text x="40" y="52" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#F2F4F7" letter-spacing="-0.5">Omera roadmap</text>
+<text x="40" y="78" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#7C8899">Status at 1.0.0 · December 2026</text>
+<text x="1160" y="52" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#D9990F" text-anchor="end">v1.0.0 published 2026-12-13</text>
+<text x="1160" y="74" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#7C8899" text-anchor="end">Full checklist → docs/ROADMAP.md</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#26262E" stroke-width="1" />
+<text x="40" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="30" font-weight="600" fill="#F2F4F7" letter-spacing="-1">18</text>
+<text x="40" y="176" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#7C8899">milestones complete</text>
+<text x="240" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="30" font-weight="600" fill="#F2F4F7" letter-spacing="-1">2</text>
+<text x="240" y="176" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#7C8899">in progress</text>
+<text x="440" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="30" font-weight="600" fill="#F2F4F7" letter-spacing="-1">2</text>
+<text x="440" y="176" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#7C8899">planned</text>
+<rect x="700" y="142" width="10" height="10" rx="2" fill="#12B5CB" />
+<text x="718" y="151" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">complete</text>
+<rect x="860" y="142" width="10" height="10" rx="2" fill="#94A3B8" />
+<text x="878" y="151" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">in progress</text>
+<rect x="1020" y="142" width="10" height="10" rx="2" fill="#5A6474" />
+<text x="1038" y="151" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">planned</text>
+<rect x="40" y="208" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="56" y="234" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">Foundation</text>
+<text x="56" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestones 1–6</text>
+<text x="390" y="234" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#12B5CB" text-anchor="end">6 / 6 complete</text>
+<line x1="56" y1="266" x2="390" y2="266" stroke="#26262E" stroke-width="1" />
+<circle cx="61" cy="282" r="2" fill="#94A3B8" />
+<text x="72" y="286" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Workspace, SQLite engine, cross-platform builds</text>
+<circle cx="61" cy="297" r="2" fill="#94A3B8" />
+<text x="72" y="301" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Scanner, incremental index, progress events</text>
+<circle cx="61" cy="312" r="2" fill="#94A3B8" />
+<text x="72" y="316" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">3-pane studio, virtual grid, lightbox</text>
+<circle cx="61" cy="327" r="2" fill="#94A3B8" />
+<text x="72" y="331" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Seven metadata parsers</text>
+<circle cx="61" cy="342" r="2" fill="#94A3B8" />
+<text x="72" y="346" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Search grammar, albums, tags, insights</text>
+<circle cx="61" cy="357" r="2" fill="#94A3B8" />
+<text x="72" y="361" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Maintenance, updates, seven locales</text>
+<rect x="418" y="208" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="434" y="234" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">AI and workflows</text>
+<text x="434" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestones 8–11, 16</text>
+<text x="768" y="234" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#12B5CB" text-anchor="end">complete</text>
+<line x1="434" y1="266" x2="768" y2="266" stroke="#26262E" stroke-width="1" />
+<circle cx="439" cy="282" r="2" fill="#94A3B8" />
+<text x="450" y="286" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Burst stacking and synchronized compare</text>
+<circle cx="439" cy="297" r="2" fill="#94A3B8" />
+<text x="450" y="301" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">LoRA catalog and trigger words</text>
+<circle cx="439" cy="312" r="2" fill="#94A3B8" />
+<text x="450" y="316" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Local CLIP / SigLIP semantic search</text>
+<circle cx="439" cy="327" r="2" fill="#94A3B8" />
+<text x="450" y="331" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">WD14 auto-tagging</text>
+<circle cx="439" cy="342" r="2" fill="#94A3B8" />
+<text x="450" y="346" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Next-gen architectures: Flux.1 / SD3.5</text>
+<circle cx="439" cy="357" r="2" fill="#94A3B8" />
+<text x="450" y="361" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Civitai hashes, previews and update badges</text>
+<rect x="796" y="208" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="812" y="234" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">Cloud and performance</text>
+<text x="812" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestones 12–13</text>
+<text x="1146" y="234" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#12B5CB" text-anchor="end">complete</text>
+<line x1="812" y1="266" x2="1146" y2="266" stroke="#26262E" stroke-width="1" />
+<circle cx="817" cy="282" r="2" fill="#94A3B8" />
+<text x="828" y="286" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">S3 / WebDAV snapshots, upload-only mirror</text>
+<circle cx="817" cy="297" r="2" fill="#94A3B8" />
+<text x="828" y="301" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Batch export and transcoding</text>
+<circle cx="817" cy="312" r="2" fill="#94A3B8" />
+<text x="828" y="316" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Standalone HTML showcase</text>
+<circle cx="817" cy="327" r="2" fill="#94A3B8" />
+<text x="828" y="331" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Keyset cursor pagination</text>
+<circle cx="817" cy="342" r="2" fill="#94A3B8" />
+<text x="828" y="346" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Frame-coalesced scrolling</text>
+<circle cx="817" cy="357" r="2" fill="#94A3B8" />
+<text x="828" y="361" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Per-column binary search</text>
+<rect x="40" y="390" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="56" y="416" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">Library continuity</text>
+<text x="56" y="436" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestone 21 · 0.8.0</text>
+<text x="390" y="416" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#12B5CB" text-anchor="end">6 / 6 complete</text>
+<line x1="56" y1="448" x2="390" y2="448" stroke="#26262E" stroke-width="1" />
+<circle cx="61" cy="464" r="2" fill="#94A3B8" />
+<text x="72" y="468" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Eagle .library import, preview before write</text>
+<circle cx="61" cy="479" r="2" fill="#94A3B8" />
+<text x="72" y="483" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Inbox for unfiled items</text>
+<circle cx="61" cy="494" r="2" fill="#94A3B8" />
+<text x="72" y="498" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Smart Folders with live counts</text>
+<circle cx="61" cy="509" r="2" fill="#94A3B8" />
+<text x="72" y="513" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Folder tags with opt-in inheritance</text>
+<circle cx="61" cy="524" r="2" fill="#94A3B8" />
+<text x="72" y="528" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Paste, drop and hash duplicate checks</text>
+<circle cx="61" cy="539" r="2" fill="#94A3B8" />
+<text x="72" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Schema v20 organization columns</text>
+<rect x="418" y="390" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="434" y="416" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">Reference capture</text>
+<text x="434" y="436" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestone 22 · 0.8.0</text>
+<text x="768" y="416" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#12B5CB" text-anchor="end">5 / 6 complete</text>
+<line x1="434" y1="448" x2="768" y2="448" stroke="#26262E" stroke-width="1" />
+<circle cx="439" cy="464" r="2" fill="#94A3B8" />
+<text x="450" y="468" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Loopback /v1/capture with a keyring token</text>
+<circle cx="439" cy="479" r="2" fill="#94A3B8" />
+<text x="450" y="483" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Chrome and Edge extension, separate zip</text>
+<circle cx="439" cy="494" r="2" fill="#94A3B8" />
+<text x="450" y="498" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">macOS network.server entitlement, off</text>
+<circle cx="439" cy="509" r="2" fill="#94A3B8" />
+<text x="450" y="513" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Schema v21 capture provenance</text>
+<circle cx="439" cy="524" r="2" fill="#94A3B8" />
+<text x="450" y="528" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Send a library image to ComfyUI</text>
+<circle cx="439" cy="539" r="2" fill="#5A6474" />
+<text x="450" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#7C8899">Reference to generation — deferred past 1.0</text>
+<rect x="796" y="390" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="812" y="416" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">Identity and release</text>
+<text x="812" y="436" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestone 23 · 1.0.0</text>
+<text x="1146" y="416" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#12B5CB" text-anchor="end">complete</text>
+<line x1="812" y1="448" x2="1146" y2="448" stroke="#26262E" stroke-width="1" />
+<circle cx="817" cy="464" r="2" fill="#94A3B8" />
+<text x="828" y="468" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Token layer: colour, type, space, motion</text>
+<circle cx="817" cy="479" r="2" fill="#94A3B8" />
+<text x="828" y="483" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Self-hosted Inter and JetBrains Mono</text>
+<circle cx="817" cy="494" r="2" fill="#94A3B8" />
+<text x="828" y="498" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">One drawn icon set, 1.75 px stroke</text>
+<circle cx="817" cy="509" r="2" fill="#94A3B8" />
+<text x="828" y="513" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Themes: midnight, graphite, light</text>
+<circle cx="817" cy="524" r="2" fill="#94A3B8" />
+<text x="828" y="528" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Site and README on the same tokens</text>
+<circle cx="817" cy="539" r="2" fill="#94A3B8" />
+<text x="828" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Signed 1.0.0 installers, three platforms</text>
+<rect x="40" y="572" width="366" height="156" rx="8" fill="#18181D" stroke="#26262E" stroke-width="1" />
+<text x="56" y="598" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#F2F4F7">Still open after 1.0</text>
+<text x="56" y="618" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899">Milestones 15, 17, 18, 19</text>
+<text x="390" y="598" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#7C8899" text-anchor="end">4 open</text>
+<line x1="56" y1="630" x2="390" y2="630" stroke="#26262E" stroke-width="1" />
+<circle cx="61" cy="646" r="2" fill="#5A6474" />
+<text x="72" y="650" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#7C8899">Milestone 15 video — code complete, unvalidated</text>
+<circle cx="61" cy="661" r="2" fill="#5A6474" />
+<text x="72" y="665" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#7C8899">Milestone 17 ComfyUI studio — pipeline depth</text>
+<circle cx="61" cy="676" r="2" fill="#5A6474" />
+<text x="72" y="680" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#7C8899">Milestone 18 LAN web companion — after 1.0</text>
+<circle cx="61" cy="691" r="2" fill="#5A6474" />
+<text x="72" y="695" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#7C8899">Milestone 19 colour analytics — after 1.0</text>
+<circle cx="61" cy="706" r="2" fill="#94A3B8" />
+<text x="72" y="710" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#94A3B8">Requested next: colour analytics first</text>
+<circle cx="61" cy="721" r="2" fill="#5A6474" />
+<text x="72" y="725" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#7C8899">Reference to generation moved here from 0.9.0</text>
+<line x1="40" y1="760" x2="1160" y2="760" stroke="#26262E" stroke-width="1" />
+<text x="40" y="784" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#7C8899">Every row above is a checklist item in docs/ROADMAP.md. A milestone is complete when its own validation gate is recorded, not when its code lands.</text>
 </svg>
