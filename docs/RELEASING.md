@@ -104,10 +104,10 @@ git checkout main
 git pull origin main
 
 # 2. Tag the release commit
-git tag v0.7.2
+git tag v0.8.0
 
 # 3. Push the tag to GitHub
-git push origin v0.7.2
+git push origin v0.8.0
 ```
 
 The workflow checks synchronized versions and requires the tag to be integrated
