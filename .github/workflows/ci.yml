@@ -78,6 +78,9 @@ jobs:
       - name: Check localized release notes
         run: node scripts/generate-release-notes.mjs --check
 
+      - name: Check the capture extension packages cleanly
+        run: node scripts/package-extension.mjs --check
+
       - name: Check formatting
         run: cargo fmt --all -- --check
 

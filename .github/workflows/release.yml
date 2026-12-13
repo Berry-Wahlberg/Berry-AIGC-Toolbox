@@ -571,6 +571,22 @@ jobs:
           name: release-update-verifier
           path: target/debug
 
+      # The capture extension is not an installer: the updater signature covers
+      # only .exe/.msi/.dmg/.AppImage/.deb/.rpm, and the installer assertion in
+      # `release-update-assets.mjs` would reject a zip. It gets its own step,
+      # which publishes the fixed `omera-capture.zip` name the in-app link
+      # points at, a versioned copy, and SHA-256 sums.
+      - name: Package and upload the capture extension
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: >-
+            ${{ github.event_name == 'workflow_dispatch'
+                && inputs.tag_name
+                || github.ref_name }}
+        run: |
+          set -euo pipefail
+          node scripts/package-extension.mjs --upload "$RELEASE_TAG"
+
       - name: Verify every draft installer before publication
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
