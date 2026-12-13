@@ -97,6 +97,8 @@ test('ComfyUI workflow reuse remains accessible before prompts without opening r
   await withProductionComponent('InspectorPane', { file, embedded: true }, async () => [], async ({ render }) => {
     const html = await render();
     assert.match(html, /Send to ComfyUI/);
+    // A reference image can be sent as a workflow input from the same place.
+    assert.match(html, /Send as ComfyUI input/);
     assert.match(html, /<button[^>]*class="workflow-drag-pill"[^>]*draggable="true"/);
     assert.ok(html.indexOf('workflow-drag-pill') < html.indexOf('A violet forest'));
     assert.doesNotMatch(html, /class="raw-box"/);
