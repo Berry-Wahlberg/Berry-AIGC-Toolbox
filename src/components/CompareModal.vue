@@ -397,6 +397,7 @@ function setHero(img: ImageFile) {
   padding: 0.35rem 0.65rem;
   border-radius: var(--om-radius-sm);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 10%, transparent);
+  color: var(--color-on-scrim);
   display: flex;
   gap: 1rem;
   font-size: 0.76em;

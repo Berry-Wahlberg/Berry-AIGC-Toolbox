@@ -869,7 +869,7 @@ onUnmounted(() => {
   border-radius: var(--om-radius-xs);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 35%, transparent);
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-size: 0.65rem;
   display: flex;
   align-items: center;
@@ -932,7 +932,7 @@ onUnmounted(() => {
   border-radius: var(--om-radius-sm);
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-text-primary) 30%, transparent);
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-size: 0.75rem;
   display: flex;
   align-items: center;

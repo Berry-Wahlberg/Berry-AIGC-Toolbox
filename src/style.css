@@ -86,9 +86,13 @@
 
   /* Overlays. A scrim sits over arbitrary artwork, so it must stay a neutral
    * translucent black that works on any picture; it is scrim, not palette.
+   * What is written on it follows the same rule: because the scrim does not
+   * flip with the theme, its text cannot either, or a light-theme badge turns
+   * ink-on-black. `--color-on-scrim` is therefore fixed, never themed.
    * The floating shadow is the one sanctioned elevation (menus, dialogs). */
   --om-scrim: rgba(11, 11, 14, 0.62);
   --om-shadow: rgba(11, 11, 14, 0.55);
+  --color-on-scrim: var(--om-paper-50);
 
   /* Surface & compatibility aliases */
   --bg-surface: var(--color-bg-primary);

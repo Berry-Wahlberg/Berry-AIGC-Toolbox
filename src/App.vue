@@ -3936,7 +3936,7 @@ function onResetZoom() {
 .similarity-limit-select {
   background: var(--om-scrim);
   border: 1px solid color-mix(in srgb, var(--om-signal-action) 40%, transparent);
-  color: var(--om-text-primary);
+  color: var(--color-on-scrim);
   border-radius: var(--om-radius-sm);
   font-size: 0.72rem;
   padding: 2px 6px;

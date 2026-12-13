@@ -285,7 +285,7 @@ watch(
   font-family: var(--om-font-mono);
   font-size: var(--om-fs-mono-ui);
   background: var(--om-scrim);
-  color: var(--om-signal-value);
+  color: var(--om-amber-600);
   padding: 0 3px;
   border-radius: var(--om-radius-xs);
 }
