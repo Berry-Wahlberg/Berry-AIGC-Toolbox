@@ -114,6 +114,16 @@ remains of the 1.0 scope, chiefly the reference-to-generation handoff.
   the extension zip from the installer signing path.
 - `site/privacy.html` discloses the optional loopback listener, the browser
   extension's data handling, and the `network.server` entitlement.
+- The 1.0 scope is frozen in
+  [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)
+  with its milestone impact in
+  [docs/OMERA_1.0_MILESTONE_IMPACT.md](docs/OMERA_1.0_MILESTONE_IMPACT.md), and
+  the nine workstreams are tracked as issues
+  [#457](https://github.com/BerryUIKI/Omera/issues/457)–[#465](https://github.com/BerryUIKI/Omera/issues/465).
+  The Eagle 4 on-disk format and its `star` (0–5) to `rating` (1–10) mapping are
+  documented there, and Eagle import joins
+  [docs/INGESTION_AND_STACKING.md](docs/INGESTION_AND_STACKING.md) as a fourth
+  ingress path.
 
 ### Fixed
 
