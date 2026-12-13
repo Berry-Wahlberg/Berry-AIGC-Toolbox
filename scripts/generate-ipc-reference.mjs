@@ -14,7 +14,7 @@ const readSource = path => sourceRef
   : readFileSync(resolve(root, path), 'utf8');
 // Commands live in `commands.rs` plus focused modules beside it. Each is read
 // and concatenated so a command moved out of commands.rs is still inventoried.
-const sourceFiles = ['src-tauri/src/commands.rs', 'src-tauri/src/library_continuity.rs'];
+const sourceFiles = ['src-tauri/src/commands.rs', 'src-tauri/src/library_continuity.rs', 'src-tauri/src/capture_ingest.rs'];
 const source = sourceFiles.map(readSource).join('\n');
 const shell = readSource('src-tauri/src/lib.rs');
 const handler = shell.match(/generate_handler!\[([\s\S]*?)\]/)?.[1];

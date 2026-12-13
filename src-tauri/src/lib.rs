@@ -1,4 +1,5 @@
 pub mod backup_scheduler;
+mod capture_ingest;
 pub mod civitai;
 pub mod cloud_backup;
 pub mod cloud_sync;
@@ -48,6 +49,8 @@ pub struct AppState {
     pub migration_coordinator: Arc<Mutex<legacy_migration::MigrationCoordinator>>,
     /// Single opt-in automatic snapshot worker; status has its own short lock.
     pub backup_worker: backup_scheduler::BackupWorker,
+    /// Cooperative cancellation flag for a drop or paste in flight.
+    pub capture_cancel: Arc<AtomicBool>,
     /// Explicit ComfyUI connection only; construction does not contact a server.
     pub comfy_monitor: Arc<omera_comfy::monitor::MonitorService>,
 }
@@ -115,6 +118,7 @@ pub fn run() {
                 clip_cancel: Arc::new(AtomicBool::new(false)),
                 tagger_cancel: Arc::new(AtomicBool::new(false)),
                 batch_tagger_cancel: Arc::new(AtomicBool::new(false)),
+                capture_cancel: Arc::new(AtomicBool::new(false)),
                 migration_coordinator: migration_coordinator.clone(),
                 backup_worker: backup_scheduler::BackupWorker::start(
                     data_dir.clone(),
@@ -345,6 +349,11 @@ pub fn run() {
             library_continuity::set_folder_inherit_tags,
             library_continuity::get_file_tag_breakdown,
             library_continuity::file_inbox_items,
+            capture_ingest::capture_clipboard_image,
+            capture_ingest::capture_drop_files,
+            capture_ingest::cancel_capture_ingest,
+            capture_ingest::find_dropped_duplicates,
+            capture_ingest::backfill_content_hashes,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
