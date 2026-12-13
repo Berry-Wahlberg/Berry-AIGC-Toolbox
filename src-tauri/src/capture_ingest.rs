@@ -453,10 +453,12 @@ pub struct CaptureStatus {
 /// name it, so the guide can fall back to its own wording instead of showing a
 /// path the app cannot see.
 fn extension_install_folder(app: &AppHandle) -> Option<String> {
-    app.path()
-        .document_dir()
-        .ok()
-        .map(|documents| documents.join("Omera Capture").to_string_lossy().into_owned())
+    app.path().document_dir().ok().map(|documents| {
+        documents
+            .join("Omera Capture")
+            .to_string_lossy()
+            .into_owned()
+    })
 }
 
 /// One pairing row for Settings. Never includes the token itself.
