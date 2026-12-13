@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { INCLUDED, packageExtension, readManifest, sha256 } from "../scripts/package-extension.mjs";
+import { readZip } from "../scripts/zip.mjs";
 
 const root = new URL("../", import.meta.url).pathname;
 const manifestPath = join(root, "extension/capture/manifest.json");
@@ -62,15 +63,17 @@ test("packaging produces both names from identical contents with one sum file", 
     assert.equal(sha256(result.fixed), sha256(result.versioned), "the fixed and versioned zips hold the same build");
     assert.ok(statSync(result.fixed).size > 0);
 
-    const listing = spawnSync("unzip", ["-Z1", result.fixed], { encoding: "utf8" });
-    assert.equal(listing.status, 0, listing.stderr);
-    const entries = listing.stdout.trim().split("\n");
     // The archive root is the extension itself, so "Load unpacked" needs no
-    // rearranging; no macOS metadata or staging leftovers ship.
+    // rearranging; no macOS metadata or staging leftovers ship. The archive is
+    // read back here rather than with the `unzip` binary, which Windows CI
+    // does not have.
+    const archive = readZip(result.fixed);
+    const entries = archive.names;
     assert.ok(entries.includes("manifest.json"), entries.join(","));
-    assert.ok(entries.includes("background.js"));
     assert.ok(entries.every((entry) => !entry.startsWith("__MACOSX") && !entry.includes(".DS_Store")));
-    assert.deepEqual(entries.filter((entry) => !entry.endsWith("/")).sort(), [...INCLUDED].sort());
+    assert.deepEqual([...entries].sort(), [...INCLUDED].sort());
+    // The stored manifest is the one that was validated, byte for byte.
+    assert.deepEqual(archive.read("manifest.json"), readFileSync(manifestPath));
 
     const sums = readFileSync(join(out, "omera-capture.zip.sha256"), "utf8").trim().split("\n");
     assert.equal(sums.length, 2);

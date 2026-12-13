@@ -26,6 +26,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { basename, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { writeZip } from "./zip.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = join(root, "extension/capture");
@@ -96,13 +97,14 @@ export function stage(dir = source, stageDir = join(outputDir, "stage")) {
   return stageDir;
 }
 
-function zip(stageDir, archive) {
-  const result = spawnSync("zip", ["-r", "-X", "-q", archive, "."], {
-    cwd: stageDir,
-    encoding: "utf8",
-  });
-  if (result.error || result.status !== 0)
-    throw new Error(`zip failed: ${result.error?.message || result.stderr || result.status}`);
+// `zip`/`unzip` are not present on Windows runners or minimal Linux images, so
+// the archive is written in Node. One fixed timestamp keeps the two builds
+// byte-identical, which is what the sum file and the test rely on.
+const ZIP_EPOCH = new Date(Date.UTC(2026, 0, 1, 0, 0, 0));
+
+function build(stageDir, archive) {
+  const entries = INCLUDED.map((name) => ({ name, data: join(stageDir, name) }));
+  writeZip(archive, entries, { modified: ZIP_EPOCH });
 }
 
 export function sha256(file) {
@@ -120,8 +122,8 @@ export function packageExtension(options = {}) {
   const fixed = join(out, "omera-capture.zip");
   const versioned = join(out, `omera-capture-${manifest.version}.zip`);
   for (const archive of [fixed, versioned]) rmSync(archive, { force: true });
-  zip(stageDir, fixed);
-  zip(stageDir, versioned);
+  build(stageDir, fixed);
+  build(stageDir, versioned);
 
   const sums = [fixed, versioned]
     .map((file) => `${sha256(file)}  ${basename(file)}`)
