@@ -241,7 +241,7 @@ pnpm tauri build
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera v0.7.1 路線圖狀態：里程碑 1–17 已完成或進行中，里程碑 21–23 承載 1.0 版本" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera v0.8.0 路線圖狀態：里程碑 1–13 與 20–21 已完成，15 和 17 仍在進行，里程碑 23 承載 1.0 版本" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
 **1.0 是下一個交付包。** 範圍已凍結於 [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)：匯入既有的 **Eagle `.library`**、以統一 Inbox 收納未分類參考、Smart Folders、資料夾層級標籤、剪貼簿與拖曳入庫、本機擷取端點與 Chrome/Edge 擴充功能，以及把參考圖直送 ComfyUI。發布節奏為 0.8.0 → 0.9.0 → 1.0.0。

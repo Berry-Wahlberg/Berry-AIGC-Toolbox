@@ -241,7 +241,7 @@ pnpm tauri build
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera v0.7.1 ロードマップ状況：マイルストーン 1–17 は完了または進行中、マイルストーン 21–23 が 1.0 を担います" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera v0.8.0 ロードマップ状況：マイルストーン 1–13・20–21 は完了、15 と 17 は進行中、マイルストーン 23 が 1.0 を担います" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
 **次に提供するのは 1.0 です。** スコープは [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) で凍結されています：既存の **Eagle `.library`** のインポート、未分類の参考資料をまとめる単一の Inbox、スマートフォルダ、フォルダ単位のタグ、クリップボードとドラッグによる取り込み、ループバック取り込みエンドポイントと Chrome/Edge 拡張、そして参考画像を ComfyUI へ直接送る機能です。リリースは 0.8.0 → 0.9.0 → 1.0.0 の順で行います。
