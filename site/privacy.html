@@ -150,6 +150,8 @@
           <li><strong>External Links:</strong> Clicking external links (e.g. GitHub documentation, feedback issue tracker) opens your system's default web browser.</li>
         </ul>
         <p>Under no circumstances does Omera transmit your images, prompts, album contents, or metadata across the network.</p>
+        <p><strong>Local capture endpoint.</strong> Omera 0.9.0 and later can run an optional HTTP listener bound to <code>127.0.0.1</code> only, so that the companion Omera Capture browser extension can save an image you right-click into your local library. This listener is disabled by default and only starts when you enable it in <strong>Settings &rarr; Capture</strong>. It is never bound to a LAN interface, never reachable from another machine, and there is no cloud relay. Requests are authenticated with a per-install pairing token stored in your operating system credential store and revocable at any time; the token is not written to the configuration file or to any backup. Saved images, the source page URL and the page title are written to your local library and to nothing else.</p>
+        <p><strong>Browser extension.</strong> The Omera Capture extension for Chrome and Edge reads the image you right-click and the URL and title of the page you are on, and sends them to that local listener. It transmits nothing to the extension developer or to any third party, and it is distributed separately from the desktop installer.</p>
       </section>
 
       <section>
@@ -158,16 +160,7 @@
           Omera strictly adheres to Apple's App Sandbox guidelines. The app only accesses files and directories that you explicitly select using system file dialogs or drag-and-drop operations. The app does not request or possess unrestricted access to your file system.
         </p>
         <p>
-          The shipped app requests exactly four App Sandbox entitlements:
-        </p>
-        <ul>
-          <li><strong>App Sandbox</strong> (<code>com.apple.security.app-sandbox</code>) — required by the Mac App Store build.</li>
-          <li><strong>User-selected files, read-write</strong> (<code>com.apple.security.files.user-selected.read-write</code>) — access only to files and folders you pick in a dialog or drop onto the window.</li>
-          <li><strong>Outgoing network connections</strong> (<code>com.apple.security.network.client</code>) — model lookups, update checks and the links you open.</li>
-          <li><strong>Incoming network connections</strong> (<code>com.apple.security.network.server</code>) — the optional capture endpoint described below.</li>
-        </ul>
-        <p>
-          The <code>com.apple.security.network.server</code> entitlement exists only for the capture endpoint that the browser extension and scripts send images to. That endpoint is <strong>off by default</strong> and starts only when you turn on <em>Settings → Capture</em>. When it runs it binds <code>127.0.0.1</code> exclusively: it opens no port to your local network, to the internet, or to any other machine. Every request must carry a pairing token generated on this install and stored in the macOS Keychain; you can revoke it at any time, and turning the toggle off stops the listener and leaves nothing listening.
+          The sandbox entitlements Omera requests are: <code>files.user-selected.read-write</code> (to read and write the folders you pick), <code>network.client</code> (for the outbound requests listed in section 3), and &mdash; from version 0.9.0, only when you enable local capture &mdash; <code>network.server</code>, which lets the app accept a loopback connection on <code>127.0.0.1</code> from the Omera Capture extension. <code>network.server</code> does not open any port to your local network or to the internet.
         </p>
       </section>
 

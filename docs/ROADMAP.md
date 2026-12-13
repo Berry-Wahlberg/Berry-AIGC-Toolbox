@@ -5,8 +5,12 @@ This roadmap documents completed milestones and future engineering goals for **O
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="screenshots/roadmap_status_light.svg">
-  <img alt="Omera roadmap status at v0.7.0: fourteen milestones complete, video awaiting real-media validation, the ComfyUI studio milestone in progress, and milestones 18–19 planned" src="screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera roadmap status at v0.7.1: milestones 1–17 complete or in progress, and milestones 21–23 carrying the 1.0 release" src="screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
+
+> **Status graphic is stale.** The SVG pair still renders the post-0.7.0 state
+> ("14 complete", "Milestones 18–19 planned"). It is regenerated in W1 of the
+> 1.0 work; until then this checklist, not the graphic, is authoritative.
 
 ---
 
@@ -139,17 +143,24 @@ This roadmap documents completed milestones and future engineering goals for **O
 
 ---
 
-## 🚀 Current & Upcoming Milestones (post-0.7.0)
+## 🚀 Current & Upcoming Milestones (post-0.7.1)
 
-Status reconciled 2026-12-13 after the v0.7.0 release.
+Status reconciled 2026-12-13 after the v0.7.1 release.
 [v0.6.0](https://github.com/BerryUIKI/Omera/releases/tag/v0.6.0) shipped workflow
 viewing, live queue monitoring and Prompt Diff; [v0.7.0](https://github.com/BerryUIKI/Omera/releases/tag/v0.7.0)
 added the video motion score, one more video facet group, and
 completion-driven local ComfyUI indexing. Release asset inventory and remaining
-native gates are recorded in [SIGNED_UPDATES.md](SIGNED_UPDATES.md). With
-Milestone 15 complete in code, awaiting only its real-media measurement, and the
-first Milestone 17 package landed, the next bounded implementation package is
-the remaining pipeline depth listed under Milestone 17.
+native gates are recorded in [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
+
+The next bounded implementation package is **1.0**, whose scope is frozen in
+[OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) and
+whose milestone impact is in
+[OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md). 1.0 is
+**Eagle `.library` import, one Inbox, Smart Folders, folder tags,
+clipboard/drag, a loopback capture endpoint, a Chrome/Edge extension, and a
+reference-to-ComfyUI handoff**. Nothing under Milestone 17's remaining pipeline
+depth is on that path; the Milestone 18–19 work moves behind 1.0, with color
+analytics first.
 
 ### Priority: Omera identity and review fixes
 
@@ -188,12 +199,46 @@ Flux.1 / SD3.5 parsing and Civitai integration shipped in v0.5.0. The interactiv
   - Still pending: remote output transfer, reconnect history replay (outputs missed while disconnected), video/custom-node output descriptors, move pipelines and cleanup, and queue-worker isolation.
 - [x] **Prompt Diff & Matrix Workbench**: Select A/B images in comparison mode; compare positive/negative and optional dual text-encoder prompts, explicit weights `(keyword:1.2)`, seeds, models, samplers and other generation parameters. Full details load on demand; long text has bounded section fallback and display limits.
 
-### 🎯 Milestone 18: Local LAN Web Companion (Omera Remote)
+### 🚧 Milestone 21: Library Continuity — Eagle import and organization (1.0, ships as 0.8.0)
+
+Scope, field mapping and acceptance: [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md) §6 and [OMERA_1.0_MILESTONE_IMPACT.md](OMERA_1.0_MILESTONE_IMPACT.md).
+
+- [ ] **Eagle `.library` import**: Read-only parsing of the Eagle 4 on-disk format (`metadata.json` folder tree, per-item `<id>.info/metadata.json`, `tags.json`), preview before write, idempotent re-runs keyed on the Eagle item id, rollback, and a byte-identical source library afterwards. Unfiled items land in Inbox; encrypted folders, trashed items and unsupported containers are reported rather than skipped silently. Rating scale maps Eagle `star` 0–5 to Omera's 1–10.
+- [ ] **Inbox**: A single triage queue for imported unfiled items, web captures, ComfyUI outputs and dropped files.
+- [ ] **Smart Folders**: Persisted rule-based collections over the existing query grammar, with sidebar counts and live refresh.
+- [ ] **Folder-level tags**: Folder tags, opt-in inheritance, bulk rename/merge/delete, with no writes to linked folders on disk.
+- [ ] **Clipboard and drag ingest**: Paste an image or a file list, drop onto the gallery, destination picker, and duplicate detection through a stored content hash.
+- [ ] **Schema v20**: `folders.parent_id`, `folders.inherit_tags`, `folder_tags`, `smart_folders`, `files.notes`, `files.source_url`, `files.content_hash`.
+
+### 🚧 Milestone 22: Reference Capture (1.0, ships as 0.9.0)
+
+- [ ] **Loopback capture endpoint**: `127.0.0.1`-only service with a per-install pairing token stored in the OS credential store, `/v1/capture`, a 64 MiB cap, content-type sniffing, an SSRF guard for URL fallback, a version handshake, and managed-vault-only writes.
+- [ ] **Chrome/Edge MV3 extension**: Right-click image save, destination submenu, page toast, source metadata, a fixed manifest `key`, and a packaged zip published as a separate release asset with SHA-256.
+- [ ] **macOS `network.server` entitlement**: Required for the listener to bind under the App Sandbox on the notarized DMG; added behind a Settings toggle that defaults to off.
+- [ ] **Schema v21**: `files.source_title`, `files.captured_at`, `files.capture_channel`.
+- [ ] **Reference to ComfyUI**: Upload a captured, imported or selected reference to the ComfyUI input directory and inject it into the selected workflow as an input or ControlNet image. This needs a new image-upload path; `send_to_comfyui` only submits workflow JSON to `/prompt`.
+- [ ] **Reference to generation** is the piece that makes 1.0 more than parity: without it the release is import plus capture plus organizing.
+
+### 🚧 Milestone 23: 1.0 Qualification (no new features, ships as 1.0.0)
+
+- [ ] Seven locales for every new user-facing string.
+- [ ] Installer size measured against `scripts/installer-budget.mjs`.
+- [ ] Installed-update acceptance recorded **per release** on Windows x64, macOS aarch64 and Linux x64, including a skipped-version transition.
+- [ ] M15 motion-score real-media measurement recorded.
+- [ ] Security review of the endpoint and extension, release notes in seven languages, and documentation updates.
+
+### 🎯 Milestone 18: Local LAN Web Companion (Omera Remote) — post-1.0, third
+
+Deferred behind 1.0. It becomes cheaper once the capture endpoint exists, because the loopback service, pairing-token model and `network.server` entitlement are shared, but LAN binding, PIN auth and two-way sync are still a separate product.
+
 - [ ] **Embedded Lightweight HTTP Web Server**: Built-in Axum/Tokio web server in Tauri backend for local network access with secure PIN/passcode authentication.
 - [ ] **Responsive Mobile/Tablet Web Companion**: Mobile-optimized touch UI allowing wireless browsing, rating, tagging, favoriting, and prompt copying on iPad, tablets, and smartphones on the same Wi-Fi network.
 - [ ] **Live Bi-Directional State Sync**: Rating, tag, and favorite mutations applied on mobile devices immediately synchronize back to the desktop application in real time.
 
-### 🎯 Milestone 19: Color Palette Indexing & Faceted SQL Analytics
+### 🎯 Milestone 19: Color Palette Indexing & Faceted SQL Analytics — post-1.0, first
+
+First after 1.0: the primary persona retrieves references by color. Import already stores Eagle `palettes` verbatim in item metadata without indexing them, so this backfills without re-reading source libraries.
+
 - [ ] **Dominant Color Extraction & Palette Indexing**: Multi-threaded extraction of 5-color palettes per asset using k-means/octree quantization, indexing hex colors and lightness into `file_colors` table.
 - [ ] **Color Palette Visual Filter Bar**: Interactive hue ribbon and tone picker in search drawer to filter images by dominant color family (Red, Amber, Emerald, Cyan, Violet, Monochrome, Warm, Cool).
 - [ ] **Pre-Computed SQL Facet Distribution**: Migrate expensive filter aggregations (models, samplers, ratings, aspect ratio buckets) to materialized views and cached facet counters for instant multi-facet filter rendering on 100k+ item libraries.

@@ -241,10 +241,12 @@ pnpm tauri build
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera v0.5.0 路线图状态：13 个里程碑已完成，视频与模型生态里程碑部分完成，里程碑 17–19 已规划" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
+  <img alt="Omera v0.7.1 路线图状态：里程碑 1–17 已完成或进行中，里程碑 21–23 承载 1.0 版本" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
 </picture>
 
-**Milestone 15（视频）** 已全部完成；**Milestone 16（Flux.1 / SD3.5 + Civitai）** 也已交付。Milestone 20（图片压缩）已交付；Milestone 17–19 涵盖 ComfyUI 实时工作流、局域网 Web 伴侣与色彩分析。
+**1.0 是下一个交付包。** 范围已冻结在 [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)：导入现有的 **Eagle `.library`**、统一的 Inbox 收纳未分类参考、Smart Folders、文件夹级标签、剪贴板与拖拽入库、本地采集端点与 Chrome/Edge 扩展，以及把参考图直送 ComfyUI。发布节奏为 0.8.0 → 0.9.0 → 1.0.0。
+
+Milestone 15（视频）与 Milestone 17（ComfyUI 工作台）其余部分已完成；Milestone 17 剩余的处理链路深化属于 1.0 之后。Milestone 18–19（局域网 Web 伴侣、色彩分析）后移到 1.0 之后，其中 **色彩分析优先**——导入时已一并记录 Eagle 调色板，紧随 1.0 做的成本最低。
 
 📖 查阅完整开发计划：[docs/ROADMAP.md](docs/ROADMAP.md)。
 

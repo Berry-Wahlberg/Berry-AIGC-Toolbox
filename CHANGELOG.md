@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Freeze the 1.0 scope in
+  [docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](docs/OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md)
+  and the milestone impact in
+  [docs/OMERA_1.0_MILESTONE_IMPACT.md](docs/OMERA_1.0_MILESTONE_IMPACT.md).
+  1.0 is Eagle `.library` import, one Inbox for unfiled items, Smart Folders,
+  folder-level tags, clipboard and drag ingest, a loopback capture endpoint with
+  a Chrome/Edge extension, and a reference-to-ComfyUI handoff, shipping as
+  0.8.0 → 0.9.0 → 1.0.0.
+- The 1.0 workstreams are tracked as nine issues: Eagle import
+  ([#457](https://github.com/BerryUIKI/Omera/issues/457)), Inbox
+  ([#458](https://github.com/BerryUIKI/Omera/issues/458)), Smart Folders
+  ([#459](https://github.com/BerryUIKI/Omera/issues/459)), folder tags
+  ([#460](https://github.com/BerryUIKI/Omera/issues/460)), clipboard and drag
+  ([#461](https://github.com/BerryUIKI/Omera/issues/461)), the capture endpoint
+  ([#462](https://github.com/BerryUIKI/Omera/issues/462)), the extension
+  ([#463](https://github.com/BerryUIKI/Omera/issues/463)),
+  reference-to-ComfyUI ([#464](https://github.com/BerryUIKI/Omera/issues/464)),
+  and the macOS `network.server` entitlement
+  ([#465](https://github.com/BerryUIKI/Omera/issues/465)).
+- Document the Eagle 4 on-disk format and its field mapping in the 1.0 plan,
+  including the `star` (0–5) to `rating` (1–10) scale change and the
+  multi-folder item mapping.
+- Document Eagle import as a fourth ingress path in
+  [docs/INGESTION_AND_STACKING.md](docs/INGESTION_AND_STACKING.md).
+
+### Changed
+
+- `docs/ROADMAP.md` now declares 1.0 as the next package, adds Milestones
+  21–23, and moves Milestones 18–19 behind it, with color analytics first.
+- The English, Japanese, Simplified Chinese and Traditional Chinese READMEs
+  describe the 1.0 scope instead of the retired "Milestones 18–19 are next"
+  caption, and no longer cite v0.5.0 as the roadmap state.
+- `docs/DELIVERY_ROADMAP.md` gains Phase 7 for the 1.0 train;
+  `docs/SIGNED_UPDATES.md` and `docs/RELEASING.md` record the per-release
+  acceptance rule, the no-prerelease rule for 0.8.0/0.9.0, and the separation
+  of the extension zip from the installer signing path.
+- `site/privacy.html` discloses the optional loopback listener, the browser
+  extension's data handling, and the `network.server` entitlement.
+
 ### Fixed
 
 - Close the native installed-upgrade gate in
