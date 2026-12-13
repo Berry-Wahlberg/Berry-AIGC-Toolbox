@@ -3526,9 +3526,7 @@ impl Database {
             None => String::new(),
         };
 
-        let sql = format!(
-            "SELECT COUNT(*) FROM file_embeddings WHERE model_id = ?1{scope_clause}"
-        );
+        let sql = format!("SELECT COUNT(*) FROM file_embeddings WHERE model_id = ?1{scope_clause}");
         let mut bind: Vec<rusqlite::types::Value> =
             vec![rusqlite::types::Value::Text(model_id.to_string())];
         bind.extend(scope_params);
@@ -6969,14 +6967,18 @@ mod tests {
         let db = Database::connect_in_memory().unwrap();
         let inside = db.add_folder("/scope/inside").unwrap();
         let outside = db.add_folder("/scope/outside").unwrap();
-        let in_id = db.upsert_file(&image(inside.id, "/scope/inside/a.png")).unwrap();
+        let in_id = db
+            .upsert_file(&image(inside.id, "/scope/inside/a.png"))
+            .unwrap();
         let out_id = db
             .upsert_file(&image(outside.id, "/scope/outside/b.png"))
             .unwrap();
 
         // Identical vectors: only the scope predicate can separate them.
-        db.upsert_file_embedding(in_id, "clip", &[1.0, 0.0]).unwrap();
-        db.upsert_file_embedding(out_id, "clip", &[1.0, 0.0]).unwrap();
+        db.upsert_file_embedding(in_id, "clip", &[1.0, 0.0])
+            .unwrap();
+        db.upsert_file_embedding(out_id, "clip", &[1.0, 0.0])
+            .unwrap();
 
         let unscoped = db.search_similar_files("clip", &[1.0, 0.0], 10).unwrap();
         assert_eq!(unscoped.len(), 2);
@@ -7008,7 +7010,8 @@ mod tests {
         let file_id = db
             .upsert_file(&image(folder.id, "/revision/a.png"))
             .unwrap();
-        db.upsert_file_embedding(file_id, "clip", &[1.0, 0.0]).unwrap();
+        db.upsert_file_embedding(file_id, "clip", &[1.0, 0.0])
+            .unwrap();
         assert_eq!(
             db.search_similar_files("clip", &[1.0, 0.0], 10)
                 .unwrap()
@@ -7053,7 +7056,8 @@ mod tests {
     }
 
     #[test]
-    fn independent_embeddings_for_different_models() {        let db = Database::connect_in_memory().unwrap();
+    fn independent_embeddings_for_different_models() {
+        let db = Database::connect_in_memory().unwrap();
         let folder = db.add_folder("/test_folder").unwrap();
         let file_id = db
             .upsert_file(&image(folder.id, "/test_folder/img.png"))

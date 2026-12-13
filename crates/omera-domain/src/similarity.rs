@@ -49,7 +49,8 @@ mod tests {
             has_more: true,
         };
         let serialized = serde_json::to_string(&page).unwrap();
-        let deserialized: SimilarFilePage<SimilarityMatch> = serde_json::from_str(&serialized).unwrap();
+        let deserialized: SimilarFilePage<SimilarityMatch> =
+            serde_json::from_str(&serialized).unwrap();
         assert_eq!(page, deserialized);
     }
 }
