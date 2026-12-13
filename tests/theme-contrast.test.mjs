@@ -96,9 +96,12 @@ test("Core components and modals use semantic theme variables instead of hardcod
 
 test("InspectorPane.vue uses semantic theme tokens for title, tags, and container borders", () => {
   const vue = read("src", "components", "InspectorPane.vue");
-  assert.match(vue, /\.inspector-title\s*\{[^}]*color:\s*var\(--color-text-primary\)/);
-  assert.match(vue, /\.tag-pill\s*\{[^}]*color:\s*var\(--color-text-primary\)/);
-  assert.match(vue, /\.file-name\s*\{[^}]*color:\s*var\(--color-text-primary\)/);
+  // The section label uses the muted overline register; the filename is body.
+  assert.match(vue, /\.inspector-title\s*\{[^}]*color:\s*var\(--om-text-muted\)/);
+  assert.match(vue, /\.file-name\s*\{[^}]*color:\s*var\(--om-text-primary\)/);
+  // Field values are machine facts: mono, tabular.
+  assert.match(vue, /\.param-val\s*\{[^}]*font-family:\s*var\(--om-font-mono\)/);
+  assert.match(vue, /\.param-val\s*\{[^}]*font-variant-numeric:\s*tabular-nums/);
 });
 
 test("the app icon ladder comes from the brand generator and the mark is drawn from SVG", () => {

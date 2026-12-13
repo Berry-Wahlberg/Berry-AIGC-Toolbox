@@ -360,7 +360,7 @@ function onWorkflowDragStart(e: DragEvent) {
               {{ file.metadata.width }} × {{ file.metadata.height }}
             </span>
             <span v-if="file.metadata?.duration_seconds" class="meta-tag duration-tag">
-              ⏱ {{ formatDuration(file.metadata.duration_seconds) }}
+              {{ formatDuration(file.metadata.duration_seconds) }}
             </span>
             <span v-if="file.metadata?.fps" class="meta-tag">
               {{ Math.round(file.metadata.fps) }} fps
@@ -388,7 +388,7 @@ function onWorkflowDragStart(e: DragEvent) {
             :aria-label="file.rating === star ? t.workbench.clearRating : t.workbench.rate.replace('{rating}', String(star))"
             :disabled="curationBusy || file.id == null" @click="setRating(star)"
           >
-            ★
+            <AppIcon name="star" />
           </button>
         </div>
 
@@ -401,7 +401,7 @@ function onWorkflowDragStart(e: DragEvent) {
             :title="file.is_favorite ? t.preview.removeFavorite : t.preview.addFavorite"
             :disabled="curationBusy || file.id == null" @click="toggleFavorite"
           >
-            {{ file.is_favorite ? '❤️' : '🤍' }}
+            <AppIcon name="heart" :class="{ 'is-on': file.is_favorite }" />
           </button>
 
           <!-- NSFW -->
@@ -412,7 +412,7 @@ function onWorkflowDragStart(e: DragEvent) {
             :title="file.is_nsfw ? t.preview.markSfw : t.preview.markNsfw"
             :disabled="curationBusy || file.id == null" @click="toggleNsfw"
           >
-            🔞
+            <AppIcon name="alert" />
           </button>
 
           <!-- Album -->
@@ -422,7 +422,7 @@ function onWorkflowDragStart(e: DragEvent) {
             :title="t.preview.addToAlbum"
             @click="file.id && emit('openAlbumModal', file.id)"
           >
-            🗂️
+            <AppIcon name="album" />
           </button>
 
           <!-- Tag -->
@@ -814,13 +814,13 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .inspector-header {
-  height: 42px;
-  min-height: 42px;
-  padding: 0 14px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 var(--om-space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .header-left {
@@ -829,19 +829,25 @@ function onWorkflowDragStart(e: DragEvent) {
   gap: 8px;
 }
 
+/* Section labels use the one uppercase register: 11/14, +0.08 em, 600. */
 .inspector-title {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
+  font-size: var(--om-fs-overline);
+  line-height: var(--om-lh-overline);
+  font-weight: var(--om-fw-overline);
+  letter-spacing: var(--om-tracking-overline);
+  text-transform: uppercase;
+  color: var(--om-text-muted);
 }
 
 .multi-badge {
-  font-size: 0.68rem;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--om-signal-action) 20%, transparent);
+  font-family: var(--om-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 var(--om-space-1);
+  border-radius: var(--om-radius-xs);
+  background: color-mix(in srgb, var(--om-signal-action) 14%, transparent);
   color: var(--om-content-cyan-on-dark);
-  border: 1px solid color-mix(in srgb, var(--om-signal-action) 30%, transparent);
+  font-variant-numeric: tabular-nums;
 }
 
 .close-btn {
@@ -1022,11 +1028,14 @@ function onWorkflowDragStart(e: DragEvent) {
   gap: 4px;
 }
 
+/* The filename is an identity, so it is body type; the facts under it are mono. */
 .file-name {
   margin: 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-family: var(--om-font-sans);
+  font-size: var(--om-fs-body-2);
+  line-height: var(--om-lh-body-2);
+  font-weight: 500;
+  color: var(--om-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1035,22 +1044,29 @@ function onWorkflowDragStart(e: DragEvent) {
 .tag-chips.inherited-tags { margin-top: 6px; opacity: .85; }
 .inherited-label { font-size: 11px; opacity: .7; margin-right: 4px; align-self: center; }
 .tag-pill.inherited { border-style: dashed; }
+/* Dimensions, format and size are machine facts: mono, tabular, no chip fill. */
 .file-meta-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--om-space-1) var(--om-space-4);
 }
 
 .meta-tag {
-  font-size: 0.66rem;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: var(--color-bg-hover);
-  color: var(--color-text-secondary);
+  font-family: var(--om-font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--om-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
+/* Only the format carries emphasis; it is the one fact that changes the reader's
+ * expectation of the file. */
 .meta-tag.uppercase {
-  text-transform: uppercase;
+  color: var(--om-text-secondary);
+  font-weight: 500;
 }
 
 .quick-actions-bar {
@@ -1065,23 +1081,27 @@ function onWorkflowDragStart(e: DragEvent) {
   border: 1px solid var(--border-color);
 }
 
+/* The rating is the value marker: amber, 15 px, no scaling on hover. */
 .rating-stars {
   display: flex;
-  gap: 1px;
+  gap: var(--om-space-1);
 }
 
 .star-btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
   background: transparent;
   border: none;
   color: var(--om-text-muted);
-  font-size: 1rem;
+  font-size: 15px;
   cursor: pointer;
-  padding: 0 1px;
-  transition: all 0.1s;
+  padding: 0;
+  transition: color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .star-btn:hover {
-  transform: scale(1.15);
   color: var(--om-signal-value);
 }
 
@@ -1096,26 +1116,36 @@ function onWorkflowDragStart(e: DragEvent) {
 }
 
 .action-btn {
-  background: var(--color-bg-hover);
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
+  background: transparent;
+  border: 1px solid var(--om-line-rule);
+  border-radius: var(--om-radius-sm);
   width: 26px;
   height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
+  color: var(--om-text-muted);
+  font-size: 15px;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: border-color var(--om-dur-micro) var(--om-ease-standard),
+    background-color var(--om-dur-micro) var(--om-ease-standard),
+    color var(--om-dur-micro) var(--om-ease-standard);
 }
 
 .action-btn:hover {
-  background: var(--color-bg-active);
+  border-color: var(--om-line-strong);
+  color: var(--om-text-primary);
 }
 
+/* A control that is on is an action state; favourite is value and overrides. */
 .action-btn.active {
-  background: color-mix(in srgb, var(--om-content-clay) 20%, transparent);
-  border-color: color-mix(in srgb, var(--om-content-clay) 40%, transparent);
+  background: color-mix(in srgb, var(--om-signal-action) 12%, transparent);
+  border-color: color-mix(in srgb, var(--om-signal-action) 40%, transparent);
+  color: var(--om-content-cyan-on-dark);
+}
+
+.action-btn .is-on {
+  color: var(--om-signal-value);
 }
 
 .section {
@@ -1186,46 +1216,56 @@ function onWorkflowDragStart(e: DragEvent) {
   margin: 0;
 }
 
+/* Parameters are a data list, not cards: a label column and a mono value column
+ * with a hairline under each row (the .om-field pattern). */
 .params-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0 var(--om-space-6);
 }
 
 .param-row {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  background: var(--color-bg-secondary);
-  padding: 5px 7px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: minmax(80px, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--om-space-4);
+  padding: 5px 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--om-line-rule);
 }
 
 .param-row.full-width {
-  grid-column: span 2;
+  grid-column: span 1;
 }
 
 .param-label {
-  font-size: 0.64rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  font-weight: 600;
+  font-family: var(--om-font-sans);
+  font-size: var(--om-fs-label);
+  line-height: var(--om-lh-label);
+  color: var(--om-text-muted);
+  text-transform: none;
+  font-weight: var(--om-fw-label);
 }
 
 .param-value-box {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--om-space-3);
   min-width: 0;
 }
 
 .param-val {
-  font-size: 0.76rem;
-  color: var(--color-text-primary);
-  font-weight: 500;
+  font-family: var(--om-font-mono);
+  font-size: var(--om-fs-mono-body);
+  line-height: var(--om-lh-mono-body);
+  color: var(--om-text-primary);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .param-val.truncate {
