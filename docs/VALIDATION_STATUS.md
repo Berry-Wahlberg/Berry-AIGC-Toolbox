@@ -29,6 +29,36 @@ between this historical log and the release itself:
 Scope for both is frozen in
 [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md).
 
+## v0.8.0 candidate checks (2026-12-13)
+
+Recorded against the release branch `chore/release-0.8.0` before the tag. No
+native installer, real Eagle library or personal ComfyUI server was exercised.
+
+| Check | Result |
+| --- | --- |
+| `pnpm build` | Passed |
+| `pnpm run test:stack` | Passed: 416 tests, 414 passed, 2 skipped |
+| `cargo fmt --all -- --check` | Passed |
+| `cargo clippy --workspace --all-targets -- -D warnings` | Passed |
+| `cargo test --workspace` | Passed, including `omera-eagle`'s 6 tests (10,000-item fixture and byte-identical re-run) |
+| `node scripts/bump-version.mjs --check` | Passed at 0.8.0 |
+| `node scripts/generate-release-notes.mjs --check` | Passed, seven languages |
+| `node scripts/generate-ipc-reference.mjs --check` | Passed, 198 signatures |
+| `node scripts/package-extension.mjs --check` | Passed, extension 0.9.0 |
+
+Open for this release:
+
+- **Installed update 0.7.1 → 0.8.0** — no platform recorded yet.
+- **Extension manual matrix** — Chrome and Edge, a hotlink-protected image,
+  `srcset` selection, duplicate, revoked token, a 70 MiB file, and the app
+  closed mid-save. Only local fixtures were exercised.
+- **Eagle import against real libraries** — the on-disk mapping was derived
+  from three sampled libraries, but CI imports only the synthetic fixture.
+- **macOS entitlement receipt** — no notarized 0.8.0 DMG has yet been opened
+  with capture on to prove the listener binds under the App Sandbox.
+- **Motion-score real-media measurement** and the measured storage-evolution
+  work remain open from earlier milestones.
+
 ## Baselines
 
 - Integrated documentation: [PR #136](https://github.com/BerryUIKI/Omera/pull/136), merged into `dev` by the repository owner/workflow. The assistant did not merge it.

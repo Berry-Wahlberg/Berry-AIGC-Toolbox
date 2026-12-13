@@ -92,6 +92,37 @@ is recorded per release, not once before 1.0.0: each of 0.7.1 → 0.8.0, 0.8.0 �
 skipped-version transition needs a line on Windows x64, macOS aarch64 and
 Linux x64 before the next tag in the train.
 
+## v0.8.0 release preparation — 2026-12-13
+
+The 1.0 train's first tag. Milestones 21 and 22 landed together, so 0.8.0 ships
+the organization layer and the reference-capture layer in one release; 0.9.0
+carries what remains, chiefly reference-to-generation.
+
+- **Version.** `package.json`, `Cargo.toml` (`[workspace.package]`),
+  `src-tauri/tauri.conf.json` and `Cargo.lock` are synchronized at `0.8.0`, and
+  the seven-language release notes are authored in
+  `src/i18n/locales/release-notes.json`.
+- **Channel.** Published as a normal release with `--draft=false`, never a
+  prerelease, because the updater resolves `releases/latest`. The notes
+  describe the release as a beta in prose.
+- **Entitlement.** The DMG build signs with
+  `com.apple.security.network.server` alongside the existing sandbox,
+  user-selected read-write and network-client entitlements. The listener is
+  still off by default, so no socket exists until the user enables capture.
+  This receipt records the prepared change; the notarized-artifact check in the
+  section above is still pending.
+- **Extension assets.** `omera-capture.zip`, `omera-capture-0.9.0.zip` and their
+  SHA-256 sums are uploaded by the dedicated publish-release step, outside the
+  installer signing path. The zip is not signed by `update-signing.mjs` and is
+  not part of `release-update-assets.mjs` verification.
+- **Schema.** v19 → v21. The v20 rebuild makes `folder_id` nullable, which is
+  destructive-looking but preserves every existing row: it runs with foreign
+  keys suspended and asserts `foreign_key_check` afterwards.
+
+Acceptance for this tag restarts the per-release ledger: 0.7.1 → 0.8.0 has no
+record on any platform yet, and it is recorded in
+[VALIDATION_STATUS.md](VALIDATION_STATUS.md) when the owner reports it.
+
 ## v0.7.0 published release receipt — recorded 2026-12-13
 
 [v0.7.0](https://github.com/BerryUIKI/Omera/releases/tag/v0.7.0) was published
