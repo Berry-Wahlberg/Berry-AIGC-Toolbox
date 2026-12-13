@@ -207,6 +207,7 @@ fn router(state: Arc<AppState>) -> Router {
             "/v1/capture/url",
             post(capture_url).options(capture_preflight),
         )
+        .route("/v1/folders", get(folders).options(capture_preflight))
         // The cap applies to the whole body, including multipart framing.
         .layer(DefaultBodyLimit::max(MAX_BODY_BYTES as usize))
         .with_state(state)
@@ -219,18 +220,69 @@ struct Health {
     ok: bool,
 }
 
-async fn health() -> Json<Health> {
-    Json(Health {
+async fn health(headers: HeaderMap) -> Response {
+    // The extension popup reads this from its own origin, so it needs the same
+    // CORS acknowledgement the capture routes send. No token: the answer
+    // carries no library data and the endpoint is loopback-only.
+    let mut response = Json(Health {
         version: policy::ENDPOINT_VERSION,
         min_extension_version: MIN_EXTENSION_VERSION,
         ok: true,
     })
+    .into_response();
+    apply_cors(&mut response, &headers);
+    response
 }
 
 async fn capture_preflight(headers: HeaderMap) -> Response {
     let mut response = StatusCode::NO_CONTENT.into_response();
     apply_cors(&mut response, &headers);
     response
+}
+
+/// The folders the extension may choose as a destination.
+///
+/// Only managed vaults are listed: capture cannot write into a linked folder,
+/// so offering one would produce a destination the endpoint then refuses. No
+/// token is required, and the answer is a name/id list only — no paths, no
+/// counts, no library data.
+async fn folders(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let mut response = folders_inner(&state).await;
+    apply_cors(&mut response, &headers);
+    response
+}
+
+async fn folders_inner(state: &AppState) -> Response {
+    let database = match state.context.database() {
+        Ok(database) => database,
+        Err(error) => return internal(error),
+    };
+    let listing = match database.list_folders() {
+        Ok(folders) => folders
+            .into_iter()
+            .filter(|folder| folder.folder_type == "managed")
+            .map(|folder| FolderChoice {
+                id: folder.id,
+                name: std::path::Path::new(&folder.path)
+                    .file_name()
+                    .map(|name| name.to_string_lossy().into_owned())
+                    .unwrap_or_else(|| folder.path.clone()),
+            })
+            .collect(),
+        Err(error) => return internal(error.to_string()),
+    };
+    Json(FolderList { folders: listing }).into_response()
+}
+
+#[derive(Debug, Serialize)]
+struct FolderChoice {
+    id: i64,
+    name: String,
+}
+
+#[derive(Debug, Serialize)]
+struct FolderList {
+    folders: Vec<FolderChoice>,
 }
 
 /// CORS for the extension origin only.
@@ -249,7 +301,7 @@ fn apply_cors(response: &mut Response, request: &HeaderMap) {
         headers.insert("access-control-allow-origin", origin);
         headers.insert(
             "access-control-allow-methods",
-            HeaderValue::from_static("POST, OPTIONS"),
+            HeaderValue::from_static("GET, POST, OPTIONS"),
         );
         headers.insert(
             "access-control-allow-headers",
@@ -865,6 +917,37 @@ mod endpoint_tests {
         let (status, body) = fixture.request("GET", "/v1/health", &[], b"");
         assert_eq!(status, 200);
         assert!(body.contains("\"version\":1"));
+    }
+
+    #[test]
+    fn health_and_folders_answer_cors_for_the_extension_origin() {
+        let fixture = Fixture::new();
+        let origin = vec![("Origin", "chrome-extension://abc".to_string())];
+        let (status, body) = fixture.request("GET", "/v1/health", &origin, b"");
+        assert_eq!(status, 200);
+        assert!(body.contains("\"min_extension_version\""));
+
+        let (status, body) = fixture.request("GET", "/v1/folders", &origin, b"");
+        assert_eq!(status, 200, "{body}");
+        assert!(
+            body.contains(&format!("\"id\":{}", fixture.folder_id)),
+            "{body}"
+        );
+    }
+
+    #[test]
+    fn the_folder_choices_are_managed_vaults_only() {
+        let fixture = Fixture::new();
+        let linked_path = fixture._temp.path().join("linked-choice");
+        std::fs::create_dir_all(&linked_path).unwrap();
+        fixture
+            .database()
+            .add_folder(linked_path.to_string_lossy().as_ref())
+            .unwrap();
+        let (status, body) = fixture.request("GET", "/v1/folders", &[], b"");
+        assert_eq!(status, 200, "{body}");
+        assert!(body.contains("\"vault\""), "{body}");
+        assert!(!body.contains("linked-choice"), "{body}");
     }
 
     #[test]
