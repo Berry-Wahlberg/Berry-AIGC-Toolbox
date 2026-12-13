@@ -126,7 +126,7 @@ The generator validates command coverage, not Serde field compatibility, safety,
 | `get_clip_index_status` | `modelId: Option<String>` | `Result<ClipIndexStatus, String>` |
 | `index_clip_images_batch` | `batchSize: Option<usize>`<br>`retryFailed: Option<bool>` | `Result<ClipBatchIndexResult, String>` |
 | `cancel_clip_indexing` | (none) | `Result<(), String>` |
-| `search_by_text_prompt` | `prompt: String`<br>`limit: usize` | `Result<Vec<SimilarFileItem>, String>` |
+| `search_by_text_prompt` | `prompt: String`<br>`context: Option<SearchCriteria>`<br>`limit: Option<usize>`<br>`offset: Option<usize>` | `Result<SimilarFilePage, String>` |
 | `list_loras` | (none) | `Result<Vec<LoraModel>, String>` |
 | `get_lora` | `id: i64` | `Result<Option<LoraModel>, String>` |
 | `save_lora` | `lora: LoraModel` | `Result<LoraModel, String>` |

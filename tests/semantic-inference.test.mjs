@@ -193,10 +193,24 @@ test("Semantic search and find_similar consumers guard against stale responses i
     "exitSimilaritySearch must invalidate in-flight similarity requests",
   );
 
-  // SimilarFileItem mapping
+  // SimilarFilePage mapping
   assert.match(
     appSource,
-    /semanticSearchFiles\.value = matches\.map\(\(m\) => \(\{\s*\.\.\.m\.file,\s*similarity_score: m\.score,\s*\}\)\);/s,
-    "App.vue must unpack m.file from SimilarFileItem payload",
+    /semanticSearchFiles\.value = page\.items\.map\(\(m\) => \(\{\s*\.\.\.m\.file,\s*similarity_score: m\.score,\s*\}\)\);/s,
+    "App.vue must unpack m.file from the SimilarFilePage payload",
+  );
+
+  // The semantic query carries the active navigation/filter scope.
+  assert.match(
+    appSource,
+    /invoke<SimilarFilePage>\("search_by_text_prompt", \{\s*prompt: q,\s*context: currentPagedCriteria\(0\),/s,
+    "Semantic search must pass the active scope so results stay inside the current view",
+  );
+
+  // Semantic pages continue through loadMoreFiles instead of stopping at one page.
+  assert.match(
+    appSource,
+    /if \(isSemanticSearch\.value\) \{\s*if \(!q\) return;\s*const offset = nextGalleryOffset\.value;/s,
+    "loadMoreFiles must page semantic results with the semantic offset",
   );
 });

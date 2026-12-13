@@ -113,7 +113,7 @@ Gallery rows omit raw workflow/parameter payloads. `get_file_details({ fileId })
 
 | Command | Response | Meaning |
 | --- | --- | --- |
-| `search_by_text_prompt({ prompt, limit })` | `SimilarFileItem[]` | `{ file: ImageFile, score: number }` per result in the working changes |
+| `search_by_text_prompt({ prompt, context, limit, offset })` | `SimilarFilePage` | `{ items, total, offset, has_more }`; `items` entries are `{ file: ImageFile, score: number }`. `context` is the active `SearchCriteria` scope and is applied before ranking, so a semantic query inside a folder, album, tag or the Inbox never widens to the library. `total` counts in-scope indexed files; `offset` is capped at 2,000 (narrow the scope instead of paging deeper). |
 | `find_similar_to_file({ fileId, modelId, limit })` | `SimilarFileItem[]` | Hydrated image results |
 | `search_similar_files({ modelId, query, limit })` | `SimilarityMatch[]` | Low-level match DTO; do not treat it as `ImageFile[]` |
 | `index_clip_images_batch({ batchSize, retryFailed })` | `ClipBatchIndexResult` | `indexed_count` is work completed in this batch; `failed_count` tracks recorded model/source-revision failures; `remaining_count` governs continued work; `total_count` is the model indexing population |
