@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
+Omera 1.0 is the release the local library is finally presented as its own
+product: the interface is built on the 1.0 identity handover rather than the
+pre-1.0 skin, and everything the 1.0 train promised for import, capture and
+organizing landed in 0.8.0 immediately before it.
+
+**The train skipped 0.9.0.** [SIGNED_UPDATES.md](docs/SIGNED_UPDATES.md) and
+[OMERA_1.0_MILESTONE_IMPACT.md](docs/OMERA_1.0_MILESTONE_IMPACT.md) planned
+0.8.0 → 0.9.0 → 1.0.0. 0.9.0 carried one line item, *reference to generation*,
+and it was not built: no code path takes a reference through to a generated
+output beyond the 0.8.0 reference-to-ComfyUI upload. Rather than tag a 0.9.0
+with no content, 1.0.0 ships after 0.8.0 and *reference to generation* moves to
+the post-1.0 roadmap. The consequence for the installed-update ledger is that
+the accepted transitions are 0.7.1 → 0.8.0 and 0.8.0 → 1.0.0 (a skipping jump),
+not the three-step chain the plan assumed.
+
 ### Changed
 
 - **Omera 1.0 identity across the interface.** The app now renders on the
@@ -20,7 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a glow, dialogs settle with an 8 px rise over 220 ms instead of scaling in, and
   radii resolve from the 2/4/8/12/16/999 scale. Toolbar glyphs come from the
   24-glyph, 24 px-grid `AppIcon` set, the violet theme is retired in favour of
-  system/midnight/graphite/light, and the new mark, wordmark, favicons and app
+  system/midnight/graphite/light (a stored `violet` selection opens as
+  `midnight` and is rewritten on the next settings save, not reset to system),
+  and the new mark, wordmark, favicons and app
   icon ladder ship in the shell. The identity documents are vendored under
   [docs/brand](docs/brand/README.md).
 

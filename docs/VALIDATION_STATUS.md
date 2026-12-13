@@ -29,6 +29,38 @@ between this historical log and the release itself:
 Scope for both is frozen in
 [OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md](OMERA_1.0_SCOPE_AND_RELEASE_PLAN.md).
 
+## v1.0.0 candidate checks (2026-12-13)
+
+Recorded against the release branch `chore/release-1.0.0` before the tag. No
+native installer, real-media motion measurement or installed update was
+exercised; this section records automated checks only.
+
+| Check | Result |
+| --- | --- |
+| `pnpm build` | Passed |
+| `pnpm run test:stack` | Passed: 418 tests, 416 passed, 2 skipped |
+| `cargo fmt --all -- --check` | Passed |
+| `cargo clippy --workspace --all-targets -- -D warnings` | Passed |
+| `cargo test --workspace` | Passed, every suite green |
+| `node scripts/bump-version.mjs --check` | Passed at 1.0.0 |
+| `node scripts/generate-release-notes.mjs --check` | Passed, seven languages |
+| `node scripts/generate-ipc-reference.mjs --check` | Passed, 198 signatures |
+| `node scripts/package-extension.mjs --check` | Passed, extension 0.9.0 |
+
+The candidate carries no Rust source change and no migration: the database stays
+at v21, introduced in v0.8.0.
+
+Open for this release:
+
+- **Installed update 0.8.0 → 1.0.0 and 0.7.1 → 1.0.0** — no platform recorded.
+  0.9.0 was never cut, so the second path is the skipped-version transition; see
+  [SIGNED_UPDATES.md](SIGNED_UPDATES.md).
+- **macOS entitlement receipt** — the `network.server` check planned for a
+  notarized 0.9.0 DMG now applies to the 1.0.0 DMG.
+- **Motion-score real-media measurement** remains open from Milestone 15.
+- **Installer size** — `scripts/installer-budget.mjs` needs a bundle directory,
+  and no 1.0.0 bundle was measured locally.
+
 ## v0.8.0 candidate checks (2026-12-13)
 
 Recorded against the release branch `chore/release-0.8.0` before the tag. No
