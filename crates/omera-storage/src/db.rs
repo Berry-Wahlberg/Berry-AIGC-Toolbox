@@ -1169,6 +1169,61 @@ impl Database {
         Ok(())
     }
 
+    /// The first item already stored with this content hash.
+    ///
+    /// Used by paste, drop and capture to offer "reuse the existing item"
+    /// instead of storing a second copy. The hash is indexed, so this is a
+    /// point lookup rather than a scan.
+    pub fn find_file_by_content_hash(
+        &self,
+        hash: &str,
+    ) -> Result<Option<ImageFile>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
+             FROM files WHERE content_hash = ?1 LIMIT 1",
+        )?;
+        let mut rows = stmt.query_and_then([hash], Self::map_row)?;
+        match rows.next() {
+            Some(row) => Ok(Some(row?)),
+            None => Ok(None),
+        }
+    }
+
+    /// Record (or clear) the stored content hash for one file.
+    pub fn set_file_content_hash(
+        &self,
+        file_id: i64,
+        hash: Option<&str>,
+    ) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "UPDATE files SET content_hash = ?1 WHERE id = ?2",
+            params![hash, file_id],
+        )?;
+        Ok(())
+    }
+
+    /// Ids of files that have no stored content hash yet.
+    ///
+    /// Backfill is lazy: the caller asks for a bounded page and hashes on its
+    /// own thread, so startup never scans the library.
+    pub fn list_files_without_content_hash(
+        &self,
+        after_id: Option<i64>,
+        limit: usize,
+    ) -> Result<Vec<(i64, String)>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, path FROM files
+             WHERE content_hash IS NULL AND id > ?1
+             ORDER BY id ASC LIMIT ?2",
+        )?;
+        let rows = stmt.query_map(
+            rusqlite::params![after_id.unwrap_or(0), limit as i64],
+            |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?)),
+        )?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
+    }
+
     /// File an item into a folder without touching the file on disk.
     ///
     /// This is the Inbox triage operation: only `folder_id` changes, so no copy
@@ -4449,6 +4504,42 @@ mod tests {
         assert_eq!(db.get_file_by_id(7).unwrap().unwrap().folder_id, None);
         drop(db);
         let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn content_hash_lookup_backfill_and_reassignment() {
+        let db = Database::connect_in_memory().unwrap();
+        let vault = db.add_folder("/vault").unwrap();
+        let mut a = image(vault.id, "/vault/a.png");
+        a.content_hash = Some("abc123".into());
+        let a_id = db.upsert_file(&a).unwrap();
+        let b_id = db.upsert_file(&image(vault.id, "/vault/b.png")).unwrap();
+
+        // The point lookup finds only the row that carries the hash.
+        assert_eq!(
+            db.find_file_by_content_hash("abc123").unwrap().unwrap().id,
+            Some(a_id)
+        );
+        assert!(db.find_file_by_content_hash("missing").unwrap().is_none());
+
+        // The backfill queue returns only unhashed rows, in id order, paginated.
+        assert_eq!(
+            db.list_files_without_content_hash(None, 10).unwrap(),
+            vec![(b_id, "/vault/b.png".to_string())]
+        );
+        db.set_file_content_hash(b_id, Some("def456")).unwrap();
+        assert!(db
+            .list_files_without_content_hash(None, 10)
+            .unwrap()
+            .is_empty());
+        assert_eq!(
+            db.find_file_by_content_hash("def456").unwrap().unwrap().id,
+            Some(b_id)
+        );
+
+        // Re-upserting the same path without a hash must not erase one.
+        db.upsert_file(&image(vault.id, "/vault/b.png")).unwrap();
+        assert!(db.find_file_by_content_hash("def456").unwrap().is_some());
     }
 
     #[test]
