@@ -232,10 +232,7 @@ fn is_forbidden_v6(ip: Ipv6Addr) -> bool {
         return is_forbidden_v4(ipv4);
     }
     // 2001:db8::/32 documentation.
-    if segments[0] == 0x2001 && segments[1] == 0x0db8 {
-        return true;
-    }
-    false
+    segments[0] == 0x2001 && segments[1] == 0x0db8
 }
 
 /// Validate a capture URL before any request is made.
