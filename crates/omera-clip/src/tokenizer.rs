@@ -17,13 +17,30 @@ pub struct ClipTokenizer {
 
 impl ClipTokenizer {
     pub fn from_file(path: &Path) -> Result<Self, TokenizerError> {
+        Self::from_file_with_limit(path, 77)
+    }
+
+    /// Load a tokenizer with an explicit padding length.
+    ///
+    /// CLIP pads to 77 tokens; SigLIP 2 uses 64 and reads the limit from its
+    /// model config, so the length is a parameter rather than a constant.
+    pub fn from_file_with_limit(path: &Path, max_length: usize) -> Result<Self, TokenizerError> {
         let tokenizer = Tokenizer::from_file(path)
             .map_err(|e| TokenizerError::Load(path.to_string_lossy().to_string(), e.to_string()))?;
 
         Ok(Self {
             tokenizer,
-            max_length: 77,
+            max_length: max_length.max(1),
         })
+    }
+
+    /// The token id a model expects for a single start marker.
+    pub fn start_token_id(&self) -> i64 {
+        self.tokenizer
+            .token_to_id("<bos>")
+            .or_else(|| self.tokenizer.token_to_id("<s>"))
+            .or_else(|| self.tokenizer.token_to_id("[CLS]"))
+            .unwrap_or(1) as i64
     }
 
     /// Tokenizes input text into standard CLIP shape: [1, max_length] of i64 or i32.
