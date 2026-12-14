@@ -1,10 +1,7 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/assets/logos/omera-primary-on-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/brand/assets/logos/omera-primary.svg">
-  <img src="docs/brand/assets/logos/omera-primary.svg" alt="Omera" width="320">
-</picture>
+<a href="docs/brand/assets/logos/omera-primary-on-dark.svg#gh-dark-mode-only"><img alt="Omera" src="docs/brand/assets/logos/omera-primary-on-dark.svg" width="320"></a>
+<a href="docs/brand/assets/logos/omera-primary.svg#gh-light-mode-only"><img alt="Omera" src="docs/brand/assets/logos/omera-primary.svg" width="320"></a>
 
 **AI 生成画像のためのローカル資産管理とプロンプトスタジオ。**
 
@@ -32,11 +29,8 @@ Omera は自分のディスクにある 10 万点以上の生成画像を索引�
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/studio_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/studio_light.png">
-  <img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_dark.png" width="100%">
-</picture>
+<a href="docs/screenshots/studio_dark.png#gh-dark-mode-only"><img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_dark.png" width="100%"></a>
+<a href="docs/screenshots/studio_light.png#gh-light-mode-only"><img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_light.png" width="100%"></a>
 
 <sub>実行中のアプリケーションの実際のスクリーンショット。`node scripts/capture-site-shots.mjs` で生成。1 枚を選択し、1 つのプロンプトを開いた状態。</sub>
 
@@ -114,11 +108,8 @@ Omera 1.0 は、インターフェースが 1.0 のアイデンティティに�
 - **プロンプト分析。** 語の頻度と平均評価の相関を表示します。
 - **モデル管理。** ハッシュによる Civitai 照会、プレビューカードのローカルキャッシュ、更新バッジ。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/models_light.png">
-  <img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_dark.png" width="100%">
-</picture>
+<a href="docs/screenshots/models_dark.png#gh-dark-mode-only"><img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_dark.png" width="100%"></a>
+<a href="docs/screenshots/models_light.png#gh-light-mode-only"><img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_light.png" width="100%"></a>
 
 <sub>チェックポイントのカタログ。ハッシュのバッジは読み取り専用の事実で、新しい版の公開だけが画面上で唯一のアンバーの印です。</sub>
 
@@ -158,11 +149,8 @@ Omera 1.0 は、インターフェースが 1.0 のアイデンティティに�
 
 ## アーキテクチャ
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture_light.svg">
-  <img alt="Omera の構成：Tauri IPC を介した Vue 3 フロントエンド、アダプタのみの omera シェル、6 つの Rust クレート、および SQLite・アセットプロトコル・ファイル監視・Civitai・リリース・クラウドなどの外部サービス。" src="docs/screenshots/architecture_dark.svg" width="100%">
-</picture>
+<a href="docs/screenshots/architecture_dark.svg#gh-dark-mode-only"><img alt="Omera の構成：Tauri IPC を介した Vue 3 フロントエンド、アダプタのみの omera シェル、6 つの Rust クレート、および SQLite・アセットプロトコル・ファイル監視・Civitai・リリース・クラウドなどの外部サービス。" src="docs/screenshots/architecture_dark.svg" width="100%"></a>
+<a href="docs/screenshots/architecture_light.svg#gh-light-mode-only"><img alt="Omera の構成：Tauri IPC を介した Vue 3 フロントエンド、アダプタのみの omera シェル、6 つの Rust クレート、および SQLite・アセットプロトコル・ファイル監視・Civitai・リリース・クラウドなどの外部サービス。" src="docs/screenshots/architecture_light.svg" width="100%"></a>
 
 Tauri 2 · Rust（2021）· Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite（WAL）· Rayon · ONNX Runtime。
 
@@ -241,11 +229,8 @@ node scripts/generate-og-card.mjs         # site/assets/og/omera-link-card.png
 
 ## ロードマップ
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="1.0.0 時点の Omera ロードマップ：18 個のマイルストーンが完了し 2 個が進行中。マイルストーン 23 が 1.0 のアイデンティティを出荷し、reference to generation は 1.0 後に延期された。" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
-</picture>
+<a href="docs/screenshots/roadmap_status_dark.svg#gh-dark-mode-only"><img alt="1.0.0 時点の Omera ロードマップ：18 個のマイルストーンが完了し 2 個が進行中。マイルストーン 23 が 1.0 のアイデンティティを出荷し、reference to generation は 1.0 後に延期された。" src="docs/screenshots/roadmap_status_dark.svg" width="100%"></a>
+<a href="docs/screenshots/roadmap_status_light.svg#gh-light-mode-only"><img alt="1.0.0 時点の Omera ロードマップ：18 個のマイルストーンが完了し 2 個が進行中。マイルストーン 23 が 1.0 のアイデンティティを出荷し、reference to generation は 1.0 後に延期された。" src="docs/screenshots/roadmap_status_light.svg" width="100%"></a>
 
 **出荷済み。** 2026-12-13 に 1.0.0。18 個のマイルストーンが完了しています。
 
@@ -301,13 +286,8 @@ Omera はこれらのプロジェクトの上に成り立っています：
 
 **[トップへ戻る](#omera)**
 
-<a href="https://star-history.com/#BerryUIKI/Omera&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" />
-    <img alt="Star 履歴" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
-  </picture>
-</a>
+<a href="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark#gh-dark-mode-only"><img alt="Star 履歴" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" width="600"></a>
+<a href="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date#gh-light-mode-only"><img alt="Star 履歴" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600"></a>
 
 <sub>ローカル優先 · 可逆メタデータ · Apache-2.0。</sub>
 
