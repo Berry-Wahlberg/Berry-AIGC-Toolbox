@@ -417,13 +417,15 @@ function galleryHeader(theme) {
   return parts.join("");
 }
 
-function drawCard(theme, card, index, x, y, cardW, thumb) {
+/* `caption` is off by default in the next release, so the waterfall is drawn as
+   bare tiles; the grid still labels each file. */
+function drawCard(theme, card, index, x, y, cardW, thumb, caption = true) {
   const parts = [];
-  const cardH = thumb + 46;
+  const cardH = thumb + (caption ? 46 : 0);
   const cardBg = card.selected ? theme.raised : theme.panel;
   parts.push(round(x, y, cardW, cardH, 8, cardBg, ` stroke="${theme.rule}" stroke-width="1"`));
   /* Thumbnail: palette geometry on the inset ground, then a hairline. The art is
-     a square, centred in whatever height the layout gives the frame. */
+     composed for the frame the layout gives it. */
   const clipId = `t${index}`;
   parts.push(`<defs><clipPath id="${clipId}"><rect x="${n(x + 1)}" y="${n(y + 1)}" width="${n(cardW - 2)}" height="${n(thumb - 2)}" rx="7"/></clipPath></defs>`);
   parts.push(rect(x + 1, y + 1, cardW - 2, thumb - 2, theme.artGround));
@@ -446,11 +448,13 @@ function drawCard(theme, card, index, x, y, cardW, thumb) {
     );
   }
 
-  parts.push(line(x + 1, y + thumb, x + cardW - 1, y + thumb, theme.rule));
-  parts.push(text(x + 10, y + thumb + 18, card.name, { size: 10.5, mono: true, fill: theme.text2 }));
-  parts.push(
-    text(x + 10, y + thumb + 33, `${card.dims}  ·  ${card.kind}`, { size: 9.5, mono: true, fill: theme.muted }),
-  );
+  if (caption) {
+    parts.push(line(x + 1, y + thumb, x + cardW - 1, y + thumb, theme.rule));
+    parts.push(text(x + 10, y + thumb + 18, card.name, { size: 10.5, mono: true, fill: theme.text2 }));
+    parts.push(
+      text(x + 10, y + thumb + 33, `${card.dims}  ·  ${card.kind}`, { size: 9.5, mono: true, fill: theme.muted }),
+    );
+  }
   if (card.selected) {
     parts.push(round(x - 0.5, y - 0.5, cardW + 1, cardH + 1, 8.5, "none", ` stroke="${theme.action}" stroke-width="2"`));
   }
@@ -482,8 +486,8 @@ function galleryBody(theme) {
       const y = cursor[column];
       if (y > GALLERY_BOTTOM) return;
       const thumb = thumbHeight(card, cardW);
-      parts.push(drawCard(theme, card, index, x, y, cardW, thumb));
-      cursor[column] = y + thumb + 46 + gutter;
+      parts.push(drawCard(theme, card, index, x, y, cardW, thumb, false));
+      cursor[column] = y + thumb + gutter;
     });
   } else {
     const cardH = cardW + 46;

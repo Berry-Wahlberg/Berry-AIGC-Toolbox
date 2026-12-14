@@ -82,6 +82,9 @@ platform it is not running on, a menu that only repeats itself) and keeps
 everything a reader uses to judge the product. It never adds a panel, a badge or
 a number the app cannot produce.
 
+The waterfall is drawn as bare tiles: the next release hides file captions by
+default, so a specimen of that layout must not label them.
+
 ---
 
 ## 3. Shadow and edge
