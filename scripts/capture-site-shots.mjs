@@ -63,9 +63,11 @@ const shots = [
     selectCard: true,
   },
   {
+    // Paired with studio_dark: same view, same selection, only the theme changes.
+    // A masonry copy here would shift every card against its dark counterpart.
     name: "studio_light",
     theme: "light",
-    view: "masonry",
+    view: "grid",
     selectCard: true,
   },
   {
