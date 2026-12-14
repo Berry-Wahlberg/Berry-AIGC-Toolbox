@@ -121,6 +121,21 @@ test("the screenshot and diagram files the READMEs point at exist", () => {
   }
 });
 
+test("the site serves the same specimens as the README", () => {
+  for (const [doc, site] of [
+    ["docs/screenshots/studio_dark.svg", "site/assets/shots/studio-dark.svg"],
+    ["docs/screenshots/models_dark.svg", "site/assets/shots/models-dark.svg"],
+  ]) {
+    assert.ok(fs.existsSync(path.join(root, site)), `missing ${site}`);
+    /* Copies drift, so the site file must be byte-identical to the specimen. */
+    assert.equal(read(site), read(doc), `${site} is not the specimen, rebuild and recopy`);
+  }
+  const page = read("site/index.html");
+  assert.match(page, /assets\/shots\/studio-dark\.svg/, "the site hero still points at a PNG capture");
+  assert.match(page, /class="shot is-specimen"/, "the hero figure does not drop its own frame");
+  assert.doesNotMatch(page, /assets\/shots\/studio-dark\.png/, "the site still loads the old capture");
+});
+
 test("the README specimens are drawn vectors, not resampled captures", () => {
   for (const name of ["studio_dark", "studio_light", "models_dark", "models_light"]) {
     const file = `docs/screenshots/${name}.svg`;
