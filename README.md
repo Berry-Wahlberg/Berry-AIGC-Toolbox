@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="docs/brand/assets/logos/omera-primary-on-dark.svg" alt="Omera" width="320">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/assets/logos/omera-primary-on-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/brand/assets/logos/omera-primary.svg">
+  <img src="docs/brand/assets/logos/omera-primary.svg" alt="Omera" width="320">
+</picture>
 
 **A local asset manager and prompt studio for AI-generated images.**
 
@@ -112,6 +116,7 @@ Containers: PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/models_light.png">
   <img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_dark.png" width="100%">
 </picture>
 

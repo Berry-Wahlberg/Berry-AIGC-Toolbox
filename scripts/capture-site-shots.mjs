@@ -13,6 +13,7 @@
  *
  *   pnpm dev &                        # Vite on http://localhost:1420
  *   node scripts/capture-site-shots.mjs
+ *   SHOTS=models_light node scripts/capture-site-shots.mjs   # one capture only
  *
  * Writes PNGs into site/assets/shots/. Set CHROME_PATH to override the browser.
  */
@@ -84,7 +85,25 @@ const shots = [
     selectCard: false,
     open: { sidebarButton: "Models" },
   },
+  {
+    // The same dialog in the light theme. The README pairs the two captures so
+    // the picture follows the reader's system theme instead of showing a dark
+    // window inside a light page.
+    name: "models_light",
+    theme: "light",
+    view: "grid",
+    selectCard: false,
+    open: { sidebarButton: "Models" },
+    // The site has no dialog band, so only the README needs this capture.
+    site: false,
+  },
 ];
+
+/* SHOTS=models_light re-shoots one capture without rewriting the rest. */
+const requested = (process.env.SHOTS ?? "")
+  .split(",")
+  .map((name) => name.trim())
+  .filter(Boolean);
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -222,7 +241,7 @@ async function main() {
       mobile: false,
     });
 
-    for (const shot of shots) {
+    for (const shot of shots.filter((candidate) => !requested.length || requested.includes(candidate.name))) {
       const url = `${PAGE}?theme=${encodeURIComponent(shot.theme)}&view=${encodeURIComponent(shot.view)}`;
       await client.send("Page.navigate", { url });
       await client.once("Page.loadEventFired");
@@ -288,7 +307,9 @@ async function main() {
       const file = join(OUT_DIR, `${shot.name}.png`);
       await writeFile(file, Buffer.from(data, "base64"));
       await verifyCapture(file);
-      await copyFile(file, join(PUBLISH_DIR, `${shot.name.replace(/_/g, "-")}.png`));
+      if (shot.site !== false) {
+        await copyFile(file, join(PUBLISH_DIR, `${shot.name.replace(/_/g, "-")}.png`));
+      }
       process.stdout.write(`wrote ${file}\n`);
     }
 
