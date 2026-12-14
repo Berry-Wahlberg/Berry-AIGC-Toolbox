@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="docs/brand/assets/logos/omera-primary-on-dark.svg" alt="Omera" width="320">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/assets/logos/omera-primary-on-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/brand/assets/logos/omera-primary.svg">
+  <img src="docs/brand/assets/logos/omera-primary.svg" alt="Omera" width="320">
+</picture>
 
 **面向 AI 生成影像的本機資產管理與提示詞工作台。**
 
@@ -112,6 +116,7 @@ Omera 1.0 是介面改由 1.0 視覺規範構建的版本；匯入、擷取與�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/models_light.png">
   <img alt="覆蓋在工作室之上的模型管理對話框：Checkpoint 列帶有雜湊、快取下來的 Civitai 標題與一個更新標記。" src="docs/screenshots/models_dark.png" width="100%">
 </picture>
 

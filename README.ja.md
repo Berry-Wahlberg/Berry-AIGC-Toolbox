@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="docs/brand/assets/logos/omera-primary-on-dark.svg" alt="Omera" width="320">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/assets/logos/omera-primary-on-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/brand/assets/logos/omera-primary.svg">
+  <img src="docs/brand/assets/logos/omera-primary.svg" alt="Omera" width="320">
+</picture>
 
 **AI 生成画像のためのローカル資産管理とプロンプトスタジオ。**
 
@@ -112,6 +116,7 @@ Omera 1.0 は、インターフェースが 1.0 のアイデンティティに�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/models_light.png">
   <img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_dark.png" width="100%">
 </picture>
 
