@@ -372,6 +372,10 @@ button {
 
 .shot img { width: 100%; height: auto; }
 
+/* A specimen draws its own 10 px window and hairline, so the figure adds none. */
+.shot.is-specimen { border: 0; border-radius: 8px; background: transparent; }
+.shot.is-specimen img { display: block; }
+
 .shot-caption {
   display: flex;
   flex-wrap: wrap;

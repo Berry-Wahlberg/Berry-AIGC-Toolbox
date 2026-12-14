@@ -1,10 +1,7 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/assets/logos/omera-primary-on-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/brand/assets/logos/omera-primary.svg">
-  <img src="docs/brand/assets/logos/omera-primary.svg" alt="Omera" width="320">
-</picture>
+<a href="docs/brand/assets/logos/omera-primary-on-dark.svg#gh-dark-mode-only"><img alt="Omera" src="docs/brand/assets/logos/omera-primary-on-dark.svg" width="320"></a>
+<a href="docs/brand/assets/logos/omera-primary.svg#gh-light-mode-only"><img alt="Omera" src="docs/brand/assets/logos/omera-primary.svg" width="320"></a>
 
 **面向 AI 生成图像的本地资产管理与提示词工作台。**
 
@@ -32,11 +29,8 @@ Omera 为自己硬盘上的十万张以上生成图像建立索引，读出每�
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/studio_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/studio_light.png">
-  <img alt="Omera 窗口：左侧图库导航，中间虚拟画廊中一张卡片带有青色选中环，右侧检查器显示该图像的提示词、模型、采样器、步数、CFG 与种子。" src="docs/screenshots/studio_dark.png" width="100%">
-</picture>
+<a href="docs/screenshots/studio_dark.svg#gh-dark-mode-only"><img alt="Omera 窗口：左侧图库导航，中间虚拟画廊中一张卡片带有青色选中环，右侧检查器显示该图像的提示词、模型、采样器、步数、CFG 与种子。" src="docs/screenshots/studio_dark.svg" width="100%"></a>
+<a href="docs/screenshots/studio_light.svg#gh-light-mode-only"><img alt="Omera 窗口：左侧图库导航，中间虚拟画廊中一张卡片带有青色选中环，右侧检查器显示该图像的提示词、模型、采样器、步数、CFG 与种子。" src="docs/screenshots/studio_light.svg" width="100%"></a>
 
 <sub>运行中应用的真实截图，由 `node scripts/capture-site-shots.mjs` 生成。选中一张卡片，打开一条提示词。</sub>
 
@@ -114,11 +108,8 @@ Omera 1.0 是界面改由 1.0 视觉规范构建的版本；导入、采集与�
 - **提示词洞察。** 统计词条频次并与平均评分关联。
 - **模型管理。** 按哈希进行 Civitai 查询、本地缓存预览卡与版本更新标记。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/models_light.png">
-  <img alt="覆盖在工作室之上的模型管理对话框：Checkpoint 行带有哈希、缓存下来的 Civitai 标题与一个更新标记。" src="docs/screenshots/models_dark.png" width="100%">
-</picture>
+<a href="docs/screenshots/models_dark.svg#gh-dark-mode-only"><img alt="覆盖在工作室之上的模型管理对话框：Checkpoint 行带有哈希、缓存下来的 Civitai 标题与一个更新标记。" src="docs/screenshots/models_dark.svg" width="100%"></a>
+<a href="docs/screenshots/models_light.svg#gh-light-mode-only"><img alt="覆盖在工作室之上的模型管理对话框：Checkpoint 行带有哈希、缓存下来的 Civitai 标题与一个更新标记。" src="docs/screenshots/models_light.svg" width="100%"></a>
 
 <sub>Checkpoint 目录。哈希标记是只读事实；已发布新版本是这一屏上唯一的琥珀色标记。</sub>
 
@@ -158,11 +149,8 @@ Omera 1.0 是界面改由 1.0 视觉规范构建的版本；导入、采集与�
 
 ## 架构分层
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture_light.svg">
-  <img alt="Omera 架构：Vue 3 前端经 Tauri IPC 连接只做适配的 omera 应用外壳、六个 Rust crate，以及 SQLite、资源协议、文件监听、Civitai、发布与云备份等外部服务。" src="docs/screenshots/architecture_dark.svg" width="100%">
-</picture>
+<a href="docs/screenshots/architecture_dark.svg#gh-dark-mode-only"><img alt="Omera 架构：Vue 3 前端经 Tauri IPC 连接只做适配的 omera 应用外壳、六个 Rust crate，以及 SQLite、资源协议、文件监听、Civitai、发布与云备份等外部服务。" src="docs/screenshots/architecture_dark.svg" width="100%"></a>
+<a href="docs/screenshots/architecture_light.svg#gh-light-mode-only"><img alt="Omera 架构：Vue 3 前端经 Tauri IPC 连接只做适配的 omera 应用外壳、六个 Rust crate，以及 SQLite、资源协议、文件监听、Civitai、发布与云备份等外部服务。" src="docs/screenshots/architecture_light.svg" width="100%"></a>
 
 Tauri 2 · Rust（2021）· Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite（WAL）· Rayon · ONNX Runtime。
 
@@ -241,11 +229,8 @@ node scripts/generate-og-card.mjs         # site/assets/og/omera-link-card.png
 
 ## 开发路线图
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="1.0.0 时的 Omera 路线图：十八个里程碑已完成，两个进行中。里程碑 23 交付了 1.0 视觉规范；reference to generation 顺延到 1.0 之后。" src="docs/screenshots/roadmap_status_dark.svg" width="100%">
-</picture>
+<a href="docs/screenshots/roadmap_status_dark.svg#gh-dark-mode-only"><img alt="1.0.0 时的 Omera 路线图：十八个里程碑已完成，两个进行中。里程碑 23 交付了 1.0 视觉规范；reference to generation 顺延到 1.0 之后。" src="docs/screenshots/roadmap_status_dark.svg" width="100%"></a>
+<a href="docs/screenshots/roadmap_status_light.svg#gh-light-mode-only"><img alt="1.0.0 时的 Omera 路线图：十八个里程碑已完成，两个进行中。里程碑 23 交付了 1.0 视觉规范；reference to generation 顺延到 1.0 之后。" src="docs/screenshots/roadmap_status_light.svg" width="100%"></a>
 
 **已发布。** 1.0.0，2026-12-13。十八个里程碑已完成。
 
@@ -301,13 +286,8 @@ Omera 建立在这些项目之上：
 
 **[回到顶部](#omera)**
 
-<a href="https://star-history.com/#BerryUIKI/Omera&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" />
-    <img alt="Star 历史" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
-  </picture>
-</a>
+<a href="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark#gh-dark-mode-only"><img alt="Star 历史" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" width="600"></a>
+<a href="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date#gh-light-mode-only"><img alt="Star 历史" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600"></a>
 
 <sub>本地优先 · 无损元数据 · Apache-2.0。</sub>
 

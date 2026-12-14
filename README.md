@@ -1,10 +1,7 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/assets/logos/omera-primary-on-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/brand/assets/logos/omera-primary.svg">
-  <img src="docs/brand/assets/logos/omera-primary.svg" alt="Omera" width="320">
-</picture>
+<a href="docs/brand/assets/logos/omera-primary-on-dark.svg#gh-dark-mode-only"><img alt="Omera" src="docs/brand/assets/logos/omera-primary-on-dark.svg" width="320"></a>
+<a href="docs/brand/assets/logos/omera-primary.svg#gh-light-mode-only"><img alt="Omera" src="docs/brand/assets/logos/omera-primary.svg" width="320"></a>
 
 **A local asset manager and prompt studio for AI-generated images.**
 
@@ -32,11 +29,8 @@ Omera indexes 100,000+ generated images on your own disk, reads the prompt and p
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/studio_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/studio_light.png">
-  <img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_dark.png" width="100%">
-</picture>
+<a href="docs/screenshots/studio_dark.svg#gh-dark-mode-only"><img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_dark.svg" width="100%"></a>
+<a href="docs/screenshots/studio_light.svg#gh-light-mode-only"><img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_light.svg" width="100%"></a>
 
 <sub>Screenshot of the running application, captured with `node scripts/capture-site-shots.mjs`. One tile selected, one prompt open.</sub>
 
@@ -114,11 +108,8 @@ Containers: PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM.
 - **Prompt insights.** Token frequency with average rating correlation.
 - **Model manager.** Civitai lookup by hash, cached preview cards and update badges.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/models_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/models_light.png">
-  <img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_dark.png" width="100%">
-</picture>
+<a href="docs/screenshots/models_dark.svg#gh-dark-mode-only"><img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_dark.svg" width="100%"></a>
+<a href="docs/screenshots/models_light.svg#gh-light-mode-only"><img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_light.svg" width="100%"></a>
 
 <sub>Checkpoint catalogue. Hash badges are read-only facts; a newer published version is the one amber mark on the screen.</sub>
 
@@ -158,11 +149,8 @@ The gallery renders from the indexed database before any filesystem reconciliati
 
 ## Architecture
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/architecture_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/architecture_light.svg">
-  <img alt="Omera architecture: Vue 3 frontend over Tauri IPC, the omera app shell of thin adapters, six Rust crates, and external SQLite, asset, watcher, Civitai, release and cloud services." src="docs/screenshots/architecture_dark.svg" width="100%">
-</picture>
+<a href="docs/screenshots/architecture_dark.svg#gh-dark-mode-only"><img alt="Omera architecture: Vue 3 frontend over Tauri IPC, the omera app shell of thin adapters, six Rust crates, and external SQLite, asset, watcher, Civitai, release and cloud services." src="docs/screenshots/architecture_dark.svg" width="100%"></a>
+<a href="docs/screenshots/architecture_light.svg#gh-light-mode-only"><img alt="Omera architecture: Vue 3 frontend over Tauri IPC, the omera app shell of thin adapters, six Rust crates, and external SQLite, asset, watcher, Civitai, release and cloud services." src="docs/screenshots/architecture_light.svg" width="100%"></a>
 
 Tauri 2 · Rust (2021) · Vue 3.5 · TypeScript 5.6 · Vite 6 · SQLite (WAL) · Rayon · ONNX Runtime.
 
@@ -241,11 +229,8 @@ The site under `site/` is plain HTML and CSS on the same token layer as the appl
 
 ## Roadmap
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap_status_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap_status_light.svg">
-  <img alt="Omera roadmap at 1.0.0: eighteen milestones complete, two in progress. Milestone 23 shipped the 1.0 identity; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_dark.svg" width="100%">
-</picture>
+<a href="docs/screenshots/roadmap_status_dark.svg#gh-dark-mode-only"><img alt="Omera roadmap at 1.0.0: eighteen milestones complete, two in progress. Milestone 23 shipped the 1.0 identity; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_dark.svg" width="100%"></a>
+<a href="docs/screenshots/roadmap_status_light.svg#gh-light-mode-only"><img alt="Omera roadmap at 1.0.0: eighteen milestones complete, two in progress. Milestone 23 shipped the 1.0 identity; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_light.svg" width="100%"></a>
 
 **Shipped.** 1.0.0 on 2026-12-13. Eighteen milestones are complete.
 
@@ -301,13 +286,8 @@ Omera is built on the shoulders of these projects:
 
 **[Back to top](#omera)**
 
-<a href="https://star-history.com/#BerryUIKI/Omera&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" />
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600" />
-  </picture>
-</a>
+<a href="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark#gh-dark-mode-only"><img alt="Star history" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date&theme=dark" width="600"></a>
+<a href="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date#gh-light-mode-only"><img alt="Star history" src="https://api.star-history.com/svg?repos=BerryUIKI/Omera&type=Date" width="600"></a>
 
 <sub>Local-first · Lossless metadata · Apache-2.0.</sub>
 
