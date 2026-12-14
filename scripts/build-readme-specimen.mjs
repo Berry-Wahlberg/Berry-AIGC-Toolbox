@@ -173,37 +173,58 @@ const MODELS = [
 
 /* ------------------------------------------------------------- fragments --- */
 
-function thumbArt(x, y, size, index, theme) {
+/* A schematic stand-in for the picture: a few blocks of the content palette over
+   the art ground. Positions follow the frame's own aspect, so a tall 832 × 1152
+   tile is composed for its height instead of being a small square floating in
+   empty ground. Few shapes keep the file near 50 KB. */
+function thumbArt(x, y, w, h, index, theme) {
   const art = theme.art;
   const first = art[index % art.length];
   const second = art[(index + 2) % art.length];
   const third = art[(index + 4) % art.length];
   const kind = index % 5;
-  const center = (offset) => x + size * offset;
+  const s = Math.min(w, h);
+  const cx = (offset) => x + w * offset;
+  const cy = (offset) => y + h * offset;
   const parts = [];
-  const r = (w, h, cx, cy, fill, opacity = 1) =>
+  const block = (bw, bh, ox, oy, fill, opacity = 1) =>
     parts.push(
-      rect(cx - w / 2, cy - h / 2, w, h, fill, ` rx="${n(Math.min(6, w / 8))}" opacity="${opacity}"`),
+      rect(
+        cx(ox) - bw / 2,
+        cy(oy) - bh / 2,
+        bw,
+        bh,
+        fill,
+        ` rx="${n(Math.min(6, Math.min(bw, bh) / 8))}" opacity="${opacity}"`,
+      ),
     );
+  const disc = (radius, ox, oy, fill, opacity = 1) =>
+    parts.push(circle(cx(ox), cy(oy), radius, fill, ` opacity="${opacity}"`));
+
   if (kind === 0) {
-    parts.push(circle(center(0.42), y + size * 0.38, size * 0.17, first, ' opacity=".92"'));
-    r(size * 0.34, size * 0.15, center(0.38), y + size * 0.68, second, 0.9);
+    disc(s * 0.17, 0.5, 0.33, first, 0.92);
+    block(w * 0.54, s * 0.15, 0.5, 0.63, second, 0.9);
+    block(w * 0.32, s * 0.09, 0.5, 0.86, third, 0.45);
   } else if (kind === 1) {
-    parts.push(circle(center(0.6), y + size * 0.34, size * 0.13, second, ' opacity=".9"'));
-    r(size * 0.3, size * 0.2, center(0.4), y + size * 0.62, first, 0.85);
-    r(size * 0.16, size * 0.16, center(0.66), y + size * 0.66, third, 0.8);
+    disc(s * 0.13, 0.62, 0.24, second, 0.9);
+    block(w * 0.48, s * 0.2, 0.42, 0.54, first, 0.85);
+    block(w * 0.26, s * 0.14, 0.7, 0.65, third, 0.8);
+    block(w * 0.4, s * 0.09, 0.46, 0.87, second, 0.4);
   } else if (kind === 2) {
-    parts.push(circle(center(0.3), y + size * 0.44, size * 0.2, third, ' opacity=".75"'));
-    parts.push(circle(center(0.52), y + size * 0.5, size * 0.2, first, ' opacity=".72"'));
-    r(size * 0.42, size * 0.1, center(0.5), y + size * 0.74, second, 0.85);
+    disc(s * 0.2, 0.36, 0.36, third, 0.75);
+    disc(s * 0.2, 0.6, 0.46, first, 0.72);
+    block(w * 0.58, s * 0.1, 0.5, 0.7, second, 0.85);
+    block(w * 0.3, s * 0.08, 0.5, 0.88, third, 0.4);
   } else if (kind === 3) {
     parts.push(
-      `<path d="M${n(center(0.28))} ${n(y + size * 0.72)} Q${n(center(0.5))} ${n(y + size * 0.24)} ${n(center(0.74))} ${n(y + size * 0.62)}" fill="none" stroke="${second}" stroke-width="${n(size * 0.05)}" opacity=".85"/>`,
+      `<path d="M${n(cx(0.2))} ${n(cy(0.82))} Q${n(cx(0.5))} ${n(cy(0.2))} ${n(cx(0.82))} ${n(cy(0.68))}" fill="none" stroke="${second}" stroke-width="${n(s * 0.05)}" opacity=".72"/>`,
     );
-    r(size * 0.22, size * 0.22, center(0.56), y + size * 0.34, first, 0.8);
+    block(w * 0.3, s * 0.24, 0.5, 0.28, first, 0.8);
+    block(w * 0.42, s * 0.09, 0.5, 0.9, third, 0.4);
   } else {
-    r(size * 0.5, size * 0.5, center(0.5), y + size * 0.5, first, 0.16);
-    parts.push(circle(center(0.5), y + size * 0.5, size * 0.17, second, ' opacity=".9"'));
+    block(w * 0.7, h * 0.64, 0.5, 0.5, first, 0.14);
+    disc(s * 0.17, 0.5, 0.46, second, 0.9);
+    block(w * 0.34, s * 0.08, 0.5, 0.83, third, 0.5);
   }
   return parts.join("");
 }
@@ -328,6 +349,14 @@ function sidebar(theme) {
   return parts.join("");
 }
 
+/* The app ships three gallery layouts. The README shows the grid; the masonry
+   variant exists so the waterfall can be judged at the same size and becomes the
+   README's shape the moment the studio's default changes. */
+const LAYOUT = process.env.OMERA_SPECIMEN_LAYOUT === "masonry" ? "masonry" : "grid";
+const OUT_DIR = process.env.OMERA_SPECIMEN_OUT
+  ? resolve(process.env.OMERA_SPECIMEN_OUT)
+  : resolve("docs/screenshots");
+
 function galleryHeader(theme) {
   const parts = [rect(GALLERY_X, TITLEBAR, GALLERY_W, 56, theme.canvas)];
   parts.push(text(GALLERY_X + 24, 82, "All Images", { size: 18, weight: 600, fill: theme.text }));
@@ -356,25 +385,26 @@ function galleryHeader(theme) {
   parts.push(round(arrowX, 62, 28, 28, 7, theme.raised, ` stroke="${theme.rule}" stroke-width="1"`));
   parts.push(`<path d="M${n(arrowX + 14)} ${n(70)}v9m0 0l-3-3m3 3l3-3" fill="none" stroke="${theme.text2}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`);
 
-  /* View switch: grid is active, so its button carries the raised ground. */
+  /* View switch: the active layout carries the raised ground and the cyan marks. */
   const viewX = arrowX + 40;
   ["grid", "masonry", "table"].forEach((kind, index) => {
     const x = viewX + index * 30;
-    if (kind === "grid") parts.push(round(x, 62, 28, 28, 7, theme.hover));
+    const active = kind === LAYOUT;
+    if (active) parts.push(round(x, 62, 28, 28, 7, theme.hover));
     const inset = 8;
     if (kind === "grid") {
       for (let row = 0; row < 2; row += 1) {
         for (let col = 0; col < 2; col += 1) {
-          parts.push(rect(x + inset + col * 6, 70 + row * 6, 5, 5, index === 0 ? theme.action : theme.text2, ' rx="1"'));
+          parts.push(rect(x + inset + col * 6, 70 + row * 6, 5, 5, active ? theme.action : theme.text2, ' rx="1"'));
         }
       }
     } else if (kind === "masonry") {
-      parts.push(rect(x + inset, 70, 5, 9, theme.text2, ' rx="1"'));
-      parts.push(rect(x + inset + 6, 70, 5, 5, theme.text2, ' rx="1"'));
-      parts.push(rect(x + inset + 6, 77, 5, 7, theme.text2, ' rx="1"'));
+      parts.push(rect(x + inset, 70, 5, 9, active ? theme.action : theme.text2, ' rx="1"'));
+      parts.push(rect(x + inset + 6, 70, 5, 5, active ? theme.action : theme.text2, ' rx="1"'));
+      parts.push(rect(x + inset + 6, 77, 5, 7, active ? theme.action : theme.text2, ' rx="1"'));
     } else {
       for (let row = 0; row < 3; row += 1) {
-        parts.push(rect(x + inset, 70 + row * 5, 12, 2.5, theme.text2, ' rx="1"'));
+        parts.push(rect(x + inset, 70 + row * 5, 12, 2.5, active ? theme.action : theme.text2, ' rx="1"'));
       }
     }
   });
@@ -387,60 +417,85 @@ function galleryHeader(theme) {
   return parts.join("");
 }
 
+function drawCard(theme, card, index, x, y, cardW, thumb) {
+  const parts = [];
+  const cardH = thumb + 46;
+  const cardBg = card.selected ? theme.raised : theme.panel;
+  parts.push(round(x, y, cardW, cardH, 8, cardBg, ` stroke="${theme.rule}" stroke-width="1"`));
+  /* Thumbnail: palette geometry on the inset ground, then a hairline. The art is
+     a square, centred in whatever height the layout gives the frame. */
+  const clipId = `t${index}`;
+  parts.push(`<defs><clipPath id="${clipId}"><rect x="${n(x + 1)}" y="${n(y + 1)}" width="${n(cardW - 2)}" height="${n(thumb - 2)}" rx="7"/></clipPath></defs>`);
+  parts.push(rect(x + 1, y + 1, cardW - 2, thumb - 2, theme.artGround));
+  parts.push(`<g clip-path="url(#${clipId})">${thumbArt(x + 1, y + 1, cardW - 2, thumb - 2, index, theme)}</g>`);
+
+  /* Provider chip: a scrim over the picture, so it reads on either theme. */
+  const chipW = card.provider.length * 5.6 + 12;
+  parts.push(round(x + 8, y + 8, chipW, 16, 4, "rgba(11,11,14,.74)"));
+  parts.push(text(x + 14, y + 19, card.provider, { size: 9.5, weight: 500, fill: "#F2F4F7" }));
+  if (card.stack) {
+    parts.push(round(x + cardW - 34, y + 8, 26, 16, 4, theme.value));
+    for (let bar = 0; bar < 3; bar += 1) {
+      parts.push(round(x + cardW - 30 + bar * 4, y + 11, 3, 10, 1, theme.onValue, ' opacity=".9"'));
+    }
+    parts.push(text(x + cardW - 12, y + 19, card.stack, { size: 9.5, mono: true, fill: theme.onValue, anchor: "end" }));
+  }
+  if (card.star) {
+    parts.push(
+      `<path d="M${n(x + 16)} ${n(y + thumb - 18)}l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z" fill="${theme.value}"/>`,
+    );
+  }
+
+  parts.push(line(x + 1, y + thumb, x + cardW - 1, y + thumb, theme.rule));
+  parts.push(text(x + 10, y + thumb + 18, card.name, { size: 10.5, mono: true, fill: theme.text2 }));
+  parts.push(
+    text(x + 10, y + thumb + 33, `${card.dims}  ·  ${card.kind}`, { size: 9.5, mono: true, fill: theme.muted }),
+  );
+  if (card.selected) {
+    parts.push(round(x - 0.5, y - 0.5, cardW + 1, cardH + 1, 8.5, "none", ` stroke="${theme.action}" stroke-width="2"`));
+  }
+  return parts.join("");
+}
+
+/** Its aspect comes from the file's own dimensions, which is what makes a
+    waterfall read as a library instead of a pattern. */
+function thumbHeight(card, cardW) {
+  const [, width, height] = /(\d+)\s*×\s*(\d+)/.exec(card.dims) ?? [];
+  if (!width || !height) return cardW;
+  return Math.round((cardW * Number(height)) / Number(width));
+}
+
 function galleryBody(theme) {
   const parts = [rect(GALLERY_X, 104, GALLERY_W, GALLERY_BOTTOM - 104, theme.canvas)];
   const pad = 16;
   const gutter = 12;
   const columns = 5;
   const cardW = (GALLERY_W - pad * 2 - gutter * (columns - 1)) / columns;
-  const thumb = cardW;
-  const caption = 46;
-  const cardH = thumb + caption;
   const startY = 104 + pad;
 
-  CARDS.forEach((card, index) => {
-    const col = index % columns;
-    const row = Math.floor(index / columns);
-    const x = GALLERY_X + pad + col * (cardW + gutter);
-    const y = startY + row * (cardH + gutter);
-    if (y > GALLERY_BOTTOM) return;
-
-    const cardBg = card.selected ? theme.raised : theme.panel;
-    parts.push(round(x, y, cardW, cardH, 8, cardBg, ` stroke="${theme.rule}" stroke-width="1"`));
-    /* Thumbnail: palette geometry on the inset ground, then a hairline. */
-    const clipId = `t${index}`;
-    parts.push(`<defs><clipPath id="${clipId}"><rect x="${n(x + 1)}" y="${n(y + 1)}" width="${n(cardW - 2)}" height="${n(thumb - 2)}" rx="7"/></clipPath></defs>`);
-    parts.push(rect(x + 1, y + 1, cardW - 2, thumb - 2, theme.artGround));
-    parts.push(`<g clip-path="url(#${clipId})">${thumbArt(x + 1, y + 1, cardW - 2, index, theme)}</g>`);
-
-    /* Provider chip: a scrim over the picture, so it reads on either theme. */
-    const chipW = card.provider.length * 5.6 + 12;
-    parts.push(round(x + 8, y + 8, chipW, 16, 4, "rgba(11,11,14,.74)"));
-    parts.push(text(x + 14, y + 19, card.provider, { size: 9.5, weight: 500, fill: "#F2F4F7" }));
-    if (card.stack) {
-      parts.push(round(x + cardW - 34, y + 8, 26, 16, 4, theme.value));
-      for (let index = 0; index < 3; index += 1) {
-        parts.push(
-          round(x + cardW - 30 + index * 4, y + 11, 3, 10, 1, theme.onValue, ' opacity=".9"'),
-        );
-      }
-      parts.push(text(x + cardW - 12, y + 19, card.stack, { size: 9.5, mono: true, fill: theme.onValue, anchor: "end" }));
-    }
-    if (card.star) {
-      parts.push(
-        `<path d="M${n(x + 16)} ${n(y + thumb - 18)}l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z" fill="${theme.value}"/>`,
-      );
-    }
-
-    parts.push(line(x + 1, y + thumb, x + cardW - 1, y + thumb, theme.rule));
-    parts.push(text(x + 10, y + thumb + 18, card.name, { size: 10.5, mono: true, fill: theme.text2 }));
-    parts.push(
-      text(x + 10, y + thumb + 33, `${card.dims}  ·  ${card.kind}`, { size: 9.5, mono: true, fill: theme.muted }),
-    );
-    if (card.selected) {
-      parts.push(round(x - 0.5, y - 0.5, cardW + 1, cardH + 1, 8.5, "none", ` stroke="${theme.action}" stroke-width="2"`));
-    }
-  });
+  if (LAYOUT === "masonry") {
+    /* Shortest column receives the next card, as the studio's waterfall does. */
+    const cursor = new Array(columns).fill(startY);
+    CARDS.forEach((card, index) => {
+      const column = cursor.indexOf(Math.min(...cursor));
+      const x = GALLERY_X + pad + column * (cardW + gutter);
+      const y = cursor[column];
+      if (y > GALLERY_BOTTOM) return;
+      const thumb = thumbHeight(card, cardW);
+      parts.push(drawCard(theme, card, index, x, y, cardW, thumb));
+      cursor[column] = y + thumb + 46 + gutter;
+    });
+  } else {
+    const cardH = cardW + 46;
+    CARDS.forEach((card, index) => {
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      const x = GALLERY_X + pad + column * (cardW + gutter);
+      const y = startY + row * (cardH + gutter);
+      if (y > GALLERY_BOTTOM) return;
+      parts.push(drawCard(theme, card, index, x, y, cardW, cardW));
+    });
+  }
 
   /* Floating selection bar: the one cyan moment on the screen. */
   const barW = 664;
@@ -663,15 +718,21 @@ ${parts.join("\n")}
 
 const targets = [
   {
-    file: "studio_dark.svg",
+    file: LAYOUT === "masonry" ? "studio_masonry_dark.svg" : "studio_dark.svg",
     theme: "dark",
-    title: "Omera studio, dark theme: library sidebar, gallery with one tile selected, inspector",
+    title:
+      LAYOUT === "masonry"
+        ? "Omera studio, dark theme, masonry: the same library and inspector over a waterfall gallery"
+        : "Omera studio, dark theme: library sidebar, gallery with one tile selected, inspector",
     extra: false,
   },
   {
-    file: "studio_light.svg",
+    file: LAYOUT === "masonry" ? "studio_masonry_light.svg" : "studio_light.svg",
     theme: "light",
-    title: "Omera studio, light theme: the same view and selection on the light ground",
+    title:
+      LAYOUT === "masonry"
+        ? "Omera studio, light theme, masonry: the same waterfall on the light ground"
+        : "Omera studio, light theme: the same view and selection on the light ground",
     extra: false,
   },
   {
@@ -688,10 +749,10 @@ const targets = [
   },
 ];
 
-const outDir = resolve("docs/screenshots");
-await mkdir(outDir, { recursive: true });
+await mkdir(OUT_DIR, { recursive: true });
 for (const target of targets) {
   const svg = documentBody(themes[target.theme], target);
-  await writeFile(resolve(outDir, target.file), svg);
-  process.stdout.write(`wrote docs/screenshots/${target.file}  ${(svg.length / 1024).toFixed(0)} KB\n`);
+  await writeFile(resolve(OUT_DIR, target.file), svg);
+  const where = OUT_DIR.replace(resolve("."), "").replace(/^[\\/]/, "");
+  process.stdout.write(`wrote ${where ? `${where}/` : ""}${target.file}  ${(svg.length / 1024).toFixed(0)} KB\n`);
 }

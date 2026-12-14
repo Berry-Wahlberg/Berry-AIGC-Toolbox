@@ -64,6 +64,7 @@ served over a phone connection.
 
 ```text
 node scripts/build-readme-specimen.mjs      # writes docs/screenshots/*.svg
+OMERA_SPECIMEN_LAYOUT=masonry node scripts/build-readme-specimen.mjs   # waterfall variant, previews only
 ```
 
 | | Specimen |
@@ -73,6 +74,7 @@ node scripts/build-readme-specimen.mjs      # writes docs/screenshots/*.svg
 | Text | live `<text>`, token font with a system fallback; never outlined, never a picture of a word |
 | Geometry | the shipped shell — 220 / 48 / 280 — and the 12 px grid gutter |
 | Themes | dark and light share one set of coordinates, so the pair aligns to the pixel |
+| Thumbnails | a few blocks of the content palette, composed for the file's own aspect; never a photograph of a placeholder |
 | Edit | change the tokens or the script, then rebuild; never hand-edit the `.svg` |
 
 The specimen drops chrome that carries no information (the window buttons of the
