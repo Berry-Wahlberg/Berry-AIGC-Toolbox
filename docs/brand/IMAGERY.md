@@ -9,8 +9,8 @@ leaves the repository follows the numbers below, and the numbers come from the
 same tokens as the interface.
 
 Two forms carry the interface. A **capture** is the running app photographed by a
-browser, and it is what the site and the stores show. A **specimen** is the same
-window drawn in SVG from those same tokens, and it is what the README shows,
+browser, and it is what the stores show. A **specimen** is the same window drawn
+in SVG from those same tokens, and it is what the README and the site show,
 because a page that loads in a second should not spend six megabytes on pixels it
 will resample anyway. A specimen is not a photograph and must never pretend to be
 one; it is the interface, redrawn at build time, in a file measured in kilobytes.
@@ -64,7 +64,8 @@ served over a phone connection.
 
 ```text
 node scripts/build-readme-specimen.mjs      # writes docs/screenshots/*.svg
-OMERA_SPECIMEN_LAYOUT=masonry node scripts/build-readme-specimen.mjs   # waterfall variant, previews only
+OMERA_SPECIMEN_LAYOUT=grid node scripts/build-readme-specimen.mjs   # the older grid shape, previews only
+cp docs/screenshots/studio_dark.svg site/assets/shots/studio-dark.svg   # the site serves the same files
 ```
 
 | | Specimen |
@@ -72,7 +73,8 @@ OMERA_SPECIMEN_LAYOUT=masonry node scripts/build-readme-specimen.mjs   # waterfa
 | Size | 1440 × 900 canvas, no resampling, no `@2x` |
 | Window | macOS: traffic lights at the leading edge, 10 px corner, no shadow in flow |
 | Text | live `<text>`, token font with a system fallback; never outlined, never a picture of a word |
-| Geometry | the shipped shell — 220 / 48 / 280 — and the 12 px grid gutter |
+| Geometry | the shipped shell — 220 / 48 / 280 — and the 12 px gutter |
+| Layout | the waterfall, since that is the studio's shape with captions off |
 | Themes | dark and light share one set of coordinates, so the pair aligns to the pixel |
 | Thumbnails | a few blocks of the content palette, composed for the file's own aspect; never a photograph of a placeholder |
 | Edit | change the tokens or the script, then rebuild; never hand-edit the `.svg` |
@@ -158,7 +160,8 @@ inbox, a browser tab strip, or a file that belongs to someone else. A path with
 | Surface | Size | Format | Name |
 | --- | --- | --- | --- |
 | Desktop | 1440 × 900 | PNG-24, 1x + 2x | `desktop-library-default@2x.png` |
-| Desktop, README | 1440 × 900 | SVG, drawn from tokens | `studio_dark.svg` |
+| Desktop, README | 1440 × 900 | SVG, drawn from tokens | `docs/screenshots/studio_dark.svg` |
+| Desktop, website | 1440 × 900 | SVG, the same file | `site/assets/shots/studio-dark.svg` |
 | Website | 1440 × 1000 | PNG-24, 1x + 2x | `website-hero@2x.png` |
 | Docs | 1440 × 1000 | PNG-24, 1x + 2x | `docs-query@2x.png` |
 | GitHub social | 1280 × 640 | PNG-24 | `github-social.png` |

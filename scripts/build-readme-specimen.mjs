@@ -349,10 +349,10 @@ function sidebar(theme) {
   return parts.join("");
 }
 
-/* The app ships three gallery layouts. The README shows the grid; the masonry
-   variant exists so the waterfall can be judged at the same size and becomes the
-   README's shape the moment the studio's default changes. */
-const LAYOUT = process.env.OMERA_SPECIMEN_LAYOUT === "masonry" ? "masonry" : "grid";
+/* The app ships three gallery layouts. The specimen shows the waterfall, which
+   is the studio's shape once captions are off by default; `grid` stays one env
+   var away for the older screenshots. */
+const LAYOUT = process.env.OMERA_SPECIMEN_LAYOUT === "grid" ? "grid" : "masonry";
 const OUT_DIR = process.env.OMERA_SPECIMEN_OUT
   ? resolve(process.env.OMERA_SPECIMEN_OUT)
   : resolve("docs/screenshots");
@@ -720,23 +720,19 @@ ${parts.join("\n")}
 `;
 }
 
+const shape = LAYOUT === "masonry" ? "over a waterfall gallery" : "over a grid gallery";
+
 const targets = [
   {
-    file: LAYOUT === "masonry" ? "studio_masonry_dark.svg" : "studio_dark.svg",
+    file: "studio_dark.svg",
     theme: "dark",
-    title:
-      LAYOUT === "masonry"
-        ? "Omera studio, dark theme, masonry: the same library and inspector over a waterfall gallery"
-        : "Omera studio, dark theme: library sidebar, gallery with one tile selected, inspector",
+    title: `Omera studio, dark theme: library sidebar, ${shape} with one tile selected, inspector`,
     extra: false,
   },
   {
-    file: LAYOUT === "masonry" ? "studio_masonry_light.svg" : "studio_light.svg",
+    file: "studio_light.svg",
     theme: "light",
-    title:
-      LAYOUT === "masonry"
-        ? "Omera studio, light theme, masonry: the same waterfall on the light ground"
-        : "Omera studio, light theme: the same view and selection on the light ground",
+    title: `Omera studio, light theme: the same view and selection on the light ground`,
     extra: false,
   },
   {
