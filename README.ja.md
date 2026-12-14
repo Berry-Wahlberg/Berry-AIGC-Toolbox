@@ -29,8 +29,8 @@ Omera は自分のディスクにある 10 万点以上の生成画像を索引�
 
 </div>
 
-<a href="docs/screenshots/studio_dark.png#gh-dark-mode-only"><img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_dark.png" width="100%"></a>
-<a href="docs/screenshots/studio_light.png#gh-light-mode-only"><img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_light.png" width="100%"></a>
+<a href="docs/screenshots/studio_dark.svg#gh-dark-mode-only"><img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_dark.svg" width="100%"></a>
+<a href="docs/screenshots/studio_light.svg#gh-light-mode-only"><img alt="Omera のウィンドウ：ライブラリのサイドバー、シアンの選択リングが付いた 1 枚を含む仮想ギャラリー、その画像のプロンプト・モデル・サンプラー・ステップ数・CFG・シードを示すインスペクター。" src="docs/screenshots/studio_light.svg" width="100%"></a>
 
 <sub>実行中のアプリケーションの実際のスクリーンショット。`node scripts/capture-site-shots.mjs` で生成。1 枚を選択し、1 つのプロンプトを開いた状態。</sub>
 
@@ -108,8 +108,8 @@ Omera 1.0 は、インターフェースが 1.0 のアイデンティティに�
 - **プロンプト分析。** 語の頻度と平均評価の相関を表示します。
 - **モデル管理。** ハッシュによる Civitai 照会、プレビューカードのローカルキャッシュ、更新バッジ。
 
-<a href="docs/screenshots/models_dark.png#gh-dark-mode-only"><img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_dark.png" width="100%"></a>
-<a href="docs/screenshots/models_light.png#gh-light-mode-only"><img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_light.png" width="100%"></a>
+<a href="docs/screenshots/models_dark.svg#gh-dark-mode-only"><img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_dark.svg" width="100%"></a>
+<a href="docs/screenshots/models_light.svg#gh-light-mode-only"><img alt="スタジオの上に開いたモデル管理ダイアログ：ハッシュ、キャッシュされた Civitai タイトル、更新バッジを伴うチェックポイント行。" src="docs/screenshots/models_light.svg" width="100%"></a>
 
 <sub>チェックポイントのカタログ。ハッシュのバッジは読み取り専用の事実で、新しい版の公開だけが画面上で唯一のアンバーの印です。</sub>
 

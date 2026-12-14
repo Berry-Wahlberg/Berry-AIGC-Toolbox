@@ -29,8 +29,8 @@ Omera 為自己硬碟上的十萬張以上生成影像建立索引，讀出每�
 
 </div>
 
-<a href="docs/screenshots/studio_dark.png#gh-dark-mode-only"><img alt="Omera 視窗：左側圖庫導覽，中間虛擬畫廊中一張卡片帶有青色選取環，右側檢查器顯示該影像的提示詞、模型、取樣器、步數、CFG 與種子。" src="docs/screenshots/studio_dark.png" width="100%"></a>
-<a href="docs/screenshots/studio_light.png#gh-light-mode-only"><img alt="Omera 視窗：左側圖庫導覽，中間虛擬畫廊中一張卡片帶有青色選取環，右側檢查器顯示該影像的提示詞、模型、取樣器、步數、CFG 與種子。" src="docs/screenshots/studio_light.png" width="100%"></a>
+<a href="docs/screenshots/studio_dark.svg#gh-dark-mode-only"><img alt="Omera 視窗：左側圖庫導覽，中間虛擬畫廊中一張卡片帶有青色選取環，右側檢查器顯示該影像的提示詞、模型、取樣器、步數、CFG 與種子。" src="docs/screenshots/studio_dark.svg" width="100%"></a>
+<a href="docs/screenshots/studio_light.svg#gh-light-mode-only"><img alt="Omera 視窗：左側圖庫導覽，中間虛擬畫廊中一張卡片帶有青色選取環，右側檢查器顯示該影像的提示詞、模型、取樣器、步數、CFG 與種子。" src="docs/screenshots/studio_light.svg" width="100%"></a>
 
 <sub>執行中應用程式的真實截圖，由 `node scripts/capture-site-shots.mjs` 產生。選取一張卡片，開啟一條提示詞。</sub>
 
@@ -108,8 +108,8 @@ Omera 1.0 是介面改由 1.0 視覺規範構建的版本；匯入、擷取與�
 - **提示詞洞察。** 統計詞條頻次並與平均評分關聯。
 - **模型管理。** 按雜湊進行 Civitai 查詢、本機快取預覽卡與版本更新標記。
 
-<a href="docs/screenshots/models_dark.png#gh-dark-mode-only"><img alt="覆蓋在工作室之上的模型管理對話框：Checkpoint 列帶有雜湊、快取下來的 Civitai 標題與一個更新標記。" src="docs/screenshots/models_dark.png" width="100%"></a>
-<a href="docs/screenshots/models_light.png#gh-light-mode-only"><img alt="覆蓋在工作室之上的模型管理對話框：Checkpoint 列帶有雜湊、快取下來的 Civitai 標題與一個更新標記。" src="docs/screenshots/models_light.png" width="100%"></a>
+<a href="docs/screenshots/models_dark.svg#gh-dark-mode-only"><img alt="覆蓋在工作室之上的模型管理對話框：Checkpoint 列帶有雜湊、快取下來的 Civitai 標題與一個更新標記。" src="docs/screenshots/models_dark.svg" width="100%"></a>
+<a href="docs/screenshots/models_light.svg#gh-light-mode-only"><img alt="覆蓋在工作室之上的模型管理對話框：Checkpoint 列帶有雜湊、快取下來的 Civitai 標題與一個更新標記。" src="docs/screenshots/models_light.svg" width="100%"></a>
 
 <sub>Checkpoint 目錄。雜湊標記是唯讀事實；已發布新版本是這一幕上唯一的琥珀色標記。</sub>
 

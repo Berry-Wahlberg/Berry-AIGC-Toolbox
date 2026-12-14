@@ -29,8 +29,8 @@ Omera indexes 100,000+ generated images on your own disk, reads the prompt and p
 
 </div>
 
-<a href="docs/screenshots/studio_dark.png#gh-dark-mode-only"><img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_dark.png" width="100%"></a>
-<a href="docs/screenshots/studio_light.png#gh-light-mode-only"><img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_light.png" width="100%"></a>
+<a href="docs/screenshots/studio_dark.svg#gh-dark-mode-only"><img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_dark.svg" width="100%"></a>
+<a href="docs/screenshots/studio_light.svg#gh-light-mode-only"><img alt="The Omera window: a library sidebar, a virtualised gallery with one tile selected by a cyan ring, and the inspector showing that image's prompt, model, sampler, steps, CFG and seed." src="docs/screenshots/studio_light.svg" width="100%"></a>
 
 <sub>Screenshot of the running application, captured with `node scripts/capture-site-shots.mjs`. One tile selected, one prompt open.</sub>
 
@@ -108,8 +108,8 @@ Containers: PNG · JPG/JPEG · WebP · AVIF · MP4 · WebM.
 - **Prompt insights.** Token frequency with average rating correlation.
 - **Model manager.** Civitai lookup by hash, cached preview cards and update badges.
 
-<a href="docs/screenshots/models_dark.png#gh-dark-mode-only"><img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_dark.png" width="100%"></a>
-<a href="docs/screenshots/models_light.png#gh-light-mode-only"><img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_light.png" width="100%"></a>
+<a href="docs/screenshots/models_dark.svg#gh-dark-mode-only"><img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_dark.svg" width="100%"></a>
+<a href="docs/screenshots/models_light.svg#gh-light-mode-only"><img alt="The Model Manager dialog over the studio: checkpoint rows with hashes, cached Civitai titles and an update badge." src="docs/screenshots/models_light.svg" width="100%"></a>
 
 <sub>Checkpoint catalogue. Hash badges are read-only facts; a newer published version is the one amber mark on the screen.</sub>
 
