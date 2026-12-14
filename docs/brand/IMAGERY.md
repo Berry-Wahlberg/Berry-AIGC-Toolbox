@@ -8,6 +8,13 @@ That makes this document a production standard, not a mood. Every screenshot tha
 leaves the repository follows the numbers below, and the numbers come from the
 same tokens as the interface.
 
+Two forms carry the interface. A **capture** is the running app photographed by a
+browser, and it is what the site and the stores show. A **specimen** is the same
+window drawn in SVG from those same tokens, and it is what the README shows,
+because a page that loads in a second should not spend six megabytes on pixels it
+will resample anyway. A specimen is not a photograph and must never pretend to be
+one; it is the interface, redrawn at build time, in a file measured in kilobytes.
+
 ---
 
 ## 1. What may be photographed
@@ -18,6 +25,7 @@ same tokens as the interface.
 | The interface on its own ground | A photograph behind the window |
 | A crop of one component, at 2x | A 3D device frame, a laptop, a phone |
 | A dark and a light capture of the same view | An inverted or recoloured capture |
+| A specimen drawn from the shipped tokens | A trace, or a panel the app cannot render |
 | A cursor, only when a drag is the subject | A hand-drawn cursor or a click ring |
 
 No gradients are added to a screenshot, no glow, no reflection, no perspective.
@@ -48,6 +56,29 @@ never upscale a 1x file.
 The app's own title bar is part of the picture: 48 px, with the traffic lights or
 window controls the platform actually draws. A browser capture shows the viewport
 only, with no tabs, no address bar, no bookmarks bar.
+
+### Specimen
+
+A specimen replaces a capture where weight matters: the README, a slide, a page
+served over a phone connection.
+
+```text
+node scripts/build-readme-specimen.mjs      # writes docs/screenshots/*.svg
+```
+
+| | Specimen |
+| --- | --- |
+| Size | 1440 × 900 canvas, no resampling, no `@2x` |
+| Window | macOS: traffic lights at the leading edge, 10 px corner, no shadow in flow |
+| Text | live `<text>`, token font with a system fallback; never outlined, never a picture of a word |
+| Geometry | the shipped shell — 220 / 48 / 280 — and the 12 px grid gutter |
+| Themes | dark and light share one set of coordinates, so the pair aligns to the pixel |
+| Edit | change the tokens or the script, then rebuild; never hand-edit the `.svg` |
+
+The specimen drops chrome that carries no information (the window buttons of the
+platform it is not running on, a menu that only repeats itself) and keeps
+everything a reader uses to judge the product. It never adds a panel, a badge or
+a number the app cannot produce.
 
 ---
 
@@ -122,6 +153,7 @@ inbox, a browser tab strip, or a file that belongs to someone else. A path with
 | Surface | Size | Format | Name |
 | --- | --- | --- | --- |
 | Desktop | 1440 × 900 | PNG-24, 1x + 2x | `desktop-library-default@2x.png` |
+| Desktop, README | 1440 × 900 | SVG, drawn from tokens | `studio_dark.svg` |
 | Website | 1440 × 1000 | PNG-24, 1x + 2x | `website-hero@2x.png` |
 | Docs | 1440 × 1000 | PNG-24, 1x + 2x | `docs-query@2x.png` |
 | GitHub social | 1280 × 640 | PNG-24 | `github-social.png` |
@@ -150,3 +182,7 @@ Five checks before a screenshot is committed:
    dark ground to be legible?
 
 A screenshot that fails any of these is re-captured, not retouched.
+
+A sixth check applies to a specimen: does it still match the app? Rebuild it when
+the shell, the grid, the inspector or a token changes. A stale specimen is worse
+than no picture, because it is confidently wrong.
