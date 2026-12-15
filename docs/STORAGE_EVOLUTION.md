@@ -52,6 +52,15 @@ No schema migration is needed. This is not a general filesystem transaction.
 - Store migration receipts outside the source database so failure never requires modifying the only good copy. Legacy discovery and cleanup follow [OMERA_MIGRATION.md](OMERA_MIGRATION.md).
 - Keep authoritative databases on local storage; media may reside on network shares. A shared multi-user service is a separate future architecture, not a connection-string toggle.
 
+### Missing-media retention (schema v23)
+
+`files.missing_at` is a nullable ISO-8601 UTC tombstone set when an indexed path
+disappears; `albums.system_kind` marks reserved system albums (unique partial
+index) and the migration seeds the `missing` album. Missing rows are filtered
+out of ordinary reads/counts and listed only through the missing-media album.
+`idx_files_missing_at` covers the visible/missing partition. No media is deleted
+by marking; permanent removal is an explicit user action on missing rows only.
+
 ### Cloud root identity foundation (schema v17)
 
 `cloud_sync_roots` maps each registered folder ID to an immutable random UUID
