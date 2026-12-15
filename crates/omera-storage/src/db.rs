@@ -43,8 +43,12 @@ pub enum DatabaseError {
     FolderNotFound(i64),
     #[error("no file with id {0}")]
     FileNotFound(i64),
+    #[error("a file at path {0:?} is already indexed")]
+    DuplicatePath(String),
     #[error("no album with id {0}")]
     AlbumNotFound(i64),
+    #[error("system album {0} cannot be modified")]
+    SystemAlbumReadOnly(i64),
     #[error("no tag with id {0}")]
     TagNotFound(i64),
     #[error("no smart folder with id {0}")]
@@ -131,6 +135,13 @@ impl PartialOrd for RankedMatch {
 /// AVIF rows, which are intentionally outside the image embedding population.
 const EMBEDDABLE_CONTAINERS_SQL: &str = "container IN ('png', 'jpg', 'webp')";
 
+/// Rows visible to ordinary library views: files whose indexed path is present.
+const PRESENT_VISIBLE_SQL: &str = "missing_at IS NULL";
+/// Rows only visible in the reserved missing-media album.
+const MISSING_VISIBLE_SQL: &str = "missing_at IS NOT NULL";
+/// The `missing` system album marker stored in `albums.system_kind`.
+pub const SYSTEM_ALBUM_MISSING: &str = "missing";
+
 /// SQL that inserts or updates a file row keyed by its unique path.
 const UPSERT_FILE_SQL: &str =
     "INSERT INTO files (folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel)
@@ -153,7 +164,8 @@ const UPSERT_FILE_SQL: &str =
          content_hash    = coalesce(excluded.content_hash, files.content_hash),
          source_title    = coalesce(excluded.source_title, files.source_title),
          captured_at     = coalesce(excluded.captured_at, files.captured_at),
-         capture_channel = coalesce(excluded.capture_channel, files.capture_channel)";
+         capture_channel = coalesce(excluded.capture_channel, files.capture_channel),
+         missing_at      = NULL";
 
 /// SQL that inserts or updates a file row keyed by its unique path, returning the affected row id.
 const UPSERT_FILE_RETURNING_ID_SQL: &str =
@@ -177,14 +189,15 @@ const UPSERT_FILE_RETURNING_ID_SQL: &str =
          content_hash    = coalesce(excluded.content_hash, files.content_hash),
          source_title    = coalesce(excluded.source_title, files.source_title),
          captured_at     = coalesce(excluded.captured_at, files.captured_at),
-         capture_channel = coalesce(excluded.capture_channel, files.capture_channel)
+         capture_channel = coalesce(excluded.capture_channel, files.capture_channel),
+         missing_at      = NULL
      RETURNING id";
 
 /// Zero-based index of the `total_count` window column in the page queries.
 ///
 /// The file columns occupy indices 0..=19 (see `map_row`); the running count
 /// follows them.
-const TOTAL_COUNT_COLUMN: usize = 20;
+const TOTAL_COUNT_COLUMN: usize = 21;
 
 /// Bind every column shared by the two upsert statements, in SQL order.
 ///
@@ -214,6 +227,33 @@ macro_rules! upsert_params {
             $file.capture_channel.as_deref(),
         ]
     };
+}
+
+/// Current UTC time as an ISO-8601 string with second precision.
+fn utc_now_iso8601() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or(0);
+    let days = secs.div_euclid(86_400);
+    let time = secs.rem_euclid(86_400);
+    // Civil-from-days (Howard Hinnant), the inverse of days-from-civil.
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = if m <= 2 { y + 1 } else { y };
+    format!(
+        "{year:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        time / 3600,
+        (time % 3600) / 60,
+        time % 60
+    )
 }
 
 /// A SQLite database with a fully migrated schema.
@@ -413,9 +453,11 @@ impl Database {
         let folder_count: i64 = self
             .conn
             .query_row("SELECT COUNT(*) FROM folders", [], |row| row.get(0))?;
-        let album_count: i64 = self
-            .conn
-            .query_row("SELECT COUNT(*) FROM albums", [], |row| row.get(0))?;
+        let album_count: i64 = self.conn.query_row(
+            "SELECT COUNT(*) FROM albums WHERE system_kind IS NULL",
+            [],
+            |row| row.get(0),
+        )?;
         let tag_count: i64 = self
             .conn
             .query_row("SELECT COUNT(*) FROM tags", [], |row| row.get(0))?;
@@ -638,7 +680,7 @@ impl Database {
         let mut stmt = self.conn.prepare_cached(
             "SELECT t.id, (
                  SELECT COUNT(*) FROM files fi
-                 WHERE EXISTS (
+                 WHERE fi.missing_at IS NULL AND (EXISTS (
                      SELECT 1 FROM file_tags ft WHERE ft.file_id = fi.id AND ft.tag_id = t.id
                  ) OR EXISTS (
                      WITH RECURSIVE chain(id, inherit_tags, parent_id) AS (
@@ -650,7 +692,7 @@ impl Database {
                      )
                      SELECT 1 FROM folder_tags ft JOIN chain c ON c.id = ft.folder_id
                      WHERE ft.tag_id = t.id AND (c.id = fi.folder_id OR c.inherit_tags = 1)
-                 )
+                 ))
              ) FROM tags t",
         )?;
         let rows = stmt.query_map([], |row| Ok((row.get::<_, i64>(0)?, row.get(1)?)))?;
@@ -983,43 +1025,198 @@ impl Database {
         Ok(count)
     }
 
-    /// Delete every file of `folder_id` whose path is not in `seen`.
+    /// Mark every file of `folder_id` whose path is not in `seen` as missing.
     ///
-    /// Used at the end of a scan to drop rows for files that were removed from
-    /// disk. `seen` is passed as a JSON array and matched with SQLite's
-    /// `json_each`, so any number of paths works without dynamic SQL.
-    pub fn delete_files_not_in(
+    /// Used at the end of a scan for files that disappeared from disk. Rows
+    /// are retained (with all curation) and only get `missing_at` set once.
+    /// `seen` is passed as a JSON array and matched with SQLite's `json_each`,
+    /// so any number of paths works without dynamic SQL.
+    pub fn mark_files_missing_not_in(
         &self,
         folder_id: i64,
         seen: &[String],
+        missing_at: &str,
     ) -> Result<u64, DatabaseError> {
         let seen_json = serde_json::to_string(seen)?;
         let affected = self.conn.execute(
-            "DELETE FROM files
+            "UPDATE files
+             SET missing_at = ?3
              WHERE folder_id = ?1
+               AND missing_at IS NULL
                AND path NOT IN (SELECT value FROM json_each(?2))",
-            params![folder_id, seen_json],
+            params![folder_id, seen_json, missing_at],
         )?;
         Ok(affected as u64)
     }
 
-    /// Delete a bounded set of file paths belonging to one folder.
-    pub fn delete_files_by_paths(
+    /// Mark a bounded set of file paths belonging to one folder as missing.
+    pub fn mark_files_missing_by_paths(
         &self,
         folder_id: i64,
         paths: &[String],
+        missing_at: &str,
     ) -> Result<u64, DatabaseError> {
         if paths.is_empty() {
             return Ok(0);
         }
         let paths_json = serde_json::to_string(paths)?;
         let affected = self.conn.execute(
-            "DELETE FROM files
+            "UPDATE files
+             SET missing_at = ?3
              WHERE folder_id = ?1
+               AND missing_at IS NULL
                AND path IN (SELECT value FROM json_each(?2))",
-            params![folder_id, paths_json],
+            params![folder_id, paths_json, missing_at],
         )?;
         Ok(affected as u64)
+    }
+
+    /// Mark one path as missing regardless of its folder.
+    pub fn mark_file_missing_by_path(
+        &self,
+        path: &str,
+        missing_at: &str,
+    ) -> Result<u64, DatabaseError> {
+        let affected = self.conn.execute(
+            "UPDATE files SET missing_at = ?2 WHERE path = ?1 AND missing_at IS NULL",
+            params![path, missing_at],
+        )?;
+        Ok(affected as u64)
+    }
+
+    /// Mark rows at or below a directory path as missing without relying on
+    /// SQL wildcard escaping. The caller supplies the native path separator.
+    pub fn mark_files_missing_under_path(
+        &self,
+        folder_id: i64,
+        directory: &str,
+        separator: char,
+        missing_at: &str,
+    ) -> Result<u64, DatabaseError> {
+        let prefix = format!("{}{}", directory.trim_end_matches(['/', '\\']), separator);
+        let affected = self.conn.execute(
+            "UPDATE files
+             SET missing_at = ?4
+             WHERE folder_id = ?1
+               AND missing_at IS NULL
+               AND (path = ?2 OR substr(path, 1, length(?3)) = ?3)",
+            params![folder_id, directory, prefix, missing_at],
+        )?;
+        Ok(affected as u64)
+    }
+
+    /// Mark one file row as missing by id (e.g. after it was moved to trash).
+    pub fn mark_file_missing_by_id(&self, id: i64, missing_at: &str) -> Result<(), DatabaseError> {
+        self.conn.execute(
+            "UPDATE files SET missing_at = ?2 WHERE id = ?1 AND missing_at IS NULL",
+            params![id, missing_at],
+        )?;
+        Ok(())
+    }
+
+    /// Clear the missing marker for a row whose path is present again.
+    pub fn clear_file_missing(&self, id: i64) -> Result<bool, DatabaseError> {
+        let affected = self.conn.execute(
+            "UPDATE files SET missing_at = NULL WHERE id = ?1 AND missing_at IS NOT NULL",
+            [id],
+        )?;
+        Ok(affected > 0)
+    }
+
+    /// Mark every row in a folder missing (e.g. the whole root is unreachable).
+    pub fn mark_folder_files_missing(
+        &self,
+        folder_id: i64,
+        missing_at: &str,
+    ) -> Result<u64, DatabaseError> {
+        let affected = self.conn.execute(
+            "UPDATE files SET missing_at = ?2 WHERE folder_id = ?1 AND missing_at IS NULL",
+            params![folder_id, missing_at],
+        )?;
+        Ok(affected as u64)
+    }
+
+    /// Permanently remove one missing row and everything that cascades from
+    /// it (tags, album links, stack membership, embeddings). Only allowed for
+    /// rows already marked missing; present media is never removed by this.
+    pub fn remove_missing_file(&self, id: i64) -> Result<bool, DatabaseError> {
+        let affected = self.conn.execute(
+            "DELETE FROM files WHERE id = ?1 AND missing_at IS NOT NULL",
+            [id],
+        )?;
+        Ok(affected > 0)
+    }
+
+    /// Permanently remove a bounded set of missing rows in one transaction.
+    /// Returns how many missing rows were removed; present ids are ignored.
+    pub fn remove_missing_files(&self, ids: &[i64]) -> Result<usize, DatabaseError> {
+        if ids.is_empty() {
+            return Ok(0);
+        }
+        let tx = self.conn.unchecked_transaction()?;
+        let mut count = 0;
+        {
+            let mut stmt =
+                tx.prepare_cached("DELETE FROM files WHERE id = ?1 AND missing_at IS NOT NULL")?;
+            for &id in ids {
+                count += stmt.execute([id])?;
+            }
+        }
+        tx.commit()?;
+        Ok(count)
+    }
+
+    /// Re-point a missing row to a new path on disk and clear the marker,
+    /// keeping its id, rating, tags, albums, stack membership and notes.
+    ///
+    /// Fails when the target path is already indexed by another row, when
+    /// the row is not missing, or when the row does not exist.
+    pub fn relink_missing_file(
+        &self,
+        id: i64,
+        new_path: &str,
+        size_bytes: u64,
+        modified_at: i64,
+    ) -> Result<(), DatabaseError> {
+        if let Some(existing) = self.get_file_by_path(new_path)? {
+            if existing.id != Some(id) {
+                return Err(DatabaseError::DuplicatePath(new_path.to_string()));
+            }
+        }
+        let affected = self.conn.execute(
+            "UPDATE files SET path = ?1, size_bytes = ?2, modified_at = ?3, missing_at = NULL
+             WHERE id = ?4 AND missing_at IS NOT NULL",
+            params![new_path, size_bytes as i64, modified_at, id],
+        )?;
+        if affected == 0 {
+            return Err(DatabaseError::FileNotFound(id));
+        }
+        Ok(())
+    }
+
+    /// Number of rows currently marked missing.
+    pub fn count_missing_files(&self) -> Result<i64, DatabaseError> {
+        let count = self.conn.query_row(
+            "SELECT COUNT(*) FROM files WHERE missing_at IS NOT NULL",
+            [],
+            |row| row.get(0),
+        )?;
+        Ok(count)
+    }
+
+    /// Page of missing rows, newest disappearance first, with full metadata.
+    pub fn list_missing_files_page(
+        &self,
+        limit: usize,
+        offset: usize,
+    ) -> Result<FilePage, DatabaseError> {
+        let criteria = SearchCriteria {
+            missing_only: Some(true),
+            limit: Some(limit),
+            offset: Some(offset),
+            ..Default::default()
+        };
+        self.search_files_page_with_metadata(&criteria, "metadata")
     }
 
     /// Helper to deserialize an image file row.
@@ -1044,6 +1241,7 @@ impl Database {
         let source_title: Option<String> = row.get(17).unwrap_or(None);
         let captured_at: Option<String> = row.get(18).unwrap_or(None);
         let capture_channel: Option<String> = row.get(19).unwrap_or(None);
+        let missing_at: Option<String> = row.get(20).unwrap_or(None);
 
         let container = Container::from_id(&container_id)
             .ok_or_else(|| DatabaseError::UnknownContainer(container_id))?;
@@ -1072,6 +1270,7 @@ impl Database {
             source_title,
             captured_at,
             capture_channel,
+            missing_at,
         })
     }
 
@@ -1094,8 +1293,8 @@ impl Database {
     /// Retrieve a file by its file path.
     pub fn get_file_by_path(&self, path: &str) -> Result<Option<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
-             FROM files WHERE path = ?1 LIMIT 1",
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at
+             FROM files WHERE path = ?1 AND missing_at IS NULL LIMIT 1",
         )?;
         let mut rows = stmt.query_and_then([path], Self::map_row)?;
         match rows.next() {
@@ -1107,7 +1306,7 @@ impl Database {
     /// Retrieve a file by its database row ID.
     pub fn get_file_by_id(&self, id: i64) -> Result<Option<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at
              FROM files WHERE id = ?1 LIMIT 1",
         )?;
         let mut rows = stmt.query_and_then([id], Self::map_row)?;
@@ -1170,7 +1369,7 @@ impl Database {
         new_folder_id: i64,
     ) -> Result<(), DatabaseError> {
         let affected = self.conn.execute(
-            "UPDATE files SET path = ?1, folder_id = ?2 WHERE path = ?3",
+            "UPDATE files SET path = ?1, folder_id = ?2, missing_at = NULL WHERE path = ?3",
             params![new_path, new_folder_id, old_path],
         )?;
         if affected == 0 {
@@ -1190,7 +1389,7 @@ impl Database {
         modified_at: i64,
     ) -> Result<(), DatabaseError> {
         let affected = self.conn.execute(
-            "UPDATE files SET path = ?1, container = ?2, size_bytes = ?3, modified_at = ?4 WHERE id = ?5",
+            "UPDATE files SET path = ?1, container = ?2, size_bytes = ?3, modified_at = ?4, missing_at = NULL WHERE id = ?5",
             params![new_path, container, size_bytes as i64, modified_at, file_id],
         )?;
         if affected == 0 {
@@ -1213,7 +1412,7 @@ impl Database {
             .transpose()?;
         let affected = self.conn.execute(
             "UPDATE files SET path = ?1, container = ?2, size_bytes = ?3, modified_at = ?4,
-             metadata = ?5 WHERE id = ?6",
+             metadata = ?5, missing_at = NULL WHERE id = ?6",
             params![
                 derivative.path,
                 derivative.container.id(),
@@ -1239,8 +1438,8 @@ impl Database {
         hash: &str,
     ) -> Result<Option<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
-             FROM files WHERE content_hash = ?1 LIMIT 1",
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at
+             FROM files WHERE content_hash = ?1 AND missing_at IS NULL LIMIT 1",
         )?;
         let mut rows = stmt.query_and_then([hash], Self::map_row)?;
         match rows.next() {
@@ -1273,7 +1472,7 @@ impl Database {
     ) -> Result<Vec<(i64, String)>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
             "SELECT id, path FROM files
-             WHERE content_hash IS NULL AND id > ?1
+             WHERE content_hash IS NULL AND missing_at IS NULL AND id > ?1
              ORDER BY id ASC LIMIT ?2",
         )?;
         let rows = stmt.query_map(
@@ -1315,8 +1514,8 @@ impl Database {
             .transpose()?;
         let affected = self.conn.execute(
             "UPDATE files SET path = ?1, container = ?2, size_bytes = ?3, modified_at = ?4,
-             metadata = ?5 WHERE id = ?6 AND path = ?7 AND folder_id = ?8
-             AND size_bytes = ?9 AND modified_at = ?10",
+             metadata = ?5, missing_at = NULL WHERE id = ?6 AND path = ?7 AND folder_id = ?8
+             AND size_bytes = ?9 AND modified_at = ?10 AND missing_at IS NULL",
             params![
                 derivative.path,
                 derivative.container.id(),
@@ -1333,34 +1532,30 @@ impl Database {
         Ok(affected == 1)
     }
 
-    /// Delete a file record by path (e.g. after trashing).
+    /// Mark a file record as missing by path (e.g. after trashing).
+    ///
+    /// Kept under the historical name for callers outside the storage crate;
+    /// rows are retained so ratings, tags, albums and notes survive until the
+    /// user explicitly removes them from the missing-media album.
     pub fn delete_file_by_path(&self, path: &str) -> Result<(), DatabaseError> {
-        self.conn
-            .execute("DELETE FROM files WHERE path = ?1", [path])?;
+        self.mark_file_missing_by_path(path, &utc_now_iso8601())?;
         Ok(())
     }
 
-    /// Delete file rows at or below a directory path without relying on SQL
-    /// wildcard escaping. The caller supplies the native path separator.
+    /// Mark file rows at or below a directory path as missing without relying
+    /// on SQL wildcard escaping. The caller supplies the native path separator.
     pub fn delete_files_under_path(
         &self,
         folder_id: i64,
         directory: &str,
         separator: char,
     ) -> Result<u64, DatabaseError> {
-        let prefix = format!("{}{}", directory.trim_end_matches(['/', '\\']), separator);
-        let affected = self.conn.execute(
-            "DELETE FROM files
-             WHERE folder_id = ?1 AND (path = ?2 OR substr(path, 1, length(?3)) = ?3)",
-            params![folder_id, directory, prefix],
-        )?;
-        Ok(affected as u64)
+        self.mark_files_missing_under_path(folder_id, directory, separator, &utc_now_iso8601())
     }
 
-    /// Delete a file record by id.
+    /// Mark a file record as missing by id (e.g. after moving to trash).
     pub fn delete_file_by_id(&self, id: i64) -> Result<(), DatabaseError> {
-        self.conn.execute("DELETE FROM files WHERE id = ?1", [id])?;
-        Ok(())
+        self.mark_file_missing_by_id(id, &utc_now_iso8601())
     }
 
     /// Search files matching various criteria (text, parameters, ratings, folders, sorting, pagination).
@@ -1413,6 +1608,12 @@ impl Database {
     ) -> (Vec<String>, Vec<rusqlite::types::Value>) {
         let mut conditions = Vec::new();
         let mut params = Vec::new();
+
+        if criteria.missing_only == Some(true) {
+            conditions.push(MISSING_VISIBLE_SQL.to_string());
+        } else {
+            conditions.push(PRESENT_VISIBLE_SQL.to_string());
+        }
 
         if let Some(fid) = criteria.folder_id {
             conditions.push("folder_id = ?".to_string());
@@ -1733,6 +1934,8 @@ impl Database {
             (FileSortField::AestheticScore, SortDirection::Desc) => {
                 "aesthetic_score DESC NULLS LAST, modified_at DESC, id DESC"
             }
+            (FileSortField::MissingAt, SortDirection::Asc) => "missing_at ASC, id ASC",
+            (FileSortField::MissingAt, SortDirection::Desc) => "missing_at DESC, id DESC",
         };
 
         let limit_clause = match (criteria.limit, criteria.offset) {
@@ -1753,7 +1956,7 @@ impl Database {
         };
 
         let sql = format!(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, COUNT(*) OVER() AS total_count
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at, COUNT(*) OVER() AS total_count
              FROM files{where_clause} ORDER BY {order_clause}{limit_clause}"
         );
 
@@ -1872,6 +2075,18 @@ impl Database {
                         "(aesthetic_score IS NULL AND id > ?)".to_string()
                     }
                 }
+                (FileSortField::MissingAt, SortDirection::Desc) => {
+                    params.push(rusqlite::types::Value::Text(cursor.sort_value.clone()));
+                    params.push(rusqlite::types::Value::Text(cursor.sort_value.clone()));
+                    params.push(rusqlite::types::Value::Integer(cursor.id));
+                    "(missing_at < ? OR (missing_at = ? AND id < ?))".to_string()
+                }
+                (FileSortField::MissingAt, SortDirection::Asc) => {
+                    params.push(rusqlite::types::Value::Text(cursor.sort_value.clone()));
+                    params.push(rusqlite::types::Value::Text(cursor.sort_value.clone()));
+                    params.push(rusqlite::types::Value::Integer(cursor.id));
+                    "(missing_at > ? OR (missing_at = ? AND id > ?))".to_string()
+                }
             };
             conditions.push(cursor_cond);
         }
@@ -1897,6 +2112,8 @@ impl Database {
             (FileSortField::AestheticScore, SortDirection::Desc) => {
                 "aesthetic_score DESC NULLS LAST, id DESC"
             }
+            (FileSortField::MissingAt, SortDirection::Asc) => "missing_at ASC, id ASC",
+            (FileSortField::MissingAt, SortDirection::Desc) => "missing_at DESC, id DESC",
         };
 
         let page_limit = criteria.limit.unwrap_or(50).max(1);
@@ -1910,7 +2127,7 @@ impl Database {
         };
 
         let sql = format!(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, {total_projection} AS total_count
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, {metadata_projection} AS metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at, {total_projection} AS total_count
              FROM files{where_clause} ORDER BY {order_clause} LIMIT ?"
         );
 
@@ -1945,6 +2162,7 @@ impl Database {
                     FileSortField::AestheticScore => {
                         f.aesthetic_score.map(|s| s.to_string()).unwrap_or_default()
                     }
+                    FileSortField::MissingAt => f.missing_at.clone().unwrap_or_default(),
                 },
                 id: f.id.unwrap_or(0),
             })
@@ -1967,7 +2185,8 @@ impl Database {
     pub fn list_distinct_models(&self) -> Result<Vec<String>, DatabaseError> {
         let sql = "SELECT DISTINCT json_extract(metadata, '$.model_name') AS model
                    FROM files
-                   WHERE json_extract(metadata, '$.model_name') IS NOT NULL
+                   WHERE missing_at IS NULL
+                     AND json_extract(metadata, '$.model_name') IS NOT NULL
                      AND json_extract(metadata, '$.model_name') != ''
                    ORDER BY model ASC";
         let mut stmt = self.conn.prepare_cached(sql)?;
@@ -1983,7 +2202,8 @@ impl Database {
     pub fn list_distinct_samplers(&self) -> Result<Vec<String>, DatabaseError> {
         let sql = "SELECT DISTINCT json_extract(metadata, '$.sampler') AS sampler
                    FROM files
-                   WHERE json_extract(metadata, '$.sampler') IS NOT NULL
+                   WHERE missing_at IS NULL
+                     AND json_extract(metadata, '$.sampler') IS NOT NULL
                      AND json_extract(metadata, '$.sampler') != ''
                    ORDER BY sampler ASC";
         let mut stmt = self.conn.prepare_cached(sql)?;
@@ -2128,7 +2348,7 @@ impl Database {
     /// Number of indexed files in a folder.
     pub fn count_files(&self, folder_id: i64) -> Result<i64, DatabaseError> {
         let count = self.conn.query_row(
-            "SELECT COUNT(*) FROM files WHERE folder_id = ?1",
+            "SELECT COUNT(*) FROM files WHERE folder_id = ?1 AND missing_at IS NULL",
             [folder_id],
             |row| row.get(0),
         )?;
@@ -2147,7 +2367,7 @@ impl Database {
         let p_slash = format!("{norm_slash}/%");
         let p_backslash = format!("{norm_backslash}\\%");
         let count = self.conn.query_row(
-            "SELECT COUNT(*) FROM files WHERE folder_id = ?1 AND (path = ?2 OR path = ?3 OR path LIKE ?4 OR path LIKE ?5)",
+            "SELECT COUNT(*) FROM files WHERE folder_id = ?1 AND missing_at IS NULL AND (path = ?2 OR path = ?3 OR path LIKE ?4 OR path LIKE ?5)",
             params![folder_id, norm_slash, norm_backslash, p_slash, p_backslash],
             |row| row.get(0),
         )?;
@@ -2156,9 +2376,11 @@ impl Database {
 
     /// Total number of indexed files across all folders.
     pub fn count_all_files(&self) -> Result<i64, DatabaseError> {
-        let count = self
-            .conn
-            .query_row("SELECT COUNT(*) FROM files", [], |row| row.get(0))?;
+        let count = self.conn.query_row(
+            "SELECT COUNT(*) FROM files WHERE missing_at IS NULL",
+            [],
+            |row| row.get(0),
+        )?;
         Ok(count)
     }
 
@@ -2167,7 +2389,7 @@ impl Database {
     /// One bounded aggregation over the `folder_id` index, never a walk.
     pub fn count_unfiled(&self) -> Result<i64, DatabaseError> {
         let (count,): (i64,) = self.conn.query_row(
-            "SELECT COUNT(*) FROM files WHERE folder_id IS NULL",
+            "SELECT COUNT(*) FROM files WHERE folder_id IS NULL AND missing_at IS NULL",
             [],
             |row| Ok((row.get(0)?,)),
         )?;
@@ -2181,7 +2403,7 @@ impl Database {
                 COUNT(*), 
                 COALESCE(SUM(CASE WHEN is_favorite = 1 THEN 1 ELSE 0 END), 0), 
                 COALESCE(SUM(CASE WHEN is_nsfw = 1 THEN 1 ELSE 0 END), 0) 
-             FROM files",
+             FROM files WHERE missing_at IS NULL",
             [],
             |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
         )?;
@@ -2192,7 +2414,7 @@ impl Database {
     pub fn get_folder_file_counts(&self) -> Result<HashMap<i64, i64>, DatabaseError> {
         let mut stmt = self
             .conn
-            .prepare_cached("SELECT folder_id, COUNT(*) FROM files GROUP BY folder_id")?;
+            .prepare_cached("SELECT folder_id, COUNT(*) FROM files WHERE folder_id IS NOT NULL AND missing_at IS NULL GROUP BY folder_id")?;
         let rows = stmt.query_map([], |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?)))?;
         let mut counts = HashMap::new();
         for row in rows {
@@ -2204,7 +2426,45 @@ impl Database {
 
     // --- Albums ---
 
-    /// Create a new album with a unique name.
+    /// Map an `albums` row including the optional system-album marker.
+    fn map_album(row: &rusqlite::Row<'_>) -> rusqlite::Result<Album> {
+        Ok(Album {
+            id: row.get(0)?,
+            name: row.get(1)?,
+            description: row.get(2)?,
+            created_at: row.get(3)?,
+            system_kind: row.get(4)?,
+        })
+    }
+
+    /// The reserved system album for `kind`, creating it if the migration did
+    /// not (in-memory fixtures and partially upgraded databases).
+    pub fn ensure_system_album(&self, kind: &str) -> Result<Album, DatabaseError> {
+        if let Some(album) = self.get_system_album(kind)? {
+            return Ok(album);
+        }
+        self.conn.execute(
+            "INSERT OR IGNORE INTO albums (name, description, system_kind) VALUES (?1, NULL, ?2)",
+            params![format!("__omera_{kind}_media__"), kind],
+        )?;
+        self.get_system_album(kind)?
+            .ok_or_else(|| DatabaseError::AlbumNotFound(0))
+    }
+
+    /// The system album for `kind`, if present.
+    pub fn get_system_album(&self, kind: &str) -> Result<Option<Album>, DatabaseError> {
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, name, description, created_at, system_kind
+             FROM albums WHERE system_kind = ?1 LIMIT 1",
+        )?;
+        let mut rows = stmt.query_and_then([kind], Self::map_album)?;
+        match rows.next() {
+            Some(row) => Ok(Some(row?)),
+            None => Ok(None),
+        }
+    }
+
+    /// Create a new user album with a unique name.
     pub fn create_album(
         &self,
         name: &str,
@@ -2221,81 +2481,76 @@ impl Database {
 
     /// Retrieve an album by its ID.
     pub fn get_album(&self, id: i64) -> Result<Option<Album>, DatabaseError> {
-        let mut stmt = self
-            .conn
-            .prepare_cached("SELECT id, name, description, created_at FROM albums WHERE id = ?1")?;
-        let mut rows = stmt.query_map([id], |row| {
-            Ok(Album {
-                id: row.get(0)?,
-                name: row.get(1)?,
-                description: row.get(2)?,
-                created_at: row.get(3)?,
-            })
-        })?;
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT id, name, description, created_at, system_kind FROM albums WHERE id = ?1",
+        )?;
+        let mut rows = stmt.query_and_then([id], Self::map_album)?;
         match rows.next() {
             Some(row) => Ok(Some(row?)),
             None => Ok(None),
         }
     }
 
-    /// List all albums ordered by name.
+    /// List user albums ordered by name. Reserved system albums are returned
+    /// by [`get_system_album`](Self::get_system_album) instead.
     pub fn list_albums(&self) -> Result<Vec<Album>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, name, description, created_at FROM albums ORDER BY name ASC",
+            "SELECT id, name, description, created_at, system_kind
+             FROM albums WHERE system_kind IS NULL ORDER BY name ASC",
         )?;
-        let rows = stmt.query_map([], |row| {
-            Ok(Album {
-                id: row.get(0)?,
-                name: row.get(1)?,
-                description: row.get(2)?,
-                created_at: row.get(3)?,
-            })
-        })?;
-        let mut albums = Vec::new();
-        for album in rows {
-            albums.push(album?);
-        }
-        Ok(albums)
+        let rows = stmt.query_and_then([], Self::map_album)?;
+        rows.collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(Into::into)
     }
 
-    /// Rename an album.
+    /// Rename a user album.
     pub fn rename_album(&self, id: i64, new_name: &str) -> Result<(), DatabaseError> {
-        let affected = self.conn.execute(
+        let album = self
+            .get_album(id)?
+            .ok_or(DatabaseError::AlbumNotFound(id))?;
+        if album.system_kind.is_some() {
+            return Err(DatabaseError::SystemAlbumReadOnly(id));
+        }
+        self.conn.execute(
             "UPDATE albums SET name = ?1 WHERE id = ?2",
             params![new_name.trim(), id],
         )?;
-        if affected == 0 {
-            return Err(DatabaseError::AlbumNotFound(id));
-        }
         Ok(())
     }
 
-    /// Delete an album (associated entries in album_files are automatically deleted via CASCADE).
+    /// Delete a user album (associated entries in album_files cascade).
     pub fn delete_album(&self, id: i64) -> Result<(), DatabaseError> {
-        let affected = self
-            .conn
-            .execute("DELETE FROM albums WHERE id = ?1", [id])?;
-        if affected == 0 {
-            return Err(DatabaseError::AlbumNotFound(id));
+        let album = self
+            .get_album(id)?
+            .ok_or(DatabaseError::AlbumNotFound(id))?;
+        if album.system_kind.is_some() {
+            return Err(DatabaseError::SystemAlbumReadOnly(id));
         }
+        self.conn
+            .execute("DELETE FROM albums WHERE id = ?1", [id])?;
         Ok(())
     }
 
-    /// Add a single file to an album.
+    /// Add a single present file to a user album.
     pub fn add_file_to_album(&self, album_id: i64, file_id: i64) -> Result<(), DatabaseError> {
-        self.conn.execute(
-            "INSERT OR IGNORE INTO album_files (album_id, file_id) VALUES (?1, ?2)",
-            params![album_id, file_id],
-        )?;
-        Ok(())
+        self.add_files_to_album(album_id, &[file_id]).map(|_| ())
     }
 
-    /// Add multiple files to an album in a single transaction.
+    /// Add multiple present files to a user album in a single transaction.
+    ///
+    /// Missing rows are not hand-filed: they live in the reserved missing
+    /// album until the path returns or the user removes them.
     pub fn add_files_to_album(
         &self,
         album_id: i64,
         file_ids: &[i64],
     ) -> Result<usize, DatabaseError> {
+        let album = self
+            .get_album(album_id)?
+            .ok_or(DatabaseError::AlbumNotFound(album_id))?;
+        if album.system_kind.is_some() {
+            return Err(DatabaseError::SystemAlbumReadOnly(album_id));
+        }
         if file_ids.is_empty() {
             return Ok(0);
         }
@@ -2303,7 +2558,10 @@ impl Database {
         let mut count = 0;
         {
             let mut stmt = tx.prepare_cached(
-                "INSERT OR IGNORE INTO album_files (album_id, file_id) VALUES (?1, ?2)",
+                "INSERT OR IGNORE INTO album_files (album_id, file_id)
+                 SELECT ?1, ?2 WHERE EXISTS (
+                     SELECT 1 FROM files WHERE id = ?2 AND missing_at IS NULL
+                 )",
             )?;
             for &fid in file_ids {
                 count += stmt.execute(params![album_id, fid])?;
@@ -2313,21 +2571,24 @@ impl Database {
         Ok(count)
     }
 
-    /// Remove a file from an album.
+    /// Remove a file from a user album.
     pub fn remove_file_from_album(&self, album_id: i64, file_id: i64) -> Result<(), DatabaseError> {
-        self.conn.execute(
-            "DELETE FROM album_files WHERE album_id = ?1 AND file_id = ?2",
-            params![album_id, file_id],
-        )?;
+        self.remove_files_from_album(album_id, &[file_id])?;
         Ok(())
     }
 
-    /// Remove multiple files from an album in a single transaction.
+    /// Remove multiple files from a user album in a single transaction.
     pub fn remove_files_from_album(
         &self,
         album_id: i64,
         file_ids: &[i64],
     ) -> Result<usize, DatabaseError> {
+        let album = self
+            .get_album(album_id)?
+            .ok_or(DatabaseError::AlbumNotFound(album_id))?;
+        if album.system_kind.is_some() {
+            return Err(DatabaseError::SystemAlbumReadOnly(album_id));
+        }
         if file_ids.is_empty() {
             return Ok(0);
         }
@@ -2344,29 +2605,65 @@ impl Database {
         Ok(count)
     }
 
-    /// Count how many files are in an album.
+    /// Count how many files are in an album. The reserved missing album counts
+    /// missing rows instead of `album_files` members.
     pub fn count_album_files(&self, album_id: i64) -> Result<i64, DatabaseError> {
+        if self.is_system_album(album_id, SYSTEM_ALBUM_MISSING)? {
+            return self.count_missing_files();
+        }
         let count = self.conn.query_row(
-            "SELECT COUNT(*) FROM album_files WHERE album_id = ?1",
+            "SELECT COUNT(*) FROM album_files af
+             JOIN files f ON f.id = af.file_id
+             WHERE af.album_id = ?1 AND f.missing_at IS NULL",
             [album_id],
             |row| row.get(0),
         )?;
         Ok(count)
     }
 
-    /// Return file counts grouped by album ID in a single aggregated query.
-    pub fn album_counts(&self) -> Result<HashMap<i64, i64>, DatabaseError> {
-        let mut stmt = self
+    fn is_system_album(&self, album_id: i64, kind: &str) -> Result<bool, DatabaseError> {
+        let stored: Option<Option<String>> = self
             .conn
-            .prepare("SELECT album_id, count(*) FROM album_files GROUP BY album_id")?;
+            .query_row(
+                "SELECT system_kind FROM albums WHERE id = ?1",
+                [album_id],
+                |row| row.get(0),
+            )
+            .optional()?;
+        Ok(matches!(stored, Some(Some(value)) if value == kind))
+    }
+
+    /// Return file counts grouped by album ID in one aggregated query, plus
+    /// the reserved missing album's count when it exists.
+    pub fn album_counts(&self) -> Result<HashMap<i64, i64>, DatabaseError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT a.id,
+                    CASE WHEN a.system_kind = ?1 THEN
+                        (SELECT COUNT(*) FROM files WHERE missing_at IS NOT NULL)
+                    ELSE
+                        (SELECT COUNT(*) FROM album_files af JOIN files f ON f.id = af.file_id
+                         WHERE af.album_id = a.id AND f.missing_at IS NULL)
+                    END
+             FROM albums a",
+        )?;
         let counts = stmt
-            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+            .query_map([SYSTEM_ALBUM_MISSING], |row| Ok((row.get(0)?, row.get(1)?)))?
             .collect::<Result<HashMap<_, _>, _>>()?;
         Ok(counts)
     }
 
-    /// List all files in an album.
+    /// List the files of an album. The reserved missing album lists missing
+    /// rows; user albums list only present members.
     pub fn list_album_files(&self, album_id: i64) -> Result<Vec<ImageFile>, DatabaseError> {
+        if self.is_system_album(album_id, SYSTEM_ALBUM_MISSING)? {
+            let criteria = SearchCriteria {
+                missing_only: Some(true),
+                sort: Some(FileSortField::MissingAt),
+                direction: Some(SortDirection::Desc),
+                ..Default::default()
+            };
+            return self.search_files(&criteria);
+        }
         let criteria = SearchCriteria {
             album_id: Some(album_id),
             ..Default::default()
@@ -2553,9 +2850,12 @@ impl Database {
 
     /// Return file counts grouped by tag ID in a single aggregated query.
     pub fn tag_counts(&self) -> Result<HashMap<i64, i64>, DatabaseError> {
-        let mut stmt = self
-            .conn
-            .prepare_cached("SELECT tag_id, count(*) FROM file_tags GROUP BY tag_id")?;
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT ft.tag_id, count(*) FROM file_tags ft
+                 JOIN files f ON f.id = ft.file_id
+                 WHERE f.missing_at IS NULL
+                 GROUP BY ft.tag_id",
+        )?;
         let counts = stmt
             .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
             .collect::<Result<HashMap<_, _>, _>>()?;
@@ -2623,9 +2923,9 @@ impl Database {
             return Err(DatabaseError::ZeroResultLimit);
         }
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at
              FROM files
-             WHERE container IN ('mp4', 'webm') AND motion_score IS NULL AND id > ?1
+             WHERE missing_at IS NULL AND container IN ('mp4', 'webm') AND motion_score IS NULL AND id > ?1
              ORDER BY id ASC
              LIMIT ?2",
         )?;
@@ -2697,7 +2997,7 @@ impl Database {
                     json_extract(metadata, '$.negative_prompt'),
                     json_extract(metadata, '$.model_name'),
                     json_extract(metadata, '$.sampler')
-             FROM files WHERE metadata IS NOT NULL",
+             FROM files WHERE missing_at IS NULL AND metadata IS NOT NULL",
         )?;
         let mut rows = stmt.query([])?;
         let mut frequencies: [HashMap<String, usize>; 4] = Default::default();
@@ -2762,7 +3062,8 @@ impl Database {
         let sql = format!(
             "SELECT json_extract(metadata, '{field}') AS p
              FROM files
-             WHERE json_extract(metadata, '{field}') IS NOT NULL
+             WHERE missing_at IS NULL
+               AND json_extract(metadata, '{field}') IS NOT NULL
                AND json_extract(metadata, '{field}') != ''"
         );
         let mut stmt = self.conn.prepare(&sql)?;
@@ -2801,7 +3102,8 @@ impl Database {
                 json_extract(metadata, '$.model_hash') AS m_hash,
                 COUNT(*) AS cnt
             FROM files
-            WHERE json_extract(metadata, '$.model_name') IS NOT NULL
+            WHERE missing_at IS NULL
+              AND json_extract(metadata, '$.model_name') IS NOT NULL
               AND json_extract(metadata, '$.model_name') != ''
             GROUP BY m_name, m_hash
             ORDER BY cnt DESC, m_name ASC
@@ -3148,7 +3450,7 @@ impl Database {
     ) -> Result<Vec<(String, u64, i64, bool)>, DatabaseError> {
         let mut stmt = self.conn.prepare(
             "SELECT path, size_bytes, modified_at, (metadata IS NOT NULL)
-             FROM files WHERE folder_id = ?1",
+             FROM files WHERE folder_id = ?1 AND missing_at IS NULL",
         )?;
         let rows = stmt
             .query_map(params![folder_id], |row| {
@@ -3514,16 +3816,13 @@ impl Database {
             Some(criteria) => {
                 let (conditions, params) = Self::build_search_filter_conditions(criteria);
                 scope_params = params;
-                if conditions.is_empty() {
-                    String::new()
-                } else {
-                    format!(
-                        " AND file_id IN (SELECT id FROM files WHERE {})",
-                        conditions.join(" AND ")
-                    )
-                }
+                debug_assert!(!conditions.is_empty());
+                format!(
+                    " AND file_id IN (SELECT id FROM files WHERE {})",
+                    conditions.join(" AND ")
+                )
             }
-            None => String::new(),
+            None => " AND file_id IN (SELECT id FROM files WHERE missing_at IS NULL)".to_string(),
         };
 
         let sql = format!("SELECT COUNT(*) FROM file_embeddings WHERE model_id = ?1{scope_clause}");
@@ -3581,16 +3880,13 @@ impl Database {
             Some(criteria) => {
                 let (conditions, params) = Self::build_search_filter_conditions(criteria);
                 scope_params = params;
-                if conditions.is_empty() {
-                    String::new()
-                } else {
-                    format!(
-                        " AND file_id IN (SELECT id FROM files WHERE {})",
-                        conditions.join(" AND ")
-                    )
-                }
+                debug_assert!(!conditions.is_empty());
+                format!(
+                    " AND file_id IN (SELECT id FROM files WHERE {})",
+                    conditions.join(" AND ")
+                )
             }
-            None => String::new(),
+            None => " AND file_id IN (SELECT id FROM files WHERE missing_at IS NULL)".to_string(),
         };
 
         let sql = format!(
@@ -3705,7 +4001,7 @@ impl Database {
         let mut files = Vec::new();
         for chunk in ids.chunks(400) {
             let placeholders = vec!["?"; chunk.len()].join(",");
-            let sql = format!("SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel FROM files WHERE id IN ({placeholders})");
+            let sql = format!("SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at FROM files WHERE missing_at IS NULL AND id IN ({placeholders})");
             let mut statement = self.conn.prepare(&sql)?;
             let mut rows = statement.query(rusqlite::params_from_iter(chunk))?;
             while let Some(row) = rows.next()? {
@@ -3854,7 +4150,7 @@ impl Database {
         }
 
         let total_count: i64 = self.conn.query_row(
-            &format!("SELECT COUNT(*) FROM files WHERE {EMBEDDABLE_CONTAINERS_SQL}"),
+            &format!("SELECT COUNT(*) FROM files WHERE missing_at IS NULL AND {EMBEDDABLE_CONTAINERS_SQL}"),
             [],
             |row| row.get(0),
         )?;
@@ -3884,7 +4180,7 @@ impl Database {
         Ok(())
     }
     pub fn embedding_failure_count(&self, model: &str) -> Result<usize, DatabaseError> {
-        Ok(self.conn.query_row("SELECT count(*) FROM embedding_failures e JOIN files f ON f.id=e.file_id AND f.modified_at=e.modified_at WHERE e.model_id=?1 AND NOT EXISTS (SELECT 1 FROM file_embeddings v WHERE v.file_id=e.file_id AND v.model_id=e.model_id)", [model], |row| row.get::<_, i64>(0))? as usize)
+        Ok(self.conn.query_row("SELECT count(*) FROM embedding_failures e JOIN files f ON f.id=e.file_id AND f.modified_at=e.modified_at AND f.missing_at IS NULL WHERE e.model_id=?1 AND NOT EXISTS (SELECT 1 FROM file_embeddings v WHERE v.file_id=e.file_id AND v.model_id=e.model_id)", [model], |row| row.get::<_, i64>(0))? as usize)
     }
 
     /// Returns files that have not yet been indexed by `model_id`, up to `limit`.
@@ -3901,9 +4197,9 @@ impl Database {
         }
 
         let mut stmt = self.conn.prepare_cached(&format!(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at
              FROM files
-             WHERE {EMBEDDABLE_CONTAINERS_SQL}
+             WHERE missing_at IS NULL AND {EMBEDDABLE_CONTAINERS_SQL}
              AND id NOT IN (SELECT file_id FROM file_embeddings WHERE model_id = ?1)
              AND NOT EXISTS (SELECT 1 FROM embedding_failures e WHERE e.file_id = files.id AND e.model_id = ?1 AND e.modified_at = files.modified_at)
              ORDER BY id ASC
@@ -4049,8 +4345,8 @@ impl Database {
     /// Get all images belonging to a specific stack, ordered by stack_order ASC, id ASC.
     pub fn get_stack_members(&self, stack_id: &str) -> Result<Vec<ImageFile>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
-            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel
-             FROM files WHERE stack_id = ?1 ORDER BY stack_order ASC, id ASC",
+            "SELECT id, folder_id, path, container, size_bytes, modified_at, metadata, rating, aesthetic_score, motion_score, is_favorite, is_nsfw, stack_id, stack_order, notes, source_url, content_hash, source_title, captured_at, capture_channel, missing_at
+             FROM files WHERE stack_id = ?1 AND missing_at IS NULL ORDER BY stack_order ASC, id ASC",
         )?;
         let rows = stmt.query_and_then([stack_id], Self::map_row)?;
         rows.collect()
@@ -4061,18 +4357,18 @@ impl Database {
         let (sql, params_vec): (&str, Vec<rusqlite::types::Value>) = match folder_id {
             Some(fid) => (
                 "SELECT stack_id, COUNT(*) as count,
-                        (SELECT id FROM files f2 WHERE f2.stack_id = f1.stack_id ORDER BY f2.stack_order ASC, f2.id ASC LIMIT 1) as hero_id
+                        (SELECT id FROM files f2 WHERE f2.stack_id = f1.stack_id AND f2.missing_at IS NULL ORDER BY f2.stack_order ASC, f2.id ASC LIMIT 1) as hero_id
                  FROM files f1
-                 WHERE stack_id IS NOT NULL AND folder_id = ?1
+                 WHERE stack_id IS NOT NULL AND folder_id = ?1 AND f1.missing_at IS NULL
                  GROUP BY stack_id
                  ORDER BY count DESC",
                 vec![rusqlite::types::Value::Integer(fid)],
             ),
             None => (
                 "SELECT stack_id, COUNT(*) as count,
-                        (SELECT id FROM files f2 WHERE f2.stack_id = f1.stack_id ORDER BY f2.stack_order ASC, f2.id ASC LIMIT 1) as hero_id
+                        (SELECT id FROM files f2 WHERE f2.stack_id = f1.stack_id AND f2.missing_at IS NULL ORDER BY f2.stack_order ASC, f2.id ASC LIMIT 1) as hero_id
                  FROM files f1
-                 WHERE stack_id IS NOT NULL
+                 WHERE stack_id IS NOT NULL AND f1.missing_at IS NULL
                  GROUP BY stack_id
                  ORDER BY count DESC",
                 vec![],
@@ -4140,7 +4436,7 @@ impl Database {
     ) -> Result<Vec<i64>, DatabaseError> {
         let mut stmt = self.conn.prepare_cached(
             "SELECT id FROM files
-             WHERE stack_id = ?1 AND stack_order > 0 AND (rating IS NULL OR rating < ?2)",
+             WHERE stack_id = ?1 AND stack_order > 0 AND missing_at IS NULL AND (rating IS NULL OR rating < ?2)",
         )?;
         let rows = stmt.query_map(params![stack_id, min_rating as i64], |row| row.get(0))?;
         rows.collect::<rusqlite::Result<Vec<_>>>()
@@ -4500,6 +4796,45 @@ mod tests {
         let mut db = Database::connect_in_memory().unwrap();
         db.migrate().unwrap();
         assert_eq!(db.user_version().unwrap(), LATEST_VERSION);
+    }
+
+    #[test]
+    fn v23_adds_missing_media_columns_and_seeds_reserved_album_once() {
+        let conn = Connection::open_in_memory().unwrap();
+        for migration in crate::migrations::MIGRATIONS {
+            conn.execute_batch(migration).unwrap();
+        }
+        // Columns exist and are nullable.
+        for (table, column) in [("files", "missing_at"), ("albums", "system_kind")] {
+            let notnull: i64 = conn
+                .query_row(
+                    &format!(
+                        "SELECT \"notnull\" FROM pragma_table_info('{table}') WHERE name = '{column}'"
+                    ),
+                    [],
+                    |row| row.get(0),
+                )
+                .unwrap();
+            assert_eq!(notnull, 0, "{table}.{column} must be nullable");
+        }
+        let seeded: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM albums WHERE system_kind = 'missing'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(seeded, 1);
+        // A second system album of the same kind is rejected by the unique partial index.
+        assert!(conn
+            .execute(
+                "INSERT INTO albums (name, system_kind) VALUES ('dup', 'missing')",
+                [],
+            )
+            .is_err());
+        // The reserved album does not block user albums with normal names.
+        conn.execute("INSERT INTO albums (name) VALUES ('User')", [])
+            .unwrap();
     }
 
     #[test]
@@ -5018,6 +5353,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         }
     }
 
@@ -5313,24 +5649,35 @@ mod tests {
     }
 
     #[test]
-    fn delete_files_not_in_removes_orphans() {
+    fn mark_files_missing_not_in_marks_orphans() {
         let db = Database::connect_in_memory().unwrap();
         let folder = db.add_folder("/img").unwrap();
         db.upsert_file(&image(folder.id, "/img/a.png")).unwrap();
         db.upsert_file(&image(folder.id, "/img/b.png")).unwrap();
 
         let removed = db
-            .delete_files_not_in(folder.id, &["/img/a.png".to_string()])
+            .mark_files_missing_not_in(
+                folder.id,
+                &["/img/a.png".to_string()],
+                "2026-01-01T00:00:00Z",
+            )
             .unwrap();
         assert_eq!(removed, 1);
 
         let files = db.list_files(folder.id).unwrap();
         assert_eq!(files.len(), 1);
         assert_eq!(files[0].path, "/img/a.png");
+        let missing = db.list_missing_files_page(10, 0).unwrap();
+        assert_eq!(missing.items.len(), 1);
+        assert_eq!(missing.items[0].path, "/img/b.png");
+        assert_eq!(
+            missing.items[0].missing_at.as_deref(),
+            Some("2026-01-01T00:00:00Z")
+        );
     }
 
     #[test]
-    fn delete_files_by_paths_is_scoped_to_folder() {
+    fn mark_files_missing_by_paths_is_scoped_to_folder() {
         let db = Database::connect_in_memory().unwrap();
         let first = db.add_folder("/first").unwrap();
         let second = db.add_folder("/second").unwrap();
@@ -5339,15 +5686,234 @@ mod tests {
         db.upsert_file(&image(second.id, "/second/a.png")).unwrap();
 
         let removed = db
-            .delete_files_by_paths(
+            .mark_files_missing_by_paths(
                 first.id,
                 &["/first/a.png".to_string(), "/second/a.png".to_string()],
+                "2026-01-01T00:00:00Z",
             )
             .unwrap();
 
         assert_eq!(removed, 1);
         assert_eq!(db.list_files(first.id).unwrap().len(), 1);
         assert_eq!(db.list_files(second.id).unwrap().len(), 1);
+        let missing = db.list_missing_files_page(10, 0).unwrap();
+        assert_eq!(missing.items.len(), 1);
+        assert_eq!(missing.items[0].path, "/first/a.png");
+    }
+
+    #[test]
+    fn missing_rows_are_hidden_from_views_and_restored_by_upsert() {
+        let db = Database::connect_in_memory().unwrap();
+        let folder = db.add_folder("/library").unwrap();
+        let a_id = db.upsert_file(&image(folder.id, "/library/a.png")).unwrap();
+        let b_id = db.upsert_file(&image(folder.id, "/library/b.png")).unwrap();
+        db.set_file_rating(a_id, Some(9)).unwrap();
+        db.set_file_favorite(a_id, true).unwrap();
+        let tag = db.create_tag("keep", None).unwrap();
+        db.tag_file(a_id, tag.id).unwrap();
+        let album = db.create_album("Favorites", None).unwrap();
+        db.add_file_to_album(album.id, a_id).unwrap();
+        db.stack_images(&[a_id, b_id], Some("stack-1")).unwrap();
+
+        let missing = db
+            .mark_file_missing_by_path("/library/a.png", "2026-01-02T03:04:05Z")
+            .unwrap();
+        assert_eq!(missing, 1);
+
+        // Regular views and counts exclude missing rows.
+        assert_eq!(db.count_all_files().unwrap(), 1);
+        assert_eq!(db.count_files(folder.id).unwrap(), 1);
+        assert_eq!(db.list_files(folder.id).unwrap().len(), 1);
+        assert!(db
+            .search_files(&SearchCriteria::default())
+            .unwrap()
+            .iter()
+            .all(|file| file.id != Some(a_id)));
+        assert_eq!(db.get_file_by_path("/library/a.png").unwrap(), None);
+        assert_eq!(
+            db.get_file_by_id(a_id)
+                .unwrap()
+                .unwrap()
+                .missing_at
+                .as_deref(),
+            Some("2026-01-02T03:04:05Z")
+        );
+        assert_eq!(db.get_library_summary_counts().unwrap(), (1, 0, 0));
+        assert_eq!(
+            db.get_folder_file_counts().unwrap().get(&folder.id),
+            Some(&1)
+        );
+        assert_eq!(db.effective_tag_counts().unwrap().get(&tag.id), Some(&0));
+        assert_eq!(
+            db.tag_counts().unwrap().get(&tag.id).copied().unwrap_or(0),
+            0
+        );
+        assert_eq!(db.album_counts().unwrap().get(&album.id), Some(&0));
+        assert!(db.list_album_files(album.id).unwrap().is_empty());
+        assert_eq!(db.count_album_files(album.id).unwrap(), 0);
+        assert_eq!(db.get_stack_members("stack-1").unwrap().len(), 1);
+        assert_eq!(db.list_distinct_models().unwrap().len(), 0);
+        assert_eq!(db.get_prompt_insights(10).unwrap().total_analyzed, 0);
+        assert_eq!(db.get_prompt_stats(false, 10).unwrap().len(), 0);
+        assert_eq!(db.get_checkpoint_models().unwrap().len(), 0);
+        assert_eq!(db.list_unscored_videos(None, 10).unwrap().len(), 0);
+        assert_eq!(
+            db.list_files_without_content_hash(None, 10).unwrap().len(),
+            1
+        );
+        assert_eq!(db.list_album_files(album.id).unwrap().len(), 0);
+        assert_eq!(db.get_embedding_index_stats("m").unwrap().1, 1);
+
+        // The missing album lists the marked row with its curation intact.
+        let missing_album = db.ensure_system_album("missing").unwrap();
+        let missing_rows = db.list_album_files(missing_album.id).unwrap();
+        assert_eq!(missing_rows.len(), 1);
+        assert_eq!(missing_rows[0].id, Some(a_id));
+        assert_eq!(missing_rows[0].rating, Some(9));
+        assert!(missing_rows[0].is_favorite);
+        assert_eq!(db.count_album_files(missing_album.id).unwrap(), 1);
+        assert_eq!(db.album_counts().unwrap().get(&missing_album.id), Some(&1));
+        assert_eq!(
+            db.list_albums().unwrap().len(),
+            1,
+            "system album is not a user album"
+        );
+        assert_eq!(
+            db.get_album(missing_album.id)
+                .unwrap()
+                .unwrap()
+                .system_kind
+                .as_deref(),
+            Some("missing")
+        );
+        assert!(matches!(
+            db.rename_album(missing_album.id, "Renamed"),
+            Err(DatabaseError::SystemAlbumReadOnly(_))
+        ));
+        assert!(matches!(
+            db.delete_album(missing_album.id),
+            Err(DatabaseError::SystemAlbumReadOnly(_))
+        ));
+        assert!(matches!(
+            db.add_file_to_album(missing_album.id, b_id),
+            Err(DatabaseError::SystemAlbumReadOnly(_))
+        ));
+        assert!(db
+            .list_albums()
+            .unwrap()
+            .iter()
+            .all(|album| album.system_kind.is_none()));
+
+        // A missing row cannot be hand-filed into a user album; present rows can.
+        let added = db.add_files_to_album(album.id, &[a_id, b_id]).unwrap();
+        assert_eq!(added, 1);
+        assert_eq!(db.list_album_files(album.id).unwrap()[0].id, Some(b_id));
+
+        // Upserting the same path clears the marker and restores curation,
+        // including the album membership the row had before it disappeared.
+        let restored_id = db.upsert_file(&image(folder.id, "/library/a.png")).unwrap();
+        assert_eq!(restored_id, a_id);
+        let restored = db.get_file_by_id(a_id).unwrap().unwrap();
+        assert_eq!(restored.missing_at, None);
+        assert_eq!(restored.rating, Some(9));
+        assert!(restored.is_favorite);
+        assert_eq!(db.count_all_files().unwrap(), 2);
+        let album_ids: Vec<_> = db
+            .list_album_files(album.id)
+            .unwrap()
+            .into_iter()
+            .map(|file| file.id)
+            .collect();
+        assert!(album_ids.contains(&Some(a_id)));
+        assert!(album_ids.contains(&Some(b_id)));
+        assert_eq!(db.get_file_tags(a_id).unwrap().len(), 1);
+        assert_eq!(db.list_album_files(missing_album.id).unwrap().len(), 0);
+    }
+
+    #[test]
+    fn missing_rows_can_be_relinked_or_permanently_removed() {
+        let db = Database::connect_in_memory().unwrap();
+        let folder = db.add_folder("/library").unwrap();
+        let id = db
+            .upsert_file(&image(folder.id, "/library/gone.png"))
+            .unwrap();
+        let other_id = db
+            .upsert_file(&image(folder.id, "/library/present.png"))
+            .unwrap();
+        let tag = db.create_tag("keep", None).unwrap();
+        db.tag_file(id, tag.id).unwrap();
+        let album = db.create_album("Refs", None).unwrap();
+        db.add_file_to_album(album.id, id).unwrap();
+        db.set_file_rating(id, Some(7)).unwrap();
+        db.mark_file_missing_by_path("/library/gone.png", "2026-01-01T00:00:00Z")
+            .unwrap();
+
+        // Relink rejects a path already indexed by another row.
+        assert!(matches!(
+            db.relink_missing_file(id, "/library/present.png", 1, 2),
+            Err(DatabaseError::DuplicatePath(_))
+        ));
+        // Relink keeps id and curation, and clears the missing marker.
+        db.relink_missing_file(id, "/library/found.png", 123, 456)
+            .unwrap();
+        let relinked = db.get_file_by_id(id).unwrap().unwrap();
+        assert_eq!(relinked.path, "/library/found.png");
+        assert_eq!(relinked.size_bytes, 123);
+        assert_eq!(relinked.modified_at, 456);
+        assert_eq!(relinked.missing_at, None);
+        assert_eq!(relinked.rating, Some(7));
+        assert_eq!(db.get_file_tags(id).unwrap()[0].id, tag.id);
+        assert_eq!(db.list_album_files(album.id).unwrap()[0].id, Some(id));
+        // Relink refuses rows that are not missing.
+        assert!(matches!(
+            db.relink_missing_file(id, "/library/found2.png", 1, 2),
+            Err(DatabaseError::FileNotFound(_))
+        ));
+
+        // Explicit removal only touches missing rows.
+        db.mark_file_missing_by_path("/library/found.png", "2026-01-02T00:00:00Z")
+            .unwrap();
+        assert_eq!(db.remove_missing_files(&[other_id]).unwrap(), 0);
+        assert_eq!(db.remove_missing_files(&[id, other_id]).unwrap(), 1);
+        assert!(db.get_file_by_id(id).unwrap().is_none());
+        assert!(db.get_file_by_id(other_id).unwrap().is_some());
+        // Explicit removal cascades through curation and embeddings.
+        db.upsert_file_embedding(other_id, "m", &[1.0, 0.0])
+            .unwrap();
+        db.mark_file_missing_by_path("/library/present.png", "2026-01-03T00:00:00Z")
+            .unwrap();
+        assert!(db.remove_missing_file(other_id).unwrap());
+        let leftover: i64 = db
+            .conn
+            .query_row(
+                "SELECT COUNT(*) FROM file_embeddings WHERE file_id = ?1",
+                [other_id],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(leftover, 0);
+    }
+
+    #[test]
+    fn under_path_marking_preserves_sibling_prefixes_without_deleting() {
+        let db = Database::connect_in_memory().unwrap();
+        let folder = db.add_folder("/img").unwrap();
+        db.upsert_file(&image(folder.id, "/img/set/a.png")).unwrap();
+        db.upsert_file(&image(folder.id, "/img/set/nested/b.png"))
+            .unwrap();
+        db.upsert_file(&image(folder.id, "/img/set-other/c.png"))
+            .unwrap();
+
+        assert_eq!(
+            db.mark_files_missing_under_path(folder.id, "/img/set", '/', "2026-01-01T00:00:00Z")
+                .unwrap(),
+            2
+        );
+        let files = db.list_files(folder.id).unwrap();
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].path, "/img/set-other/c.png");
+        assert_eq!(db.count_missing_files().unwrap(), 2);
+        assert_eq!(db.list_missing_files_page(10, 0).unwrap().items.len(), 2);
     }
 
     #[test]
@@ -6358,9 +6924,15 @@ mod tests {
         assert_eq!(moved.id, Some(id));
         assert_eq!(moved.folder_id, Some(f2.id));
 
-        // Delete file
-        db.delete_file_by_path("/folder2/cat.png").unwrap();
-        assert_eq!(db.get_file_by_path("/folder2/cat.png").unwrap(), None);
+        // Marking missing hides the row from the normal library but keeps curation.
+        db.mark_file_missing_by_path("/folder2/cat.png", "2026-01-01T00:00:00Z")
+            .unwrap();
+        assert!(db.get_file_by_path("/folder2/cat.png").unwrap().is_none());
+        let missing = db.get_file_by_id(id).unwrap().expect("retained as missing");
+        assert_eq!(missing.missing_at.as_deref(), Some("2026-01-01T00:00:00Z"));
+        // Explicit removal permanently deletes the row.
+        db.remove_missing_files(&[id]).unwrap();
+        assert!(db.get_file_by_id(id).unwrap().is_none());
     }
 
     #[test]
@@ -6825,8 +7397,19 @@ mod tests {
             .unwrap();
         assert_eq!(count, 2);
 
-        // Deleting the file should cascade-delete all of its embeddings
+        // Missing rows retain derived data for automatic restore; explicit
+        // removal deletes the row and cascades to all of its embeddings.
         db.delete_file_by_path("/test_folder/img1.png").unwrap();
+        let count_missing: i64 = db
+            .conn
+            .query_row(
+                "SELECT count(*) FROM file_embeddings WHERE file_id = ?1",
+                params![file_id],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(count_missing, 2);
+        assert_eq!(db.remove_missing_files(&[file_id]).unwrap(), 1);
 
         let count_after: i64 = db
             .conn
@@ -7697,6 +8280,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let mut file2 = file1.clone();
         file2.path = "/test/folder/img2.png".to_string();
@@ -7795,6 +8379,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let ids = (0..6)
             .map(|index| {
@@ -7854,6 +8439,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let id1 = db.upsert_file(&file).unwrap();
         file.path = "/test/merge-validation/b.png".to_string();
@@ -7898,6 +8484,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         db.upsert_file(&make_file("/library/root_img.png")).unwrap();

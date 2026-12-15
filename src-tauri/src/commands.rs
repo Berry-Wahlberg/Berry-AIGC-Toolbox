@@ -459,6 +459,9 @@ fn criteria_with_query_context(query: &str, context: SearchCriteria) -> SearchCr
     if context.is_nsfw.is_some() {
         criteria.is_nsfw = context.is_nsfw;
     }
+    if context.missing_only.is_some() {
+        criteria.missing_only = context.missing_only;
+    }
     criteria.sort = context.sort;
     criteria.direction = context.direction;
     criteria.limit = context.limit;
@@ -5299,6 +5302,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         database.upsert_file(&file).unwrap();
         let id = database.list_files(folder.id).unwrap()[0].id.unwrap();
@@ -5547,6 +5551,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         db.upsert_file(&dummy).unwrap();
 
@@ -5615,6 +5620,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let file_id = db.upsert_file(&file).unwrap();
 
@@ -5677,6 +5683,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         db.upsert_file(&hero).unwrap();
 
@@ -5704,6 +5711,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let draft_id = db.upsert_file(&draft).unwrap();
 
@@ -5731,13 +5739,14 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let keeper_id = db.upsert_file(&keeper).unwrap();
 
         // Inject trigger rejecting DELETE on files table to verify DB failure is not counted as success
         db.connection()
             .execute_batch(
-                "CREATE TRIGGER test_fail_delete BEFORE DELETE ON files BEGIN SELECT RAISE(FAIL, 'simulated db delete failure'); END;",
+                "CREATE TRIGGER test_fail_delete BEFORE UPDATE ON files BEGIN SELECT RAISE(FAIL, 'simulated db delete failure'); END;",
             )
             .unwrap();
 

@@ -234,6 +234,7 @@ watch(
     if (!previewVisible || !batch || batch.length === 0) return;
     for (const file of batch) {
       if (
+        !file.missing_at &&
         file.container !== "mp4" && file.container !== "txt" &&
         !getThumbnailUrlSync(file, getThumbnailTier(ROW_THUMBNAIL_EDGE))
       ) {
@@ -497,6 +498,7 @@ onUnmounted(() => {
             :class="{
               'row-selected': selectedFile?.path === file.path,
               'row-multi-selected': selectedFilePaths?.has(file.path),
+              'row-missing': !!file.missing_at,
             }"
             @click="emit('select', file, $event)"
             @dblclick="emit('activate', file)"
@@ -513,6 +515,7 @@ onUnmounted(() => {
               <div class="table-thumb-wrapper">
                 <img
                   v-if="
+                    !file.missing_at &&
                     !isVideoContainer(file.container) &&
                     file.container !== 'txt' &&
                     getRowImageSrc(file)
@@ -525,6 +528,13 @@ onUnmounted(() => {
                   decoding="async"
                   @error="onImageError(file.path)"
                 />
+                <div
+                  v-else-if="file.missing_at"
+                  class="thumb-placeholder thumb-missing"
+                  :title="file.path"
+                >
+                  <AppIcon name="alert" :size="14" />
+                </div>
                 <div
                   v-else-if="failedImages.has(file.path)"
                   class="thumb-placeholder thumb-failed"
@@ -601,6 +611,9 @@ onUnmounted(() => {
                 <span aria-hidden="true"><AppIcon :name="expandedStacks?.has(file.stack_id!) ? 'chevronDown' : 'chevronRight'" :size="11" /> {{ stackMap?.[file.stack_id!]?.count }}</span>
               </button>
               {{ getFileName(file.path) }}
+              <span v-if="file.missing_at" class="missing-row-badge" :title="file.path">
+                {{ t.missingMedia.badge }}
+              </span>
             </td>
             <td v-if="showColumn('container')">{{ file.container }}</td>
             <td v-if="showColumn('size')">{{ formatBytes(file.size_bytes) }}</td>
@@ -1039,5 +1052,24 @@ tbody tr.row-multi-selected {
 .td-checkbox input {
   cursor: pointer;
   accent-color: var(--om-content-cyan-on-dark);
+}
+
+.row-missing .thumb { display: none; }
+.thumb-missing {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--om-status-danger);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--om-status-danger) 8%, transparent),
+    color-mix(in srgb, var(--om-status-danger) 8%, transparent) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+.missing-row-badge {
+  display: inline-block; margin-left: 6px; padding: 1px 6px;
+  font-size: 0.72em; border-radius: var(--om-radius-sm);
+  color: var(--om-status-danger);
+  background: color-mix(in srgb, var(--om-status-danger) 15%, transparent);
 }
 </style>

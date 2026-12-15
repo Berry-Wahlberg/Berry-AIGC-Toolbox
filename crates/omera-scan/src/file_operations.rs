@@ -86,7 +86,8 @@ pub fn execute(
             if matches!(operation, Operation::Trash) {
                 // No permanent-delete fallback, including sidecars.
                 trash::delete_all(&sources).map_err(|e| e.to_string())?;
-                db.delete_file_by_path(path).map_err(|e| e.to_string())?;
+                db.mark_file_missing_by_path(path, &crate::ingest::now_iso8601())
+                    .map_err(|e| e.to_string())?;
             } else {
                 let mut published = Vec::new();
                 for (source, destination) in sources.iter().zip(&destinations) {
@@ -231,6 +232,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         db.upsert_file(&image_file).unwrap();
 
@@ -297,6 +299,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         db.upsert_file(&image_file).unwrap();
 
@@ -372,6 +375,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         db.upsert_file(&image_file).unwrap();
 

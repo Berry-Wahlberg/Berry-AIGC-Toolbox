@@ -389,6 +389,26 @@ pub const MIGRATIONS: &[&str] = &[
         DELETE FROM file_embeddings WHERE file_id = NEW.id;
     END;
     "#,
+    // v23: missing-media retention. A file that disappears from its indexed
+    // path is marked instead of deleted, preserving ratings, tags, albums,
+    // stacks and notes for automatic recovery when the path returns. Regular
+    // views filter `missing_at IS NULL`; the reserved system album groups the
+    // marked rows until the user explicitly removes or relinks them.
+    r#"
+    ALTER TABLE files ADD COLUMN missing_at TEXT;
+
+    CREATE INDEX idx_files_missing_at ON files(missing_at)
+        WHERE missing_at IS NOT NULL;
+
+    ALTER TABLE albums ADD COLUMN system_kind TEXT;
+
+    CREATE UNIQUE INDEX idx_albums_system_kind ON albums(system_kind)
+        WHERE system_kind IS NOT NULL;
+
+    INSERT INTO albums (name, description, system_kind)
+    SELECT '__omera_missing_media__', NULL, 'missing'
+    WHERE NOT EXISTS (SELECT 1 FROM albums WHERE system_kind = 'missing');
+    "#,
 ];
 
 /// The schema version the current code migrates databases to.

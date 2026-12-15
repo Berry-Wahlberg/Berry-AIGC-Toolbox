@@ -330,6 +330,7 @@ impl Scanner {
                 source_title: None,
                 captured_at: None,
                 capture_channel: None,
+                missing_at: None,
             });
 
             if cache.is_some() {
@@ -350,13 +351,25 @@ impl Scanner {
             db.upsert_files(&pending)?;
         }
 
-        // Only delete missing paths if the walk completed without errors.
+        // Only mark unobserved paths missing if the walk completed without errors.
         // If we encountered directory read failures or permission errors during
         // traversal, we cannot be certain that unobserved paths truly disappeared
         // from disk — they may simply have been in an unreadable subtree.
-        if stats.walk_errors == 0 {
+        //
+        // Also treat an entirely empty root that previously held files as an
+        // unavailable mount rather than evidence that every file disappeared.
+        let root_unavailable = stats.found == 0
+            && !existing.is_empty()
+            && root
+                .read_dir()
+                .map_or(true, |mut entries| entries.next().is_none());
+        if stats.walk_errors == 0 && !root_unavailable {
             let missing_paths = existing.into_keys().collect::<Vec<_>>();
-            stats.removed = db.delete_files_by_paths(folder_id, &missing_paths)?;
+            stats.removed = db.mark_files_missing_by_paths(
+                folder_id,
+                &missing_paths,
+                &omera_scan_now_iso8601(),
+            )?;
         }
 
         stats.duration_ms = started.elapsed().as_millis() as u64;
@@ -443,6 +456,7 @@ impl Scanner {
                             source_title: None,
                             captured_at: None,
                             capture_channel: None,
+                            missing_at: None,
                         })?;
                         if existing.is_some() {
                             stats.updated += 1;
@@ -453,12 +467,16 @@ impl Scanner {
                     Ok((_, None)) | Err(_) => stats.failed += 1,
                 }
             } else if !path.exists() {
+                let missing_at = omera_scan_now_iso8601();
                 if db.get_file_by_path(&path_str)?.is_some() {
-                    db.delete_file_by_path(&path_str)?;
-                    stats.removed += 1;
+                    stats.removed += db.mark_file_missing_by_path(&path_str, &missing_at)?;
                 }
-                stats.removed +=
-                    db.delete_files_under_path(folder_id, &path_str, std::path::MAIN_SEPARATOR)?;
+                stats.removed += db.mark_files_missing_under_path(
+                    folder_id,
+                    &path_str,
+                    std::path::MAIN_SEPARATOR,
+                    &missing_at,
+                )?;
             } else {
                 stats.unchanged += 1;
             }
@@ -470,6 +488,32 @@ impl Scanner {
         progress.report(found, found, None, false, true);
         Ok(stats)
     }
+}
+
+/// Current UTC time as an ISO-8601 string for missing-marker timestamps.
+fn omera_scan_now_iso8601() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or(0);
+    let days = secs.div_euclid(86_400);
+    let time = secs.rem_euclid(86_400);
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = if m <= 2 { y + 1 } else { y };
+    format!(
+        "{year:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        time / 3600,
+        (time % 3600) / 60,
+        time % 60
+    )
 }
 
 fn media_file_from_path(path: &Path) -> Result<MediaFile, ScanError> {

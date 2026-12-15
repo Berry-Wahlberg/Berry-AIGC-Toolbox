@@ -290,6 +290,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         })
         .unwrap();
     }

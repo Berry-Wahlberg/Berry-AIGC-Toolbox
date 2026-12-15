@@ -57,6 +57,7 @@ fn image(folder_id: i64, index: usize) -> ImageFile {
         source_title: None,
         captured_at: None,
         capture_channel: None,
+        missing_at: None,
     }
 }
 

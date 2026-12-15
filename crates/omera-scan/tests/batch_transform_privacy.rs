@@ -51,6 +51,7 @@ fn fixture() -> (TempDir, Database, i64) {
         source_title: None,
         captured_at: None,
         capture_channel: None,
+        missing_at: None,
     };
     let id = db.upsert_file(&file).unwrap();
     let tag = db.create_tag("curated", None).unwrap();
@@ -138,7 +139,8 @@ fn batch_transform_privacy_matches_bytes_without_losing_curation() {
             (before.stack_id, before.stack_order)
         );
         assert_eq!(db.get_file_tags(id).unwrap()[0].name, "curated");
-        assert_eq!(db.list_album_files(1).unwrap()[0].id, Some(id));
+        let album_id = db.list_albums().unwrap()[0].id;
+        assert_eq!(db.list_album_files(album_id).unwrap()[0].id, Some(id));
         assert_eq!(fs::read(&before.path).unwrap(), source_bytes);
         assert!(dir.path().join("source_1.png").exists());
     }
@@ -171,7 +173,8 @@ fn rejected_privacy_update_preserves_original_record_and_source() {
         .with_file_name("source_1.png")
         .exists());
     assert_eq!(db.get_file_tags(id).unwrap()[0].name, "curated");
-    assert_eq!(db.list_album_files(1).unwrap()[0].id, Some(id));
+    let album_id = db.list_albums().unwrap()[0].id;
+    assert_eq!(db.list_album_files(album_id).unwrap()[0].id, Some(id));
 }
 
 #[test]

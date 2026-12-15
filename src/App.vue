@@ -32,7 +32,7 @@ import type {
   ExportSummary,
   TransformJobReceipt,
 } from "./types";
-import { targetCriteria } from "./utils/context-actions";
+import { isMissingAlbum, targetCriteria } from "./utils/context-actions";
 import {
   clipboardImage,
   droppedFilePath,
@@ -139,6 +139,10 @@ const folders = ref<Folder[]>([]);
 const libraryCounts = ref<LibraryCounts | null>(null);
 const albums = ref<Album[]>([]);
 const albumCounts = ref<Record<number, number>>({});
+const sidebarAlbums = computed(() => {
+  const list = albums.value.filter((album) => !album.system_kind);
+  return missingAlbum.value ? [...list, missingAlbum.value] : list;
+});
 const tagCounts = ref<Record<number, number>>({});
 const smartFolders = ref<SmartFolder[]>([]);
 const smartFolderCounts = ref<Record<number, number>>({});
@@ -220,6 +224,7 @@ const helpGuideContext = computed(() => {
 const fileOpModalOpen = ref(false);
 const fileOpMode = ref<"move" | "copy" | "trash">("move");
 const fileOpTargetFiles = ref<ImageFile[]>([]);
+const missingAlbum = ref<Album | null>(null);
 const albumModalOpen = ref(false);
 const albumTargetFileIds = ref<number[]>([]);
 const tagModalOpen = ref(false);
@@ -535,6 +540,7 @@ function scheduleLibraryRefresh(event?: LibraryFilesChanged) {
       // or remove from them, so they refresh alongside the general count.
       activeTarget.value.type === "inbox" ||
       activeTarget.value.type === "smart_folder" ||
+      (activeTarget.value.type === "album" && isMissingAlbum(activeTarget.value.album)) ||
       (activeTarget.value.type === "folder" && changed.has(activeTarget.value.folder.id));
 
     if (affectsActiveView) {
@@ -834,6 +840,13 @@ function handleWindowKeyDown(e: KeyboardEvent) {
   if ((e.key === "Delete" || e.key === "Backspace") && !lightboxFile.value) {
     if (selectedFilesList.value.length > 0 || selectedFile.value) {
       e.preventDefault();
+      if (isMissingView.value) {
+        if (selectedFilesList.value.length === 0 && selectedFile.value) {
+          selectedFilePaths.value = new Set([selectedFile.value.path]);
+        }
+        void onRemoveMissingSelected();
+        return;
+      }
       if (selectedFilesList.value.length === 0 && selectedFile.value) {
         selectedFilePaths.value = new Set([selectedFile.value.path]);
       }
@@ -1058,6 +1071,11 @@ async function loadAlbumsAndTags() {
     ]);
     albums.value = fetchedAlbums;
     albumCounts.value = counts;
+    try {
+      missingAlbum.value = await invoke<Album>("get_missing_album");
+    } catch (missingError) {
+      console.warn("Failed to load missing-media album:", missingError);
+    }
     tags.value = fetchedTags;
     tagCounts.value = fetchedTagCounts;
   } catch (e) {
@@ -1124,7 +1142,9 @@ const targetTitle = computed(() => {
       return rootName;
     }
     case "album":
-      return activeTarget.value.album.name;
+      return isMissingAlbum(activeTarget.value.album)
+        ? t.value.nav.missingAlbum
+        : activeTarget.value.album.name;
     case "tag":
       return `#${activeTarget.value.tag.name}`;
     case "inbox":
@@ -1165,6 +1185,9 @@ watch(galleryContextKey, () => { lightboxFile.value = null; });
 
 const emptyGalleryMessage = computed(() => {
   if (error.value) return error.value;
+  if (isMissingView.value && !searchQuery.value.trim() && activeFilterCount.value === 0) {
+    return t.value.missingMedia.empty;
+  }
   if (folders.value.length === 0) return t.value.review.emptyLibrary;
   if (
     searchQuery.value.trim() ||
@@ -1795,6 +1818,62 @@ function onBatchAddToAlbum() {
 function onAddedToAlbum(_album: Album) {
   selectedFilePaths.value = new Set();
   void loadAlbumsAndTags();
+}
+
+const isMissingView = computed(
+  () => activeTarget.value.type === "album" && isMissingAlbum(activeTarget.value.album),
+);
+const missingSelectedIds = computed(() =>
+  selectedFilesList.value
+    .filter((file) => file.id != null && file.missing_at != null)
+    .map((file) => file.id as number),
+);
+
+async function onRemoveMissingSelected() {
+  const ids = missingSelectedIds.value;
+  if (ids.length === 0) return;
+  const message = t.value.missingMedia.removeConfirm.replace("{count}", String(ids.length));
+  if (!confirm(message)) return;
+  try {
+    const removed = await invoke<number>("remove_missing_files", { fileIds: ids });
+    selectedFilePaths.value = new Set();
+    selectedFile.value = null;
+    if (removed > 0) {
+      notification.showSuccess(t.value.missingMedia.removed.replace("{count}", String(removed)));
+    }
+    await loadAlbumsAndTags();
+    await refreshCounts();
+    await loadFiles();
+  } catch (err) {
+    error.value = String(err);
+  }
+}
+
+async function onRelinkMissingSelected() {
+  const targets = selectedFilesList.value.filter((file) => file.id != null && file.missing_at != null);
+  if (targets.length !== 1) {
+    notification.showError(t.value.missingMedia.relinkSingle);
+    return;
+  }
+  const target = targets[0];
+  try {
+    const chosen = await openFolderDialog({ directory: false, multiple: false });
+    if (typeof chosen !== "string" || !chosen) return;
+    const restored = await invoke<ImageFile>("relink_missing_file", {
+      fileId: target.id,
+      newPath: chosen,
+    });
+    selectedFilePaths.value = new Set();
+    selectedFile.value = restored.id != null ? restored : null;
+    notification.showSuccess(
+      t.value.missingMedia.relinked.replace("{name}", getFileName(restored.path)),
+    );
+    await loadAlbumsAndTags();
+    await refreshCounts();
+    await loadFiles();
+  } catch (err) {
+    notification.showError(String(err));
+  }
 }
 
 function onOpenTagModal(fileIds?: number[]) {
@@ -2907,7 +2986,7 @@ function onResetZoom() {
         v-if="sidebarOpen"
         :folders="folders"
         :counts="libraryCounts"
-        :albums="albums"
+        :albums="sidebarAlbums"
         :album-counts="albumCounts"
         :tags="tags"
         :tag-counts="tagCounts"
@@ -2988,6 +3067,32 @@ function onResetZoom() {
               <span v-if="activeFilterCount > 0" class="filter-count-badge">
                 {{ activeFilterCount }}
               </span>
+            </button>
+          </div>
+
+          <!-- Missing-media album: restore/relink or permanently remove missing rows -->
+          <div v-if="isMissingView" class="missing-toolbar" role="status">
+            <span class="missing-toolbar-hint" :title="t.missingMedia.restoreHint">
+              <AppIcon name="alert" :size="13" /> {{ t.missingMedia.restoreHint }}
+            </span>
+            <span class="missing-toolbar-spacer" />
+            <button
+              type="button"
+              class="missing-action-btn"
+              :disabled="missingSelectedIds.length !== 1"
+              :title="t.missingMedia.relink"
+              @click="onRelinkMissingSelected"
+            >
+              <AppIcon name="link" :size="13" /> {{ t.missingMedia.relink }}
+            </button>
+            <button
+              type="button"
+              class="missing-action-btn danger"
+              :disabled="missingSelectedIds.length === 0"
+              :title="t.missingMedia.removeSelected"
+              @click="onRemoveMissingSelected"
+            >
+              <AppIcon name="trash" :size="13" /> {{ t.missingMedia.removeSelected }}
             </button>
           </div>
 
@@ -4048,5 +4153,72 @@ function onResetZoom() {
   background: color-mix(in srgb, var(--om-status-danger) 85%, transparent);
   border-color: color-mix(in srgb, var(--om-status-danger) 90%, transparent);
   color: var(--color-on-accent);
+}
+
+.missing-toolbar {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--om-space-3);
+  padding: 3px 6px 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--om-status-danger) 35%, transparent);
+  border-radius: var(--om-radius-sm);
+  background: color-mix(in srgb, var(--om-status-danger) 8%, transparent);
+  color: var(--om-status-danger);
+  font-size: 0.74rem;
+}
+
+.missing-toolbar-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--om-text-secondary);
+}
+
+.missing-toolbar-spacer {
+  flex: 0 0 2px;
+}
+
+.missing-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--om-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--om-text-primary) 18%, transparent);
+  background: var(--om-bg-raised);
+  color: var(--om-text-primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--om-dur-base) var(--om-ease-standard);
+}
+
+.missing-action-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--om-text-primary) 10%, var(--om-bg-raised));
+}
+
+.missing-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.missing-action-btn.danger {
+  color: var(--om-status-danger);
+  border-color: color-mix(in srgb, var(--om-status-danger) 45%, transparent);
+}
+
+.missing-action-btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--om-status-danger) 16%, transparent);
+}
+
+@media (max-width: 1180px) {
+  .missing-toolbar-hint { display: none; }
 }
 </style>

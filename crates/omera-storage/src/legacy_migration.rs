@@ -399,7 +399,13 @@ pub fn is_database_empty(db_path: &Path) -> bool {
                 };
                 found_table = true;
                 let quoted = table.replace('"', "\"\"");
-                let query = format!("SELECT EXISTS(SELECT 1 FROM \"{quoted}\" LIMIT 1)");
+                // Reserved system albums are created by migrations and are not user data.
+                let query = if table == "albums" {
+                    "SELECT EXISTS(SELECT 1 FROM \"albums\" WHERE system_kind IS NULL LIMIT 1)"
+                        .to_string()
+                } else {
+                    format!("SELECT EXISTS(SELECT 1 FROM \"{quoted}\" LIMIT 1)")
+                };
                 if conn.query_row(&query, [], |row| row.get::<_, bool>(0)) != Ok(false) {
                     return false;
                 }
@@ -845,7 +851,7 @@ mod tests {
             Some("Best generation works")
         );
 
-        let album_files = omera_db.list_album_files(1).unwrap();
+        let album_files = omera_db.list_album_files(albums[0].id).unwrap();
         assert_eq!(album_files.len(), 2);
         assert!(album_files.iter().any(|f| f.id == Some(1)));
         assert!(album_files.iter().any(|f| f.id == Some(2)));

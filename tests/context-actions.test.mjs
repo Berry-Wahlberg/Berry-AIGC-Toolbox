@@ -4,6 +4,7 @@ import {
   folderChildren,
   isInboxTarget,
   isUnfiled,
+  isMissingAlbum,
   smartFolderQuery,
   targetCriteria,
 } from '../src/utils/context-actions.ts';
@@ -91,4 +92,20 @@ test('folder children are grouped by the materialized tree', () => {
   assert.deepEqual(folderChildren(folders, 1).map(f => f.id), [2]);
   assert.deepEqual(folderChildren(folders, 2).map(f => f.id), [3]);
   assert.deepEqual(folderChildren(folders, 99), []);
+});
+
+test('the reserved missing album filters to missing rows instead of album membership', () => {
+  const missingAlbum = { id: 1, name: '__omera_missing_media__', system_kind: 'missing' };
+  const userAlbum = { id: 2, name: 'Reference' };
+
+  const missingCriteria = targetCriteria({ type: 'album', album: missingAlbum }, folders);
+  assert.equal(missingCriteria.missing_only, true);
+  assert.equal(missingCriteria.album_id ?? null, null);
+  assert.equal(isMissingAlbum(missingAlbum), true);
+
+  const albumCriteria = targetCriteria({ type: 'album', album: userAlbum }, folders);
+  assert.equal(albumCriteria.album_id, 2);
+  assert.equal(albumCriteria.missing_only ?? null, null);
+  assert.equal(isMissingAlbum(userAlbum), false);
+  assert.equal(isMissingAlbum(null), false);
 });

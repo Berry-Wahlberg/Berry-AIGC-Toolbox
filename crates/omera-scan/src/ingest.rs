@@ -685,6 +685,7 @@ pub fn record_for(
         source_title: source_title.map(str::to_string),
         captured_at: Some(now_iso8601()),
         capture_channel: Some(channel.id().to_string()),
+        missing_at: None,
     }
 }
 

@@ -275,7 +275,7 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
 
       <ul v-if="albums && albums.length > 0" class="list">
         <li
-          v-for="album in albums"
+          v-for="album in albums.filter((item) => !item.system_kind)"
           :key="album.id"
           :class="['row', { active: isTargetActive({ type: 'album', album }) }]"
           @dragover.prevent

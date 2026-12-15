@@ -829,6 +829,7 @@ mod tests {
                 source_title: None,
                 captured_at: None,
                 capture_channel: None,
+                missing_at: None,
             })
             .unwrap();
         let id = database.list_files(folder.id).unwrap()[0].id.unwrap();
@@ -905,6 +906,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let formatted = format_export_filename("{date}_{name}_r{rating}_{id}", &file, "webp", 0);
@@ -974,6 +976,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1051,6 +1054,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1105,6 +1109,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1178,6 +1183,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1265,6 +1271,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1339,6 +1346,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1402,6 +1410,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let options = ExportOptions {
@@ -1475,6 +1484,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         // Test all combinations of privacy modes with TextPrompt sidecar

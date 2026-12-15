@@ -11,4 +11,7 @@ pub struct Album {
     pub description: Option<String>,
     /// Creation timestamp (ISO-8601 string).
     pub created_at: String,
+    /// Reserved system-album behavior (`missing`), or `None` for a user album.
+    #[serde(default)]
+    pub system_kind: Option<String>,
 }

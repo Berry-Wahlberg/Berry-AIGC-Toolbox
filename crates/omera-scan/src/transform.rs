@@ -29,6 +29,7 @@ trait LibraryTransformStore {
     fn list_folders(&self) -> Result<Vec<Folder>, String>;
     fn get_file_by_id(&self, id: i64) -> Result<Option<ImageFile>, String>;
     fn publish(&self, id: i64, source: &ImageFile, derivative: &ImageFile) -> Result<(), String>;
+    fn mark_source_missing(&self, path: &str, missing_at: &str) -> Result<(), String>;
 }
 
 impl LibraryTransformStore for Database {
@@ -48,6 +49,11 @@ impl LibraryTransformStore for Database {
             Err("Source record changed or disappeared during transformation".into())
         }
     }
+    fn mark_source_missing(&self, path: &str, missing_at: &str) -> Result<(), String> {
+        self.mark_file_missing_by_path(path, missing_at)
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
 }
 
 impl LibraryTransformStore for Mutex<Database> {
@@ -62,6 +68,10 @@ impl LibraryTransformStore for Mutex<Database> {
     fn publish(&self, id: i64, source: &ImageFile, derivative: &ImageFile) -> Result<(), String> {
         let guard = self.lock().map_err(|_| "database lock poisoned")?;
         LibraryTransformStore::publish(&*guard, id, source, derivative)
+    }
+    fn mark_source_missing(&self, path: &str, missing_at: &str) -> Result<(), String> {
+        let guard = self.lock().map_err(|_| "database lock poisoned")?;
+        LibraryTransformStore::mark_source_missing(&*guard, path, missing_at)
     }
 }
 
@@ -898,6 +908,7 @@ fn publish_managed_import_item_with_sidecars(
         source_title: None,
         captured_at: None,
         capture_channel: None,
+        missing_at: None,
     };
 
     let file_id = match db.upsert_file(&image_file) {
@@ -1348,6 +1359,7 @@ where
 
                     if let Ok(()) = fs::rename(&src_path, &archive_dest) {
                         original_action = "archived";
+                        let _ = db.mark_source_missing(&file.path, &crate::ingest::now_iso8601());
                     } else {
                         original_action = "archive_failed_kept";
                     }
@@ -1355,6 +1367,7 @@ where
                 OriginalDisposition::Trash => {
                     if let Ok(()) = trash::delete(&src_path) {
                         original_action = "trashed";
+                        let _ = db.mark_source_missing(&file.path, &crate::ingest::now_iso8601());
                     } else {
                         original_action = "trash_failed_kept";
                     }
@@ -1429,6 +1442,7 @@ mod tests {
                     source_title: None,
                     captured_at: None,
                     capture_channel: None,
+                    missing_at: None,
                 })
                 .unwrap();
             let shared = std::sync::Arc::new(Mutex::new(db));
@@ -1713,6 +1727,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let m_id = db.upsert_file(&m_file).unwrap();
 
@@ -1737,6 +1752,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let l_id = db.upsert_file(&l_file).unwrap();
 
@@ -1814,6 +1830,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let m_id = db.upsert_file(&m_file).unwrap();
 
@@ -2244,6 +2261,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let id = db.upsert_file(&file).unwrap();
 
@@ -2341,6 +2359,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let id = db.upsert_file(&file).unwrap();
 

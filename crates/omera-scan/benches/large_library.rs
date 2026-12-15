@@ -100,6 +100,7 @@ fn generate_mock_files(folder_id: i64, start_index: usize, count: usize) -> Vec<
                 source_title: None,
                 captured_at: None,
                 capture_channel: None,
+                missing_at: None,
             }
         })
         .collect()

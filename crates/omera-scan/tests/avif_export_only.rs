@@ -50,6 +50,7 @@ fn fixture() -> (TempDir, Database, i64, i64) {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         })
         .unwrap();
     let vault = dir.path().join("vault");

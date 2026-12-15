@@ -56,7 +56,7 @@ disconnected still require the planned history catch-up package.
 | Update DTOs | Rust `UpdateDownloadProgress` and `update_metadata::UpdateMetadataResponse` | `src/utils/updater.ts` |
 | Watcher events | `src-tauri/src/watcher.rs` | App refresh scheduling |
 
-[IPC_REFERENCE.md](IPC_REFERENCE.md) inventories all 196 commands currently registered in `src-tauri/src/lib.rs`, their actual request keys and Rust return types. On any checkout, validate with `node scripts/generate-ipc-reference.mjs --check`. The generator fails if a registered signature is not recognized. It does not validate nested DTOs; engineers must test Serde/TypeScript compatibility explicitly. See [VALIDATION_STATUS.md](VALIDATION_STATUS.md).
+[IPC_REFERENCE.md](IPC_REFERENCE.md) inventories all 204 commands currently registered in `src-tauri/src/lib.rs`, their actual request keys and Rust return types. On any checkout, validate with `node scripts/generate-ipc-reference.mjs --check`. The generator fails if a registered signature is not recognized. It does not validate nested DTOs; engineers must test Serde/TypeScript compatibility explicitly. See [VALIDATION_STATUS.md](VALIDATION_STATUS.md).
 
 Current commands are local Tauri IPC, not HTTP endpoints. Do not invent REST routes or expose these commands through a network server. Commands are restricted to the configured application WebView; IPC arguments still require backend validation.
 
@@ -108,6 +108,14 @@ Gallery rows omit raw workflow/parameter payloads. `get_file_details({ fileId })
 `ImageFile.container` serializes as the native Serde names (`Png`, `Jpeg`, `WebP`, `Avif`, `Mp4`, `Webm`, `Txt`). TypeScript also accepts historical lowercase canonical IDs used by existing callers. Folder scans can discover existing AVIF by signature and index it without changing its bytes; discovery does not supply AVIF decoding or lift the managed-publication gate. Unknown AVIF signatures fail recognition instead of using an extension-only fallback.
 
 `list_filtered_stacks({ query, context })` and `get_filtered_stack_members({ stackId, query, context })` share gallery filters. Do not replace these with unfiltered stack APIs inside a scoped search.
+
+## Missing media
+
+A file whose indexed path disappears is not deleted: the row keeps its id, rating, tags, album links, stack membership, notes and embeddings, and gets `missing_at` (ISO-8601 UTC). Ordinary views and counts exclude `missing_at IS NOT NULL` rows through the shared `SearchCriteria` visibility predicate (`missing_only: true` inverts it). Re-scanning a file at the same path — or upserting it through import/capture/transform — clears `missing_at` and restores curation automatically.
+
+`get_missing_album()` returns the reserved system album (`system_kind: "missing"`, stored name `__omera_missing_media__`; the UI localizes its label). System albums are omitted from `list_albums()` and cannot be renamed, deleted, or used as a user album target (`Album` gains optional `system_kind`). The missing album is not backed by `album_files`: `list_album_files`/`album_counts`/`count_album_files` derive from missing rows.
+
+`remove_missing_files({ fileIds })` permanently deletes only rows already marked missing (present ids are ignored; the returned count is rows removed) and cascades their curation. `relink_missing_file({ fileId, newPath })` re-points a missing row to an existing file, clears `missing_at`, and returns the restored `ImageFile`; it rejects non-missing rows and paths already indexed by another row. Whole-folder scans do not mark rows missing when the walk had errors or when the root is empty and previously held files (unavailable mount guard).
 
 ## Semantic search and indexing
 

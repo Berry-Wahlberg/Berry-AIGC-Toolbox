@@ -417,7 +417,9 @@ fn write_albums<W: Write>(
     is_mysql: bool,
 ) -> Result<u64, DatabaseError> {
     writeln!(writer, "-- Data: Albums")?;
-    let mut stmt = conn.prepare("SELECT id, name, description FROM albums ORDER BY id ASC")?;
+    let mut stmt = conn.prepare(
+        "SELECT id, name, description FROM albums WHERE system_kind IS NULL ORDER BY id ASC",
+    )?;
     let rows = stmt.query_map([], |row| {
         Ok((
             row.get::<_, i64>(0)?,
@@ -848,13 +850,15 @@ mod tests {
             [],
         )
         .unwrap();
+        // v23 seeds the reserved missing-media album with id 1; user albums
+        // follow it.
         conn.execute(
-            "INSERT INTO albums (id, name, description) VALUES (1, 'Best Of 2026', 'Curated assets')",
+            "INSERT INTO albums (id, name, description) VALUES (2, 'Best Of 2026', 'Curated assets')",
             [],
         )
         .unwrap();
         conn.execute(
-            "INSERT INTO album_files (album_id, file_id) VALUES (1, 101)",
+            "INSERT INTO album_files (album_id, file_id) VALUES (2, 101)",
             [],
         )
         .unwrap();

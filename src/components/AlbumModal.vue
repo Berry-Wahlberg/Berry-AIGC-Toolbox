@@ -40,7 +40,7 @@ async function loadAlbums() {
       invoke<Album[]>("list_albums"),
       invoke<Record<number, number>>("get_album_counts"),
     ]);
-    albums.value = fetchedAlbums;
+    albums.value = fetchedAlbums.filter((album) => !album.system_kind);
     albumCounts.value = counts;
   } catch (e) {
     error.value = String(e);

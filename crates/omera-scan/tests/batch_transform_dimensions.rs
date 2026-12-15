@@ -119,6 +119,7 @@ fn decoded_dimensions_survive_batch_transform_gallery_query_and_restart() {
                     source_title: None,
                     captured_at: None,
                     capture_channel: None,
+                    missing_at: None,
                 })
                 .unwrap();
             let before = db.get_file_by_id(id).unwrap().unwrap();

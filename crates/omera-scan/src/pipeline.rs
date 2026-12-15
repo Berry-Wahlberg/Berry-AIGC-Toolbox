@@ -695,6 +695,7 @@ fn harvest_selected(
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
 
         let inserted_id = match db.upsert_file(&image_file) {
@@ -1584,6 +1585,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let file_id_to_drop = db.upsert_file(&dummy_rec).unwrap();
         let q1 = db
@@ -1649,6 +1651,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let file_id = db.upsert_file(&img_record).unwrap();
 
@@ -1684,6 +1687,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let empty_id = db.upsert_file(&img_empty_record).unwrap();
 
@@ -1736,6 +1740,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let file_id = db.upsert_file(&img_record).unwrap();
 
@@ -1857,6 +1862,7 @@ mod tests {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         };
         let existing_dest_id = db.upsert_file(&img_record).unwrap();
 
