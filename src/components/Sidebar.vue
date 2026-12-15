@@ -26,6 +26,11 @@ const props = defineProps<{
 // Neutral content step until a tag is given one of the eight hues.
 const DEFAULT_TAG_COLOR = "var(--om-content-slate)";
 
+/** The reserved missing-material album has a localized label, not its stored placeholder. */
+function albumLabel(album: Album): string {
+  return album.system_kind === "missing" ? t.value.nav.missingAlbum : album.name;
+}
+
 const emit = defineEmits<{
   folderAdded: [folder: Folder];
   removed: [folderId: number];
@@ -555,6 +560,7 @@ async function handleImportToManaged(folder: Folder, e: MouseEvent) {
 
 function onDropOnAlbum(e: DragEvent, album: Album) {
   e.preventDefault();
+  if (album.system_kind) return;
   const data = e.dataTransfer?.getData("application/json");
   if (data) {
     try {
@@ -959,11 +965,13 @@ function onDropOnTag(e: DragEvent, tag: Tag) {
               class="nav-item album-item"
               :class="{ active: isTargetActive({ type: 'album', album }) }"
               :aria-current="isTargetActive({ type: 'album', album }) ? 'page' : undefined"
-              :aria-label="album.name + (albumCounts?.[album.id] !== undefined ? ` (${albumCounts[album.id]})` : '')"
+              :aria-label="albumLabel(album) + (albumCounts?.[album.id] !== undefined ? ` (${albumCounts[album.id]})` : '')"
               @click="emit('selectNav', { type: 'album', album })"
             >
-              <span class="item-icon" aria-hidden="true"><AppIcon name="album" :size="13" /></span>
-              <span class="item-label truncate">{{ album.name }}</span>
+              <span class="item-icon" aria-hidden="true">
+                <AppIcon :name="album.system_kind === 'missing' ? 'alert' : 'album'" :size="13" />
+              </span>
+              <span class="item-label truncate">{{ albumLabel(album) }}</span>
               <span class="item-badge" aria-hidden="true">{{ albumCounts?.[album.id] ?? 0 }}</span>
             </button>
           </li>

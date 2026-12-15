@@ -240,7 +240,7 @@ async function handleStartImport() {
               <label class="form-label">{{ t.importModal.targetAlbum }}</label>
               <select v-model="targetAlbumId" class="form-select" :disabled="importing || successCount !== null">
                 <option :value="null">{{ t.importModal.noAlbum }}</option>
-                <option v-for="album in albums" :key="album.id" :value="album.id">
+                <option v-for="album in albums.filter((item) => !item.system_kind)" :key="album.id" :value="album.id">
 {{ album.name }}
                 </option>
               </select>

@@ -1,4 +1,5 @@
 import type {
+  Album,
   Folder,
   ImageFile,
   NavTarget,
@@ -60,7 +61,13 @@ export function targetCriteria(
       break;
     }
     case "album":
-      criteria.album_id = target.album.id;
+      if (target.album.system_kind === "missing") {
+        // The reserved missing-material album is a derived view over rows the
+        // ordinary gallery hides; it is not backed by album_files membership.
+        criteria.missing_only = true;
+      } else {
+        criteria.album_id = target.album.id;
+      }
       break;
     case "tag":
       criteria.tag_name = target.tag.name;
@@ -82,6 +89,11 @@ export function targetCriteria(
   // predicate itself is folder-less, so no filtering happens here.
   void folders;
   return criteria;
+}
+
+/** Whether an album is the reserved system album for missing material. */
+export function isMissingAlbum(album: Pick<Album, "system_kind"> | null | undefined): boolean {
+  return album?.system_kind === "missing";
 }
 
 /** Whether a target is the Inbox view. */

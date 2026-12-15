@@ -194,7 +194,7 @@ function onTrash() {
 
 <template>
   <div
-    v-if="selectedFiles.length > 0"
+    v-if="selectedFiles.length > 0 && !selectedFiles.some((file) => file.missing_at)"
     ref="barContainerRef"
     class="batch-bar-container"
     :class="{ compact: isCompact }"

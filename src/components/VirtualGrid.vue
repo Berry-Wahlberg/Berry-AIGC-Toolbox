@@ -358,11 +358,13 @@ const thumbnailRevision = ref(0);
 function getCardImageSrc(file: ImageFile, displayEdge: number): string | null {
   void thumbnailRevision.value;
   if (failedImages.value.has(file.path)) return null;
+  if (file.missing_at) return null;
   if (!file.id) return assetUrl(file.path);
   return getThumbnailUrlSync(file, getThumbnailTier(displayEdge));
 }
 
 async function loadThumbnailFor(file: ImageFile, displayEdge: number, generation: number) {
+  if (file.missing_at) return;
   const thumbnailTier = getThumbnailTier(displayEdge);
   if (!file.id || getThumbnailUrlSync(file, thumbnailTier)) return;
   try {
@@ -389,7 +391,7 @@ watch(
     // batch worker: that used to decode the same image twice during fast scroll.
     for (const item of items) {
       const thumbnailTier = getThumbnailTier(Math.max(item.width || itemWidth.value, item.imageHeight));
-      if (item.file.id && !getThumbnailUrlSync(item.file, thumbnailTier)) {
+      if (item.file.id && !item.file.missing_at && !getThumbnailUrlSync(item.file, thumbnailTier)) {
         void loadThumbnailFor(item.file, Math.max(item.width || itemWidth.value, item.imageHeight), generation);
       }
     }
@@ -726,6 +728,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
               'multi-selected': selectedFilePaths?.has(file.path),
               'is-stacked': isStacked(file),
               'is-collapsed-stack': isCollapsedStack(file),
+              'is-missing': !!file.missing_at,
               'stack-expanded': isStackExpanded(file),
             }"
             draggable="true"
@@ -753,7 +756,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 <AppIcon v-if="selectedFilePaths?.has(file.path)" name="check" :size="12" />
               </button>
               <button
-                v-if="file.id"
+                v-if="file.id && !file.missing_at"
                 type="button"
                 class="card-similar-btn"
                 :title="t.preview.findSimilar"
@@ -777,6 +780,7 @@ function onDragStart(e: DragEvent, file: ImageFile) {
               <!-- Cached WebP thumbnail or image -->
               <img
                 v-else-if="
+                  !file.missing_at &&
                   file.container !== 'txt' &&
                   !failedImages.has(file.path) &&
                   getCardImageSrc(file, Math.max(width || itemWidth, imageHeight))
@@ -789,6 +793,16 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                 decoding="async"
                 @error="onImageError(file.path)"
               />
+
+              <!-- Missing file placeholder: never request a thumbnail for a path known gone -->
+              <div
+                v-else-if="file.missing_at"
+                class="thumbnail-fallback thumbnail-missing"
+                :title="file.path"
+              >
+                <AppIcon name="alert" :size="22" />
+                <span class="fallback-text">{{ t.missingMedia.badge }}</span>
+              </div>
 
               <!-- Video placeholder when not actively hovered and thumbnail is not ready -->
               <div
@@ -883,6 +897,15 @@ function onDragStart(e: DragEvent, file: ImageFile) {
               >
                 <span class="card-remask-icon" aria-hidden="true"><AppIcon name="eye" /></span>
               </button>
+
+              <!-- Missing-media badge -->
+              <span
+                v-if="file.missing_at"
+                class="card-badge badge-missing"
+                :title="`${t.missingMedia.missingSince} ${file.missing_at}`"
+              >
+                <AppIcon name="alert" :size="11" /> {{ t.missingMedia.badge }}
+              </span>
 
               <!-- Badges Container -->
               <template v-if="showCardBadges">
@@ -986,8 +1009,11 @@ function onDragStart(e: DragEvent, file: ImageFile) {
                   {{ getFileName(file.path) }}
                 </div>
                 <div class="card-meta">
-                  <span>{{ formatDimensions(file) }}</span>
-                  <span class="card-container">{{ file.container.toUpperCase() }}</span>
+                  <span v-if="file.missing_at" :title="normalizePath(file.path)">{{ file.path }}</span>
+                  <template v-else>
+                    <span>{{ formatDimensions(file) }}</span>
+                    <span class="card-container">{{ file.container.toUpperCase() }}</span>
+                  </template>
                 </div>
               </template>
             </div>
@@ -1781,5 +1807,29 @@ function onDragStart(e: DragEvent, file: ImageFile) {
   font-weight: 500;
   font-size: inherit;
   flex: none;
+}
+
+.grid-card.is-missing { cursor: default; }
+.grid-card.is-missing .thumbnail-wrapper { background: var(--om-bg-raised); }
+.grid-card.is-missing .card-title { opacity: 0.85; }
+.badge-missing {
+  background: color-mix(in srgb, var(--om-status-danger) 18%, transparent);
+  color: var(--om-status-danger);
+  border-color: color-mix(in srgb, var(--om-status-danger) 45%, transparent);
+}
+.thumbnail-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--om-status-danger);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--om-status-danger) 8%, transparent),
+    color-mix(in srgb, var(--om-status-danger) 8%, transparent) 8px,
+    transparent 8px,
+    transparent 16px
+  );
 }
 </style>

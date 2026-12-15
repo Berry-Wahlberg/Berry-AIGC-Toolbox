@@ -57,6 +57,7 @@ export interface ExtractedMetadata {
 
 export type FileSortField =
   | "modified_at"
+  | "missing_at"
   | "path"
   | "size_bytes"
   | "rating"
@@ -199,6 +200,8 @@ export interface ImageFile {
   source_title?: string | null;
   captured_at?: string | null;
   capture_channel?: string | null;
+  /** ISO-8601 UTC time the indexed path was last observed missing; null when present. */
+  missing_at?: string | null;
 }
 
 export interface PageCursor {
@@ -565,6 +568,8 @@ export interface Album {
   name: string;
   description?: string | null;
   created_at: string;
+  /** Reserved system-album behavior ("missing"), or null/absent for user albums. */
+  system_kind?: string | null;
 }
 
 export interface Tag {
@@ -651,6 +656,7 @@ export interface SearchCriteria {
   limit?: number | null;
   offset?: number | null;
   cursor?: PageCursor | null;
+  missing_only?: boolean | null;
 }
 
 export interface SubdirectoryEntry {

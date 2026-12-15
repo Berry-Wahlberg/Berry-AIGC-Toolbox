@@ -130,7 +130,7 @@ watch(currentIndex, index => {
   clearAdjacentImages();
   if (typeof Image === "undefined") return;
   for (const neighbor of [props.files[index - 1], props.files[index + 1]]) {
-    if (!neighbor || isVideoContainer(neighbor.container) || neighbor.container.toLowerCase() === "txt") continue;
+    if (!neighbor || neighbor.missing_at || isVideoContainer(neighbor.container) || neighbor.container.toLowerCase() === "txt") continue;
     const image = new Image(); image.src = assetUrl(neighbor.path); adjacentImages.push(image);
   }
 }, { immediate: true });
@@ -459,8 +459,14 @@ onUnmounted(() => {
           height: mediaSize.height ? `${mediaSize.height}px` : undefined,
         }"
       >
+        <div v-if="file.missing_at" class="lightbox-missing">
+          <AppIcon name="alert" :size="32" />
+          <p>{{ t.missingMedia.badge }}</p>
+          <code :title="file.path">{{ file.path }}</code>
+          <p class="lightbox-missing-hint">{{ t.missingMedia.restoreHint }}</p>
+        </div>
         <video
-          v-if="isVideoContainer(file.container)"
+          v-else-if="isVideoContainer(file.container)"
           :key="`${file.path}-${file.modified_at}`"
           ref="videoRef"
           :src="assetUrl(file.path)"
@@ -1185,4 +1191,16 @@ button:focus-visible { outline: 2px solid var(--om-line-focus); outline-offset: 
 @media (max-width: 900px) { .viewer-workspace > :deep(.inspector-eagle) { position: absolute; right: 0; top: 0; bottom: 0; z-index: 20; box-shadow: -12px 0 24px var(--om-shadow); } }
 @media (max-width: 500px) { .file-info .badge { display: none; } .header-actions { gap: 6px; } .viewer-workspace > :deep(.inspector-eagle) { width: min(320px,100%); min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.lightbox-missing {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; min-width: min(420px, 70vw); min-height: 220px; padding: 2rem;
+  color: var(--om-status-danger);
+  border: 1px dashed color-mix(in srgb, var(--om-status-danger) 50%, transparent);
+  border-radius: var(--om-radius-lg);
+  background: color-mix(in srgb, var(--om-status-danger) 6%, transparent);
+  text-align: center;
+}
+.lightbox-missing code { color: var(--om-text-primary); word-break: break-all; font-size: 0.82em; }
+.lightbox-missing-hint { color: var(--om-text-secondary); font-size: 0.8em; margin: 0; }
 </style>
