@@ -135,6 +135,10 @@ pub struct ImageFile {
     /// How the item arrived: `paste`, `drop`, `extension`, `url` or `import`.
     #[serde(default)]
     pub capture_channel: Option<String>,
+    /// When the indexed path was last observed missing on disk, as an
+    /// ISO-8601 UTC string. `None` means the file is present.
+    #[serde(default)]
+    pub missing_at: Option<String>,
 }
 
 /// Field by which to sort a list of [`ImageFile`]s.
@@ -151,6 +155,8 @@ pub enum FileSortField {
     Rating,
     /// Aesthetic score (`aesthetic_score`).
     AestheticScore,
+    /// Missing marker timestamp (`missing_at`), used by the missing-media album.
+    MissingAt,
 }
 
 /// Direction of sorting.

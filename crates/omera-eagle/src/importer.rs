@@ -326,6 +326,7 @@ pub fn run_import(
             source_title: None,
             captured_at: None,
             capture_channel: Some("import".to_string()),
+            missing_at: None,
         };
         let file_id = db.upsert_file(&record).map_err(|error| error.to_string())?;
 

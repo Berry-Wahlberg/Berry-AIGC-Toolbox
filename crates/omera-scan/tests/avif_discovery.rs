@@ -39,6 +39,7 @@ fn exported_fixture() -> (TempDir, Database, PathBuf, PathBuf, i64) {
             source_title: None,
             captured_at: None,
             capture_channel: None,
+            missing_at: None,
         })
         .unwrap();
     let exports = dir.path().join("exports");

@@ -113,6 +113,10 @@ pub struct SearchCriteria {
     /// Maximum derived motion score (0–100), matched against the stored column.
     #[serde(default)]
     pub max_motion: Option<f64>,
+    /// List only missing rows (`missing_at IS NOT NULL`). Ordinary queries
+    /// always exclude missing rows.
+    #[serde(default)]
+    pub missing_only: Option<bool>,
     /// Field to sort results by. Defaults to `ModifiedAt`.
     pub sort: Option<FileSortField>,
     /// Sort direction. Defaults to `Desc`.
@@ -194,6 +198,7 @@ mod tests {
             limit: Some(100),
             offset: Some(0),
             cursor: None,
+            missing_only: Some(true),
         };
 
         let json = serde_json::to_string(&criteria).unwrap();
