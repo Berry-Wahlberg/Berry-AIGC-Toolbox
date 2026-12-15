@@ -97,6 +97,74 @@ pub fn get_sidebar_counts(state: State<'_, AppState>) -> Result<SidebarCounts, S
     })
 }
 
+// --- Missing media album ---------------------------------------------------
+
+/// The reserved system album that groups rows whose indexed path disappeared.
+///
+/// Its display name is localized by the UI; the stored name is a stable
+/// placeholder so normal albums never collide with a user-chosen name.
+#[tauri::command]
+pub fn get_missing_album(state: State<'_, AppState>) -> Result<omera_domain::Album, String> {
+    db(&state)?
+        .ensure_system_album("missing")
+        .map_err(|e| e.to_string())
+}
+
+/// Permanently remove missing rows from the library, with all their curation.
+///
+/// Present files are never removed: ids that are not marked missing are
+/// ignored, and the returned count is how many missing rows were deleted.
+#[tauri::command]
+pub fn remove_missing_files(
+    file_ids: Vec<i64>,
+    state: State<'_, AppState>,
+) -> Result<usize, String> {
+    db(&state)?
+        .remove_missing_files(&file_ids)
+        .map_err(|e| e.to_string())
+}
+
+/// Re-point a missing row to a file the user chose on disk and restore it.
+///
+/// Keeps the row id, rating, tags, albums, stack membership and notes; only
+/// the path and file facts change. Refuses when the row is not missing, the
+/// chosen path does not exist, or another row already indexes that path.
+#[tauri::command]
+pub fn relink_missing_file(
+    file_id: i64,
+    new_path: String,
+    state: State<'_, AppState>,
+) -> Result<omera_domain::ImageFile, String> {
+    let db = db(&state)?;
+    let path = std::path::Path::new(&new_path);
+    let meta = std::fs::metadata(path).map_err(|e| format!("Cannot read selected file: {e}"))?;
+    if !meta.is_file() {
+        return Err("Selected path is not a file".into());
+    }
+    let mut magic = [0u8; 16];
+    let bytes_read = {
+        use std::io::Read;
+        let mut file =
+            std::fs::File::open(path).map_err(|e| format!("Cannot read selected file: {e}"))?;
+        file.read(&mut magic)
+            .map_err(|e| format!("Cannot read selected file: {e}"))?
+    };
+    if omera_metadata::detect_container(&magic[..bytes_read]).is_none() {
+        return Err("Selected file is not a supported media type".into());
+    }
+    let modified_at = meta
+        .modified()
+        .ok()
+        .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or(0);
+    db.relink_missing_file(file_id, &new_path, meta.len(), modified_at)
+        .map_err(|e| e.to_string())?;
+    db.get_file_by_id(file_id)
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| format!("no file with id {file_id}"))
+}
+
 // --- Smart Folders ---------------------------------------------------------
 
 /// Create a persisted Smart Folder from a query string.
