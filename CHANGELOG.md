@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Missing-media album for lost files** ([#481](https://github.com/BerryUIKI/Omera/pull/481)).
+  When an indexed file disappears from disk, Omera keeps its record and marks
+  `missing_at` instead of deleting it, preserving ratings, tags, album links,
+  stack membership, notes and embeddings. Missing rows are excluded from all
+  regular views, counts, search, duplicates and semantic results and appear
+  only in a reserved system album ("Missing media") that is pinned in the
+  sidebar and cannot be renamed or deleted. Returning the file to its original
+  path and rescanning restores it automatically; selecting a single item can
+  relink a moved file on disk, and the album offers permanent removal of
+  missing records with confirmation without touching files on disk. Whole-folder
+  scans skip missing marking when the root is empty or traversal had errors.
+  Schema v23 adds `files.missing_at` and `albums.system_kind`.
+
 ## [1.0.0] - 2026-12-13
 
 Omera 1.0 is the release the local library is finally presented as its own
