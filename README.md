@@ -265,6 +265,10 @@ cargo test --workspace
 
 Omera is not affiliated with any generator it reads. "Works with ComfyUI" describes a file format reader, not a partnership.
 
+## Author
+
+Created by [BerryUIKI](https://berryuiki.com/). Project overview and research notes: [berryuiki.com/en/research/omera/](https://berryuiki.com/en/research/omera/).
+
 ---
 
 ## Acknowledgments
